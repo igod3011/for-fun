@@ -6,8 +6,10 @@
 Routes
   /                  web/index.html
   /studio            web/studio.html
+  /rugs              web/rugs.html: recent rugs among tokens Pelluca checked (data from /api/rugs)
   /terms             legal/TERMS.md rendered to HTML on each request (one source of truth for the bot and site)
   /api/check?ca=...  the same facts and flags as the bot's /check, as JSON
+  /api/rugs          track.Tracker.board(): rugs of the last 48 h and the verdict Pelluca gave before them
   /static/<file>     files in web/ (no subfolders, no dotfiles)
 
 The API uses check.cached_gather (60 s cache shared with nothing else in this process), the same flags as the
@@ -22,13 +24,13 @@ from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-from . import chain, check
+from . import chain, check, track
 from .limits import RateLimit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.join(HERE, "web")
 TERMS_MD = os.path.join(HERE, "legal", "TERMS.md")
-PAGES = {"/": "index.html", "/studio": "studio.html"}
+PAGES = {"/": "index.html", "/studio": "studio.html", "/rugs": "rugs.html"}
 TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",
          ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".txt": "text/plain; charset=utf-8"}
 BUSY_SLOTS = 4            # API checks running at once; more get 503 instead of piling up on the RPC
@@ -129,9 +131,11 @@ def static_path(name):
 class App:
     """Request logic without sockets, so it can be tested directly."""
 
-    def __init__(self, gather=check.cached_gather, limit=None):
+    def __init__(self, gather=check.cached_gather, limit=None, tracker=None, record=None):
         self.gather = gather
         self.limit = limit or RateLimit()
+        self.tracker = tracker
+        self.record = record or (lambda f: None)
         self.slots = threading.BoundedSemaphore(BUSY_SLOTS)
 
     def api_check(self, ca, client):
@@ -146,11 +150,19 @@ class App:
         if not self.slots.acquire(blocking=False):
             return 503, {"error": "Busy right now. Try again in a few seconds."}
         try:
-            return 200, report_json(self.gather(ca))
+            f = self.gather(ca)
+            self.record(f)
+            return 200, report_json(f)
         except Exception:
             return 502, {"error": "The chain could not be read right now. Try again in a minute."}
         finally:
             self.slots.release()
+
+
+    def api_rugs(self):
+        if not self.tracker:
+            return 503, {"error": "Not available."}
+        return 200, self.tracker.board()
 
 
 def client_ip(peer, headers):
@@ -191,6 +203,9 @@ def make_handler(app):
                     ca = parse_qs(u.query).get("ca", [""])[0]
                     status, obj = app.api_check(ca, client_ip(self.client_address[0], self.headers))
                     return self._send(status, json.dumps(obj), "application/json")
+                if path == "/api/rugs":
+                    status, obj = app.api_rugs()
+                    return self._send(status, json.dumps(obj), "application/json", "public, max-age=30")
                 if path == "/terms":
                     return self._send(200, terms_page(), TYPES[".html"], "no-cache")
                 if path in PAGES:
@@ -215,7 +230,9 @@ def make_handler(app):
 
 def main():
     port = int(os.environ.get("PELLUCA_WEB_PORT", "8080"))
-    srv = ThreadingHTTPServer(("127.0.0.1", port), make_handler(App()))
+    tracker = track.Tracker()
+    threading.Thread(target=tracker.run_forever, daemon=True).start()
+    srv = ThreadingHTTPServer(("127.0.0.1", port), make_handler(App(tracker=tracker, record=track.record)))
     srv.daemon_threads = True
     print(f"Pelluca web on http://127.0.0.1:{port}", flush=True)
     srv.serve_forever()

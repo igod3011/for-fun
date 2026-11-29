@@ -22,3 +22,7 @@ research_data/
 export/
 pelluca_watch.json
 pelluca_watch.json.tmp
+pelluca_seen.jsonl
+pelluca_seen.jsonl.old
+pelluca_track.json
+pelluca_track.json.tmp

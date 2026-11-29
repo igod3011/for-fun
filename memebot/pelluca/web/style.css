@@ -237,3 +237,22 @@ button[disabled]{opacity:.5;cursor:not-allowed}
   .js .reveal{opacity:1;transform:none}
   .ambient .bub{display:none}
 }
+
+/* ---------- recent rugs ---------- */
+.rugs{display:flex;flex-direction:column;gap:20px}
+.rugs .head{display:flex;flex-direction:column;gap:12px;max-width:760px}
+.rugs .stats{display:flex;flex-wrap:wrap;gap:12px 40px}
+.rugs .stats div{display:flex;flex-direction:column;gap:2px}
+.rugs .stats span{font-size:12px;color:var(--dim)}
+.rugs .stats strong{font-size:22px;font-weight:500}
+.rugtable td{vertical-align:top}
+.rugtable td:first-child{color:var(--text)}
+.rugtable .addr{display:block;font:12px var(--mono);color:var(--muted);text-decoration:none}
+.rugtable .why{display:block;font-size:13px;color:var(--muted);margin-top:4px;max-width:360px}
+.rugtable .verdict{margin-left:0;display:inline-block}
+.rugtable table{min-width:0}
+@media (max-width:640px){
+  .rugtable th,.rugtable td{padding:10px 12px}
+  .rugtable thead th{padding:12px}
+  .rugtable td.mono{font-size:12px}
+}

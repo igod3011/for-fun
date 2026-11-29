@@ -63,3 +63,11 @@ Xem `memebot/pelluca/deploy/VPS.md`.
   `/terms` (dựng từ `legal/TERMS.md` mỗi lần mở, nên sửa điều khoản chỉ cần sửa file đó).
 - Giới hạn theo IP giống gói Free. Không lưu IP vào log. Chỉ thư viện chuẩn Python.
 - Logo "Pelly" (sứa trong suốt): `web/logo.svg`, `web/favicon.svg`, ảnh đại diện `web/pelly-640.png`.
+
+## /dev và bảng rug gần đây (P1, 29/11/2026)
+- `/dev <CA>` trong bot: ví người tạo token (đọc từ bonding curve pump.fun, có cả token chưa tốt nghiệp), số token ví đó đã
+  tạo trên pump.fun, các token đã tốt nghiệp và bao nhiêu cái đã cạn pool, tuổi ví, SOL trong ví, % token đang giữ.
+  Thử không cần Telegram: `python3 -m memebot.pelluca.dev <CA> --debug`. Tính chung vào giới hạn lượt check.
+- `pelluca.com/rugs`: mỗi lần /check (bot và web) ghi một dòng vào `pelluca_seen.jsonl`; tiến trình web đọc pool SOL
+  mỗi phút (`track.py`) và đánh dấu "sập" khi pool mất 90% SOL so với đỉnh hoặc còn dưới 5 SOL. Kết luận hiển thị là
+  kết luận của lần check ĐẦU TIÊN (trước khi sập). Chỉ gồm token người dùng đã check, không phải toàn thị trường.

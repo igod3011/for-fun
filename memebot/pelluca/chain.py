@@ -10,6 +10,7 @@ Because the base mint and the coin creator sit at fixed offsets, getProgramAccou
 the pool(s) of a token and every pool of a creator without any third-party API.
 """
 import base64
+import hashlib
 from concurrent.futures import ThreadPoolExecutor
 
 from .. import rpc
@@ -21,6 +22,11 @@ OFF = {"creator": 11, "base_mint": 43, "quote_mint": 75, "lp_mint": 107, "base_a
        "coin_creator": 211}
 VIRT = 245
 B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+PUMPFUN = "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
+# pump.fun bonding curve account: 8 discriminator, 5 x u64 (virtual token, virtual SOL, real token, real SOL,
+# total supply) at 8..48, `complete` (graduated) bool at 48, creator pubkey at 49 (added with creator fees, 2025).
+BC_COMPLETE, BC_REAL_SOL, BC_CREATOR = 48, 32, 49
+BC_DISC = hashlib.sha256(b"account:BondingCurve").digest()[:8]
 
 
 def b58(b):
@@ -30,6 +36,81 @@ def b58(b):
         n, r = divmod(n, 58)
         s = B58[r] + s
     return "1" * (len(b) - len(b.lstrip(b"\0"))) + s
+
+
+def b58decode(s):
+    n = 0
+    for ch in s:
+        n = n * 58 + B58.index(ch)
+    raw = n.to_bytes((n.bit_length() + 7) // 8, "big") if n else b""
+    return b"\0" * (len(s) - len(s.lstrip("1"))) + raw
+
+
+_P = 2 ** 255 - 19
+_D = (-121665 * pow(121666, _P - 2, _P)) % _P
+
+
+def on_curve(b):
+    """Pure: True when 32 bytes decode to an ed25519 point (a normal wallet key). PDAs must be off the curve."""
+    y = int.from_bytes(b, "little") & ((1 << 255) - 1)
+    if y >= _P:
+        return False
+    u, v = (y * y - 1) % _P, (_D * y * y + 1) % _P
+    x2 = u * pow(v, _P - 2, _P) % _P
+    return x2 == 0 or pow(x2, (_P - 1) // 2, _P) == 1
+
+
+def find_pda(seeds, program):
+    """Pure (unit-tested against real PumpSwap pools): Solana's find_program_address -> (address, bump)."""
+    pid = b58decode(program)
+    for bump in range(255, -1, -1):
+        h = hashlib.sha256(b"".join(seeds) + bytes([bump]) + pid + b"ProgramDerivedAddress").digest()
+        if not on_curve(h):
+            return b58(h), bump
+    raise ValueError("no PDA")
+
+
+def bonding_curve_address(mint):
+    return find_pda([b"bonding-curve", b58decode(mint)], PUMPFUN)[0]
+
+
+def parse_bonding_curve(raw):
+    """Pure: pump.fun bonding curve bytes -> {creator, complete, real_sol}, or None for a short/unknown account."""
+    if len(raw) < BC_CREATOR + 32 or raw[:8] != BC_DISC:
+        return None
+    creator = b58(raw[BC_CREATOR:BC_CREATOR + 32])
+    return {"creator": None if creator == NULL else creator, "complete": raw[BC_COMPLETE] == 1,
+            "real_sol": int.from_bytes(raw[BC_REAL_SOL:BC_REAL_SOL + 8], "little") / 1e9}
+
+
+def bonding_curve(mint, _call=rpc.call):
+    """The pump.fun bonding curve of `mint` (exists for every pump.fun launch, graduated or not), or None."""
+    v = _call("getAccountInfo", [bonding_curve_address(mint), {"encoding": "base64", "commitment": "confirmed"}])
+    data = (((v or {}).get("value") or {}).get("data") or [""])[0]
+    return parse_bonding_curve(base64.b64decode(data)) if data else None
+
+
+def pump_launches(creator, limit=1000, _call=rpc.call):
+    """[graduated?] for every pump.fun bonding curve whose creator is `creator` (one byte downloaded per curve).
+    Returns limit+1 rows at most, so the caller can say 'more than limit'."""
+    cfg = {"encoding": "base64", "dataSlice": {"offset": BC_COMPLETE, "length": 1},
+           "filters": [{"memcmp": {"offset": 0, "bytes": b58(BC_DISC)}},
+                       {"memcmp": {"offset": BC_CREATOR, "bytes": creator}}]}
+    rows = _call("getProgramAccounts", [PUMPFUN, cfg]) or []
+    return [base64.b64decode(a["account"]["data"][0])[:1] == b"\1" for a in rows[:limit + 1]]
+
+
+def wallet_activity(addr, _call=rpc.call):
+    """(number of transactions up to 1000, unix time of the oldest of them or None). With fewer than 1000 the
+    oldest one is the wallet's first transaction, so it gives the wallet's age."""
+    sigs = _call("getSignaturesForAddress", [addr, {"limit": 1000, "commitment": "confirmed"}]) or []
+    times = [s.get("blockTime") for s in sigs if s.get("blockTime")]
+    return len(sigs), (min(times) if times else None)
+
+
+def sol_balance(addr, _call=rpc.call):
+    v = _call("getBalance", [addr, {"commitment": "confirmed"}])
+    return ((v or {}).get("value") if isinstance(v, dict) else v or 0) / 1e9
 
 
 def is_address(s):
