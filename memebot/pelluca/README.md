@@ -71,3 +71,10 @@ Xem `memebot/pelluca/deploy/VPS.md`.
 - `pelluca.com/rugs`: mỗi lần /check (bot và web) ghi một dòng vào `pelluca_seen.jsonl`; tiến trình web đọc pool SOL
   mỗi phút (`track.py`) và đánh dấu "sập" khi pool mất 90% SOL so với đỉnh hoặc còn dưới 5 SOL. Kết luận hiển thị là
   kết luận của lần check ĐẦU TIÊN (trước khi sập). Chỉ gồm token người dùng đã check, không phải toàn thị trường.
+
+## Pelluca Markets M1 (29/11/2026): kiểm tra thị trường Polymarket
+- Bot: `/market <link polymarket.com>`; web: `pelluca.com/markets`. Tính chung giới hạn lượt check.
+- Đọc API công khai của Polymarket (không cần key): luật + nguồn phân xử + trạng thái UMA (gamma-api), sổ lệnh để tính
+  giá trung bình khi mua 100/1.000 USD (clob), top holder và số thị trường mỗi ví từng chơi (data-api) để gắn cờ ví mới.
+- Phần luật là lọc từ khóa (announce, confirm, credible reporting, clarification, hạn chót + công bố...), không phải đọc
+  luật pháp lý, không bao giờ nói bên nào thắng. Thử trên VPS: `python3 -m memebot.pelluca.markets <link> --debug`.
