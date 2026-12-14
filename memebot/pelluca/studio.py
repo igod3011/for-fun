@@ -157,11 +157,20 @@ OFFENSIVE = ("nig", "fag", "rape", "nazi", "hitler", "kkk", "slut", "whore", "cu
              "jew", "coon", "spic", "chink", "gook", "kike", "dyke", "tranny", "isis", "pedo", "nonce", "sex", "anal")
 
 
+# Ordinary words that contain an OFFENSIVE fragment. Only these are excused, and only when the user typed them whole.
+SAFE_WORDS = {"night", "nights", "nightly", "nightcap", "nightmare", "nightshift", "knight", "knights", "midnight",
+              "tonight", "grape", "grapes", "grapefruit", "drape", "scrape", "scraper", "skyscraper", "trapeze",
+              "therapist", "cumin", "cucumber", "cumulus", "document", "accumulate", "circumstance", "jewel", "jewels",
+              "jewelry", "raccoon", "cocoon", "tycoon", "spice", "spicy", "hospice", "torpedo", "pedometer", "crisis",
+              "analog", "analyst", "canal", "banal", "sussex", "essex", "sextant", "sextet", "tardigrade", "custard",
+              "bastard", "retardant", "mustard", "leotard", "stardust"}
+
+
 def _blocked_name(name, allowed=()):
-    """allowed: whole words from the user's idea ('night' contains a slur fragment but is fine when whole)."""
+    """allowed: whole words from the user's own text; only SAFE_WORDS among them excuse a fragment."""
     n = _norm(name).replace(" ", "")
     rest = n
-    for w in sorted(allowed, key=len, reverse=True):
+    for w in sorted((a for a in allowed if a in SAFE_WORDS), key=len, reverse=True):
         rest = rest.replace(w, " ")
     if any(o in rest for o in OFFENSIVE):
         return True

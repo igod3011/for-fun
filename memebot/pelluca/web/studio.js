@@ -244,7 +244,7 @@
     var g = el("div", "tiles st-tiles"); g.id = "st-tiles"; out.appendChild(g);
     out.appendChild(editor(d));
     var note = el("div", "note"); note.appendChild(el("span", "mono tag", "NOTE"));
-    note.appendChild(el("span", null, "Check any name on pump.fun and X before you use it: someone may already have it. Pelluca does not launch, list or endorse tokens, so do not say a coin is made or approved by Pelluca."));
+    note.appendChild(el("span", null, "Check any name on pump.fun and X before you use it: someone may already have it. Pelluca does not list, promote or endorse tokens, so do not say a coin is made or approved by Pelluca."));
     out.appendChild(note);
     drawImages();
   }
@@ -267,7 +267,18 @@
     });
     var up = el("label", "btn ghost small", "Upload image"); var file = el("input"); file.type = "file"; file.accept = "image/*"; file.hidden = true; up.appendChild(file);
     var dl = el("button", "btn primary", "Download PNG"); dl.type = "button";
-    side.appendChild(top); side.appendChild(bot); side.appendChild(sug); side.appendChild(up); side.appendChild(dl);
+    var ln = el("button", "btn ghost", "Launch this on pump.fun →"); ln.type = "button";
+    side.appendChild(top); side.appendChild(bot); side.appendChild(sug); side.appendChild(up); side.appendChild(dl); side.appendChild(ln);
+    ln.addEventListener("click", function () {
+      var img = cv.toDataURL("image/png");
+      if (img.length > 1300000) img = cv.toDataURL("image/jpeg", 0.88);       // launch images must be under 1 MB
+      var n = (d.names && d.names[0]) || {name: "", ticker: ""};
+      try {
+        sessionStorage.setItem("pelluca-launch", JSON.stringify({name: n.name, symbol: n.ticker, image: img,
+          description: [d.story.who, d.story.joke, d.story.line].join(" ")}));
+      } catch (e) { /* storage full: the launch form still opens, without the image */ }
+      location.href = "/launch";
+    });
     side.appendChild(el("p", "fine mono", "Uploads stay in your browser. Do not use pictures of real people or other people's art."));
     wrap.appendChild(cv); wrap.appendChild(side); box.appendChild(wrap);
     ed = {cv: cv, top: top, bot: bot, src: null};
