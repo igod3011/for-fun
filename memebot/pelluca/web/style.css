@@ -292,3 +292,22 @@ button[disabled]{opacity:.5;cursor:not-allowed}
 .ed-side input{border:1px solid var(--edge);border-radius:6px;background:var(--bg);color:var(--text);padding:10px 12px;font:14px var(--sans)}
 .ed-side label.btn{align-self:flex-start;cursor:pointer}
 @media (max-width:640px){.st-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Launch page */
+.launch input:not([type=checkbox]):not([type=file]){border:1px solid var(--edge);border-radius:6px;background:var(--bg);color:var(--text);padding:10px 12px;font:14px var(--sans)}
+.launch input:focus{outline:1px solid var(--accent);border-color:var(--accent)}
+.lrow{display:flex;gap:16px;align-items:stretch}
+.lcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
+.pic-in{flex:0 0 132px;height:132px;border:1px dashed var(--edge);border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;overflow:hidden;color:var(--muted);font-size:13px}
+.pic-in:hover{border-color:var(--accent)}
+.pic-in img{width:100%;height:100%;object-fit:cover}
+.pic-in small{color:var(--dim);font:11px var(--mono)}
+.launch details.links{display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--soft)}
+.launch details.links summary{cursor:pointer;margin-bottom:10px}
+.launch details.links label{margin-bottom:10px}
+.launch label small{color:var(--dim)}
+.tick{flex-direction:row!important;align-items:flex-start;gap:10px!important;line-height:1.5}
+.tick input{margin-top:4px;accent-color:#C4B5FD}
+.steps{margin:0;padding:14px 18px 14px 36px;display:flex;flex-direction:column;gap:8px;color:var(--soft);font-size:14px}
+.names li a.mono{color:var(--accent)}
+@media (max-width:520px){.lrow{flex-direction:column}.pic-in{flex-basis:auto;width:132px}}
