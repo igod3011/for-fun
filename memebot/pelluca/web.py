@@ -350,6 +350,7 @@ def main():
     kalshi.INDEX.auto = True                            # background Kalshi index for the cross-venue price check
     tracker = track.Tracker()
     threading.Thread(target=tracker.run_forever, daemon=True).start()
+    threading.Thread(target=track.Scanner(tracker).run_forever, daemon=True).start()
     srv = ThreadingHTTPServer(("127.0.0.1", port), make_handler(App(tracker=tracker, record=track.record)))
     srv.daemon_threads = True
     print(f"Pelluca web on http://127.0.0.1:{port}", flush=True)

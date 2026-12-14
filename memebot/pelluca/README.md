@@ -71,6 +71,10 @@ Xem `memebot/pelluca/deploy/VPS.md`.
 - `pelluca.com/rugs`: mỗi lần /check (bot và web) ghi một dòng vào `pelluca_seen.jsonl`; tiến trình web đọc pool SOL
   mỗi phút (`track.py`) và đánh dấu "sập" khi pool mất 90% SOL so với đỉnh hoặc còn dưới 5 SOL. Kết luận hiển thị là
   kết luận của lần check ĐẦU TIÊN (trước khi sập). Chỉ gồm token người dùng đã check, không phải toàn thị trường.
+- 14/12/2026: bảng trống vì ít người check (`/api/rugs` trả `tracked: 0`). Thêm `track.Scanner` chạy trong tiến trình web:
+  mỗi 10 phút đọc 3 danh sách token đang được quảng bá trên DexScreener (token-boosts latest/top, token-profiles),
+  check tối đa 12 token Solana mới bằng đúng `check.gather` rồi ghi vào inbox với `src: "scan"`; trang ghi rõ
+  "found by Pelluca's scan". Token không có pool PumpSwap còn sống được thử lại sau 6 giờ. Log: `rug scan: added N`.
 
 ## Pelluca Markets M1 (29/11/2026): kiểm tra thị trường Polymarket
 - Bot: `/market <link polymarket.com>`; web: `pelluca.com/markets`. Tính chung giới hạn lượt check.
