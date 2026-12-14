@@ -21,7 +21,7 @@
     card.hidden = false;
     card.textContent = "";
     if (!d.found) {
-      if (!d.choices || !d.choices.length) return message("Market not found. Paste a polymarket.com market link.");
+      if (!d.choices || !d.choices.length) return message("Market not found. Paste a polymarket.com or kalshi.com market link.");
       card.appendChild(el("div", "msg", "This event has several markets. Pick one:"));
       var ul = el("ul", "choices");
       d.choices.forEach(function (c) {
@@ -32,7 +32,7 @@
       return card.appendChild(ul);
     }
     var bar = el("div", "bar mono"); bar.appendChild(el("span", null, "market")); bar.appendChild(el("span", null, "/"));
-    bar.appendChild(el("span", null, "polymarket")); card.appendChild(bar);
+    bar.appendChild(el("span", null, d.venue || "polymarket")); card.appendChild(bar);
     var t = el("div", "title"); t.appendChild(el("b", null, d.question));
     t.appendChild(el("span", "verdict " + (VCLS[d.verdict] || "v-grey"), d.verdict)); card.appendChild(t);
     var st = el("div", "stats mono");
@@ -54,7 +54,14 @@
       var li = el("li"); li.appendChild(el("span", "lv lv-ok", "OK")); li.appendChild(el("span", null, "No rule wording, order book or holder pattern flagged.")); ul.appendChild(li);
     }
     card.appendChild(ul);
-    card.appendChild(el("div", "foot mono", "Source: Polymarket public API" + (d.source ? " · resolves on: " + d.source : "")));
+    if (d.kalshi && d.kalshi.url) {
+      var k = el("div", "foot mono"), a = el("a", null, "Compare on Kalshi: " + d.kalshi.ticker);
+      a.href = d.kalshi.url; a.rel = "noopener nofollow"; a.target = "_blank"; k.appendChild(a); card.appendChild(k);
+    }
+    var vname = d.venue === "kalshi" ? "Kalshi" : "Polymarket";
+    card.appendChild(el("div", "foot mono", "Source: " + vname + " public API" + (d.source ? " · resolves on: " + d.source : "")));
+    var w = el("div", "foot mono", "Holding this? Get alerts when the rules change: send /watch with this link to @PellucaCheckBot on Telegram.");
+    card.appendChild(w);
   }
 
   function run(q) {

@@ -33,8 +33,9 @@ def fake_get(url):
     if "/markets?slug=" in url:
         return []
     if "/events?slug=us-election" in url:
-        return [{"markets": [{"slug": "a", "question": "A?", "volume": "10"},
-                             {"slug": "b", "question": "B?", "volume": "99"}]}]
+        return [{"markets": [{"slug": "a", "question": "A?", "volume": "10", "outcomePrices": "[\"0.6\", \"0.4\"]"},
+                             {"slug": "c", "question": "C?", "volume": "50"},
+                             {"slug": "b", "question": "B?", "volume": "99", "outcomePrices": "[\"0.02\", \"0.98\"]"}]}]
     if "/events?slug=" in url:
         return []
     if "/book?token_id=111" in url:
@@ -56,6 +57,9 @@ class ParseTest(unittest.TestCase):
         self.assertEqual(markets.parse_ref("abc-def-2026"), (None, "abc-def-2026"))
         self.assertEqual(markets.parse_ref("Hello World"), (None, None))
         self.assertFalse(markets.is_ref("https://example.com/event/x"))
+
+    def test_cents(self):
+        self.assertEqual([markets.cents(p) for p in (0.001, 0.81, 0.999, 0.5)], ["0.1¢", "81¢", "99.9¢", "50¢"])
 
     def test_book_cost(self):
         bids, asks = markets.parse_book(BOOK)
@@ -98,7 +102,8 @@ class GatherTest(unittest.TestCase):
 
     def test_event_with_choices(self):
         f = markets.gather("https://polymarket.com/event/us-election", get=fake_get)
-        self.assertEqual([c["slug"] for c in f["choices"]], ["b", "a"])
+        self.assertEqual([c["slug"] for c in f["choices"]], ["a", "b", "c"])          # leaders (Yes price) first
+        self.assertIn("A? (60¢)", markets.render(f, html=False))
         self.assertIn("/market b", markets.render(f, html=False))
 
     def test_not_found(self):
