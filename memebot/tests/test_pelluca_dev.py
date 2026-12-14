@@ -120,6 +120,11 @@ class DevGatherTest(unittest.TestCase):
         self.assertIn("LEO 0.4 SOL (drained)", text)
         self.assertIn("first transaction 2 h ago", text)
 
+    def test_plain_text_not_escaped(self):
+        text = dev.render(dev_facts(launches=1), html=False)
+        self.assertIn("wallet's only pump.fun launch", text)
+        self.assertIn("wallet&#x27;s", dev.render(dev_facts(launches=1), html=True))
+
 
 def check_facts(**kw):
     f = {"mint": MINT, "checked_at": 1000.0, "pool": "P", "sol_acc": "S1", "pool_sol": 80.0, "pool_tok": 2e8,

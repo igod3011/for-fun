@@ -256,3 +256,7 @@ button[disabled]{opacity:.5;cursor:not-allowed}
   .rugtable thead th{padding:12px}
   .rugtable td.mono{font-size:12px}
 }
+.mk .card{max-width:760px}
+.mk .card .title b{font-size:20px;word-break:normal}
+.mk .choices{list-style:none;margin:0;padding:8px 18px 16px;display:flex;flex-direction:column;gap:8px}
+.mk .choices a{color:var(--accent)}

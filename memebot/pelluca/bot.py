@@ -15,7 +15,7 @@ import traceback
 from html import escape
 
 from ..bot.telegram import Telegram
-from . import chain, check, dev, track
+from . import chain, check, dev, markets, track
 from .limits import FREE_PER_DAY, FREE_PER_HOUR, RateLimit
 from .watch import DROP, MAX_PER_CHAT, WINDOW_MIN, Watches
 
@@ -27,6 +27,7 @@ WORKERS = 4               # chats served in parallel; a /check takes 10-40 s on 
 HELP = ("Pelluca checks Solana tokens before you buy.\n\n"
         "/check <CA> - risk report for a token (or just paste the address)\n"
         "/dev <CA> - who created it and what happened to their other launches\n"
+        "/market <Polymarket link> - rule, order book and holder risks before you bet\n"
         f"/watch <CA> - alert me if its liquidity drops {DROP:.0%} within {WINDOW_MIN} min\n"
         "/unwatch <CA> - stop watching\n"
         "/list - tokens you watch\n"
@@ -48,9 +49,10 @@ TERMS = ("<b>Pelluca terms, in short</b>\n"
 
 class PellucaBot:
     def __init__(self, tg, watches, gather=check.cached_gather, balances=chain.token_balances, clock=time.time,
-                 dev_gather=dev.cached_gather, record=None):
+                 dev_gather=dev.cached_gather, record=None, market_gather=markets.cached_gather):
         self.tg, self.w, self.gather, self.balances, self.clock = tg, watches, gather, balances, clock
         self.dev_gather, self.record = dev_gather, record or (lambda f: None)
+        self.market_gather = market_gather
         self.limit = RateLimit(CHECKS_PER_HOUR, CHECKS_PER_DAY, clock=clock)
         self.lock = threading.Lock()
 
@@ -71,6 +73,8 @@ class PellucaBot:
         if chain.is_address(parts[0]):
             return True
         cmd = parts[0].split("@")[0].lower()
+        if cmd == "/market":
+            return len(parts) > 1 and markets.is_ref(parts[1])
         return cmd in ("/check", "/watch", "/dev") and len(parts) > 1 and chain.is_address(parts[1])
 
     def serve(self, chat, text):
@@ -103,16 +107,20 @@ class PellucaBot:
             if not ws:
                 return "You are not watching any token. Use /watch <CA>."
             return "Watching:\n" + "\n".join(f"• {escape(str(v.get('name') or '?'))} <code>{m}</code>" for m, v in ws.items())
+        if cmd == "/market" and not markets.is_ref(arg):
+            return "Send it like this: /market <polymarket.com market link>"
         if cmd in ("/check", "/watch", "/unwatch", "/dev") and not chain.is_address(arg):
             return f"Send it like this: {cmd} <token contract address>"
         if cmd == "/unwatch":
             return "Stopped watching." if self.w.remove(chat, arg) else "You were not watching that token."
-        if cmd in ("/check", "/watch", "/dev"):
+        if cmd in ("/check", "/watch", "/dev", "/market"):
             hit = self.allowed(chat)
             if hit == "hour":
                 return f"Limit reached ({CHECKS_PER_HOUR} checks per hour). Try again later."
             if hit == "day":
                 return f"Daily limit reached ({CHECKS_PER_DAY} checks per day). Try again tomorrow."
+            if cmd == "/market":
+                return markets.render(self.market_gather(arg))
             if cmd == "/dev":
                 return dev.render(self.dev_gather(arg))
             f = self.gather(arg)
