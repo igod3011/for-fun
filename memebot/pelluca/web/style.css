@@ -260,3 +260,35 @@ button[disabled]{opacity:.5;cursor:not-allowed}
 .mk .card .title b{font-size:20px;word-break:normal}
 .mk .choices{list-style:none;margin:0;padding:8px 18px 16px;display:flex;flex-direction:column;gap:8px}
 .mk .choices a{color:var(--accent)}
+
+/* Meme Studio (live) */
+.studio .pick{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--soft)}
+.chips button{font:13px var(--mono);color:var(--soft);background:none;border:1px solid var(--edge);border-radius:4px;padding:5px 10px;cursor:pointer}
+.chips button:hover{border-color:var(--muted);color:var(--text)}
+.chips button.on{border-color:var(--accent);color:var(--accent)}
+.chips.tries button{text-align:left}
+.studio textarea:focus,.ed-side input:focus{outline:1px solid var(--accent);border-color:var(--accent)}
+.st-msg{margin:0;font-size:14px;color:var(--soft)}
+.st-msg.bad{color:var(--red)}
+.note .tag{color:var(--amber);font-size:12px;padding-top:2px}
+.names{list-style:none;margin:0;padding:8px 0}
+.names li{display:flex;align-items:center;gap:12px;padding:8px 18px}
+.names li b{font-weight:500;font-size:16px}
+.names li .mono{color:var(--accent);font-size:13px}
+.names li .copy{margin-left:auto}
+.copy{background:none;border:1px solid var(--line);border-radius:4px;color:var(--muted);font-size:12px;padding:2px 8px;cursor:pointer}
+.copy:hover{color:var(--text);border-color:var(--edge)}
+.story{padding:14px 18px;display:flex;flex-direction:column;gap:8px;color:var(--soft)}
+.story p{margin:0}
+.story .line{color:var(--text);font-style:italic}
+.story .copy{align-self:flex-start}
+.st-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile.pic{padding:0;border:1px solid var(--line);overflow:hidden;cursor:pointer;background:var(--bg)}
+.tile.pic:hover,.tile.pic:focus-visible{border-color:var(--accent)}
+.tile.pic canvas{width:100%;height:100%;display:block}
+.ed{display:flex;flex-wrap:wrap;gap:20px;padding:18px}
+.ed canvas{flex:1 1 300px;min-width:0;max-width:420px;aspect-ratio:1;width:100%;border-radius:6px;background:#000}
+.ed-side{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.ed-side input{border:1px solid var(--edge);border-radius:6px;background:var(--bg);color:var(--text);padding:10px 12px;font:14px var(--sans)}
+.ed-side label.btn{align-self:flex-start;cursor:pointer}
+@media (max-width:640px){.st-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}

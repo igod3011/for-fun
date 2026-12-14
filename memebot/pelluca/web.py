@@ -11,6 +11,7 @@ Routes
   /terms             legal/TERMS.md rendered to HTML on each request (one source of truth for the bot and site)
   /api/check?ca=...  the same facts and flags as the bot's /check, as JSON
   /api/market?q=...  markets.report_json for a Polymarket link or slug (same limits as /api/check)
+  /api/studio?idea=&tone=&style=&seed=  Meme Studio (studio.generate; free, own limit STUDIO_PER_HOUR/DAY)
   /api/rugs          track.Tracker.board(): rugs of the last 48 h and the verdict Pelluca gave before them
   /static/<file>     files in web/ (no subfolders, no dotfiles)
 
@@ -26,7 +27,7 @@ from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-from . import chain, check, markets, track
+from . import chain, check, markets, studio, track
 from .limits import RateLimit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -35,6 +36,7 @@ TERMS_MD = os.path.join(HERE, "legal", "TERMS.md")
 PAGES = {"/": "index.html", "/studio": "studio.html", "/rugs": "rugs.html", "/markets": "markets.html"}
 TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",
          ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".txt": "text/plain; charset=utf-8"}
+STUDIO_PER_HOUR, STUDIO_PER_DAY = 40, 200   # Meme Studio costs no API calls; the limit only stops scripted abuse
 BUSY_SLOTS = 4            # API checks running at once; more get 503 instead of piling up on the RPC
 CSP = ("default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
        "font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; "
@@ -137,6 +139,7 @@ class App:
                  market_gather=markets.cached_gather):
         self.gather, self.market_gather = gather, market_gather
         self.limit = limit or RateLimit()
+        self.studio_limit = RateLimit(STUDIO_PER_HOUR, STUDIO_PER_DAY)
         self.tracker = tracker
         self.record = record or (lambda f: None)
         self.slots = threading.BoundedSemaphore(BUSY_SLOTS)
@@ -177,6 +180,21 @@ class App:
             return 502, {"error": "The market could not be read right now. Try again in a minute."}
         finally:
             self.slots.release()
+
+    def api_studio(self, qs, client):
+        def one(k, default=""):
+            return (qs.get(k) or [default])[0]
+        idea = one("idea").strip()
+        why = studio.screen(idea)
+        if why:
+            return 400, {"error": why}
+        if self.studio_limit.take(client):
+            return 429, {"error": "Meme Studio limit reached for now. Try again later."}
+        try:
+            seed = max(0, min(int(one("seed", "0")), 999))
+        except ValueError:
+            seed = 0
+        return 200, studio.generate(idea, one("tone", "wholesome"), one("style", "sticker"), seed)
 
     def api_rugs(self):
         if not self.tracker:
@@ -225,6 +243,9 @@ def make_handler(app):
                 if path == "/api/market":
                     q = parse_qs(u.query).get("q", [""])[0]
                     status, obj = app.api_market(q, client_ip(self.client_address[0], self.headers))
+                    return self._send(status, json.dumps(obj), "application/json")
+                if path == "/api/studio":
+                    status, obj = app.api_studio(parse_qs(u.query), client_ip(self.client_address[0], self.headers))
                     return self._send(status, json.dumps(obj), "application/json")
                 if path == "/api/rugs":
                     status, obj = app.api_rugs()
