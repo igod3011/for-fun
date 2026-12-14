@@ -10,14 +10,10 @@ class ScreenTest(unittest.TestCase):
         for idea in (IDEA, "a sleepy ghost who drinks coffee", "purple robot that loves pizza", "a cat that only trades on Mondays"):
             self.assertIsNone(studio.screen(idea), idea)
 
-    def test_blocks_people_brands_coins_and_pelluca(self):
-        for idea in ("elon musk as a dog", "Trump frog", "a pikachu in a suit", "nike shoes cat", "$BONK but blue",
-                     "new wif coin", "pelly the jellyfish", "a frog called $FROGGY", "taylor swift cat"):
-            self.assertIsNotNone(studio.screen(idea), idea)
-
-    def test_whole_words_only(self):
-        self.assertIsNone(studio.screen("a swiftly running dog"))       # 'swift' inside a word is fine
-        self.assertIsNone(studio.screen("a cat with a hat"))            # 'act' inside 'cat' is not a coin
+    def test_any_subject_allowed(self):
+        for idea in ("elon musk as a dog", "Trump frog", "a pikachu in a suit", "$BONK but blue"):
+            self.assertIsNone(studio.screen(idea), idea)
+            self.assertTrue(studio.generate(idea)["names"], idea)
 
     def test_empty_and_long(self):
         self.assertIsNotNone(studio.screen(""))
@@ -53,7 +49,7 @@ class GenerateTest(unittest.TestCase):
     def test_bad_inputs_fall_back(self):
         d = studio.generate("a blue fish", "nope", "nope")
         self.assertEqual((d["tone"], d["style"]), ("wholesome", "sticker"))
-        self.assertIn("error", studio.generate("musk rocket"))
+        self.assertIn("error", studio.generate(""))
 
     def test_ticker(self):
         self.assertEqual(studio._ticker("Ramen Frog"), "RAMENFROG")
@@ -66,7 +62,7 @@ class ApiTest(unittest.TestCase):
         s, d = app.api_studio({"idea": [IDEA], "tone": ["dark"], "seed": ["x"]}, "1.2.3.4")
         self.assertEqual(s, 200)
         self.assertEqual(d["tone"], "dark")
-        s, d = app.api_studio({"idea": ["elon cat"]}, "1.2.3.4")
+        s, d = app.api_studio({"idea": [""]}, "1.2.3.4")
         self.assertEqual(s, 400)
         for _ in range(web.STUDIO_PER_HOUR):
             app.api_studio({"idea": [IDEA]}, "5.5.5.5")

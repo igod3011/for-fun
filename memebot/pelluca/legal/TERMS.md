@@ -1,6 +1,6 @@
 # Pelluca Terms of Service
 
-_Last updated: 14 December 2026 · Version 1.3_
+_Last updated: 14 December 2026 · Version 1.4_
 
 Pelluca takes its name from *pellucid*: clear enough to see through. Our job is to make the risks of a token visible
 before you touch it, using only data anyone can verify.
@@ -88,7 +88,7 @@ We set usage limits (for example, a number of checks per hour and tokens watched
 
 Pelluca Meme Studio generates names, stories and images for meme projects. You are responsible for how
 you use the output. You must not use it to impersonate real people, brands or existing projects, to deceive buyers,
-or to infringe anyone's rights. We filter requests that appear to impersonate others and may refuse any request.
+or to infringe anyone's rights. We may refuse any request.
 Generating content does not create, launch or list a token, and you must not describe a token as made, checked or
 approved by Pelluca because you used Meme Studio.
 
