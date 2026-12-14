@@ -20,9 +20,12 @@ INDEX_TTL = 3600           # rebuild the open-events index hourly
 INDEX_PAGES = 40           # 200 events per page
 MATCH_MIN = 0.6            # share of the Polymarket question's key words that must appear in the Kalshi text
 MATCH_WORDS = 3            # and at least this many shared key words
-END_DAYS = 10              # close dates must be within this many days when both are known
+END_DAYS = 90              # close dates must be within this many days when both are known (venues set long-dated
+                           # political markets to close weeks apart: election day vs inauguration)
 GAP_FLAG = 0.05            # flag a Yes price gap of 5 cents or more
 
+SYNONYM = {"winner": "win", "wins": "win", "won": "win", "united": "us", "states": "us", "president": "presidential",
+           "btc": "bitcoin", "eth": "ethereum", "fed": "fed", "federal": "fed", "reserve": "fed"}
 STOP = set("""will the a an of in on at by to for be is are was were and or not with from this that than more less
 before after during end between through who what which when does do did has have had its it as into over under any
 yes no market resolve resolves question 11:59 pm et utc""".split())
@@ -30,12 +33,13 @@ yes no market resolve resolves question 11:59 pm et utc""".split())
 
 def words(text):
     """Pure (unit-tested): the key words of a question, lowercased, without stop words. Numbers are kept."""
-    t = (text or "").lower().replace("’", "'")
+    t = (text or "").lower().replace("’", "'").replace("u.s.", "us").replace("u.s", "us")
     out = set()
     for w in re.findall(r"[a-z0-9$%.']+", t):
         w = w.strip(".'")
         if w.endswith("'s"):
             w = w[:-2]
+        w = SYNONYM.get(w, w)
         if len(w) >= 2 and w not in STOP:
             out.add(w)
     return out
@@ -83,22 +87,22 @@ def market_text(ev, m):
     return " ".join(x for x in (ev.get("title"), m.get("yes_sub_title") or m.get("subtitle"), m.get("title")) if x)
 
 
-def best_match(question, end, index):
+def best_match(question, end, index, min_score=MATCH_MIN, min_words=MATCH_WORDS, end_days=END_DAYS):
     """Pure (unit-tested): the Kalshi market in `index` that best matches a Polymarket question.
     index: [(words, end_ts, event, market)]. Returns (score, event, market) or None."""
     q = words(question)
-    if len(q) < MATCH_WORDS:
+    if len(q) < min_words:
         return None
     end_ts = _ts(end) if end else None
     best = None
     for w, kend, ev, m in index:
         shared = q & w
-        if len(shared) < MATCH_WORDS:
+        if len(shared) < min_words:
             continue
         score = len(shared) / len(q)
-        if score < MATCH_MIN:
+        if score < min_score:
             continue
-        if end_ts and kend and abs(end_ts - kend) > END_DAYS * 86400:
+        if end_ts and kend and end_days is not None and abs(end_ts - kend) > end_days * 86400:
             continue
         score -= 0.01 * len(w - q)                        # prefer the tighter Kalshi title among equal overlaps
         if best is None or score > best[0]:
