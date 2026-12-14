@@ -390,6 +390,11 @@ def main():
         from . import kalshi
         kalshi.INDEX.refresh()
         print("kalshi index:", len(kalshi.INDEX.rows), "markets")
+        f0 = gather(sys.argv[1], cross=False)
+        loose = kalshi.best_match(f0.get("question"), f0.get("end"), kalshi.INDEX.rows, min_score=0.3, min_words=2,
+                                  end_days=None)
+        print("closest kalshi market (any score, any date):",
+              f"{loose[0]:.2f} {loose[2].get('ticker')} {kalshi.market_text(loose[1], loose[2])!r}" if loose else None)
     f = gather(sys.argv[1])
     if "--debug" in sys.argv:
         print(json.dumps({k: v for k, v in f.items() if k != "rules"}, default=str, indent=1))

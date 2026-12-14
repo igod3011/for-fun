@@ -55,8 +55,11 @@ class KalshiTest(unittest.TestCase):
         self.assertTrue(markets.any_ref("kalshi.com/markets/kxfed"))
         self.assertTrue(markets.any_ref("https://polymarket.com/event/x"))
 
+    def test_words_normalize(self):
+        self.assertEqual(kalshi.words("2028 U.S. Presidential Election winner?"), {"2028", "us", "presidential", "election", "win"})
+
     def test_words(self):
-        self.assertEqual(kalshi.words("Will the Fed cut rates in December 2026?"), {"fed", "cut", "rates", "december", "2026?"} - {"2026?"} | {"2026"})
+        self.assertEqual(kalshi.words("Will the Fed cut rates in December 2026?"), {"fed", "cut", "rates", "december", "2026"})
 
     def test_gather_market(self):
         f = markets.gather("https://kalshi.com/markets/kxstrategy/x/kxstrategy-26may", get=get_with(MARKET), now=1e9)
