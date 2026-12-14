@@ -8,6 +8,7 @@ What it reads (Kalshi public market-data API, keyless, nothing signed):
 The cross-venue match is a word-overlap guess, shown as "possible match" with its title so the user can judge it.
 """
 import calendar
+import math
 import re
 import threading
 import time
@@ -18,7 +19,9 @@ from . import markets
 API = "https://api.elections.kalshi.com/trade-api/v2"
 INDEX_TTL = 3600           # rebuild the open-events index hourly
 INDEX_PAGES = 40           # 200 events per page
-MATCH_MIN = 0.6            # share of the Polymarket question's key words that must appear in the Kalshi text
+MATCH_MIN = 0.75           # IDF-weighted share of the Polymarket question's key words found in the Kalshi text
+SURE = 0.9                 # a match this strong may close up to FAR_DAYS apart
+FAR_DAYS = 450
 MATCH_WORDS = 3            # and at least this many shared key words
 END_DAYS = 90              # close dates must be within this many days when both are known (venues set long-dated
                            # political markets to close weeks apart: election day vs inauguration)
@@ -87,24 +90,48 @@ def market_text(ev, m):
     return " ".join(x for x in (ev.get("title"), m.get("yes_sub_title") or m.get("subtitle"), m.get("title")) if x)
 
 
+_df_cache = {}
+
+
+def doc_freq(index):
+    """{word: number of index rows containing it}, cached per index list (the index is rebuilt, never mutated)."""
+    key = (id(index), len(index))
+    if key not in _df_cache:
+        df = {}
+        for w, *_ in index:
+            for x in w:
+                df[x] = df.get(x, 0) + 1
+        _df_cache.clear()
+        _df_cache[key] = df
+    return _df_cache[key]
+
+
 def best_match(question, end, index, min_score=MATCH_MIN, min_words=MATCH_WORDS, end_days=END_DAYS):
     """Pure (unit-tested): the Kalshi market in `index` that best matches a Polymarket question.
-    index: [(words, end_ts, event, market)]. Returns (score, event, market) or None."""
+    index: [(words, end_ts, event, market)]. Returns (score, event, market) or None.
+    Score = IDF-weighted share of the question's key words found in the Kalshi text, so rare words (a name like
+    "walz") count far more than common ones ("2028", "presidential"). Close dates must be within end_days, or within
+    FAR_DAYS when the score is at least SURE (venues close long-dated markets months apart)."""
     q = words(question)
     if len(q) < min_words:
         return None
+    df, n = doc_freq(index), len(index) + 1
+    idf = {x: math.log(n / (1 + df.get(x, 0))) + 1 for x in q}
+    total = sum(idf.values())
     end_ts = _ts(end) if end else None
     best = None
     for w, kend, ev, m in index:
         shared = q & w
         if len(shared) < min_words:
             continue
-        score = len(shared) / len(q)
+        score = sum(idf[x] for x in shared) / total
         if score < min_score:
             continue
-        if end_ts and kend and end_days is not None and abs(end_ts - kend) > end_days * 86400:
-            continue
-        score -= 0.01 * len(w - q)                        # prefer the tighter Kalshi title among equal overlaps
+        if end_ts and kend and end_days is not None:
+            window = FAR_DAYS if score >= SURE else end_days
+            if abs(end_ts - kend) > window * 86400:
+                continue
+        score -= 0.005 * len(w - q)                       # prefer the tighter Kalshi title among equal overlaps
         if best is None or score > best[0]:
             best = (score, ev, m)
     return best
@@ -176,7 +203,7 @@ def cross_venue(f, index=None, get=markets._get):
     price, bid, ask = yes_price(live or m)
     if price is None:
         return None
-    return {"ticker": m.get("ticker"), "title": market_text(ev, m)[:160], "yes": price, "bid": bid, "ask": ask,
+    return {"ticker": m.get("ticker"), "title": market_text(ev, m)[:160], "score": round(hit[0], 2), "yes": price, "bid": bid, "ask": ask,
             "gap": f["prices"][0] - price,
             "url": "https://kalshi.com/markets/" + str(ev.get("series_ticker") or m.get("event_ticker") or "").lower()}
 
