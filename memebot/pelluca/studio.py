@@ -4,8 +4,8 @@ result and a generation costs nothing. The browser (web/studio.js) draws the cha
 
   python -m memebot.pelluca.studio "a frog who works night shifts at a 24h ramen shop" --tone absurd
 
-Screening (ToS section 6): ideas that name real people, brands, existing coins or Pelluca itself are refused,
-and generated names never reuse a blocked word or a well-known ticker.
+Screening: any subject is allowed; generated names are filtered for slurs and never reuse a well-known ticker.
+PEOPLE / BRANDS / COINS are still used by launch.py, which keeps its own screen.
 """
 import hashlib
 import json
@@ -113,23 +113,12 @@ def _has(text, term):
 
 
 def screen(idea):
-    """Pure: None when the idea may be generated, else a short reason shown to the user."""
-    t = _norm(idea)
-    if not t:
+    """Pure: None when the idea may be generated, else a short reason shown to the user.
+    Any subject is allowed (owner's decision 14/12/2026); generated names are still filtered for slurs."""
+    if not _norm(idea):
         return "Type an idea first."
     if len(idea) > MAX_IDEA:
         return f"Keep the idea under {MAX_IDEA} characters."
-    for term in sorted(PEOPLE, key=len, reverse=True):
-        if _has(t, term):
-            return "Meme Studio does not make memes about real people. Describe an original character instead."
-    for term in sorted(BRANDS, key=len, reverse=True):
-        if _has(t, term):
-            return "That names a brand, character or project someone else owns. Describe an original character instead."
-    for term in COINS:
-        if _has(t, term) and ("$" + term in t or "coin" in t or "token" in t or "ticker" in t):
-            return "That copies an existing coin. Describe an original character instead."
-    if re.search(r"(?<![a-z0-9])\$[a-z0-9]{2,}", t):
-        return "Leave out tickers. Meme Studio suggests new ones."
     return None
 
 
@@ -172,10 +161,7 @@ def _blocked_name(name, allowed=()):
     rest = n
     for w in sorted((a for a in allowed if a in SAFE_WORDS), key=len, reverse=True):
         rest = rest.replace(w, " ")
-    if any(o in rest for o in OFFENSIVE):
-        return True
-    return any(t.replace(" ", "") == n for t in PEOPLE | BRANDS | COINS) or any(
-        len(t) > 3 and t.replace(" ", "") in n for t in PEOPLE | BRANDS)
+    return any(o in rest for o in OFFENSIVE)
 
 
 def _ticker(name):
