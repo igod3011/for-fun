@@ -92,9 +92,26 @@ class KalshiTest(unittest.TestCase):
         flags, _ = markets.assess(dict(f, rules="", source="x"))
         self.assertTrue(any(lvl == "amber" and "19-cent gap" in t for lvl, t in flags))
         # far-away close date or a different question: no match
-        self.assertIsNone(kalshi.cross_venue(dict(f, end="2027-05-31T00:00:00Z"), index=index, get=NOGET))
+        self.assertIsNone(kalshi.cross_venue(dict(f, end="2028-05-31T00:00:00Z"), index=index, get=NOGET))
         self.assertIsNone(kalshi.cross_venue(dict(f, question="Will Arsenal win the league?"), index=index, get=NOGET))
         self.assertIsNone(kalshi.cross_venue(dict(f, outcomes=["Arsenal", "Chelsea"]), index=index, get=NOGET))
+
+    def test_rare_name_beats_common_words(self):
+        """VPS 14/12: 'Tim Walz win 2028' matched 'Tim Scott first to declare for 2028 presidential election'."""
+        def row(title, sub, tick, close):
+            ev, m = {"title": title, "series_ticker": tick.split("-")[0]}, {"ticker": tick, "yes_sub_title": sub,
+                                                                             "last_price_dollars": "0.01"}
+            return kalshi.words(kalshi.market_text(ev, m)), kalshi._ts(close), ev, m
+        index = [row("2028 U.S. Presidential Election winner?", "Tim Walz", "KXPRESPERSON-28-TWAL", "2029-01-20T15:00:00Z"),
+                 row("Who will be the first Republican to announce a presidential run?",
+                     "Will Tim Scott be first to declare for 2028 United States presidential election", "KXDECL-TSCO",
+                     "2028-11-07T00:00:00Z")]
+        index += [row(f"2028 U.S. Presidential Election winner?", f"Person {i}", f"KXPRES-{i}", "2029-01-20T15:00:00Z")
+                  for i in range(30)]
+        hit = kalshi.best_match("Will Tim Walz win the 2028 US Presidential Election?", "2028-11-08T00:00:00Z", index)
+        self.assertEqual(hit[2]["ticker"], "KXPRESPERSON-28-TWAL")
+        self.assertIsNone(kalshi.best_match("Will Gavin Newsom win the 2028 US Presidential Election?",
+                                            "2028-11-08T00:00:00Z", index))
 
     def test_index_does_not_fetch_unless_enabled(self):
         idx = kalshi.Index(get=lambda u: (_ for _ in ()).throw(AssertionError(u)))

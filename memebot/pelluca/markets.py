@@ -310,8 +310,8 @@ def assess(f):
     k = f.get("kalshi")
     if k and k.get("gap") is not None:
         gap = k["gap"]
-        txt = (f"Possible same question on Kalshi ({k['ticker']}: \"{k['title']}\"): Yes {k['yes'] * 100:.0f}¢ there vs "
-               f"{f['prices'][0] * 100:.0f}¢ here")
+        txt = (f"Possible same question on Kalshi ({k['ticker']}: \"{k['title']}\"): Yes {cents(k['yes'])} there vs "
+               f"{cents(f['prices'][0])} here")
         if abs(gap) >= GAP_FLAG:
             add("amber", txt + f", a {abs(gap) * 100:.0f}-cent gap. Compare both rule texts: a gap often means the "
                                "rules differ.")
