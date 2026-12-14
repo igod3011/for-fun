@@ -323,6 +323,12 @@ def assess(f):
     return flags, verdict
 
 
+def cents(p):
+    """Pure: 0.001 -> '0.1¢', 0.81 -> '81¢', 0.999 -> '99.9¢' (long shots keep a decimal instead of showing 0¢/100¢)."""
+    c = p * 100
+    return f"{c:.1f}¢" if c < 1 or c > 99 else f"{c:.0f}¢"
+
+
 def render(f, html=True):
     esc = escape if html else (lambda s: s)
     b = (lambda s: f"<b>{s}</b>") if html else (lambda s: s)
@@ -332,13 +338,13 @@ def render(f, html=True):
             return "Market not found. Send /market with a polymarket.com or kalshi.com market link."
         lines = [b("This event has several markets. Pick one:")]
         for c in ch:
-            yes = f" ({c['yes'] * 100:.0f}¢)" if c.get("yes") else ""
+            yes = f" ({cents(c['yes'])})" if c.get("yes") else ""
             lines.append(f"• {esc(str(c['question']))}{yes}\n  /market {esc(str(c['slug']))}")
         return "\n".join(lines)
     flags, verdict = assess(f)
     icon = {"HIGH RULE RISK": "🔴", "READ THE RULES": "🟠", "NO MAJOR FLAGS FOUND": "🟢"}.get(verdict, "⚪")
     lines = [f"{icon} {b(esc(f['question']) + ': ' + verdict)}"]
-    prices = [f"{o} {p * 100:.0f}¢" for o, p in zip(f.get("outcomes") or [], f.get("prices") or []) if p is not None]
+    prices = [f"{o} {cents(p)}" for o, p in zip(f.get("outcomes") or [], f.get("prices") or []) if p is not None]
     meta = [x for x in (" · ".join(prices) or None, f"volume ${f['volume']:,.0f}" if f.get("volume") else None,
                         f"ends {str(f['end'])[:10]}" if f.get("end") else None) if x]
     if meta:

@@ -58,6 +58,9 @@ class ParseTest(unittest.TestCase):
         self.assertEqual(markets.parse_ref("Hello World"), (None, None))
         self.assertFalse(markets.is_ref("https://example.com/event/x"))
 
+    def test_cents(self):
+        self.assertEqual([markets.cents(p) for p in (0.001, 0.81, 0.999, 0.5)], ["0.1¢", "81¢", "99.9¢", "50¢"])
+
     def test_book_cost(self):
         bids, asks = markets.parse_book(BOOK)
         self.assertEqual(max(p for p, _ in bids), 0.80)
