@@ -123,6 +123,12 @@ def clarifications(market_id, get=_get):
     return out
 
 
+def _yes(m):
+    """First outcome's price of a Gamma market (0 when unknown)."""
+    p = _list(m.get("outcomePrices"))
+    return (_num(p[0]) or 0) if p else 0
+
+
 def find_market(text, get=_get):
     """(market dict or None, [sibling markets of the event] ). A slug is tried as a market first, then as an event."""
     ev_slug, mk_slug = parse_ref(text)
@@ -138,7 +144,7 @@ def find_market(text, get=_get):
         ms = [m for m in ms if not m.get("closed")] or ms
         if len(ms) == 1:
             return ms[0], []
-        ms.sort(key=lambda m: _num(m.get("volume")) or 0, reverse=True)
+        ms.sort(key=lambda m: (_yes(m), _num(m.get("volume")) or 0), reverse=True)   # leaders first
         return None, ms
     return None, []
 
@@ -190,7 +196,8 @@ def gather(text, get=_get, now=None, holders=True, cross=True):
     m, siblings = find_market(text, get=get)
     f = {"ref": text, "checked_at": now}
     if not m:
-        f["choices"] = [{"slug": s.get("slug"), "question": s.get("question"), "volume": _num(s.get("volume"))}
+        f["choices"] = [{"slug": s.get("slug"), "question": s.get("question"), "volume": _num(s.get("volume")),
+                         "yes": _yes(s)}
                         for s in siblings[:8]]
         return f
     tokens, outcomes, prices = _list(m.get("clobTokenIds")), _list(m.get("outcomes")), _list(m.get("outcomePrices"))
@@ -325,7 +332,8 @@ def render(f, html=True):
             return "Market not found. Send /market with a polymarket.com or kalshi.com market link."
         lines = [b("This event has several markets. Pick one:")]
         for c in ch:
-            lines.append(f"• {esc(str(c['question']))}\n  /market {esc(str(c['slug']))}")
+            yes = f" ({c['yes'] * 100:.0f}¢)" if c.get("yes") else ""
+            lines.append(f"• {esc(str(c['question']))}{yes}\n  /market {esc(str(c['slug']))}")
         return "\n".join(lines)
     flags, verdict = assess(f)
     icon = {"HIGH RULE RISK": "🔴", "READ THE RULES": "🟠", "NO MAJOR FLAGS FOUND": "🟢"}.get(verdict, "⚪")

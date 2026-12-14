@@ -33,8 +33,9 @@ def fake_get(url):
     if "/markets?slug=" in url:
         return []
     if "/events?slug=us-election" in url:
-        return [{"markets": [{"slug": "a", "question": "A?", "volume": "10"},
-                             {"slug": "b", "question": "B?", "volume": "99"}]}]
+        return [{"markets": [{"slug": "a", "question": "A?", "volume": "10", "outcomePrices": "[\"0.6\", \"0.4\"]"},
+                             {"slug": "c", "question": "C?", "volume": "50"},
+                             {"slug": "b", "question": "B?", "volume": "99", "outcomePrices": "[\"0.02\", \"0.98\"]"}]}]
     if "/events?slug=" in url:
         return []
     if "/book?token_id=111" in url:
@@ -98,7 +99,8 @@ class GatherTest(unittest.TestCase):
 
     def test_event_with_choices(self):
         f = markets.gather("https://polymarket.com/event/us-election", get=fake_get)
-        self.assertEqual([c["slug"] for c in f["choices"]], ["b", "a"])
+        self.assertEqual([c["slug"] for c in f["choices"]], ["a", "b", "c"])          # leaders (Yes price) first
+        self.assertIn("A? (60¢)", markets.render(f, html=False))
         self.assertIn("/market b", markets.render(f, html=False))
 
     def test_not_found(self):
