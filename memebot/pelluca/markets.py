@@ -9,6 +9,9 @@ What it reads (public, keyless Polymarket APIs; nothing is signed, no wallet):
   clob        /book?token_id=                 order book of the YES token: spread and the cost of a $100/$1,000 buy
   data-api    /holders?market=                top holders per outcome
               /traded?user=                   how many markets a top holder ever traded (new-wallet flag)
+  gamma-api   /market-clarifications?market_id=   clarifications Polymarket posted after the market opened
+  kalshi      (kalshi.py)                     the same question on Kalshi, for a cross-venue price check
+A kalshi.com link is checked with kalshi.gather and the same assess/render.
 
 The rules check is a keyword screen, not a legal reading: it points at the words that caused past disputes
 ("announce", "confirm", "credible reporting", a deadline next to a reporting verb ...). It never says which side
@@ -30,6 +33,7 @@ SIZES = (100, 1000)       # USD buys priced against the live order book
 NEW_WALLET_MARKETS = 3    # a top holder that traded this few markets in total is flagged as a new wallet
 TOP_HOLDERS = 10
 TTL = 60
+GAP_FLAG = 0.05           # cross-venue Yes price gap that gets an amber flag
 
 # Words that made past markets resolve against what most traders expected. Each entry: (pattern, level, why).
 RULE_WORDS = [
@@ -103,6 +107,22 @@ def is_ref(text):
     return parse_ref(text) != (None, None)
 
 
+def any_ref(text):
+    """A Polymarket or a Kalshi market reference."""
+    from . import kalshi
+    return kalshi.is_ref(text) or is_ref(text)
+
+
+def clarifications(market_id, get=_get):
+    """[{text, at}] posted clarifications for one Gamma market id, oldest first."""
+    rows = get(f"{GAMMA}/market-clarifications?market_id={urllib.parse.quote(str(market_id))}&limit=50") or []
+    out = [{"id": r.get("id"), "text": (r.get("content") or "").strip(), "at": r.get("txTimestamp") or r.get("createdAt")}
+           for r in rows if r.get("state") in (None, "success") and r.get("showInFrontend") is not False
+           and (r.get("content") or "").strip()]
+    out.sort(key=lambda r: str(r["at"] or ""))
+    return out
+
+
 def find_market(text, get=_get):
     """(market dict or None, [sibling markets of the event] ). A slug is tried as a market first, then as an event."""
     ev_slug, mk_slug = parse_ref(text)
@@ -160,9 +180,13 @@ def rules_flags(text):
     return out
 
 
-def gather(text, get=_get, now=None):
-    """All facts for one market. Never raises for an optional part."""
+def gather(text, get=_get, now=None, holders=True, cross=True):
+    """All facts for one market. Never raises for an optional part. holders=False skips the 11 holder calls
+    (used by the /watch poll between full passes); cross=False skips the Kalshi match."""
+    from . import kalshi
     now = now or time.time()
+    if kalshi.is_ref(text):
+        return kalshi.gather(text, get=get, now=now)
     m, siblings = find_market(text, get=get)
     f = {"ref": text, "checked_at": now}
     if not m:
@@ -176,13 +200,20 @@ def gather(text, get=_get, now=None):
              volume=_num(m.get("volume")), liquidity=_num(m.get("liquidity")),
              uma=[s.lower() for s in _list(m.get("umaResolutionStatuses"))] or
                  ([m["umaResolutionStatus"].lower()] if m.get("umaResolutionStatus") else []),
-             outcomes=outcomes, prices=[_num(p) for p in prices], updated=m.get("updatedAt"), created=m.get("createdAt"))
+             outcomes=outcomes, prices=[_num(p) for p in prices], updated=m.get("updatedAt"), created=m.get("createdAt"),
+             venue="polymarket", market_id=m.get("id"))
     with ThreadPoolExecutor(max_workers=3) as ex:
         j_book = ex.submit(_safe, lambda: get(f"{CLOB}/book?token_id={tokens[0]}")) if tokens else None
         j_hold = ex.submit(_safe, lambda: get(f"{DATA}/holders?market={f['condition']}&limit=20")) \
-            if f["condition"] else None
+            if f["condition"] and holders else None
+        j_clar = ex.submit(_safe, lambda: clarifications(f["market_id"], get=get)) if f["market_id"] else None
         book = j_book.result() if j_book else None
         holders = j_hold.result() if j_hold else None
+        clar = j_clar.result() if j_clar else None
+    if clar is not None:
+        f["clarifications"] = clar
+    if cross:
+        f["kalshi"] = _safe(lambda: kalshi.cross_venue(f, get=get))
     if book:
         bids, asks = parse_book(book)
         f["best_bid"] = max((p for p, _ in bids), default=None)
@@ -234,9 +265,17 @@ def assess(f):
         add("red", "The resolution was disputed on UMA: the outcome is being voted on.")
     elif any("propos" in s for s in st):
         add("amber", "A resolution has been proposed on UMA and can still be disputed.")
+    clar = f.get("clarifications") or []
+    if clar:
+        last = clar[-1]
+        add("red", f"Polymarket posted {len(clar)} clarification{'s' if len(clar) > 1 else ''} to the rules"
+                   f"{' (latest ' + str(last['at'])[:10] + ')' if last.get('at') else ''}: "
+                   f"\"{last['text'][:240]}{'…' if len(last['text']) > 240 else ''}\"")
     for lvl, why, hits in rules_flags(f.get("rules")):
         add(lvl, f"The rules {why} ({', '.join(hits)}).")
-    if not f.get("source"):
+    if f.get("venue") == "kalshi":
+        pass
+    elif not f.get("source"):
         add("amber", "No resolution source is named in the market's metadata.")
     bb, ba = f.get("best_bid"), f.get("best_ask")
     if bb is not None and ba is not None:
@@ -261,6 +300,16 @@ def assess(f):
             lvl = "red" if big >= 0.2 else "amber"
             add(lvl, f"{len(fresh)} of the top {len(top)} holders are new wallets (≤{NEW_WALLET_MARKETS} markets ever "
                      f"traded) holding {big:.0%} of top-holder shares: a pattern seen in insider bets.")
+    k = f.get("kalshi")
+    if k and k.get("gap") is not None:
+        gap = k["gap"]
+        txt = (f"Possible same question on Kalshi ({k['ticker']}: \"{k['title']}\"): Yes {k['yes'] * 100:.0f}¢ there vs "
+               f"{f['prices'][0] * 100:.0f}¢ here")
+        if abs(gap) >= GAP_FLAG:
+            add("amber", txt + f", a {abs(gap) * 100:.0f}-cent gap. Compare both rule texts: a gap often means the "
+                               "rules differ.")
+        else:
+            add("info", txt + ".")
     reds = sum(1 for lvl, _ in flags if lvl == "red")
     ambers = sum(1 for lvl, _ in flags if lvl == "amber")
     verdict = "HIGH RULE RISK" if reds else "READ THE RULES" if ambers >= 2 else "NO MAJOR FLAGS FOUND"
@@ -273,7 +322,7 @@ def render(f, html=True):
     if not f.get("question"):
         ch = f.get("choices") or []
         if not ch:
-            return "Market not found. Send /market with a polymarket.com market link."
+            return "Market not found. Send /market with a polymarket.com or kalshi.com market link."
         lines = [b("This event has several markets. Pick one:")]
         for c in ch:
             lines.append(f"• {esc(str(c['question']))}\n  /market {esc(str(c['slug']))}")
@@ -300,7 +349,8 @@ def render(f, html=True):
         lines.append({"red": "⛔", "amber": "⚠️", "info": "ℹ️"}[lvl] + " " + esc(txt))
     if not flags:
         lines.append("No rule wording, order book or holder pattern flagged.")
-    lines += ["", "Rules screen = keyword check, not a legal reading. Data: Polymarket public API. "
+    venue = "Kalshi" if f.get("venue") == "kalshi" else "Polymarket"
+    lines += ["", f"Rules screen = keyword check, not a legal reading. Data: {venue} public API. "
                   "Not financial advice."]
     return "\n".join(lines)
 
@@ -314,12 +364,18 @@ def report_json(f):
             "outcomes": f.get("outcomes"), "prices": f.get("prices"), "volume": f.get("volume"), "end": f.get("end"),
             "source": f.get("source"), "best_bid": f.get("best_bid"), "best_ask": f.get("best_ask"),
             "buy": f.get("buy"), "flags": [{"level": lvl, "text": t} for lvl, t in flags],
+            "venue": f.get("venue") or "polymarket", "kalshi": f.get("kalshi"),
+            "clarifications": f.get("clarifications") or [],
             "checked_at": f.get("checked_at")}
 
 
 def main():
-    if len(sys.argv) < 2 or not is_ref(sys.argv[1]):
-        sys.exit("usage: python -m memebot.pelluca.markets <polymarket URL or slug> [--debug]")
+    if len(sys.argv) < 2 or not any_ref(sys.argv[1]):
+        sys.exit("usage: python -m memebot.pelluca.markets <polymarket or kalshi URL, or polymarket slug> [--debug]")
+    if "--kalshi-index" in sys.argv:                    # build the Kalshi index now so the match is shown
+        from . import kalshi
+        kalshi.INDEX.refresh()
+        print("kalshi index:", len(kalshi.INDEX.rows), "markets")
     f = gather(sys.argv[1])
     if "--debug" in sys.argv:
         print(json.dumps({k: v for k, v in f.items() if k != "rules"}, default=str, indent=1))

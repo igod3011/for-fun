@@ -164,8 +164,8 @@ class App:
 
     def api_market(self, q, client):
         q = (q or "").strip()
-        if not markets.is_ref(q):
-            return 400, {"error": "Paste a polymarket.com market link."}
+        if not markets.any_ref(q):
+            return 400, {"error": "Paste a polymarket.com or kalshi.com market link."}
         hit = self.limit.take(client)
         if hit:
             return 429, {"error": "Free limit reached. Try again later or use the Telegram bot."}
@@ -174,7 +174,7 @@ class App:
         try:
             return 200, markets.report_json(self.market_gather(q))
         except Exception:
-            return 502, {"error": "Polymarket could not be read right now. Try again in a minute."}
+            return 502, {"error": "The market could not be read right now. Try again in a minute."}
         finally:
             self.slots.release()
 
@@ -253,6 +253,8 @@ def make_handler(app):
 
 def main():
     port = int(os.environ.get("PELLUCA_WEB_PORT", "8080"))
+    from . import kalshi
+    kalshi.INDEX.auto = True                            # background Kalshi index for the cross-venue price check
     tracker = track.Tracker()
     threading.Thread(target=tracker.run_forever, daemon=True).start()
     srv = ThreadingHTTPServer(("127.0.0.1", port), make_handler(App(tracker=tracker, record=track.record)))

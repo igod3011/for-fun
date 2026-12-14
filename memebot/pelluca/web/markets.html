@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Markets · Pelluca</title>
-<meta name="description" content="Check a Polymarket market before you bet: rule wording, UMA disputes, order book depth, new-wallet holders.">
+<meta name="description" content="Check a Polymarket or Kalshi market before you bet: rule wording, clarifications, UMA disputes, order book depth, new-wallet holders, cross-venue price.">
 <meta property="og:title" content="Pelluca: check the pool before you buy the coin">
 <meta property="og:description" content="Read-only Solana token risk checks from on-chain data.">
 <meta property="og:image" content="https://pelluca.com/static/pelly-640.png">
@@ -28,16 +28,16 @@
 <div class="head">
 <p class="eyebrow">PELLUCA MARKETS · BETA</p>
 <h1 style="font-size:clamp(32px,5vw,44px)">Read the rules before you bet</h1>
-<p class="sub">Paste a Polymarket market link. Pelluca screens the rules for wording that caused past disputes, checks UMA status, prices a $100 and $1,000 buy on the live order book and looks for new wallets among the top holders.</p>
+<p class="sub">Paste a Polymarket or Kalshi market link. Pelluca screens the rules for wording that caused past disputes, lists clarifications added after the market opened, checks UMA status, prices a $100 and $1,000 buy on the live order book, looks for new wallets among the top holders and compares the price with the same question on the other venue.</p>
 </div>
 <form class="ca" id="mkform" action="/markets" method="get" autocomplete="off">
-<label for="q" class="sr">Polymarket link</label>
+<label for="q" class="sr">Polymarket or Kalshi link</label>
 <span class="tag mono">URL</span>
-<input id="q" name="q" placeholder="https://polymarket.com/event/..." spellcheck="false">
+<input id="q" name="q" placeholder="https://polymarket.com/event/... or https://kalshi.com/markets/..." spellcheck="false">
 <button class="btn primary" type="submit">Check</button>
 </form>
 <div class="card" id="mk-card" aria-live="polite" hidden></div>
-<p class="fine mono" style="line-height:1.6;color:var(--muted)">The rules screen is a keyword check, not a legal reading, and never says which side will win. Data: Polymarket public API. Not financial advice. 18+.</p>
+<p class="fine mono" style="line-height:1.6;color:var(--muted)">The rules screen is a keyword check, not a legal reading, and never says which side will win. Data: Polymarket and Kalshi public APIs. Not financial advice. 18+.</p>
 </section>
 </main>
 <footer><div class="wrap">
