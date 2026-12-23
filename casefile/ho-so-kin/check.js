@@ -59,6 +59,8 @@ if (sum(full).length !== 1) fail('not unique');
 const elim = {}; { const R = rules(every); let left = all; for (const [n, f] of R) { const k = left.filter(f); if (k.length < left.length) elim[n] = left.length - k.length; left = k; } } console.log('   Loại lần lượt:', Object.entries(elim).map(([k, v]) => `${k} −${v}`).join('; '));
 const without = types => D.cards.map(c => ({ ...c, f: (c.f || []).filter(f => !types.includes(f.t)) }));
 const orig = { ...card }; const trial = (label, types) => { for (const c of without(types)) card[c.id] = c; const s = sum(solve(every)); Object.assign(card, orig); console.log(`   ${label}: ${s.length === 1 ? 'vẫn duy nhất' : s.length + ' lời giải: ' + [...new Set(s.map(x => x.split(' ')[0]))].join(', ')}`); return s; };
+{ // two people working together: 7 minutes instead of 8. Everyone who could take part must survive on his own
+  const c = card.duongdi, keep = JSON.parse(JSON.stringify(c.f)); if (!/vẫn mất 7 phút/.test(c.h)) fail('two-person time not in text'); c.f.find(f => f.t === 'travel').deed = 7; const s = sum(solve(every)); console.log(`   Hai người đồng lõa (7 phút thay vì 8): ${s.length} lời giải: ${s.join('; ')}`); if (new Set(s.map(x => x.split(' ')[0])).size !== 1) fail('collusion possible'); c.f = keep; }
 console.log('   Bỏ hẳn từng mạch bằng chứng:'); const PATHS = { 'không dùng vết sơn': ['coatPaint'], 'không dùng lời khai về tay quay': ['crankHolder'], 'chỉ dùng ngoại phạm và áo số 4 (bỏ cả sơn lẫn tay quay)': ['coatPaint', 'crankHolder'], 'không dùng ngoại phạm': ['present', 'ship', 'shipPhoto'] }; for (const k in PATHS) if (new Set(trial(k, PATHS[k]).map(s => s.split(' ')[0])).size !== 1) fail('path not unique: ' + k);
 
 // ---- 3
@@ -74,7 +76,7 @@ function closure(ban = new Set(), order = 1, quiz = true) {
   const steps = []; const visitPeople = () => { for (const p of D.people) if (met(p.needs)) { for (const t of p.topics) if (met(t.needs)) add(t.gives); for (const b of p.breaks) if (got.has(b.on) && b.with.some(w => got.has(w))) add(b.gives); } };
   const groups = (need, i = 0, used = []) => i === need.length || need[i].some(c => got.has(c) && !used.includes(c) && groups(need, i + 1, [...used, c]));
   for (let n = -1; n !== got.size + q.size * 100 + ch * 10000;) { n = got.size + q.size * 100 + ch * 10000; if (ch !== ch0) { add(D.chapters[ch - 1].g); ch0 = ch; }
-    for (const s of D.scenes) if (s.ch <= ch) for (const p of s.spots) { add(p.g); for (const m of p.more || []) add(m.g); } visitPeople();
+    for (const s of D.scenes) if (s.ch <= ch) for (const p of s.spots) { add(p.g); for (const m of p.more || []) if (met(m.needs)) add(m.g); } visitPeople();
     for (const x of D.questions) if (x.ch <= ch && !q.has(x.id) && groups(x.need)) { q.add(x.id); add(x.g); }
     for (const x of D.questions) if (x.open && x.open > ch && q.has(x.id) && (x.openNeeds || []).every(o => q.has(o))) ch = x.open; steps.push(ch); }
   return { got, q, ch, groups };
@@ -82,6 +84,17 @@ function closure(ban = new Set(), order = 1, quiz = true) {
 const C = closure(), missing = every.filter(x => !C.got.has(x));
 console.log(`4. Tới được chương ${C.ch}/4 trước khi buộc tội, trả lời được ${C.q.size}/${D.questions.length} câu, thẻ không thể tìm thấy: ${missing.length ? missing.join(', ') : 0}`); if (C.ch !== 4 || missing.length || C.q.size !== D.questions.length) fail('unreachable');
 for (const a of D.alibis) if (!C.groups(a.need)) fail('alibi ' + a.who); for (const s of D.accuse.final.steps) if (!s.ok.some(o => C.got.has(o))) fail('final ' + s.id); for (const k in D.accuse.cards) if (!D.accuse.cards[k].ok.some(o => C.got.has(o))) fail('form ' + k);
+{ let seed = 5; const rnd = () => (seed = seed * 48271 % 2147483647) / 2147483647; let stuck = 0; const N = 300;
+  for (let g = 0; g < N; g++) { const got = new Set(), done = new Set(); let ch = 1; D.chapters[0].g && D.chapters[0].g.forEach(x => got.add(x));
+    const met = n => !n || [].concat(n).every(x => /^ch\d$/.test(x) ? ch >= +x[2] : got.has(x)), grp = (need, i = 0, u = []) => i === need.length || need[i].some(c => got.has(c) && !u.includes(c) && grp(need, i + 1, [...u, c]));
+    for (let guard = 0; guard < 2000; guard++) { const acts = [];
+      for (const s of D.scenes) if (s.ch <= ch) s.spots.forEach((p, i) => { const k = s.id + i; if (!done.has(k)) acts.push([k, p.g]); else (p.more || []).forEach((m, j) => { if (met(m.needs) && !done.has(k + '.' + j)) acts.push([k + '.' + j, m.g]); }); });
+      for (const p of D.people) if (met(p.needs)) { for (const t of p.topics) if (met(t.needs) && !done.has(p.id + t.id)) acts.push([p.id + t.id, t.gives]); for (const b of p.breaks) if (!done.has(p.id + b.on) && got.has(b.on) && b.with.some(w => got.has(w))) acts.push([p.id + b.on, b.gives]); }
+      for (const q of D.questions) if (q.ch <= ch && !done.has(q.id) && grp(q.need)) acts.push([q.id, q.g]);
+      if (!acts.length) break; const [k, g2] = acts[Math.floor(rnd() * acts.length)]; done.add(k); (g2 || []).forEach(x => got.add(x));
+      for (const x of D.questions) if (x.open > ch && done.has(x.id) && (x.openNeeds || []).every(o => done.has(o))) { ch = x.open; } for (const x of D.questions) if (x.open > ch && done.has(x.id) && (x.openNeeds || []).every(o => done.has(o))) ch = x.open; for (const c of D.chapters) if (c.n <= ch) (c.g || []).forEach(x => got.add(x)); }
+    if (ch !== 4 || got.size !== D.cards.length || !D.alibis.every(a => grp(a.need))) stuck++; }
+  if (stuck) fail('stuck games ' + stuck); console.log(`   ${N} ván chơi theo thứ tự ngẫu nhiên: ${stuck} ván kẹt`); }
 const refs = []; const chk = (id, w) => { if (!card[id] && !D.questions.find(q => q.id === id)) refs.push(w + ':' + id); };
 for (const q of D.questions) [...q.need.flat(), ...(q.extra || []), ...q.g].forEach(x => chk(x, q.id)); for (const a of D.alibis) [...a.need.flat(), ...a.extra].forEach(x => chk(x, a.who)); for (const p of D.people) { for (const t of p.topics) [...okC(t.gives), ...[].concat(t.needs || []).filter(x => !/^ch\d/.test(x))].forEach(x => chk(x, p.id)); for (const b of p.breaks) [b.on, ...b.with, ...okC(b.gives)].forEach(x => chk(x, p.id)); Object.keys(p.show || {}).forEach(x => chk(x, p.id + '.show')); } for (const h of D.hints) if (!['alibi', 'end'].includes(h.until)) chk(h.until, 'hint'); for (const s of D.scenes) for (const p of s.spots) [...okC(p.g), ...(p.more || []).flatMap(m => m.g)].forEach(x => chk(x, s.id));
 if (refs.length) fail('bad refs ' + refs.join(' ')); console.log(`   Nội dung chỉ được cộng thêm, không gì bị khóa lại, nên không có ngõ cụt. Mã tham chiếu sai: ${refs.length}`);
@@ -96,6 +109,6 @@ const hintBad = D.hints.filter(h => h.h.length !== 3); if (hintBad.length) fail(
   for (const w in D.truth.at) { if (['buu', 'ram'].includes(w)) continue; const L = D.truth.at[w]; for (let i = 1; i < L.length; i++) { const from = L[i - 1][1], to = L[i][1], slow = tr[from + '>' + to]; legs++; if (slow === undefined && !(from === 'nha' && to === 'ghenh') && !(from === 'thap' && to === 'bencap')) fail(`no path ${w} ${from}>${to}`); } }
   const v = D.truth.at.vy, back = mins(v.find(x => mins(x[0]) > D.truth.attack && x[1] === 'thap')[0]) - tr['bendau>thap']; if (back - D.truth.attack < tr.deed || 0) fail('deed'); const dd = D.cards.flatMap(c => c.f || []).find(f => f.t === 'travel').deed; if (back - D.truth.attack < dd) fail('not enough time for the deed'); if (!full.some(h => h.t === D.truth.attack)) fail('truth not in the solution set');
   console.log(`5. Dòng thời gian thật khớp ${n} mốc có mặt, ${legs} chặng đi lại; ở hiện trường ${back - D.truth.attack} phút sau nhát đánh (cần ${dd})`); }
-const words = D.cards.map(c => plain(c.h)).concat(D.people.flatMap(p => [p.hello, ...p.topics.map(t => t.q + ' ' + t.a), ...p.breaks.map(b => b.a)]), D.scenes.flatMap(s => [s.intro, ...s.spots.map(x => x.t)]), D.chapters.flatMap(c => c.x), D.questions.map(q => q.p + ' ' + q.done), D.ending.confess, D.ending.epi, D.truth.steps.map(s => s[1])).join(' ').split(/\s+/).length;
+const words = D.cards.map(c => plain(c.h)).concat(D.people.flatMap(p => [p.hello, ...p.topics.map(t => t.q + ' ' + t.a), ...p.breaks.map(b => b.a)]), D.scenes.flatMap(s => [s.intro, ...s.spots.map(x => x.t + ' ' + (x.t2 || ''))]), D.chapters.flatMap(c => c.x), D.questions.map(q => q.p + ' ' + q.done), D.ending.confess, D.ending.epi, D.truth.steps.map(s => s[1])).join(' ').split(/\s+/).length;
 console.log(`6. Khoảng ${words} chữ phải đọc, tức ${Math.round(words / 220)} phút đọc ở tốc độ 220 chữ/phút`);
 console.log(bad ? `\nKHÔNG ĐẠT: ${bad} lỗi` : '\nĐẠT'); process.exit(bad ? 1 : 0);

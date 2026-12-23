@@ -1,16 +1,16 @@
 // SPOILERS. Scenes, chapters, questions, alibi checks, accusation, hints, ending.
 const { T } = require('./cards');
 const scenes = [
-{ id: 'ghenh', n: 'Ghềnh', ch: 1, x: 73, y: 20, lab: 'r', intro: 'Biển đang rút. Đá ở đây đen và nhọn, giữa các kẽ còn đọng bọt vàng. Nhàn đã căng dây quanh chỗ ông Bửu nằm.',
+{ id: 'ghenh', n: 'Ghềnh', ch: 1, x: 73, y: 20, lab: 'r', intro: 'Nước mới bắt đầu lên lại. Đá ở đây đen và nhọn, giữa các kẽ còn đọng bọt vàng. Nhàn đã căng dây quanh chỗ ông Bửu nằm.',
   spots: [
-  { x: 47, y: 70, l: 'Người nằm dưới tấm bạt', t: 'Bác sĩ Quyền lật góc bạt lên rồi đưa bạn tờ giấy vừa gõ xong. Ông không nói gì về cái chết, chỉ bảo: “Xem tay ông ấy đi.”', g: ['thithe'], more: [{ l: 'Xem lòng bàn tay', g: ['tay'] }, { l: 'Xem chiếc áo mưa', g: ['ao4'] }, { l: 'Lục các túi', g: ['chia1'] }] },
+  { x: 50, y: 83, l: 'Người nằm dưới tấm bạt', t: 'Bác sĩ Quyền lật góc bạt lên rồi đưa bạn tờ giấy vừa gõ xong. Ông không nói gì về cái chết, chỉ bảo: “Xem tay ông ấy đi.”', g: ['thithe'], more: [{ l: 'Xem lòng bàn tay', g: ['tay'] }, { l: 'Xem chiếc áo mưa', g: ['ao4'] }, { l: 'Lục các túi', g: ['chia1'] }] },
   { x: 27, y: 22, l: 'Ban công tháp phía trên', t: 'Hai mươi tư mét. Từ đây ngước lên chỉ thấy gầm ban công và một mẩu lan can. Dưới chân ban công là nước sâu, không phải đá. Muốn rơi trúng mấy tảng đá chỗ ông Bửu nằm thì phải bay chếch sang trái gần mười mét.' },
-  { x: 80, y: 62, l: 'Mặt nước', t: 'Rong rêu trên đá đều rạp về một phía, hướng bắc. Nhàn thả thử một mẩu gỗ. Nó trôi lững lờ ra xa, theo chiều rong rạp.' }] },
+  { x: 80, y: 62, l: 'Mặt nước', t: 'Rong trên đá còn rạp cả về hướng bắc, theo con nước ròng suốt đêm qua. Nhàn thả thử một mẩu gỗ. Nó trôi ngược lại, về phía nam: nước đã đổi chiều từ năm giờ sáng.' }] },
 { id: 'hien', n: 'Hiên nhà trạm', ch: 1, x: 31, y: 37, lab: 't', intro: 'Hiên lợp ngói, nhìn thẳng ra tháp. Bốn tách trà từ đêm qua vẫn nằm trên bàn, một con kiến chết trong tách thứ hai.',
   spots: [
-  { x: 16, y: 42, l: 'Giá treo áo mưa', t: 'Mấy chiếc áo mưa trắng của trạm, in số trước ngực. Có chiếc còn ẩm.', g: ['giaao'], more: [{ l: 'Lật áo số 2', g: ['ao2'] }, { l: 'Lật áo số 3', g: ['ao3'] }, { l: 'Lật áo số 5', g: ['ao5'] }, { l: 'Lật áo số 6', g: ['ao6'] }] },
+  { x: 16, y: 42, l: 'Giá treo áo mưa', t: 'Mấy chiếc áo mưa trắng của trạm, in số trước ngực, còn sũng nước. “Em xin để ráo hẳn rồi hãy lật xem,” Nhàn nói. “Vuốt lúc này là nhòe hết vết.”', t2: 'Áo đã ráo. Nhàn trải sẵn tấm vải trắng dưới sàn để bạn lật từng chiếc.', g: ['giaao'], more: [{ l: 'Lật áo số 2', needs: 'ch4', g: ['ao2'] }, { l: 'Lật áo số 3', needs: 'ch4', g: ['ao3'] }, { l: 'Lật áo số 5', needs: 'ch4', g: ['ao5'] }, { l: 'Lật áo số 6', needs: 'ch4', g: ['ao6'] }] },
   { x: 48, y: 74, l: 'Bàn trà', t: 'Bốn tách, một ấm nguội, một tấm giấy bìa cứng kẹp dưới cái gạt tàn.', g: ['giaymoi'] },
-  { x: 70, y: 66, l: 'Chân máy ảnh', t: 'Chân máy của ông Hiển, ba mũi còn bấm sâu vào gỗ sàn, chưa ai dời. Trên đó không có máy.' },
+  { x: 70, y: 66, l: 'Chân máy ảnh', t: 'Chân máy của ông Hiển, trên đó không có máy. Ba vết mũi nhọn bấm sâu vào gỗ sàn nằm lệch với chỗ nó đang đứng cả gang tay. Có người đã vác nó đi rồi đặt về.' },
   { x: 81, y: 28, l: 'Nhìn ra tháp', t: 'Bạn ngồi thử vào chỗ của bà Nga.', g: ['tamnhin'] }] },
 { id: 'phongtruc', n: 'Phòng trực', ch: 1, x: 23, y: 51, lab: 'b', intro: 'Mùi giấy cũ và mùi pin. Cái máy vô tuyến kêu rè rè, thỉnh thoảng nhả ra nửa câu của một con tàu nào đó.',
   spots: [
@@ -33,7 +33,7 @@ const scenes = [
 { id: 'giengta', n: 'Giếng tạ', ch: 2, x: 62, y: 38, sub: 1, intro: 'Một ống gỗ vuông chạy dọc ruột tháp, có nắp mở để bảo dưỡng ở từng tầng. Nhàn thòng đèn xuống. Quả tạ gang nặng tám mươi ký treo lơ lửng giữa bóng tối, nhích từng chút không nhìn ra được.',
   spots: [
   { x: 50, y: 13, l: 'Ròng rọc trên miệng giếng', t: 'Cáp thép chạy ở rãnh giữa. Rãnh bên cạnh lẽ ra phải bỏ không.', g: ['rongroc'] },
-  { x: 67, y: 56, l: 'Vách giếng giữa vạch 7 và 8', t: 'Có gì đó trắng trắng trên nền gỗ đen.', g: ['lodinh'] },
+  { x: 70, y: 54, l: 'Vách giếng giữa vạch 7 và 8', t: 'Có gì đó trắng trắng trên nền gỗ đen.', g: ['lodinh'] },
   { x: 40, y: 40, l: 'Quả tạ', t: 'Cạnh dưới quả tạ có một vết xước mới, dính tí dăm gỗ. Nó đã đi ngang một thứ không nên ở đó.' }] },
 { id: 'bendau', n: 'Bến Dầu', ch: 3, x: 72, y: 75, lab: 'b', shut: '“Bến bỏ hoang từ hồi thôi chở dầu hỏa,” Nhàn nói. “Ai cũng khai đêm qua không xuống đó. Mình cần một lý do để mất công tám mươi tư bậc.”', intro: 'Tám mươi tư bậc đá xuống một vũng nước kín như lòng bát. Ngày trước người ta khuân dầu hỏa lên đây. Bây giờ chỉ còn tiếng nước vỗ, đều và nhẹ.',
   spots: [
@@ -63,7 +63,7 @@ const chapters = [
 { n: 1, t: 'Nước ròng', x: ['Tàu cập Hòn Lặng lúc 6 giờ 40 sáng chủ nhật, 13 tháng 10 năm 1996. Biển xám, chưa động, nhưng cả con tàu ai cũng nói nhỏ.', 'Đêm qua, sáu người ngồi quanh một bữa tiệc chia tay ngọn hải đăng cũ. Lúc 22 giờ 40, bốn người trong số họ nhìn thấy ông Trịnh Quốc Bửu rơi khỏi ban công tháp. Sáng nay người ta tìm thấy ông dưới Ghềnh.', '“Trông như tai nạn, thưa thủ trưởng,” thượng sĩ Nhàn nói, tay che cuốn sổ khỏi gió. “Bốn nhân chứng, cùng một câu chuyện.” Cô ngập ngừng. “Chỉ có điều họ kể giống nhau quá.”', 'Bão số 8 sẽ tới vào chiều nay. Tàu phải rời đảo lúc 17 giờ. Sau đó, người và dấu vết đều trôi đi hết.'] },
 { n: 2, t: 'Người đứng trên ban công', x: ['Bạn đứng dưới chân tháp, nhìn cái ổ khóa rồi nhìn lên ban công.', 'Một người ở trên. Ổ khóa bập ở dưới, từ bên ngoài. Hai điều đó cùng đúng lúc 22 giờ 25.', '“Em xin được chìa rồi,” Nhàn thở dốc. “Chìa trong túi ông Bửu. Mình lên chứ, thủ trưởng? Với lại ông nhà báo có vẻ đang chờ ai đó hỏi về ảnh.”'] },
 { n: 3, t: 'Tám mươi tư bậc', x: ['Nếu thứ rơi xuống không phải ông Bửu, thì lúc 22 giờ 40 ông Bửu đang ở đâu đó trên đảo, còn thở, và đang nghe tiếng vợ mình khóc.', 'Trong lòng bàn tay ông còn dính câu trả lời. Màu đỏ cam.', 'Nhàn gỡ thanh tre chắn lối mòn. “Bến bỏ hoang mà thủ trưởng,” cô nói, rồi tự im. Trên lan can có dấu tay người.'] },
-{ n: 4, t: 'Hai mươi phút', x: ['Đêm qua người ta đếm sai giờ. Mọi người lo chứng minh mình ở đâu lúc 22 giờ 40, trong khi ông Bửu vẫn còn sống.', 'Câu hỏi bây giờ khác hẳn: từ sau 23 giờ 15, ai đã ở đâu?', 'Máy vô tuyến kêu lạch cạch. Đất liền đang đọc nhật ký đêm qua, Nhàn chép không kịp thở. Lệnh khám phòng cũng vừa tới. Dưới Bến Cập, tàu công an kè được một chiếc ghe câu lảng vảng quanh đảo từ đêm.', '“Em đi bấm giờ mấy con đường rồi,” Nhàn nói và chìa ra một tờ giấy. “Em chạy tới lần thứ ba thì hiểu vì sao người ta cần tới hai mươi phút.”'], g: ['duyenhai', 'duongdi'] },
+{ n: 4, t: 'Hai mươi phút', x: ['Đêm qua người ta đếm sai giờ. Mọi người lo chứng minh mình ở đâu lúc 22 giờ 40, trong khi ông Bửu vẫn còn sống.', 'Câu hỏi bây giờ khác hẳn: từ sau 23 giờ 15, ai đã ở đâu?', 'Máy vô tuyến kêu lạch cạch. Đất liền đang đọc nhật ký đêm qua, Nhàn chép không kịp thở. Lệnh khám phòng cũng vừa tới. Ngoài hiên, mấy chiếc áo mưa đã ráo nước, lật xem được rồi. Dưới Bến Cập, tàu công an kè được một chiếc ghe câu lảng vảng quanh đảo từ đêm.', '“Em đi bấm giờ mấy con đường rồi,” Nhàn nói và chìa ra một tờ giấy. “Em chạy tới lần thứ ba thì hiểu vì sao người ta cần tới hai mươi phút.”'], g: ['duyenhai', 'duongdi'] },
 ];
 
 // need: every group must have at least one pinned card. extra: allowed but not required.
@@ -97,7 +97,7 @@ const questions = [
   g: ['s7'], done: 'Lúc 22:50 áo còn trên giá. Người mang nó xuống bến là người trong nhà, và biết phải mặc áo trắng cho cái xác.' },
 { id: 'q8', ch: 4, n: 'Tạ thật sự lên tới đỉnh lúc nào?', p: 'Sổ trực đèn ghi một giờ. Cỗ máy ghi một giờ khác. Chỉnh kim tới giờ thật và ghim đầu mối.',
   ans: { type: 'time', min: T('22:30'), max: T('24:00'), ok: [T('23:03'), T('23:07')] },
-  need: [['duyenhai', 'duong2'], ['baocao', 'thuc4', 'somay', 'duyenhai', 'sothap']], both: 1, extra: ['thuc3', 'thuc7', 'vy2', 'duong2'], miss: ['Có hai cách: đếm lùi từ lúc đèn đứng, hoặc tìm người đã nghe tiếng chuông.', 'Còn thiếu một nửa phép tính. Một chu kỳ dài bao lâu, hoặc tiếng chuông rơi vào lúc nào của bản tin?'], wrongAns: '“Em thử ngược lại từ lúc thấu kính ngừng quay, không ra giờ này,” Nhàn nói.',
+  need: [['duyenhai'], ['duong2', 'baocao', 'thuc4']], both: 1, extra: ['thuc3', 'thuc7', 'vy2', 'sothap', 'somay'], miss: ['Có hai cách: đếm lùi từ lúc đèn đứng, hoặc tìm giờ của tiếng chuông. Cách nào cũng cần một cuốn sổ không nằm trên đảo.', 'Còn thiếu một nửa phép tính. Một chu kỳ dài bao lâu, hoặc tiếng chuông rơi vào lúc nào của bản tin?'], wrongAns: '“Em thử ngược lại từ lúc thấu kính ngừng quay, không ra giờ này,” Nhàn nói.',
   g: ['s8'], done: 'Đèn đứng lúc 5 giờ 5, lùi sáu tiếng là 23 giờ 5. Đúng lúc cô Đường nghe chuông. Dòng 23:35 trong sổ là bịa.' },
 { id: 'q9', ch: 4, n: 'Thứ gì gây ra vết thương?', p: 'Ghim vết thương và vật khớp với nó.',
   need: [['thithe'], ['tayquay']], extra: ['vy2', 'sothap'], miss: ['Vết thương được mô tả chính xác tới từng mi-li-mét trong một tờ giấy.', 'Tìm vật có đầu vuông đúng cỡ ấy. Đáng lẽ nó phải bẩn mà lại sạch.'],
@@ -105,7 +105,7 @@ const questions = [
 { id: 'q10', ch: 4, n: 'Ai mở khóa cửa tháp lúc 22:41?', p: 'Lúc 22:25 cửa còn khóa ngoài. Lúc 22:43 ông Hiển đã leo được nửa thang. Chọn người và ghim đầu mối về chìa khóa.',
   ans: { type: 'pick', opts: 'people', ok: ['vy'] },
   need: [['chia1'], ['sochia']], extra: ['okhoa', 'khanh2', 'vy1', 's1'], miss: ['Một chìa đang nằm ở đâu, bạn đã thấy tận mắt.', 'Có mấy chìa, ai giữ? Phòng trực có sổ.'], wrongAns: '“Người ấy lấy chìa ở đâu ra?” Nhàn hỏi.',
-  g: ['s10'], done: 'Chìa THÁP 1 nằm trong túi quần cài khuy của người chết. Chỉ còn chìa THÁP 2. Người giữ nó đã giúp dựng màn kịch.' },
+  g: ['s10'], done: 'Chìa THÁP 1 nằm trong túi quần cài khuy của người chết. Chỉ còn chìa THÁP 2. Ông Bửu cũng không quay lên mở: vết tay trần trên lan can Bến Dầu chỉ có chiều xuống. Người giữ chìa kia đã giúp dựng màn kịch.' },
 ];
 
 // Alibi board. window 23:15–23:45. need groups + verdict
@@ -133,7 +133,7 @@ const accuse = {
   after: 'Theo bạn, ông Bửu bị đánh lúc {t}. Muộn quá: tính cả thời gian thu xếp cái xác và đường về, kẻ ra tay không kịp có mặt ở lần điểm danh đầu tiên.',
   place: 'Bạn chọn {p}. Hãy nghĩ về nơi tìm thấy máu, chứ không phải nơi tìm thấy người.',
   whoNo: {
-    khong: 'Nếu không có ai ra tay, thì ai đã mặc áo mưa cho ông Bửu sau khi máu đã khô, và cài lệch hàng khuy?',
+    khong: 'Nếu không có ai ra tay, thì ai đã mặc áo mưa cho ông Bửu sau khi ông đã ngã, rồi cài lệch hàng khuy?',
     la: 'Người lạ thì phải vào nhà lấy chiếc áo số 4, trong lúc có hai người ngồi nhìn thẳng ra hiên. Lại phải lên tháp mượn một món đồ rồi trả về đúng móc. Bạn giải thích hai chuyện ấy ra sao?',
     nga: 'Trong khoảng giờ bạn vừa chọn, bà Nga đã nói chuyện với một người không ở trên đảo. Và người muốn chồng chết thì đã không trả tiền cho ghe đến đón. Bạn đang đứng trên động cơ, chưa có thời gian.',
     khanh: 'Khánh có động cơ, nói dối, và vắng mặt lúc 22:40. Nhưng 22:40 không phải lúc ông Bửu chết. Tính từ giờ bạn chọn, cậu ta phải về tới nhà lúc nào? Có người đã ghi giờ cậu ta về thật.',
@@ -146,10 +146,10 @@ const accuse = {
     intro: ['Phòng khách. Gió đã bắt đầu giật cửa chớp. Sáu người ngồi đúng chỗ họ ngồi đêm qua.', 'Bạn nói tên anh. Không ai kêu lên. Chỉ có ông Thục từ từ quay đầu lại, như một cỗ máy cũ.', 'Vỹ đặt hai tay lên bàn, ngay ngắn. “Đồng chí cho tôi phản biện chứ?”'],
     steps: [
     { id: 'f1', say: '“Mười giờ bốn mươi, ông Bửu rơi. Lúc đó tôi ngồi ở hiên, bên cạnh ba người. Đồng chí không thể buộc tội tôi về một việc xảy ra trước mắt nhân chứng.”', ask: 'Đưa ra thứ cho thấy ông Bửu còn sống sau 22:40.', ok: ['phanthung', 'thuocnuoc', 's5', 's6'], win: '“Thứ rơi lúc ấy là một chiếc áo. Còn đây là việc ông Bửu làm sau khi đã ‘rơi’.”\n\nBà Nga bưng mặt. Vỹ gật đầu, như người chấm một bước giải đúng.', no: 'Vỹ xem qua. “Vật này không nói ông ấy còn sống lúc nào cả.”' },
-    { id: 'f2', say: '“Vậy cứ cho là sau đó. Từ mười một giờ mười tới mười một giờ ba lăm tôi lên tạ. Sổ trực ghi rõ. Trước đó tôi gỡ cáp. Tôi không rời buồng máy.”', ask: 'Đưa ra thứ làm sập giờ giấc trong sổ của anh ta.', ok: ['duyenhai', 'duong2', 's8', 'thuc3', 'baocao'], win: '“Đèn đứng lúc năm giờ năm. Sáu tiếng, sai số hai phút. Tạ lên tới đỉnh lúc mười một giờ năm. Chuông kêu đúng lúc ấy, và chỉ kêu một lần.”\n\n“Sáu tiếng,” ông Thục lặp lại, rất khẽ. “Trăm năm nay nó vẫn sáu tiếng.”', no: '“Cái đó không cãi được với cuốn sổ,” Vỹ nói. Đúng là chưa cãi được. Bạn cần thứ gì đếm giờ chính xác hơn mực.' },
+    { id: 'f2', say: '“Vậy cứ cho là sau đó. Từ mười một giờ mười tới mười một giờ ba lăm tôi lên tạ. Sổ trực ghi rõ. Trước đó tôi gỡ cáp. Tôi không rời buồng máy.”', ask: 'Đưa ra thứ làm sập giờ giấc trong sổ của anh ta.', ok: ['duyenhai', 'duong2', 's8', 'thuc3'], win: '“Đèn đứng lúc năm giờ năm. Sáu tiếng, sai số hai phút. Tạ lên tới đỉnh lúc mười một giờ năm. Chuông kêu đúng lúc ấy, và chỉ kêu một lần.”\n\n“Sáu tiếng,” ông Thục lặp lại, rất khẽ. “Trăm năm nay nó vẫn sáu tiếng.”', no: '“Cái đó không cãi được với cuốn sổ,” Vỹ nói. Đúng là chưa cãi được. Bạn cần thứ gì đếm giờ chính xác hơn mực.' },
     { id: 'f3', say: '“Thế thì đồng chí chứng minh được tôi không ở trên tháp. Nhưng không ở trên tháp không có nghĩa là ở Bến Dầu. Tôi đã nói, tôi chưa hề xuống đó.”', ask: 'Đưa ra thứ đặt anh ta ở đúng nơi gây án.', ok: ['ao3'], win: 'Bạn trải chiếc áo mưa số 3 lên bàn, lật cổ tay phải ra. Vệt sơn đỏ cam vẫn chưa khô.\n\n“Cả đảo có đúng một lon sơn. Lúc mười giờ năm mươi chiếc áo này còn trắng tinh, và anh là người mặc nó.”\n\nVỹ nhìn cái vệt rất lâu. “Tối quá,” anh nói. “Tôi không nhìn thấy.”', no: '“Vật này có tên tôi không?” Vỹ hỏi. Bạn cần một dấu vết của Bến Dầu nằm trên thứ thuộc về anh ta trong đêm ấy.' },
     { id: 'f4', say: '“Tôi đánh ông ấy bằng gì?”', ask: 'Đưa ra hung khí.', ok: ['tayquay', 's9'], win: '“Tay quay máy đèn. Đầu vuông ba mươi hai mi-li-mét. Anh khai nó ở trong tay anh suốt từ mười giờ năm ba tới mười một giờ ba tám. Tôi tin câu đó.”', no: '“Nó không khớp,” bác sĩ Quyền nói nhỏ sau lưng bạn.' },
-    { id: 'f5', say: 'Anh im lặng. Rồi hỏi, không phải như người chối tội mà như người thật sự muốn biết: “Tôi mới gặp ông ấy ba lần. Sao tôi phải làm thế?”', ask: 'Đưa ra lý do.', ok: ['hopcompa', 'baocu'], win: 'Bạn đặt cái hộp com-pa xuống bàn và mở nắp.\n\n“Ba Vinh,” ông Hiển đọc thành tiếng, rồi thôi.', no: '“Không,” Vỹ nói. “Không phải vì cái đó.”' }] },
+    { id: 'f5', say: 'Anh im lặng. Rồi hỏi, không phải như người chối tội mà như người thật sự muốn biết: “Tôi mới gặp ông ấy ba lần. Sao tôi phải làm thế?”', ask: 'Đưa ra lý do.', ok: ['hopcompa'], win: 'Bạn đặt cái hộp com-pa xuống bàn và mở nắp.\n\n“Ba Vinh,” ông Hiển đọc thành tiếng, rồi thôi.', no: '“Không,” Vỹ nói. “Không phải vì cái đó.”' }] },
 };
 
 const hints = [
@@ -184,7 +184,7 @@ const truth = {
   ['19:00', 'Ông Thục lên đủ tạ. Cỗ máy bắt đầu một chu kỳ sáu tiếng. Chốt gỗ đã nằm sẵn ở vạch 7,3 từ buổi chiều, lúc Vỹ một mình “đo giếng tạ”.'],
   ['21:45', 'Ông Bửu mặc áo số 1, đi lên tháp. “Nửa đêm hãy lên nâng cốc với tôi.”'],
   ['21:55', 'Trên ban công, ông xỏ thanh tre vào hai ống tay áo, nhồi bao cát, dựng nó tì vào lan can. Một sợi cước giữ nó, chạy qua ròng rọc xuống cái chốt.'],
-  ['22:06', 'Ông khóa cửa tháp từ bên ngoài, vịn lan can còn ướt sơn mà xuống Bến Dầu. Ngoài hiên, bốn người pha trà và ngắm một chiếc áo mưa.'],
+  ['22:02', 'Ông khóa cửa tháp từ bên ngoài, vịn lan can còn ướt sơn mà xuống Bến Dầu. Ít phút sau, bốn người ra hiên pha trà và ngắm một chiếc áo mưa.'],
   ['22:25', 'Khánh gọi bố. Áo mưa không trả lời. Cậu đập khóa đến đứt tay.'],
   ['22:39', 'Quả tạ đi ngang vạch 7,3. Chốt bật.'],
   ['22:40', '“Sao ông ấy nhoài ra thế kia,” Vỹ nói, và mọi người ngẩng lên vừa kịp.'],
@@ -221,5 +221,6 @@ const ending = {
 };
 // neutral picture ids -> prompts that are only shown once the case is closed
 const latePrompts = {
+ 'c-bendau': 'Tranh ngang 10:7. Bến đá nhỏ kín gió ban ngày: bậc đá chạy chéo từ góc trên trái xuống giữa, lan can sơn đỏ cam; thước nước trắng vạch đen dựng ở hai phần ba bề ngang; bên phải là hốc đá có cửa gỗ', 'c-khodau': 'Tranh ngang 10:7. Trong kho đá tối, một luồng đèn pin; góc dưới trái có manh chiếu, đài bán dẫn và vỉ thuốc; thùng phuy có chữ phấn trên nắp ở ba phần tư bề ngang, cạnh cánh cửa gỗ bên phải',
  'v-ao4': 'Áo mưa trắng số 4 kiểu cũ, khuy cài lệch một nấc, nách trái rách', 'v-tay': 'Lòng bàn tay phải xòe ra, một vệt sơn đỏ cam', 'v-ao2': 'Áo mưa trắng số 2, vai phải dính vài vệt máu nhạt, gấu lấm bùn', 'v-ao3': 'Áo mưa trắng số 3, cận cảnh cổ tay phải có vệt sơn đỏ cam dài', 'v-ao5': 'Áo mưa trắng số 5, khuỷu và bụng lấm tấm gỉ sắt', 'v-ao6': 'Áo mưa trắng số 6, gấu trái rách, bùn tới gối', 'v-okhoa': 'Ổ khóa đồng lớn, vết đập chạy từ thân sang càng khóa', 'v-baocat': 'Kệ gỗ sáu ngăn, năm bao cát, ngăn cuối trống', 'v-tayquay': 'Tay quay sắt hình chữ Z, đầu vuông, sạch bóng', 'v-lancan': 'Lan can sắt vướng sợi bố, vết hằn dây trên trụ', 'v-rongroc': 'Ròng rọc sắt kẹt mẩu cước xanh', 'v-lodinh': 'Vách gỗ có vạch 7 và 8, hai lỗ đinh mới, chốt gỗ buộc cước xanh', 'v-phim1': 'Hai tấm ảnh đêm giống hệt nhau, bóng áo trắng trên ban công hải đăng', 'v-lancanson': 'Lan can sơn đỏ cam, một vết bàn tay, một vết vải quệt', 'v-thuocnuoc': 'Thước nước trắng vạch đen, chùm máu khô tỏa từ vạch 1,30', 'v-phanthung': 'Nắp thùng phuy viết phấn: V 13,3 K 114,2 c10', 'v-chonap': 'Manh chiếu, đài bán dẫn, vỉ thuốc, đầu lọc trong kho tối', 'v-ao1': 'Áo mưa trắng số 1 mắc trong lưới, thanh tre xỏ tay áo, bao bố trong bụng', 'v-hopcompa': 'Hộp com-pa bọc nhung mở nắp, có dòng khắc tay', 'v-phim2': 'Hai tấm ảnh: ba người mặc áo mưa trước giá áo, và vệt đèn tàu qua phao', 'v-thithe': 'Hình vẽ y khoa phía sau đầu người, một ô vuông đánh dấu 32 mm', 'v-chia': 'Chìa khóa đồng cũ buộc thẻ nhôm THÁP 1', 'v-giaao': 'Giá gỗ sáu móc, bốn áo mưa trắng số 2, 3, 5, 6', 'v-bangphan': 'Bảng đen viết phấn: V 13,2 K 114,6 c10' };
 module.exports = { board, latePrompts, scenes, chapters, questions, alibis, accuse, hints, truth, ending };

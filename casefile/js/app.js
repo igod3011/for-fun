@@ -22,7 +22,7 @@ try { const t = localStorage.getItem(SLOT); if (t) { const o = JSON.parse(t); if
 const save = () => { try { localStorage.setItem(SLOT, JSON.stringify(S)); canSave = true; } catch (e) { canSave = false; } };
 const has = id => S.cards.includes(id);
 const met = n => !n || (Array.isArray(n) ? n : [n]).every(x => /^ch\d$/.test(x) ? S.ch >= +x[2] : has(x));
-const give = ids => { const got = []; for (const id of ids || []) if (card[id] && !has(id)) { S.cards.push(id); S.fresh.push(id); got.push(id); } save(); return got; };
+const give = ids => { const got = []; for (const id of ids || []) if (card[id] && !has(id)) { S.cards.push(id); if (card[id].k === 'vat' || card[id].k === 'giay') S.fresh.push(id); got.push(id); } save(); return got; };
 
 // ---------- pictures: drawn art unless the owner lists a replacement file
 const swap = {}; for (const f of (Array.isArray(window.ANH_THAY) ? window.ANH_THAY : [])) swap[String(f).replace(/\.\w+$/, '')] = 'images/' + f;
@@ -48,7 +48,7 @@ const V = {
   chapter: () => { const c = D.chapters[S.ch - 1]; return `<main class="page" id="main" tabindex="-1"><div><p class="no">Chương ${c.n}</p><h1>${c.t}</h1><div class="read">${paras(c.x)}</div>${S.ch === 1 ? '<p class="read" style="margin-top:1.4rem;color:#c9ddda">Tự bạn lục soát, hỏi chuyện, rồi ghép đầu mối ở mục Suy luận. Mọi thứ tìm được đều nằm trong Sổ tay, đọc lại lúc nào cũng được.</p>' : ''}<button class="btn" data-go="map">${S.ch === 1 ? 'Bước lên cầu tàu' : 'Tiếp tục điều tra'}</button></div></main>`; },
 
   map: () => {
-    const left = s => s.spots.filter((_, i) => !S.spots[s.id + i]).length, open = s => S.ch >= s.ch;
+    const left = s => s.spots.filter((p, i) => !S.spots[s.id + i] || (p.more || []).some((m, j) => m.needs && met(m.needs) && !S.more[s.id + i + '.' + j])).length, open = s => S.ch >= s.ch;
     const mark = s => { const l = D.scenes.filter(x => x.x === s.x && x.y === s.y && open(x)), done = open(s) && l.every(x => !left(x)); return `<button class="place ${s.lab} ${done ? 'done' : ''} ${open(s) ? '' : 'shut'}" style="left:${s.x}%;top:${s.y}%" data-scene="${s.id}" aria-label="${esc(s.n)}${open(s) ? '' : ', chưa có lý do tới'}"><i></i><b aria-hidden="true">${s.n}</b></button>`; };
     return shell(`<div class="split"><div class="chart"><div>${img('hd', 'Hải đồ Hòn Lặng: Bến Cập ở tây bắc, nhà trạm ở giữa, tháp đèn ở phía đông, Ghềnh ở đông bắc, Bến Dầu ở đông nam')}${D.scenes.filter(s => !s.sub).map(mark).join('')}</div></div>
 <div><h1>Đi đâu?</h1><ul class="list" style="margin-top:.8rem">${D.scenes.filter(s => open(s) || !s.sub).map(s => `<li><button class="${s.sub ? 'sub' : ''}" data-scene="${s.id}"><b>${s.n}</b><small>${!open(s) ? 'chưa có lý do tới' : left(s) ? `còn ${left(s)} chỗ chưa xem` : 'đã xem hết'}</small></button></li>`).join('')}</ul></div></div>`);
@@ -58,7 +58,7 @@ const V = {
     const s = scene[arg], cur = ui.spot, sp = s.spots[cur];
     const got = ids => (ids || []).filter(has).map(id => gotCard(id)).join('');
     return shell(`<div class="head"><h1>${s.n}</h1><button class="btn" data-go="map">Về hải đồ</button></div><div class="split"><div class="scene">${img(s.i, s.n)}${s.spots.map((p, i) => `<button class="spot ${S.spots[s.id + i] ? 'done' : ''} ${p.x > 70 ? 'er' : p.x < 24 ? 'el' : ''}" style="left:${p.x}%;top:${p.y}%" data-spot="${i}" aria-pressed="${cur === i}" aria-label="${esc(p.l)}"><i>${i + 1}</i><span aria-hidden="true">${p.l}</span></button>`).join('')}</div>
-<div id="panel" tabindex="-1">${sp ? `<h2>${sp.l}</h2><div class="read" style="margin-top:.5rem">${paras(sp.t)}</div>${got(sp.g)}${(sp.more || []).map((m, j) => S.more[s.id + cur + '.' + j] ? got(m.g) : `<button class="btn" style="margin:.8rem .6rem 0 0" data-more="${j}">${m.l}</button>`).join('')}<p style="margin-top:.8rem"><button class="link" data-spot="-1">Nhìn lại cả cảnh</button></p>` : `<div class="read">${paras(s.intro)}</div><ul class="list" style="margin-top:1rem">${s.spots.map((p, i) => `<li><button data-spot="${i}"><b>${i + 1}. ${S.spots[s.id + i] ? p.l : 'Chưa xem'}</b><small>${S.spots[s.id + i] ? 'đã xem' : ''}</small></button></li>`).join('')}</ul>`}</div></div>`);
+<div id="panel" tabindex="-1">${sp ? `<h2>${sp.l}</h2><div class="read" style="margin-top:.5rem">${paras(sp.t2 && met(sp.more[0].needs) ? sp.t2 : sp.t)}</div>${got(sp.g)}${(sp.more || []).map((m, j) => !met(m.needs) ? '' : S.more[s.id + cur + '.' + j] ? got(m.g) : `<button class="btn" style="margin:.8rem .6rem 0 0" data-more="${j}">${m.l}</button>`).join('')}<p style="margin-top:.8rem"><button class="link" data-spot="-1">Nhìn lại cả cảnh</button></p>` : `<div class="read">${paras(s.intro)}</div><ul class="list" style="margin-top:1rem">${s.spots.map((p, i) => `<li><button data-spot="${i}"><b>${i + 1}. ${S.spots[s.id + i] ? p.l : 'Chưa xem'}</b><small>${S.spots[s.id + i] ? 'đã xem' : ''}</small></button></li>`).join('')}</ul>`}</div></div>`);
   },
 
   folk: () => shell(`<h1>Hỏi chuyện</h1><p class="muted" style="margin:.4rem 0 1.1rem">Chọn người muốn gặp. Có đầu mối mới thì quay lại, họ sẽ nói thêm.</p><div class="folk">${D.people.filter(p => met(p.needs)).map(p => { const n = p.topics.filter(t => met(t.needs) && !S.asked[p.id + t.id]).length; return `<button data-talk="${p.id}">${img(p.i)}<div><b>${p.n}</b><small>${p.role}</small>${n ? `<small class="new"><b style="font:inherit;font-weight:700">${n} câu chưa hỏi</b></small>` : ''}</div></button>`; }).join('')}</div>`),
@@ -186,7 +186,7 @@ function accuse() {
 function nextHint() { const ok = u => u === 'end' ? false : u === 'alibi' ? D.alibis.every(a => S.al[a.who]) : quest[u] ? S.q[u] : has(u); return D.hints.find(h => !ok(h.until)); }
 
 // ---------- ending
-const spotAt = { nha: [31, 37], thap: [62, 38], bendau: [71, 73], ghenh: [73, 20], bencap: [13, 17], bien: [85, 50], datlien: [6, 92] };
+const spotAt = { nha: [31, 37], thap: [62, 38], bendau: [71, 73], ghenh: [73, 20], bencap: [13, 17], bien: [85, 50], datlien: [8, 78] };
 function endingView() {
   const E = D.ending, n = S.end, wrap = (h, body, b) => `<main class="page" id="main" tabindex="-1" style="place-items:start center"><div style="width:min(46rem,100%)"><h1>${h}</h1>${body}${b}</div></main>`, nextB = l => `<button class="btn" data-act="end-next">${l}</button>`;
   if (n === 0) return wrap(E.t, `<div class="read">${paras(E.confess)}</div>`, nextB('Dựng lại đêm ấy'));
