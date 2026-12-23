@@ -1,0 +1,195 @@
+// SPOILERS. Card = something the player can hold: vat (object), giay (document), loi (statement), suy (deduction)
+const T = s => { const [h, m] = s.split(':').map(Number); return (h < 12 ? h + 24 : h) * 60 + m; };
+const row = (t, x) => `<li><b>${t}</b><span>${x}</span></li>`;
+const log = (title, rows, note = '') => `<div class="doc"><h4>${title}</h4><ol class="log">${rows.map(r => row(...r)).join('')}</ol>${note}</div>`;
+
+// Tide: metres on the gauge at the old landing. One table feeds text, picture and logic.
+const tide = [['20:00', 2.1], ['20:30', 2.05], ['21:00', 2.0], ['21:30', 1.9], ['22:00', 1.8], ['22:30', 1.6], ['23:00', 1.4], ['23:30', 1.2], ['00:00', 1.0], ['00:30', .85], ['01:00', .7], ['02:00', .5], ['03:00', .3], ['04:00', .2], ['05:00', .2], ['06:00', .3], ['07:00', .5], ['08:00', .8], ['09:00', 1.1], ['10:00', 1.5]];
+const vn = n => n.toFixed(2).replace('.', ',');
+
+const cards = [
+// ---------- Ghềnh
+{ id: 'thithe', k: 'giay', n: 'Biên bản khám nghiệm sơ bộ', i: 'v-thithe', src: 'Bác sĩ Quyền, 7 giờ sáng 13/10',
+  h: `<div class="doc typed"><h4>Khám nghiệm sơ bộ</h4>
+<p>Trịnh Quốc Bửu, nam, 56 tuổi. Tìm thấy lúc 5 giờ 40, mắc giữa hai tảng đá ở Ghềnh, ngay dưới chân tháp đèn.</p>
+<p>Chết trong khoảng 22 giờ đến 24 giờ đêm 12/10. Thân nhiệt và độ cứng không cho phép nói hẹp hơn.</p>
+<p>Nguyên nhân: vỡ xương vùng chẩm. Có hai vết chồng lên nhau. Vết sâu hơn có mép thẳng, góc vuông, cạnh 32 mm, như bị in bởi đầu một khối sắt vuông.</p>
+<p>Phổi không có nước. Các vết xây xát ở lưng và chân không chảy máu, xảy ra sau khi tim đã ngừng.</p></div>
+<p>Bác sĩ Quyền gõ bút lên dòng cuối: “Rơi từ hai mươi tư mét xuống đá thì người ta gãy nhiều thứ lắm. Ông này chỉ vỡ mỗi sau gáy.”</p>`,
+  y: 'Hai nhát ở cùng một chỗ, một vết vuông 32 mm và các vết xước sau khi chết: ông Bửu bị đánh chứ không ngã.',
+  f: [{ t: 'deathBetween', a: T('22:00'), b: T('24:00'), q: '22 giờ đến 24 giờ' }, { t: 'woundSquare', mm: 32, q: 'cạnh 32 mm' }, { t: 'noFall', q: 'chỉ vỡ mỗi sau gáy' }] },
+{ id: 'ao4', k: 'vat', n: 'Áo mưa số 4 trên người nạn nhân', i: 'v-ao4', src: 'Ghềnh',
+  h: `<p>Áo mưa vải nhựa trắng của trạm đèn, trước ngực in số 4. Nách trái rách một đường cũ, chỉ khâu đã bục từ lâu.</p><p>Hàng khuy cài lệch một nấc từ trên xuống dưới. Tóc sau gáy ông Bửu bết máu khô, cổ áo len bên trong cũng vậy, nhưng mặt trong mũ áo mưa thì sạch.</p>`,
+  y: 'Khuy lệch, mũ áo không dính máu: có người mặc áo cho ông sau khi máu đã ngừng chảy.',
+  f: [{ t: 'bodyCoat', n: 4, q: 'in số 4' }, { t: 'dressedAfter', q: 'mặt trong mũ áo mưa thì sạch' }] },
+{ id: 'tay', k: 'vat', n: 'Vệt đỏ cam trong lòng bàn tay', i: 'v-tay', src: 'Ghềnh',
+  h: `<p>Lòng bàn tay phải ông Bửu có một vệt màu đỏ cam, dày ở gốc ngón, còn hằn vân tay. Nước biển không rửa trôi. Cạo thử thì thấy dẻo, có mùi dầu lanh.</p><p>Sơn, và là sơn chưa khô hẳn.</p>`,
+  y: 'Sơn chống gỉ ở lan can Bến Dầu. Người rơi từ ban công không thể có thứ này trong tay.',
+  f: [{ t: 'victimPaint', q: 'vệt màu đỏ cam' }] },
+{ id: 'chia1', k: 'vat', n: 'Chìa khóa THÁP 1', i: 'v-chia', src: 'Túi quần nạn nhân',
+  h: `<p>Một chìa đồng buộc thẻ nhôm dập chữ THÁP 1, nằm trong túi quần đã cài khuy của ông Bửu.</p>`,
+  y: 'Chìa của ông Bửu vẫn trong túi ông. Ai đó đã mở cửa tháp bằng chiếc chìa còn lại.',
+  f: [{ t: 'keyOnBody', n: 1, q: 'THÁP 1' }] },
+// ---------- Hiên
+{ id: 'giaao', k: 'vat', n: 'Giá treo áo mưa', i: 'v-giaao', src: 'Hiên nhà trạm',
+  h: `<p>Sáu móc gỗ, dưới mỗi móc ghi một số. Sáng nay móc 2, 3, 5, 6 có áo. Móc 1 và móc 4 trống.</p><p>Áo số 4 đang ở trên người ông Bửu. Còn áo số 1?</p>`,
+  y: 'Thiếu hai áo chứ không phải một. Hai chiếc áo trắng cho cùng một người.',
+  f: [{ t: 'missingCoats', n: [1, 4], q: 'Móc 1 và móc 4 trống' }] },
+{ id: 'ao2', k: 'vat', n: 'Áo mưa số 2', i: 'v-ao2', src: 'Hiên nhà trạm',
+  h: `<p>Vai phải nhàu và có mấy vệt máu nhạt cỡ đồng xu. Vạt dưới lấm bùn.</p>`, y: 'Ông Thục dìu Khánh trên vai phải suốt đường từ Ghềnh về.' },
+{ id: 'ao3', k: 'vat', n: 'Áo mưa số 3', i: 'v-ao3', src: 'Hiên nhà trạm',
+  h: `<p>Áo sạch hơn hẳn những cái kia. Nhưng lật cổ tay phải ra thì có một vệt đỏ cam dài hơn một gang, quệt theo chiều từ khuỷu xuống bàn tay. Ấn móng tay vào còn lún.</p>`,
+  y: 'Người mặc áo số 3 đã vịn lan can Bến Dầu sau 22 giờ 50. Người ấy là Vỹ, và anh ta nói mình chưa hề xuống đó.', key: 1,
+  f: [{ t: 'coatPaint', n: 3, q: 'vệt đỏ cam' }] },
+{ id: 'ao5', k: 'vat', n: 'Áo mưa số 5', i: 'v-ao5', src: 'Hiên nhà trạm',
+  h: `<p>Khuỷu tay và bụng áo lấm tấm gỉ sắt, dính cả vảy hà vụn. Ai mặc áo này đã tì rất lâu lên một thứ bằng sắt ở sát biển.</p>`, y: 'Lan can sắt gỉ ở Bến Cập, nơi ông Hiển tì tay bấm máy.' },
+{ id: 'ao6', k: 'vat', n: 'Áo mưa số 6', i: 'v-ao6', src: 'Hiên nhà trạm',
+  h: `<p>Rách một miếng ở gấu bên trái, bùn và rêu trát tới tận đầu gối. Có vệt máu ở mép rách.</p>`, y: 'Khánh trượt chân thật ở Ghềnh.' },
+{ id: 'tamnhin', k: 'vat', n: 'Chỗ đứng nhìn lên tháp', src: 'Hiên nhà trạm',
+  h: `<p>Từ hiên tới chân tháp đo được 120 mét đường chim bay. Ngọn đèn dầu nhỏ ngoài ban công đủ cho thấy một bóng áo trắng, thấy lan can, không thấy nổi nét mặt.</p>`,
+  y: 'Bốn người thề đã nhìn thấy ông Bửu. Thật ra họ nhìn thấy một chiếc áo trắng.' },
+{ id: 'giaymoi', k: 'giay', n: 'Giấy mời “Đêm cuối của ngọn đèn”', src: 'Bàn trà ngoài hiên',
+  h: `<div class="doc"><h4>Đêm cuối của ngọn đèn</h4><p>Ngày 13 tháng 10 năm 1996, đèn Hòn Lặng chuyển sang chạy điện. Cỗ máy quả tạ một trăm linh ba tuổi sẽ nghỉ hẳn.</p><p>Tôi giữ đèn này mười chín năm. Xin mời các vị ra đảo ăn với tôi một bữa, và cho tôi được trực nó ca cuối cùng, một mình.</p><p class="sig">Trịnh Quốc Bửu</p></div><p>Hai chữ “một mình” được gạch chân.</p>`,
+  y: 'Ông Bửu tự chọn đêm, chọn nhân chứng, và dặn trước rằng không ai được lên.' },
+// ---------- Phòng trực
+{ id: 'somay', k: 'giay', n: 'Sổ máy vô tuyến của trạm', src: 'Phòng trực',
+  h: log('Sổ máy, đêm 12/10', [['20:00', 'Chép tin bão số 8: V 13,2 – K 114,6. Cấp 10. <i>(chữ ông Thục)</i>'], ['22:40', 'Ông Bửu rơi từ ban công tháp. <i>(chữ cô Đường, ghi sau)</i>'], ['23:00', 'Chép tin bão mới: V 13,3 – K 114,2. Cấp 10. <i>(chữ cô Đường)</i>'], ['23:08', 'Gọi Đài Duyên hải Vũng Rêu.'], ['23:45', 'Đài điểm danh. Đủ sáu người tại phòng khách.']]),
+  y: 'Tọa độ bão lúc 23 giờ khác lúc 20 giờ. Ai viết ra được số mới thì còn sống lúc 23 giờ.',
+  f: [{ t: 'bulletin', at: T('20:00'), v: '13,2', q: 'V 13,2 – K 114,6' }, { t: 'bulletin', at: T('23:00'), v: '13,3', q: 'V 13,3 – K 114,2' }] },
+{ id: 'bangphan', k: 'vat', n: 'Bảng phấn trong phòng trực', i: 'v-bangphan', src: 'Phòng trực',
+  h: `<p>Tấm bảng đen kẻ ô để chép tin bão cho cả trạm xem. Dòng còn lại: “V 13,2 K 114,6 c10”.</p><p>Nét phấn đậm, số 4 hở đầu như chữ Y ngược, chữ K móc đuôi. Ông Thục bảo ông Bửu chép dòng này ngay trước bữa tối.</p>`,
+  y: 'Mẫu chữ của ông Bửu, để đối chiếu với nét phấn trong kho dầu.', f: [{ t: 'handSample', q: 'số 4 hở đầu' }] },
+{ id: 'bangtrieu', k: 'giay', n: 'Bảng thủy triều tháng 10', i: 'chart', src: 'Phòng trực',
+  h: `<div class="doc typed"><h4>Mực nước tại Bến Dầu, Hòn Lặng</h4><p>Đêm 12 rạng 13/10/1996. Mét, đọc trên thước nước. Bến kín, sóng không đáng kể.</p><table class="tide">${[0, 1, 2, 3, 4].map(r => '<tr>' + [0, 1, 2, 3].map(c => { const e = tide[r + c * 5]; return `<th>${e[0]}</th><td>${vn(e[1])}</td>`; }).join('') + '</tr>').join('')}</table></div><p>Giữa hai mốc, nước xuống đều.</p>`,
+  y: 'Thứ đồng hồ không ai trên đảo chỉnh được.', key: 1, f: [{ t: 'tideTable', q: vn(1.4) }] },
+{ id: 'sochia', k: 'giay', n: 'Sổ giao chìa khóa', src: 'Phòng trực',
+  h: `<div class="doc"><h4>Chìa khóa cửa tháp: có hai chiếc</h4><ol class="log">${row('10/10', 'THÁP 2: kỹ sư Phan Đình Vỹ nhận để khảo sát máy đèn. Chưa trả.')}${row('12/10', 'THÁP 1: ông Trịnh Quốc Bửu nhận, 17 giờ. Chưa trả.')}</ol></div>`,
+  y: 'Chỉ hai chìa. Một ở trên người chết, một ở trong tay Vỹ.', f: [{ t: 'keyHolder', n: 2, who: 'vy', q: 'THÁP 2: kỹ sư Phan Đình Vỹ' }] },
+// ---------- Chân tháp
+{ id: 'okhoa', k: 'vat', n: 'Ổ khóa cửa tháp', i: 'v-okhoa', src: 'Chân tháp',
+  h: `<p>Ổ khóa đồng to bằng bàn tay, sáng nay treo mở trên khoen. Cửa này là lối duy nhất vào tháp.</p><p>Mặt khóa có ba vết đập mới bằng đá. Vết sâu nhất chạy liền một đường từ thân khóa sang càng khóa. Chỉ khi khóa đang bập, hai phần ấy mới nằm thẳng hàng như vậy. Trong kẽ có chút máu khô.</p>`,
+  y: 'Có người đập vào khóa lúc nó đang bập từ bên ngoài, giữa lúc cả nhà tin ông Bửu đang ở trên tháp.', f: [{ t: 'lockStruckShut', q: 'Chỉ khi khóa đang bập' }] },
+{ id: 'baocat', k: 'vat', n: 'Kệ cát cứu hỏa', i: 'v-baocat', src: 'Chân tháp',
+  h: `<p>Kệ gỗ sáu ngăn, mỗi ngăn một bao bố đựng hai mươi lăm ký cát. Ngăn thứ sáu trống, vành bụi quanh chỗ đặt bao còn mới.</p>`, y: 'Bao cát thứ sáu đã làm ruột cho hình nộm.' },
+// ---------- Đỉnh tháp
+{ id: 'sothap', k: 'giay', n: 'Sổ trực đèn trên tháp', src: 'Buồng máy đèn',
+  h: log('Sổ trực đèn, 12–13/10', [['19:00', 'Lên đủ tạ, chuông báo. <i>Thục</i>'], ['21:50', 'Nhận ca. Đèn quay tốt. <i>Bửu</i>'], ['23:10', 'Bắt đầu lên tạ. <i>Vỹ</i>'], ['23:35', 'Đủ tạ, chuông báo. <i>Vỹ</i>'], ['05:30', 'Lên lại tạ. <i>Thục</i>']]) + `<p>Lật ngược về trước, tháng nào cũng vậy: tạ lên đủ lúc 13:00 thì 19:00 chạm đáy, lên đủ lúc 19:00 thì 1:00 chạm đáy. Không trang nào lệch quá hai phút.</p>`,
+  y: 'Dòng 23:35 là một lời khai viết bằng mực. Và nó sai.', key: 1,
+  f: [{ t: 'wind', who: 'thuc', at: T('19:00'), q: 'Lên đủ tạ, chuông báo' }, { t: 'windClaim', who: 'vy', a: T('23:10'), b: T('23:35'), q: 'Đủ tạ, chuông báo. <i>Vỹ</i>' }] },
+{ id: 'tayquay', k: 'vat', n: 'Tay quay máy đèn', i: 'v-tayquay', src: 'Buồng máy đèn',
+  h: `<p>Cây sắt cong hình chữ Z dài bốn mươi phân, nặng gần ba ký, dùng để quay tạ lên. Đầu tra vào trục là một khối vuông, đo được cạnh 32 mm.</p><p>Mọi thứ trong buồng máy này đều phủ một lớp mỡ bò dày. Riêng tay quay sạch bóng, phảng phất mùi dầu hỏa.</p>`,
+  y: 'Hung khí. Không có nó thì không lên tạ được, nên nó ở trong tay người lên tạ.', key: 1, f: [{ t: 'crank', mm: 32, q: 'cạnh 32 mm' }] },
+{ id: 'baocao', k: 'giay', n: 'Báo cáo khảo sát máy đèn', src: 'Buồng máy đèn',
+  h: `<div class="doc typed"><h4>Khảo sát cỗ máy quả tạ, đèn Hòn Lặng</h4><p>Giếng tạ sâu 12 mét. Tạ xuống đều 2 mét mỗi giờ. Một lần lên đủ chạy được 6 giờ 00 phút.</p><p>Đo lại chín chu kỳ trong ba đợt khảo sát tháng 8, tháng 9, tháng 10/1996: sai số không quá 2 phút.</p><p>Khi tạ chạm đáy, đèn vẫn cháy nhưng thấu kính ngừng quay.</p><p class="sig">Kỹ sư Phan Đình Vỹ</p></div>`,
+  y: 'Chính Vỹ đã đo và ký: sáu giờ, sai số hai phút. Anh ta không cãi được con số của mình.',
+  f: [{ t: 'rate', perHour: 2, run: 360, tol: 2, q: '6 giờ 00 phút' }] },
+{ id: 'lancan', k: 'vat', n: 'Vết cọ trên lan can ban công', i: 'v-lancan', src: 'Ban công tháp',
+  h: `<p>Góc phía bắc, đúng chỗ mọi người thấy bóng áo trắng. Thanh lan can trên cùng vướng mấy sợi bố vàng. Ở trụ sắt bên cạnh có một vết hằn mảnh, sáng màu, chạy vòng một nửa rồi hướng vào cửa buồng máy.</p>`,
+  y: 'Bao bố tì lên lan can, dây giữ nó chạy vào trong buồng máy.' },
+{ id: 'rongroc', k: 'vat', n: 'Mẩu cước trong ròng rọc', i: 'v-rongroc', src: 'Giếng tạ',
+  h: `<p>Một đoạn cước câu cá màu xanh, loại chịu năm mươi ký, kẹt trong rãnh ròng rọc trên miệng giếng. Đầu này cắt bằng dao, đầu kia bị nghiến đứt.</p>`,
+  y: 'Dây nối quả tạ với hình nộm. Vỹ thu dọn trong bóng tối và sót một mẩu.' },
+{ id: 'lodinh', k: 'vat', n: 'Lỗ đinh ở vạch 7,3', i: 'v-lodinh', src: 'Giếng tạ',
+  h: `<p>Thành giếng kẻ vạch từng mét, 0 ở trên cùng, 12 ở đáy. Ngay vạch 7,3 có hai lỗ đinh mới, dăm gỗ còn trắng. Dưới đáy giếng nằm một chốt gỗ to bằng ngón tay cái, buộc nửa vòng cước xanh, trên đầu có vết bị vật nặng tì gãy.</p><p>Quả tạ đi ngang chỗ này thì cái chốt phải bật.</p>`,
+  y: 'Tạ lên đủ lúc 19 giờ, xuống 2 mét một giờ, tới vạch 7,3 lúc 22 giờ 39. Chiếc đồng hồ hẹn giờ của cú rơi.', key: 1,
+  f: [{ t: 'trigger', depth: 7.3, q: 'vạch 7,3' }] },
+{ id: 'phim1', k: 'vat', n: 'Hai tấm ảnh đêm, kiểu 13 và 14', i: 'v-phim1', src: 'Cuộn phim thứ nhất của ông Hiển',
+  h: `<p>Kiểu 13 chụp lúc 22:20. Kiểu 14 chụp lúc 22:31. Mỗi kiểu mở máy 40 giây, máy đặt trên chân ở hiên.</p><p>Bóng áo trắng đứng ở góc ban công. Lá cờ cạnh nó nhòe thành một vệt khói vì gió. Bóng người thì sắc từng nếp áo. Chồng hai tấm lên nhau, các nếp áo trùng khít.</p>`,
+  y: 'Bốn mươi giây giữa gió mà không nhòe, mười một phút sau vẫn y nguyên. Người sống không đứng được như thế.', f: [{ t: 'figureStill', q: 'các nếp áo trùng khít' }] },
+// ---------- Bến Dầu
+{ id: 'lancanson', k: 'vat', n: 'Lan can sơn dở ở Bến Dầu', i: 'v-lancanson', src: 'Bến Dầu',
+  h: `<p>Lan can sắt chạy dọc tám mươi tư bậc, vừa quét sơn đỏ cam, vẫn dính tay. Lon sơn cạn đáy nằm ở bậc trên cùng.</p><p>Có hai vết quệt tách bạch. Vết thứ nhất in rõ lòng bàn tay trần, đi xuống. Vết thứ hai trơn, dài, vân của vải nhựa, đi lên.</p>`,
+  y: 'Hai người đã dùng cầu thang này trong đêm. Một người đi xuống bằng tay trần và không đi lên nữa.', f: [{ t: 'twoOnStairs', q: 'hai vết quệt tách bạch' }] },
+{ id: 'thuocnuoc', k: 'vat', n: 'Vết máu trên thước nước', i: 'v-thuocnuoc', src: 'Bến Dầu',
+  h: `<p>Thước nước là tấm ván sơn men trắng gắn vào vách bậc thang, vạch đen từng mười phân. Máu bắn lên ván thành chùm tia, tỏa ra từ mép bậc đá thứ năm. Hạt thấp nhất nằm đúng vạch 1,30. Hạt nào cũng gọn, tròn đầu, khô nâu, không hề bị nước làm loang.</p><p>Nhàn thử nhanh: nhóm B, cùng nhóm với ông Bửu. Bậc đá thứ năm ở ngang vạch 1,30 và đã bị ai dội nước sạch trơn.</p>`,
+  y: 'Lúc máu bắn, vạch 1,30 đã nằm trên mặt nước. Trước 23 giờ 15 chỗ ấy còn chìm.', key: 1,
+  f: [{ t: 'bloodAt', level: 1.3, place: 'bendau', q: 'đúng vạch 1,30' }] },
+{ id: 'phanthung', k: 'vat', n: 'Nét phấn trên nắp thùng phuy', i: 'v-phanthung', src: 'Kho dầu cũ',
+  h: `<p>Trên nắp một thùng phuy, chỗ khuất sau cánh cửa, có dòng phấn trắng: “V 13,3 K 114,2 c10”.</p><p>Số 4 hở đầu. Chữ K móc đuôi. Mẩu phấn còn nằm bên cạnh.</p>`,
+  y: 'Ông Bửu ngồi đây nghe bản tin 23 giờ và chép lại theo thói quen. Hai mươi phút sau khi ông “rơi”.', key: 1,
+  f: [{ t: 'victimWrote', v: '13,3', q: 'V 13,3 K 114,2' }] },
+{ id: 'chonap', k: 'vat', n: 'Chỗ nằm trong kho dầu', i: 'v-chonap', src: 'Kho dầu cũ',
+  h: `<p>Một manh chiếu, một cái đài bán dẫn chạy pin, năm đầu lọc thuốc Hero. Ông Bửu hút Hero. Dưới mép chiếu có vỉ thuốc huyết áp ba mươi viên, mới bóc một.</p><p>Ai nằm đây đã tính đi xa nhiều ngày. Nhưng không thấy túi hành lý nào.</p>`,
+  y: 'Ông Bửu định trốn đi thật. Hành lý bị ném xuống biển sau khi ông chết.' },
+{ id: 'khongai', k: 'loi', n: 'Chỗ cập ghe trống', who: 'ram', src: 'Tư Rạm', h: '', y: '' },
+// ---------- chương 4
+{ id: 'duyenhai', k: 'giay', n: 'Nhật ký Đài Duyên hải Vũng Rêu', src: 'Đất liền đọc qua máy, Nhàn chép',
+  h: log('Trực ban đêm 12 rạng 13/10', [['23:00', 'Phát tin bão số 8: V 13,3 – K 114,2. Số liệu mới nhận lúc 22:55, trước đó chưa phát. Hết tin 23:05.'], ['23:08', 'Hòn Lặng gọi. Nữ y sĩ Đường báo có người rơi từ tháp. Giữ máy liên tục tới 23:31.'], ['23:19', 'Vợ nạn nhân nói máy, tới 23:22.'], ['23:24', 'Tàu Đông Hải 2 báo đang ngang phao số 3, chạy lên hướng bắc.'], ['23:27', 'Y sĩ báo: ông Thục vừa dìu anh Khánh về tới nhà, trật cổ chân.'], ['23:31', 'Ông Thục thay y sĩ cầm máy, nói tới 23:37.'], ['23:45', 'Điểm danh Hòn Lặng: Nga, Khánh, Thục, Đường, Hiển, Vỹ. Gọi tên từng người mười phút một lượt tới 00:30, lần nào cũng đủ.'], ['05:05', 'Đèn Hòn Lặng ngừng quay. Gọi không ai thưa.'], ['05:31', 'Đèn quay lại.']]),
+  y: 'Tờ giấy duy nhất không ai trên đảo chạm tay vào được. Nó minh oan cho bốn người và vạch mặt một dòng sổ.', key: 1,
+  f: [{ t: 'bulletin', at: T('23:00'), v: '13,3', first: 1, q: 'trước đó chưa phát' }, { t: 'present', who: 'duong', at: 'nha', a: T('23:08'), b: T('23:31'), q: 'Giữ máy liên tục tới 23:31' }, { t: 'present', who: 'nga', at: 'nha', a: T('23:19'), b: T('23:22'), q: 'Vợ nạn nhân nói máy, tới 23:22' }, { t: 'ship', at: T('23:24'), q: 'đang ngang phao số 3' }, { t: 'present', who: 'khanh', at: 'nha', a: T('23:27'), b: T('23:28'), q: 'vừa dìu anh Khánh về tới nhà' }, { t: 'present', who: 'thuc', at: 'nha', a: T('23:27'), b: T('23:28'), q: 'ông Thục vừa dìu anh Khánh' }, { t: 'present', who: 'thuc', at: 'nha', a: T('23:31'), b: T('23:37'), q: 'nói tới 23:37' }, ...['nga', 'khanh', 'thuc', 'duong', 'hien', 'vy'].map(w => ({ t: 'present', who: w, at: 'nha', a: T('23:45'), b: T('00:30'), q: 'lần nào cũng đủ' })), { t: 'lightStop', at: T('05:05'), q: 'ngừng quay' }] },
+{ id: 'phieu', k: 'giay', n: 'Phiếu theo dõi của y sĩ Đường', src: 'Túi thuốc của cô Đường',
+  h: log('Phiếu theo dõi, đêm 12/10', [['22:52', 'Bà Nga choáng, đặt nằm ở phòng khách. Mạch 104.'], ['23:28', 'Anh Khánh: trật cổ chân trái, sưng to, rách da cẳng chân. Băng ép. Không tự đi được.'], ['23:32', 'Bà Nga: đặt kim truyền, chai 500 ml. Rút kim 01:40.'], ['23:50', 'Ông T.: một viên.']]),
+  y: 'Khánh không đi nổi, bà Nga nằm truyền dịch. Và viên thuốc 23:50 là lý do ông Thục ngủ quên.',
+  f: [{ t: 'present', who: 'nga', at: 'nha', a: T('22:52'), b: T('22:53'), q: 'Bà Nga choáng' }, { t: 'present', who: 'nga', at: 'nha', a: T('23:32'), b: T('24:00'), q: 'đặt kim truyền' }, { t: 'present', who: 'khanh', at: 'nha', a: T('23:28'), b: T('24:00'), q: 'Không tự đi được' }] },
+{ id: 'duongdi', k: 'giay', n: 'Bảng đo đường đi của Nhàn', i: 'hd', src: 'Nhàn bấm giờ sáng nay',
+  h: `<div class="doc typed"><h4>Đi bộ nhanh, có đèn pin</h4><table class="tide"><tr><th>Nhà trạm ↔ Tháp</th><td>2 phút</td></tr><tr><th>Nhà trạm ↔ Bến Cập</th><td>5 phút</td></tr><tr><th>Tháp ↔ Ghềnh</th><td>3 phút</td></tr><tr><th>Tháp → Bến Dầu</th><td>4 phút</td></tr><tr><th>Bến Dầu → Tháp</th><td>5 phút</td></tr><tr><th>Nhà trạm → Bến Dầu</th><td>5 phút</td></tr><tr><th>Bến Dầu → Nhà trạm</th><td>6 phút</td></tr></table><p>Ghềnh sang Bến Dầu là vách dựng, phải vòng qua tháp.</p><p>Diễn lại với bác sĩ Quyền, ba lượt: từ lúc đánh, mặc áo mưa cho một người bất động, cài khuy, đẩy xuống nước, dội bậc đá. Nhanh nhất 8 phút.</p></div>`,
+  y: 'Tám phút ở Bến Dầu cộng đường về: kẻ ra tay phải vắng mặt ít nhất mười chín phút liền.',
+  f: [{ t: 'travel', m: { 'nha>thap': 2, 'thap>nha': 2, 'nha>bencap': 5, 'bencap>nha': 5, 'thap>ghenh': 3, 'ghenh>thap': 3, 'thap>bendau': 4, 'bendau>thap': 5, 'nha>bendau': 5, 'bendau>nha': 6 }, q: 'Nhanh nhất 8 phút', deed: 8 }] },
+{ id: 'ao1', k: 'vat', n: 'Áo mưa số 1, không có người', i: 'v-ao1', src: 'Lưới của ghe Tư Rạm',
+  h: `<p>Áo mưa trắng số 1, vướng vào lưới ở mũi đá phía bắc lúc rạng sáng. Khuy cài kín. Trong hai ống tay là một thanh tre xỏ ngang. Bụng áo còn cuộn một bao bố rạch đáy, đáy bao sót chừng nắm cát.</p><p>Cổ áo buộc cước câu cá màu xanh.</p>`,
+  y: 'Thứ đã rơi lúc 22 giờ 40.', f: [{ t: 'dummy', q: 'thanh tre xỏ ngang' }, { t: 'coatNumber', n: 1, q: 'áo mưa trắng số 1' }] },
+{ id: 'baohiem', k: 'giay', n: 'Hợp đồng bảo hiểm nhân thọ', src: 'Phòng bà Nga',
+  h: `<div class="doc typed"><h4>Bảo hiểm nhân thọ</h4><p>Người được bảo hiểm: Trịnh Quốc Bửu. Người thụ hưởng: Mai Tố Nga.</p><p>Số tiền: ba trăm triệu đồng. Ký ngày 28 tháng 8 năm 1996.</p></div><p>Loại này mới bán được hơn hai tháng. Có người đã đọc kỹ, vì đoạn “mất tích trên biển có nhân chứng” bị gấp góc.</p>`,
+  y: 'Lý do của màn kịch, và lý do bà Nga nói dối.' },
+{ id: 'giayghe', k: 'giay', n: 'Giấy biên nhận thuê ghe', src: 'Phòng bà Nga',
+  h: `<div class="doc"><p>Nhận của bà Nga năm trăm ngàn, còn năm trăm ngàn giao sau.</p><p>Đêm 12, đúng 12 giờ rưỡi khuya, đón một người ở Bến Dầu Hòn Lặng. Không hỏi.</p><p class="sig">Tư Rạm</p></div>`,
+  y: 'Bà Nga đã trả tiền để đón chồng về phía sự sống. Người định giết chồng không thuê ghe đón ông.' },
+{ id: 'baocu', k: 'giay', n: 'Tập báo cũ năm 1987', src: 'Phòng ông Hiển',
+  h: `<div class="doc typed"><h4>Chìm tàu Thuận An 07 ở Hòn Lặng, 23 người chết</h4><p>Rạng ngày 4/11/1987, tàu đâm vào bãi ngầm. Kết luận: thuyền trưởng Huỳnh Tấn Vinh xác định sai vị trí. Trạm đèn khẳng định đèn hoạt động bình thường.</p><p>Danh sách nạn nhân có: Huỳnh Tấn Vinh (thuyền trưởng), Nguyễn Văn Đạt (hành khách), Lê Thị Sương (hành khách)…</p></div>
+<p>Bên lề có nét bút bi của ông Hiển: “Một ngư dân kể đèn tắt gần bốn mươi phút. Trạm trưởng hồi ấy: Bửu. Sáu tháng sau Bửu mở công ty trục vớt, mối đầu tiên là đồng thỏi của tàu này.”</p>`,
+  y: 'Tội cũ của ông Bửu. Hai người trên đảo có cha chết đêm ấy.' },
+{ id: 'hopcompa', k: 'vat', n: 'Hộp com-pa cũ', i: 'v-hopcompa', src: 'Phòng anh Vỹ',
+  h: `<p>Hộp com-pa vẽ kỹ thuật bọc nhung, kê dưới cùng va li. Mặt trong nắp khắc bằng mũi dùi: “Cho Vỹ, ngày con vào Bách khoa. Ba Vinh, tàu Thuận An 07.”</p>`,
+  y: 'Vỹ là con trai thuyền trưởng Huỳnh Tấn Vinh, người bị đổ tội thay cho ngọn đèn tắt.', key: 1, f: [{ t: 'motive', who: 'vy', q: 'Ba Vinh, tàu Thuận An 07' }] },
+{ id: 'giayno', k: 'giay', n: 'Giấy nợ của Khánh', src: 'Phòng cậu Khánh',
+  h: `<div class="doc"><p>Trịnh Quốc Khánh vay bốn mươi hai triệu, hẹn trả ngày 15 tháng 10.</p><p>Quá hạn thì tới nhà ông già lấy.</p></div>`,
+  y: 'Khánh cần tiền gấp. Động cơ thì có, thời gian thì không.' },
+{ id: 'sochup', k: 'giay', n: 'Sổ ghi kiểu chụp của ông Hiển', src: 'Phòng ông Hiển',
+  h: log('Cuộn 2', [['17', 'Hiên, đèn chớp. Cả nhà mặc áo đi tìm. 22:50.'], ['18', 'Hỏng.'], ['19', 'Bến Cập. Mở máy 40 giây, bấm dây mềm. Tàu ngang phao 3.'], ['20–24', 'Sáng. Ghềnh.']]),
+  y: 'Ông Hiển có cuộn phim thứ hai và đã ở Bến Cập.' },
+{ id: 'phim2', k: 'vat', n: 'Kiểu 17 và kiểu 19', i: 'v-phim2', src: 'Cuộn phim thứ hai của ông Hiển',
+  h: `<p>Kiểu 17, 22:50, chụp đèn chớp ở hiên. Ông Thục áo số 2, anh Vỹ áo số 3, Khánh áo số 6. Sau lưng họ, trên giá, một chiếc áo còn treo: số 4.</p><p>Kiểu 19, phơi 40 giây ở Bến Cập: vệt đèn một con tàu chạy đúng qua ánh chớp phao số 3. Kiểu này phải có người giữ dây bấm suốt 40 giây. Từ chỗ khác trên đảo không nhìn thấy phao số 3.</p>`,
+  y: 'Kiểu 17: lúc 22 giờ 50 áo số 4 vẫn ở nhà. Kiểu 19: lúc 23 giờ 24 ông Hiển đang ở Bến Cập.', key: 1,
+  f: [{ t: 'coatOnRack', n: 4, at: T('22:50'), q: 'một chiếc áo còn treo: số 4' }, { t: 'wears', who: 'vy', n: 3, q: 'anh Vỹ áo số 3' }, { t: 'wears', who: 'thuc', n: 2, q: 'Ông Thục áo số 2' }, { t: 'wears', who: 'khanh', n: 6, q: 'Khánh áo số 6' }, ...['thuc', 'vy', 'khanh', 'hien'].map(w => ({ t: 'present', who: w, at: 'nha', a: T('22:50'), b: T('22:51'), q: 'Kiểu 17, 22:50' })), { t: 'shipPhoto', who: 'hien', at: 'bencap', q: 'đúng qua ánh chớp phao số 3' }] },
+{ id: 'dondo', k: 'giay', n: 'Giấy trình đồn biên phòng', src: 'Tư Rạm đưa ra',
+  h: `<div class="doc typed"><h4>Đồn biên phòng cửa Vũng Rêu</h4><p>Ghe của ông Nguyễn Văn Rạm xuất bến 23 giờ 40 ngày 12/10. Một người trên ghe.</p></div><p>Từ cửa Vũng Rêu ra Hòn Lặng chạy máy mất bốn mươi lăm phút.</p>`,
+  y: 'Lúc ông Bửu chết, Tư Rạm còn đứng ở đồn trong đất liền.', f: [{ t: 'present', who: 'ram', at: 'datlien', a: T('22:00'), b: T('23:40'), q: 'xuất bến 23 giờ 40' }] },
+// ---------- lời khai
+{ id: 'thuc1', k: 'loi', who: 'thuc', n: 'Ông Thục: tôi ở trong bếp, rồi ra Ghềnh', c: 1, h: `<p>Từ mười giờ rưỡi ông đứng trong bếp nấu nước gừng, nghe la mới chạy ra. Mười một giờ kém ông cùng Khánh ra Ghềnh soi đèn. Khánh trượt chân, ông dìu về.</p>`, y: 'Đúng sự thật.' },
+{ id: 'thuc2', k: 'loi', who: 'thuc', n: 'Ông Thục: lúc tôi dậy đèn vẫn quay', c: 1, h: `<p>“Hơn năm giờ sáng tui dậy, đèn vẫn quay đều. Tui giữ đèn ba mươi mốt năm, chưa để nó đứng bữa nào.”</p>`, y: 'Nói dối vì xấu hổ. Đèn đã đứng.' },
+{ id: 'thuc3', k: 'loi', who: 'thuc', n: 'Ông Thục: đèn đã đứng, tạ nằm dưới đáy', h: `<p>Ông thú nhận ngủ quên. Khi ông chạy lên, thấu kính đứng im, quả tạ nằm chạm đáy giếng. Ông quay lên lại lúc 5 giờ rưỡi rồi mới nhìn xuống Ghềnh và thấy cái xác.</p><p>“Đáng lẽ phải tới năm rưỡi hơn nó mới hết đà. Tui cứ tưởng tui coi lộn giờ.”</p>`, y: 'Tạ hết đà sớm nửa tiếng so với sổ của Vỹ.', f: [{ t: 'weightAtBottom', q: 'quả tạ nằm chạm đáy giếng' }] },
+{ id: 'thuc4', k: 'loi', who: 'thuc', n: 'Ông Thục: cỗ máy chạy sáu tiếng', h: `<p>Tạ lên tới đỉnh thì chuông trên tháp kêu một tiếng “keng”, cả đảo nghe. Từ đó nó tụt mỗi giờ hai thước, sáu tiếng thì chạm đáy. Quay từ gần đáy lên mất chừng mười hai phút.</p>`, y: 'Quy luật của quả tạ.', f: [{ t: 'rate', perHour: 2, run: 360, tol: 2, q: 'sáu tiếng thì chạm đáy' }, { t: 'bellAudible', q: 'cả đảo nghe' }, { t: 'windTakes', m: 12, q: 'mười hai phút' }] },
+{ id: 'thuc5', k: 'loi', who: 'thuc', n: 'Ông Thục: lon sơn duy nhất trên đảo', h: `<p>Chiều 12, từ ba rưỡi tới năm rưỡi, ông quét sơn chống gỉ lên lan can Bến Dầu. Cả đảo có đúng một lon, quét hết ở đó. Sơn pha dầu lanh, hai ngày mới khô.</p><p>Quét xong ông đi thẳng về rửa tay, không động vào giá áo.</p>`, y: 'Sơn đỏ cam chỉ có ở một chỗ.', f: [{ t: 'paintOnlyAt', place: 'bendau', from: T('17:30'), q: 'quét hết ở đó' }] },
+{ id: 'thuc6', k: 'loi', who: 'thuc', n: 'Ông Thục: nước ròng chảy vòng chân đèn', h: `<p>Nước ròng ban đêm chảy từ Bến Dầu vòng lên Ghềnh. Cái gì rớt ở Bến Dầu lúc nước xuống thì sáng ra mắc ở Ghềnh. Ông từng nhặt lại hai cái thùng và một chiếc dép theo cách đó.</p>`, y: 'Vì sao xác nằm ngay dưới ban công dù ông Bửu chết ở Bến Dầu.', f: [{ t: 'current', from: 'bendau', to: 'ghenh', q: 'rớt ở Bến Dầu lúc nước xuống thì sáng ra mắc ở Ghềnh' }] },
+{ id: 'thuc7', k: 'loi', who: 'thuc', n: 'Ông Thục: tôi gọi mà trên tháp không ai thưa', h: `<p>Lúc dìu Khánh đi ngang chân tháp, chừng 23 giờ 25, cửa mở, đèn trong chân thang còn sáng. Ông gọi với lên hỏi cậu Vỹ có cần phụ không. Không ai trả lời. Ông nghĩ tại gió.</p>`, y: 'Không phải tại gió.' },
+{ id: 'khanh1', k: 'loi', who: 'khanh', n: 'Khánh: tôi ra Bến Cập hóng gió', c: 1, h: `<p>Từ 22 giờ 15 tới lúc nghe tiếng la, Khánh nói mình ở Bến Cập một mình. Vết rách ở tay là do trượt chân ngoài Ghềnh.</p>`, y: 'Nói dối vì sợ bị nghi giết cha.' },
+{ id: 'khanh2', k: 'loi', who: 'khanh', n: 'Khánh: cửa tháp khóa từ bên ngoài', h: `<p>Khoảng 22 giờ 25 Khánh ra tháp để xin tiền. Cửa khóa ngoài. Cậu ta gọi, bóng áo trắng trên ban công không nhúc nhích. Khánh nhặt đá đập khóa, đứt tay, rồi ngồi sau tháp hút thuốc.</p><p>Sau đó cậu nghe một tiếng “ùm” rất nặng phía biển. Không có tiếng kêu nào.</p>`, y: 'Ổ khóa bập bên ngoài: trong tháp không có người.', f: [{ t: 'lockedOutside', at: T('22:25'), q: 'Cửa khóa ngoài' }] },
+{ id: 'khanh3', k: 'loi', who: 'khanh', n: 'Khánh: đi Ghềnh với ông Thục', h: `<p>Khánh và ông Thục ra Ghềnh. Chừng 23 giờ 10 Khánh trượt khỏi mỏm đá, trật chân trái. Ông Thục xốc cậu lên vai, lần từng bước về nhà.</p>`, y: 'Đúng sự thật.' },
+{ id: 'nga1', k: 'loi', who: 'nga', n: 'Bà Nga: chồng tôi không có gì bất thường', c: 1, h: `<p>Bà ngồi ngoài hiên từ đầu tới cuối. Bà nói chồng mình vui vẻ, không lo nghĩ gì, không có ý định đi đâu.</p>`, y: 'Nói dối để giấu màn kịch bảo hiểm.' },
+{ id: 'nga2', k: 'loi', who: 'nga', n: 'Bà Nga: đó là một màn kịch', h: `<p>Ông Bửu vỡ nợ và sắp bị khui chuyện cũ. Ông dựng cái chết của chính mình: cho người ta thấy ông rơi, rồi nằm chờ ở Bến Dầu để ghe đón lúc 0 giờ 30.</p><p>Có một người trên đảo giúp ông lo phần máy móc và dọn dấu vết. Bà hỏi là ai, ông đáp: “Biết ít thì khóc mới thật.”</p>`, y: 'Người giúp dựng màn kịch là người biết ông nằm ở đâu.', f: [{ t: 'staged', q: 'dựng cái chết của chính mình' }] },
+{ id: 'hien1', k: 'loi', who: 'hien', n: 'Ông Hiển: tôi thấy ông Bửu rơi', c: 1, h: `<p>Ông ngồi hiên với bà Nga, cô Đường, anh Vỹ từ 22 giờ 05. Bóng áo trắng đứng yên ở ban công suốt. Lúc 22:40, anh Vỹ chỉ tay bảo “Sao ông ấy nhoài ra thế kia”, mọi người nhìn lên thì ông Bửu lật qua lan can.</p>`, y: 'Người gọi mọi người nhìn lên đúng lúc ấy là Vỹ.', f: [{ t: 'present', who: 'vy', at: 'nha', a: T('22:05'), b: T('22:40'), q: 'cô Đường, anh Vỹ từ 22 giờ 05' }, { t: 'present', who: 'nga', at: 'nha', a: T('22:05'), b: T('22:41'), q: 'bà Nga' }, { t: 'present', who: 'duong', at: 'nha', a: T('22:05'), b: T('22:41'), q: 'cô Đường' }] },
+{ id: 'hien2', k: 'loi', who: 'hien', n: 'Ông Hiển: máy hết phim, tôi quanh quẩn trong sân', c: 1, h: `<p>Ông nói máy hết phim từ trước lúc ông Bửu rơi. Lúc mọi người đi tìm, ông cầm đèn pin đi quanh sân, không đi đâu xa.</p>`, y: 'Nói dối để giữ cuộn phim cho tờ báo.' },
+{ id: 'hien3', k: 'loi', who: 'hien', n: 'Ông Hiển: tôi ở Bến Cập', h: `<p>Ông xuống Bến Cập chụp cảnh đêm có tàu qua để kèm bài, vì đi tìm người mà lại đi chụp ảnh thì nói ra không hay. Ông về tới nhà 23 giờ 38.</p>`, y: 'Đúng, và có kiểu 19 làm chứng.' },
+{ id: 'duong1', k: 'loi', who: 'duong', n: 'Cô Đường: tôi phát áo, còn dư số 4', c: 1, h: `<p>Tối 12 cô lấy áo mưa mới giặt trong bao ra treo, cái nào cũng sạch, riêng số 4 rách nách. Ông Bửu mặc số 1 đi lúc 21 giờ 45. Lúc 22:50 cô phát số 2 cho ông Thục, 3 cho anh Vỹ, 5 cho ông Hiển, 6 cho Khánh. Số 4 còn trên giá.</p><p>Anh Vỹ ra khỏi hiên sau cùng vì quay lại lấy đèn pin.</p>`, y: 'Áo số 4 rời nhà sau 22 giờ 50. Người đi sau cùng có cơ hội cầm nó.',
+  f: [{ t: 'coatOnRack', n: 4, at: T('22:50'), q: 'Số 4 còn trên giá' }, { t: 'wears', who: 'vy', n: 3, q: '3 cho anh Vỹ' }, { t: 'wears', who: 'thuc', n: 2, q: 'số 2 cho ông Thục' }, { t: 'wears', who: 'hien', n: 5, q: '5 cho ông Hiển' }, { t: 'wears', who: 'khanh', n: 6, q: '6 cho Khánh' }, { t: 'coatsClean', at: T('22:50'), q: 'cái nào cũng sạch' }] },
+{ id: 'duong2', k: 'loi', who: 'duong', n: 'Cô Đường: tiếng chuông lúc hết bản tin', h: `<p>Cô chép tin bão từ 23 giờ. Phát thanh viên vừa đọc hết câu cuối thì cô nghe trên tháp kêu “keng” một tiếng. Từ đó tới sáng cô không nghe tiếng chuông nào nữa, dù cửa sổ mở và cô thức trắng.</p>`, y: 'Tạ lên tới đỉnh lúc 23 giờ 05, không phải 23 giờ 35.', key: 1, f: [{ t: 'bell', at: T('23:05'), q: 'vừa đọc hết câu cuối thì cô nghe trên tháp kêu “keng”' }, { t: 'noBellAfter', q: 'không nghe tiếng chuông nào nữa' }] },
+{ id: 'duong3', k: 'loi', who: 'duong', n: 'Cô Đường: sau 23:45 không ai ra khỏi phòng', h: `<p>Phòng khách và phòng trực kề nhau, đều nhìn thẳng ra hiên. Từ 22:51 cô và bà Nga ngồi đó, không người lạ nào bước vào lấy đồ. Ông Thục và Khánh về lúc 23:27, ông Hiển 23:38, anh Vỹ 23:40. Từ 23 giờ 45 tới 5 giờ sáng sáu người ngồi chung một phòng, cô thức canh chai truyền, không ai bước ra khỏi cửa.</p>`, y: 'Chặn trên của giờ gây án, và loại trừ người lạ.', f: [{ t: 'noStranger', q: 'không người lạ nào bước vào' }, { t: 'allInside', a: T('23:45'), b: T('05:00'), q: 'không ai bước ra khỏi cửa' }] },
+{ id: 'duong4', k: 'loi', who: 'duong', n: 'Cô Đường: cha tôi trên tàu Thuận An', h: `<p>Cha cô là hành khách Nguyễn Văn Đạt. Cô biết tên trạm trưởng năm ấy từ lâu, nhận lời ra đảo để nhìn mặt ông Bửu. Cô không nói ra vì biết mình sẽ thành người bị nghi đầu tiên.</p><p>Cô còn thú nhận đã đưa ông Thục viên thuốc ngủ lúc 23:50 mà không báo trước. Vì nó mà đèn đứng.</p>`, y: 'Có động cơ, nhưng cả khoảng 23:08 đến 23:31 cô đang nói máy với đất liền.', f: [{ t: 'motive', who: 'duong', q: 'Cha cô là hành khách' }] },
+{ id: 'vy1', k: 'loi', who: 'vy', n: 'Anh Vỹ: cửa tháp khép hờ', c: 1, h: `<p>Anh chạy tới tháp đầu tiên, khoảng 22 giờ 41. “Cửa khép hờ, tôi đẩy là vào.” Anh lên ban công, không thấy ai. Ông Hiển lên tới nửa thang thì gặp anh quay xuống.</p>`, y: 'Mười sáu phút trước đó cửa còn khóa ngoài. Người có chìa THÁP 2 đã mở nó.', f: [{ t: 'doorClaim', who: 'vy', q: 'Cửa khép hờ' }] },
+{ id: 'vy2', k: 'loi', who: 'vy', n: 'Anh Vỹ: tôi lên tạ từ 23:10 tới 23:35', c: 1, h: `<p>Ông Thục bị bỏng tay nên anh nhận lên tạ thay. Anh ở trên tháp từ 22 giờ 53 tới 23 giờ 38, một mình, tay quay lúc nào cũng trong tay. Gỡ dây cáp bị chồng mất một lúc, 23:10 mới bắt đầu quay, 23:35 tạ tới đỉnh. Anh ghi ngay vào sổ.</p>`, y: 'Ngoại phạm bịa. Tạ đã tới đỉnh từ 23:05, còn lại ba mươi lăm phút anh ta không giải thích được.', f: [{ t: 'crankHolder', who: 'vy', a: T('22:53'), b: T('23:38'), q: 'tay quay lúc nào cũng trong tay' }] },
+{ id: 'vy3', k: 'loi', who: 'vy', n: 'Anh Vỹ: tôi chưa hề xuống Bến Dầu', h: `<p>“Tôi khảo sát máy đèn, không khảo sát bến bỏ hoang. Ra đảo ba đợt, tôi chưa hề đặt chân xuống Bến Dầu.”</p>`, y: 'Cổ tay áo số 3 nói khác.', f: [{ t: 'denies', who: 'vy', place: 'bendau', q: 'chưa hề đặt chân xuống Bến Dầu' }] },
+{ id: 'ram1', k: 'loi', who: 'ram', n: 'Tư Rạm: tới nơi không thấy ai', h: `<p>Ghe tới Bến Dầu lúc 0 giờ 25, đợi tới 1 giờ. Gọi khẽ mấy lần không ai thưa, trên bến tối om. Ông không bước lên bờ. Sau đó thả lưới quanh mũi đá chờ sáng.</p>`, y: 'Tới 0 giờ 25 thì ông Bửu đã không còn ở Bến Dầu.', f: [{ t: 'goneBy', at: T('00:25'), q: '0 giờ 25' }] },
+].filter(c => c.id !== 'khongai');
+// ---------- suy luận (thẻ kết quả)
+const S = (id, n, h, y) => cards.push({ id, k: 'suy', n, h: `<p>${h}</p>`, y: y || '', src: 'Bàn suy luận' });
+S('s1', 'Lúc 22:25 tháp khóa từ bên ngoài', 'Hoặc ông Bửu bị nhốt trên đó, hoặc bóng áo trắng không phải ông Bửu.');
+S('s2', 'Bóng áo trắng không phải người', 'Từ khoảng 22 giờ tới 22:40, thứ đứng ngoài ban công là một hình nộm khoác áo mưa, ruột là bao cát.');
+S('s3', 'Quả tạ hẹn giờ cho cú rơi', 'Tạ lên đủ lúc 19:00, tới vạch 7,3 lúc 22:39 thì đẩy bật chốt gỗ. Dây tuột, hình nộm lật ra ngoài. Lúc đó không cần ai ở trong tháp.');
+S('s4', 'Ông Bửu đã đi xuống Bến Dầu', 'Sơn đỏ cam trong lòng bàn tay chỉ có thể lấy từ lan can Bến Dầu.');
+S('s5', 'Ông Bửu còn sống lúc 23 giờ', 'Hai mươi phút sau khi “rơi”, ông ngồi trong kho dầu chép tin bão.');
+S('s6', 'Nhát đánh xảy ra sau 23:15', 'Trước giờ đó, vạch 1,30 và bậc đá thứ năm còn chìm dưới nước.');
+S('s7', 'Áo số 4 rời nhà sau 22:50', 'Có người mang nó từ hiên xuống Bến Dầu để mặc cho người chết. Kẻ đó biết mọi người đang tin ông Bửu mặc áo trắng.');
+S('s8', 'Tạ lên tới đỉnh lúc 23:05', 'Dòng 23:35 trong sổ trực đèn là bịa. Người viết nó đã xong việc trên tháp từ nửa giờ trước.');
+S('s9', 'Tay quay là hung khí', 'Khối vuông 32 mm khớp với vết thương. Nó rời buồng máy sau khi lên tạ và quay về trước khi có người để ý.');
+S('s10', 'Người mở khóa cửa tháp', 'Chìa THÁP 1 nằm trong túi người chết. Chỉ người giữ chìa THÁP 2 mở được cửa lúc 22:41.');
+module.exports = { cards, tide, T };
