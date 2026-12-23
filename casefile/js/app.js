@@ -146,7 +146,8 @@ function judge(o, pins) {
 }
 function tryQ(id) {
   const q = quest[id], pins = S.pins[id] || [], a = q.ans; let v = S.ans[id]; if (a && a.type === 'time' && v === undefined) v = a.min;
-  let fb = a && v === undefined ? 'Bạn chưa chọn câu trả lời.' : judge(q, pins);
+  let fb = a && v === undefined ? 'Bạn chưa chọn câu trả lời.' : judge(q, pins); const nr = q.near;
+  if (fb && nr && nr.all.every(x => pins.includes(x)) && nr.any.some(x => pins.includes(x))) fb = nr.t;
   if (!fb && a) { const right = a.type === 'time' ? v >= a.ok[0] && v <= a.ok[1] : a.ok.includes(v); if (!right) { const n = S.miss[id] = (S.miss[id] || 0) + 1; fb = n > 1 && q.wrong2 ? q.wrong2 : q.wrongAns; } }
   if (fb) { S.tries++; ui.fb = fb; ui.fbq = id; save(); return draw('.fb'); }
   S.q[id] = 1; give(q.g); ui.fb = null; ui.q = id;
@@ -165,7 +166,7 @@ function thinkAl() {
     const p = person[a.who], r = S.al[a.who], pins = S.apins[a.who] || [], cl = a.claim2 && has(a.claim2[0]) ? 'Đã khai lại: ' + a.claim2[1] : a.claim;
     return `<section class="ally ${r ? (a.ok ? 'ok' : 'no') : ''}" id="al-${a.who}"><div class="hd">${img(p.i)}<div><h3>${p.n}</h3><p>${cl}</p></div>${r ? `<span class="stamp ${a.ok ? 'ok' : 'no'}">${a.ok ? 'Đứng vững' : 'Sụp đổ'}</span>` : ''}</div>
 <div class="bar" aria-hidden="true">${a.seg.map(([x, y]) => `<span class="s" style="left:${pc(mins(x))}%;width:${pc(mins(y)) - pc(mins(x))}%"></span>`).join('')}<span class="w" style="left:${pc(mins(D.board.a))}%;width:${pc(mins(D.board.b)) - pc(mins(D.board.a))}%"></span></div><div class="scale" aria-hidden="true"><span>22:00</span><span>22:30</span><span>23:00</span><span>23:30</span><span>24:00</span></div>
-${r ? `<p class="read" style="margin-top:.5rem">${a.done}</p>` : `${pinRow(pins, 'a:' + a.who)}${ui.fbq === a.who && ui.fb ? `<div class="fb" role="alert">${paras(ui.fb)}</div>` : ''}<div class="row"><button class="btn" data-al="1" data-who="${a.who}">Lời khai đứng vững</button><button class="btn" data-al="0" data-who="${a.who}">Lời khai không đứng vững</button></div>`}</section>`;
+${r ? `<p class="read" style="margin-top:.5rem">${a.done}</p>` : `<div class="act">${pinRow(pins, 'a:' + a.who)}${ui.fbq === a.who && ui.fb ? `<div class="fb" role="alert">${paras(ui.fb)}</div>` : ''}<div class="row"><button class="btn" data-al="1" data-who="${a.who}">Lời khai đứng vững</button><button class="btn" data-al="0" data-who="${a.who}">Lời khai không đứng vững</button></div></div>`}</section>`;
   }).join('');
 }
 function tryAl(who, v) {
@@ -216,8 +217,8 @@ function endingView() {
     return shell2(`<h1>Dựng lại đêm ấy</h1><div class="split" style="margin-top:1rem"><div class="chart"><div>${img('hd', 'Hải đồ với vị trí từng người')}${dots}</div></div><div><p style="font:800 2.6rem/1 var(--read)">${st[i][0]}</p><p class="read" id="panel" tabindex="-1" style="margin:.7rem 0 1rem;min-height:9rem">${st[i][1]}</p><div class="row"><button class="btn" data-rep="-1" ${i ? '' : 'disabled'}>Lùi</button>${i < st.length - 1 ? '<button class="btn go" data-rep="1">Tiếp</button>' : '<button class="btn go" data-act="end-next">Sau đêm ấy</button>'}<span class="muted">${i + 1}/${st.length}</span></div><p class="muted" style="margin-top:1rem">${E.dot}</p></div></div>`);
   }
   if (n === 2) return wrap('Sau đêm ấy', `<div class="read">${paras(E.epi)}</div>`, nextB('Xem lại các đầu mối'));
-  const all = D.cards.filter(c => c.k !== 'suy' && c.y), seen = all.filter(c => has(c.id)), miss = all.filter(c => !has(c.id)), li = c => `<li><h3>${c.n}</h3>${c.key ? '<span class="stamp ok">Then chốt</span>' : '<span></span>'}<p>${c.y}</p></li>`;
-  return shell2(`<h1>Các đầu mối</h1><div class="stats"><p><b>${seen.length}/${all.length}</b> đầu mối đã thấy</p><p><b>${S.acc}</b> lần buộc tội sai</p><p><b>${S.tries}</b> lập luận hỏng</p><p><b>${S.hintN}</b> lần hỏi Nhàn</p></div>
+  const all = D.cards.filter(c => c.k !== 'suy' && c.y), seen = all.filter(c => has(c.id)), miss = all.filter(c => !has(c.id) && !c.opt), li = c => `<li><h3>${c.n}</h3>${c.key ? '<span class="stamp ok">Then chốt</span>' : '<span></span>'}<p>${c.y}</p></li>`;
+  return shell2(`<h1>Các đầu mối</h1><div class="stats"><p><b>${seen.length}/${seen.length + miss.length}</b> đầu mối đã thấy</p><p><b>${S.acc}</b> lần buộc tội sai</p><p><b>${S.tries}</b> lập luận hỏng</p><p><b>${S.hintN}</b> lần hỏi Nhàn</p></div>
 ${miss.length ? `<h2>Bạn đã bỏ sót</h2><ul class="ledger" style="margin:.6rem 0 2rem">${miss.map(li).join('')}</ul>` : '<p class="read" style="margin-bottom:1.5rem">Bạn không bỏ sót đầu mối nào.</p>'}<h2>Bạn đã thấy</h2><ul class="ledger" style="margin-top:.6rem">${seen.map(li).join('')}</ul>
 <section style="background:var(--ink);color:#eef4f2;padding:1.4rem;margin-top:2rem"><h2>${E.source.t}</h2><div class="read" style="margin-top:.7rem">${paras(E.source.x)}</div></section>
 <div class="row" style="margin-top:1.6rem"><button class="btn" data-act="end-back">Xem lại bản dựng</button><button class="btn" data-act="ask-reset">Chơi lại từ đầu</button></div>`);
@@ -287,19 +288,21 @@ function pickCards({ title, note = '', max = 5, chosen = [], filter, cta, done }
 // ---------- talking
 const speak = (o) => { ui.say = o; draw('#panel'); };
 let noI = 0;
+// a second wording for answers that change once another statement is known
+const alt = o => o.alt && has(o.alt.has) ? o.alt.a : o.a;
 function showTo(id) {
   const p = person[arg], c = card[id], t = p.show && p.show[id];
-  if (t) return speak({ q: `Bạn đưa ra: ${c.n}`, a: t });
-  const br = p.breaks.find(b => b.with.includes(id) && has(b.on) && !S.broke[p.id + b.on]);
-  if (br) return speak({ q: `Bạn đưa ra: ${c.n}`, a: `${p.n} nhìn nó lâu hơn mức cần thiết, rồi trả lại mà không nói gì.\n\nNhàn ghé tai bạn: “Đưa không thì họ lảng, thủ trưởng. Phải đặt nó cạnh đúng câu họ đã khai.”` });
+  const br = p.breaks.find(b => b.with.includes(id) && has(b.on) && !S.broke[p.id + b.on]), nudge = '\n\nNhàn ghé tai bạn: “Đưa không thì họ lảng, thủ trưởng. Phải đặt nó cạnh đúng câu họ đã khai.”';
+  if (t) return speak({ q: `Bạn đưa ra: ${c.n}`, a: t + (br ? nudge : '') });
+    if (br) return speak({ q: `Bạn đưa ra: ${c.n}`, a: `${p.n} nhìn nó lâu hơn mức cần thiết, rồi trả lại mà không nói gì.` + nudge });
   speak({ q: `Bạn đưa ra: ${c.n}`, a: p.no[noI++ % p.no.length] });
 }
 function confront() {
   const p = person[arg];
   pickCards({ title: 'Đối chất: câu nào?', note: `Chọn câu ${p.n} đã khai mà bạn không tin.`, max: 1, filter: c => c.who === p.id, cta: 'Tiếp', done: ([st]) => pickCards({ title: 'Bằng gì?', note: `“${card[st].n}”. Chọn thứ chứng minh câu này sai.`, max: 1, filter: c => c.who !== p.id, cta: 'Đặt lên bàn', done: ([ev]) => {
     const b = p.breaks.find(x => x.on === st), q = `Bạn đặt “${card[ev].n}” cạnh câu “${card[st].n}”`;
-    if (b && b.with.includes(ev)) { S.broke[p.id + st] = 1; const got = give(b.gives); return speak({ q, a: b.a, got: b.gives && b.gives.length ? b.gives : got }); }
-    S.tries++; save(); if (b && !S.broke[p.id + st] && b.near && b.near[ev]) return speak({ q, a: b.near[ev] }); speak({ q, a: b ? (S.broke[p.id + st] ? '“Chuyện ấy nói rồi mà.”' : `${p.n} nhìn, rồi nhìn bạn. Câu ấy có vẻ đúng là chỗ yếu, nhưng thứ bạn vừa đưa ra chưa chạm tới nó.`) : p.no[noI++ % p.no.length] + '\n\nCâu này xem ra không có gì mâu thuẫn với thứ bạn cầm.' });
+    if (b && b.with.includes(ev)) { S.broke[p.id + st] = 1; const got = give(b.gives); return speak({ q, a: alt(b), got: b.gives && b.gives.length ? b.gives : got }); }
+    S.tries++; save(); if (b && !S.broke[p.id + st] && b.near && b.near[ev]) return speak({ q, a: b.near[ev] }); if (S.ch < 3 && !(b && S.broke[p.id + st])) return speak({ q, a: p.no[noI++ % p.no.length] + '\n\nĐặt cạnh nhau, hai thứ này chưa nói lên điều gì.' }); speak({ q, a: b ? (S.broke[p.id + st] ? '“Chuyện ấy nói rồi mà.”' : `${p.n} nhìn, rồi nhìn bạn. Câu ấy có vẻ đúng là chỗ yếu, nhưng thứ bạn vừa đưa ra chưa chạm tới nó.`) : p.no[noI++ % p.no.length] + '\n\nCâu này xem ra không có gì mâu thuẫn với thứ bạn cầm.' });
   } }) });
 }
 
@@ -312,7 +315,7 @@ app.addEventListener('click', e => {
   if (d.more !== undefined) { const s = scene[arg], k = s.id + ui.spot + '.' + d.more; S.more[k] = 1; const g = s.spots[ui.spot].more[+d.more].g; give(g); ui.just = g; draw(`[data-ev="${g[0]}"]`); return save(); }
   if (d.card) return readCard(d.card);
   if (d.talk) return go('talk', d.talk);
-  if (d.topic) { const p = person[arg], t = p.topics.find(x => x.id === d.topic); S.asked[p.id + t.id] = 1; give(t.gives); speak({ q: t.q, a: t.a, got: t.gives }); return save(); }
+  if (d.topic) { const p = person[arg], t = p.topics.find(x => x.id === d.topic); S.asked[p.id + t.id] = 1; const o = t.alt && has(t.alt.has) ? {} : t; give(o.gives); speak({ q: t.q, a: alt(t), got: o.gives }); return save(); }
   if (d.f) { ui.f = d.f; return draw(`[data-f="${d.f}"]`); }
   if (d.t) { ui = { t: d.t }; return draw(`[data-t="${d.t}"]`); }
   if (d.q) { const was = b.getAttribute('aria-expanded') === 'true'; ui.q = was ? null : d.q; ui.fb = null; return draw(`[data-q="${d.q}"]`); }

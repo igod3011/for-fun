@@ -25,7 +25,7 @@ Trong các cảnh, vị trí đồ vật rất quan trọng: trò chơi đặt c
 ## Cảnh (10:7, ít nhất 1200 px ngang)
 
 **`canh-01`**
-> Looking down inside a square wooden shaft within a tower, lit by a lantern from above. A grooved pulley wheel at the top centre. A heavy cast-iron weight hangs on a cable left of centre, at two fifths of the height. A dark plank with evenly spaced painted lines runs down the right side, at 70% of the width.
+> Looking down inside a square wooden shaft within a tower, lit by a lantern from above. A grooved pulley wheel at the top centre. A heavy cast-iron weight hangs on a short cable left of centre, just below the pulley, one quarter of the way down. A dark plank with evenly spaced painted lines runs down the right side, at 70% of the width.
 
 **`canh-02`**
 > Small radio room in a lighthouse station by day. A desk with an old radio set and an open logbook at one third of the width, 60% down. A blackboard on the wall at the centre top. A sheet of paper pinned to the wall at 80% of the width, one quarter down. A small wooden key box at 82% of the width, two thirds down. A window on the left shows the sea.

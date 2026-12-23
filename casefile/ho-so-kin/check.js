@@ -43,7 +43,9 @@ function rules(have) {
   const bell = one('bell'), claims = get('windClaim');
   // the winder is in the tower when the bell rings, or when the run that ended at the light stop began
   if (claims.length) { const t = bell ? bell.at : stop && rate ? stop.at - rate.run : null; if (t) pres.push({ who: claims[0].who, at: 'thap', a: t, b: t, id: 'chuông/đèn đứng' }); }
-  for (const p of pres) R.push([`có mặt: ${p.who} ở ${p.at} ${clock(p.a)}`, h => h.who !== p.who || h.t >= p.b + dist(p.at, norm(h.place)) || h.t + deed + dist(norm(h.place), p.at) <= p.a]);
+  // the crank hung on its hook in the morning and nobody left the house after 23:45: going home means passing the tower
+  const home = (h, to) => h.w === 'ta-quay' && crank && deed ? dist(norm(h.place), 'thap') + dist('thap', to) : dist(norm(h.place), to);
+  for (const p of pres) R.push([`có mặt: ${p.who} ở ${p.at} ${clock(p.a)}`, h => h.who !== p.who || h.t >= p.b + dist(p.at, norm(h.place)) || h.t + deed + home(h, p.at) <= p.a]);
   // crank: whoever winds holds it; he says it never left his hand
   const holder = one('crankHolder'); if (holder && wound && crank) R.push(['tay quay trong tay người lên tạ', h => h.w !== 'ta-quay' || h.t < holder.a || h.t > holder.b || h.who === holder.who]);
   // paint: a coat clean at 22:50 carries paint that exists only on one stair
@@ -56,6 +58,7 @@ const sum = L => { const g = {}; for (const h of L) { const k = [h.who, h.place,
 const every = D.cards.map(c => c.id), full = solve(every);
 console.log(`2. ${all.length} giả thuyết (${PEOPLE.length} thủ phạm x ${A1 - A0 + 1} phút x ${PLACES.length} nơi x cách rơi x hung khí). Còn lại ${full.length} phút-giả thuyết, gộp thành ${sum(full).length} lời giải:`); sum(full).forEach(s => console.log('   ', s));
 if (sum(full).length !== 1) fail('not unique');
+{ const t = full.map(h => h.t), k = D.accuse.ok.time; if (Math.min(...t) !== k[0] || Math.max(...t) !== k[1]) fail('accepted time differs from the solution'); }
 const elim = {}; { const R = rules(every); let left = all; for (const [n, f] of R) { const k = left.filter(f); if (k.length < left.length) elim[n] = left.length - k.length; left = k; } } console.log('   Loại lần lượt:', Object.entries(elim).map(([k, v]) => `${k} −${v}`).join('; '));
 const without = types => D.cards.map(c => ({ ...c, f: (c.f || []).filter(f => !types.includes(f.t)) }));
 const orig = { ...card }; const trial = (label, types) => { for (const c of without(types)) card[c.id] = c; const s = sum(solve(every)); Object.assign(card, orig); console.log(`   ${label}: ${s.length === 1 ? 'vẫn duy nhất' : s.length + ' lời giải: ' + [...new Set(s.map(x => x.split(' ')[0]))].join(', ')}`); return s; };
@@ -99,7 +102,7 @@ for (const a of D.alibis) if (!C.groups(a.need)) fail('alibi ' + a.who); for (co
     if (ch !== 4 || got.size !== D.cards.length || !D.alibis.every(a => grp(a.need))) stuck++; }
   if (stuck) fail('stuck games ' + stuck); console.log(`   ${N} ván chơi theo thứ tự ngẫu nhiên: ${stuck} ván kẹt`); }
 const refs = []; const chk = (id, w) => { if (!card[id] && !D.questions.find(q => q.id === id)) refs.push(w + ':' + id); };
-for (const q of D.questions) [...q.need.flat(), ...(q.extra || []), ...q.g].forEach(x => chk(x, q.id)); for (const a of D.alibis) [...a.need.flat(), ...a.extra].forEach(x => chk(x, a.who)); for (const q of D.questions) if (q.after) chk(q.after, q.id); for (const p of D.people) { for (const t of p.topics) [...okC(t.gives), ...[].concat(t.needs || []).filter(x => !/^ch\d/.test(x))].forEach(x => chk(x, p.id)); for (const b of p.breaks) [b.on, ...b.with, ...okC(b.gives), ...Object.keys(b.near || {})].forEach(x => chk(x, p.id)); Object.keys(p.show || {}).forEach(x => chk(x, p.id + '.show')); } for (const h of D.hints) if (!['alibi', 'end'].includes(h.until)) chk(h.until, 'hint'); for (const s of D.scenes) for (const p of s.spots) [...okC(p.g), ...(p.more || []).flatMap(m => m.g)].forEach(x => chk(x, s.id));
+for (const q of D.questions) [...q.need.flat(), ...(q.extra || []), ...q.g].forEach(x => chk(x, q.id)); for (const a of D.alibis) [...a.need.flat(), ...a.extra].forEach(x => chk(x, a.who)); for (const q of D.questions) { if (q.after) chk(q.after, q.id); if (q.near) [...q.near.all, ...q.near.any].forEach(x => chk(x, q.id)); } for (const p of D.people) { for (const t of p.topics) [...okC(t.gives), ...[].concat(t.needs || []).filter(x => !/^ch\d/.test(x))].forEach(x => chk(x, p.id)); for (const b of p.breaks) [b.on, ...b.with, ...okC(b.gives), ...(b.alt ? [b.alt.has] : []), ...Object.keys(b.near || {})].forEach(x => chk(x, p.id)); Object.keys(p.show || {}).forEach(x => chk(x, p.id + '.show')); } for (const h of D.hints) if (!['alibi', 'end'].includes(h.until)) chk(h.until, 'hint'); for (const s of D.scenes) for (const p of s.spots) [...okC(p.g), ...(p.more || []).flatMap(m => m.g)].forEach(x => chk(x, s.id));
 if (refs.length) fail('bad refs ' + refs.join(' ')); console.log(`   Nội dung chỉ được cộng thêm, không gì bị khóa lại, nên không có ngõ cụt. Mã tham chiếu sai: ${refs.length}`);
 // solve again using only cards reachable BEFORE the accusation opens is the same closure; also check nothing decisive sits only in the ending
 const pre = solve([...C.got].filter(x => card[x])); if (ansOf(pre) !== base) fail('needs unreachable clue'); else console.log('   Chỉ dùng thẻ tìm được trước khi buộc tội: vẫn đúng một lời giải');

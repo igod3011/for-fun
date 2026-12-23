@@ -26,7 +26,7 @@ Phan Đình Vỹ đánh Trịnh Quốc Bửu bằng tay quay máy đèn, tại B
 | 23:11 | gặp Vỹ | Bến Dầu | Ghềnh | trật chân 23:10–23:14 | Bến Cập | 23:08 gọi đài | nằm |
 | 23:20 | bị đánh ở bậc năm | đánh | dìu Khánh | được dìu | Bến Cập | nói máy | 23:19–23:22 nói máy |
 | 23:22–23:28 | đã chết | mặc áo 4, đẩy xuống nước, ném túi và chìa THÁP 2, dội bậc | 23:25 gọi với lên tháp, 23:27 về | 23:27 về | 23:24 kiểu 19 | nói máy | phòng khách |
-| 23:33 | trôi | tháp: lau tay quay, ghi sổ sai | cầm máy 23:31–23:37 | băng chân 23:35 | trên đường | cắm kim 23:32, cầm máy lại 23:37–23:43 | truyền dịch |
+| 23:34 | trôi | tháp: lau tay quay, ghi sổ sai | cầm máy 23:31–23:37 | băng chân 23:35 | trên đường | cắm kim 23:32, cầm máy lại 23:37–23:43 | truyền dịch |
 | 23:40 | | về nhà | nhà | nhà | về 23:38 | nhà | nhà |
 | 23:45–05:00 | mắc ở Ghềnh | chung một phòng | 23:50 uống thuốc ngủ | cùng phòng | cùng phòng | thức trông | cùng phòng |
 | 05:05 | | | ngủ quên, đèn đứng | | | ngủ | |
