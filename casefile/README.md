@@ -1,6 +1,6 @@
 # Đêm cuối của ngọn đèn
 
-Trò chơi trinh thám tiếng Việt cho một người, chơi trong trình duyệt trên điện thoại và máy tính. Bốn chương, khoảng 60 đến 90 phút. Tệp này không tiết lộ gì về vụ án.
+Trò chơi trinh thám tiếng Việt cho một người, chơi trong trình duyệt trên điện thoại và máy tính. Bốn chương, khoảng 90 đến 120 phút cho lần đầu. Tệp này không tiết lộ gì về vụ án.
 
 ## Chơi
 

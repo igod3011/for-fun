@@ -15,10 +15,10 @@ const mins = s => { const [h, m] = s.split(':').map(Number); return (h < 12 ? h 
 const say = t => { const l = $('#live'); l.textContent = ''; setTimeout(() => l.textContent = t, 60); };
 
 // ---------- save
-const SLOT = 'casefile.v1'; let canSave = true;
-const blank = () => ({ v: 1, on: 0, ch: 0, cards: [], fresh: [], read: {}, spots: {}, more: {}, asked: {}, broke: {}, q: {}, pins: {}, ans: {}, tries: 0, al: {}, apins: {}, hints: {}, hintN: 0, acc: 0, form: {}, fin: -1, end: -1, note: '' });
+const SLOT = 'casefile.v2'; let canSave = true;
+const blank = () => ({ v: 2, on: 0, ch: 0, cards: [], fresh: [], read: {}, spots: {}, more: {}, asked: {}, broke: {}, q: {}, pins: {}, ans: {}, tries: 0, miss: {}, al: {}, apins: {}, hints: {}, hintN: 0, acc: 0, form: {}, fin: -1, end: -1, note: '' });
 let S = blank();
-try { const t = localStorage.getItem(SLOT); if (t) { const o = JSON.parse(t); if (o && o.v === 1) S = Object.assign(blank(), o); } } catch (e) { canSave = false; }
+try { const t = localStorage.getItem(SLOT); if (t) { const o = JSON.parse(t); if (o && o.v === 2) S = Object.assign(blank(), o); } } catch (e) { canSave = false; }
 const save = () => { try { localStorage.setItem(SLOT, JSON.stringify(S)); canSave = true; } catch (e) { canSave = false; } };
 const has = id => S.cards.includes(id);
 const met = n => !n || (Array.isArray(n) ? n : [n]).every(x => /^ch\d$/.test(x) ? S.ch >= +x[2] : has(x));
@@ -36,7 +36,16 @@ const thumb = c => c.who ? `<span class="ph" style="padding:0">${img(person[c.wh
 let view = 'cover', arg = null, ui = {};
 const nav = [['map', 'Hải đồ', '<path d="M3 6l8-3 8 3 8-3v23l-8 3-8-3-8 3zM11 3v23M19 6v23"/>'], ['folk', 'Người', '<circle cx="11" cy="10" r="5"/><path d="M2 27c0-7 4-10 9-10s9 3 9 10M21 6a5 5 0 010 9M24 18c4 1 6 4 6 9"/>'], ['notes', 'Sổ tay', '<path d="M7 4h18v25H7zM11 4v25M15 11h7M15 16h7"/>'], ['think', 'Suy luận', '<circle cx="8" cy="8" r="4"/><circle cx="25" cy="13" r="4"/><circle cx="12" cy="25" r="4"/><path d="M12 9l9 3M10 12l1 9M15 22l7-6"/>'], ['hint', 'Hỏi Nhàn', '<path d="M4 5h24v17H16l-7 6v-6H4zM13 11a3 3 0 113 3v2M16 19v.2"/>']];
 const parentOf = { map: 'map', scene: 'map', folk: 'folk', talk: 'folk', notes: 'notes', think: 'think', hint: 'hint', final: 'think' };
-const openQs = () => D.questions.filter(q => q.ch <= S.ch && !S.q[q.id]);
+const askable = q => q.ch <= S.ch && (!q.after || S.q[q.after]), openQs = () => D.questions.filter(q => askable(q) && !S.q[q.id]);
+// what is still untouched at spot i of a scene: 'all' = never looked, 'new' = something changed since, '' = nothing
+const pend = (s, i) => !S.spots[s.id + i] ? 'all' : (s.spots[i].more || []).some((m, j) => met(m.needs) && !S.more[s.id + i + '.' + j]) ? 'new' : '';
+// where a card came from, for grouping
+const origin = {}; for (const s of D.scenes) for (const p of s.spots) for (const id of [...(p.g || []), ...(p.more || []).flatMap(m => m.g)]) origin[id] = s.n;
+for (const c of D.cards) if (c.who) origin[c.id] = 'Lời khai: ' + person[c.who].n; else if (c.k === 'suy') origin[c.id] = 'Suy luận của bạn'; else if (!origin[c.id]) origin[c.id] = 'Phim ảnh và giấy tờ nhận thêm';
+const order = [...D.scenes.map(s => s.n), 'Phim ảnh và giấy tờ nhận thêm', ...D.people.map(p => 'Lời khai: ' + p.n), 'Suy luận của bạn'];
+const groups = list => order.map(n => [n, list.filter(c => origin[c.id] === n)]).filter(g => g[1].length);
+const flat = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
+const find = (list, q) => { const w = flat(q).split(/\s+/).filter(Boolean); return !w.length ? list : list.filter(c => { const t = flat(c.n + ' ' + origin[c.id] + ' ' + c.h.replace(/<[^>]+>/g, ' ')); return w.every(x => t.includes(x)); }); };
 const shell = html => `<div class="shell"><header class="top"><b>Đêm cuối của ngọn đèn</b><span>Chương ${S.ch}: ${D.chapters[S.ch - 1].t}</span></header>
 ${canSave ? '' : '<p class="warn">Trình duyệt không cho lưu. Bạn vẫn chơi được, nhưng đóng trang là mất ván này.</p>'}
 <main id="main" tabindex="-1">${html}</main>
@@ -45,20 +54,21 @@ ${canSave ? '' : '<p class="warn">Trình duyệt không cho lưu. Bạn vẫn ch
 const V = {
   cover: () => `<div class="cover">${img('bia', 'Ngọn hải đăng quay đèn trên mỏm đá giữa đêm')}<div class="beam" aria-hidden="true"></div><main class="in" id="main" tabindex="-1"><h1>Đêm cuối của ngọn đèn</h1><p>Hòn Lặng, tháng 10 năm 1996. Bốn người nhìn thấy một người đàn ông rơi khỏi hải đăng. Bạn có một ngày trước khi bão tới.</p>
 <div class="row">${S.on ? `<button class="btn go" data-act="resume">Chơi tiếp</button><button class="btn" data-act="ask-reset">Chơi lại từ đầu</button>` : '<button class="btn go" data-act="start">Lên đảo</button>'}</div>${canSave ? '' : '<p style="margin:1rem 0 0">Trình duyệt đang chặn lưu trữ, ván chơi sẽ không được giữ lại.</p>'}</main></div>`,
-  chapter: () => { const c = D.chapters[S.ch - 1]; return `<main class="page" id="main" tabindex="-1"><div><p class="no">Chương ${c.n}</p><h1>${c.t}</h1><div class="read">${paras(c.x)}</div>${S.ch === 1 ? '<p class="read" style="margin-top:1.4rem;color:#c9ddda">Tự bạn lục soát, hỏi chuyện, rồi ghép đầu mối ở mục Suy luận. Mọi thứ tìm được đều nằm trong Sổ tay, đọc lại lúc nào cũng được.</p>' : ''}<button class="btn" data-go="map">${S.ch === 1 ? 'Bước lên cầu tàu' : 'Tiếp tục điều tra'}</button></div></main>`; },
+  chapter: () => { const c = D.chapters[S.ch - 1]; return `<main class="page" id="main" tabindex="-1"><div><p class="no">Chương ${c.n}</p><h1>${c.t}</h1><div class="read">${paras(c.x)}</div>${(c.g || []).length ? `<h2 style="margin-top:1.6rem">Giấy tờ mới trong Sổ tay</h2>${c.g.map(gotCard).join('')}` : ''}${S.ch === 1 ? '<p class="read" style="margin-top:1.4rem;color:#c9ddda">Tự bạn lục soát, hỏi chuyện, rồi ghép đầu mối ở mục Suy luận. Mọi thứ tìm được đều nằm trong Sổ tay, đọc lại lúc nào cũng được.</p>' : ''}<button class="btn" data-go="map">${S.ch === 1 ? 'Bước lên cầu tàu' : 'Tiếp tục điều tra'}</button></div></main>`; },
 
   map: () => {
-    const left = s => s.spots.filter((p, i) => !S.spots[s.id + i] || (p.more || []).some((m, j) => m.needs && met(m.needs) && !S.more[s.id + i + '.' + j])).length, open = s => S.ch >= s.ch;
-    const mark = s => { const l = D.scenes.filter(x => x.x === s.x && x.y === s.y && open(x)), done = open(s) && l.every(x => !left(x)); return `<button class="place ${s.lab} ${done ? 'done' : ''} ${open(s) ? '' : 'shut'}" style="left:${s.x}%;top:${s.y}%" data-scene="${s.id}" aria-label="${esc(s.n)}${open(s) ? '' : ', chưa có lý do tới'}"><i></i><b aria-hidden="true">${s.n}</b></button>`; };
-    return shell(`<div class="split"><div class="chart"><div>${img('hd', 'Hải đồ Hòn Lặng: Bến Cập ở tây bắc, nhà trạm ở giữa, tháp đèn ở phía đông, Ghềnh ở đông bắc, Bến Dầu ở đông nam')}${D.scenes.filter(s => !s.sub).map(mark).join('')}</div></div>
-<div><h1>Đi đâu?</h1><ul class="list" style="margin-top:.8rem">${D.scenes.filter(s => open(s) || !s.sub).map(s => `<li><button class="${s.sub ? 'sub' : ''}" data-scene="${s.id}"><b>${s.n}</b><small>${!open(s) ? 'chưa có lý do tới' : left(s) ? `còn ${left(s)} chỗ chưa xem` : 'đã xem hết'}</small></button></li>`).join('')}</ul></div></div>`);
+    const left = (s, k) => s.spots.filter((p, i) => k ? pend(s, i) === k : pend(s, i)).length, open = s => S.ch >= s.ch;
+    const tell = s => !open(s) ? 'chưa có lý do tới' : [left(s, 'all') && `còn ${left(s, 'all')} chỗ chưa xem`, left(s, 'new') && '<b class="new">có thứ mới</b>'].filter(Boolean).join(', ') || 'đã xem hết';
+    const mark = s => { const l = D.scenes.filter(x => x.x === s.x && x.y === s.y && open(x)), done = open(s) && l.every(x => !left(x)), fresh = l.some(x => left(x, 'new')); return `<button class="place ${s.lab} ${done ? 'done' : ''} ${fresh ? 'fresh' : ''} ${open(s) ? '' : 'shut'}" style="left:${s.x}%;top:${s.y}%" data-scene="${s.id}" aria-label="${esc(s.n)}${open(s) ? fresh ? ', có thứ mới' : '' : ', chưa có lý do tới'}"><i></i><b aria-hidden="true">${s.n}</b></button>`; };
+    return shell(`<div class="split"><div class="chart"><div>${img('hd', 'Hải đồ Hòn Lặng: Bến Cập ở tây bắc, nhà trạm ở giữa, tháp đèn ở mép vách phía đông, Ghềnh ở đông bắc, Bến Dầu ở đông nam')}${D.scenes.filter(s => !s.sub).map(mark).join('')}</div></div>
+<div><h1>Đi đâu?</h1><ul class="list" style="margin-top:.8rem">${D.scenes.filter(s => open(s) || !s.sub).map(s => `<li><button class="${s.sub ? 'sub' : ''}" data-scene="${s.id}"><b>${s.n}</b><small>${tell(s)}</small></button></li>`).join('')}</ul></div></div>`);
   },
 
   scene: () => {
     const s = scene[arg], cur = ui.spot, sp = s.spots[cur];
-    const got = ids => (ids || []).filter(has).map(id => gotCard(id)).join('');
-    return shell(`<div class="head"><h1>${s.n}</h1><button class="btn" data-go="map">Về hải đồ</button></div><div class="split"><div class="scene">${img(s.i, s.n)}${s.spots.map((p, i) => `<button class="spot ${S.spots[s.id + i] ? 'done' : ''} ${p.x > 70 ? 'er' : p.x < 24 ? 'el' : ''}" style="left:${p.x}%;top:${p.y}%" data-spot="${i}" aria-pressed="${cur === i}" aria-label="${esc(p.l)}"><i>${i + 1}</i><span aria-hidden="true">${p.l}</span></button>`).join('')}</div>
-<div id="panel" tabindex="-1">${sp ? `<h2>${sp.l}</h2><div class="read" style="margin-top:.5rem">${paras(sp.t2 && met(sp.more[0].needs) ? sp.t2 : sp.t)}</div>${got(sp.g)}${(sp.more || []).map((m, j) => !met(m.needs) ? '' : S.more[s.id + cur + '.' + j] ? got(m.g) : `<button class="btn" style="margin:.8rem .6rem 0 0" data-more="${j}">${m.l}</button>`).join('')}<p style="margin-top:.8rem"><button class="link" data-spot="-1">Nhìn lại cả cảnh</button></p>` : `<div class="read">${paras(s.intro)}</div><ul class="list" style="margin-top:1rem">${s.spots.map((p, i) => `<li><button data-spot="${i}"><b>${i + 1}. ${S.spots[s.id + i] ? p.l : 'Chưa xem'}</b><small>${S.spots[s.id + i] ? 'đã xem' : ''}</small></button></li>`).join('')}</ul>`}</div></div>`);
+    const got = ids => (ids || []).filter(has).map(id => evid(id, (ui.just || []).includes(id))).join('');
+    return shell(`<div class="head"><h1>${s.n}</h1><button class="btn" data-go="map">Về hải đồ</button></div><div class="split"><div class="scene">${img(s.i, s.n)}${s.spots.map((p, i) => `<button class="spot ${S.spots[s.id + i] ? 'done' : ''} ${pend(s, i) === 'new' ? 'fresh' : ''} ${p.x > 70 ? 'er' : p.x < 24 ? 'el' : ''}" style="left:${p.x}%;top:${p.y}%" data-spot="${i}" aria-pressed="${cur === i}" aria-label="${esc(p.l)}${pend(s, i) === 'new' ? ', có thứ mới' : ''}"><i>${i + 1}</i><span aria-hidden="true">${p.l}</span></button>`).join('')}</div>
+<div id="panel" tabindex="-1">${sp ? `<h2>${sp.l}</h2><div class="read" style="margin-top:.5rem">${paras(sp.t2 && met(sp.more[0].needs) ? sp.t2 : sp.t)}</div>${got(sp.g)}${(sp.more || []).map((m, j) => !met(m.needs) ? '' : S.more[s.id + cur + '.' + j] ? got(m.g) : `<button class="btn" style="margin:.8rem .6rem 0 0" data-more="${j}">${m.l}</button>`).join('')}<p style="margin-top:.8rem"><button class="link" data-spot="-1">Nhìn lại cả cảnh</button></p>` : `<div class="read">${paras(s.intro)}</div><ul class="list" style="margin-top:1rem">${s.spots.map((p, i) => `<li><button data-spot="${i}"><b>${i + 1}. ${S.spots[s.id + i] ? p.l : 'Chưa xem'}</b><small>${{ all: '', new: '<b class="new">có thứ mới</b>', '': 'đã xem' }[pend(s, i)]}</small></button></li>`).join('')}</ul>`}</div></div>`);
   },
 
   folk: () => shell(`<h1>Hỏi chuyện</h1><p class="muted" style="margin:.4rem 0 1.1rem">Chọn người muốn gặp. Có đầu mối mới thì quay lại, họ sẽ nói thêm.</p><div class="folk">${D.people.filter(p => met(p.needs)).map(p => { const n = p.topics.filter(t => met(t.needs) && !S.asked[p.id + t.id]).length; return `<button data-talk="${p.id}">${img(p.i)}<div><b>${p.n}</b><small>${p.role}</small>${n ? `<small class="new"><b style="font:inherit;font-weight:700">${n} câu chưa hỏi</b></small>` : ''}</div></button>`; }).join('')}</div>`),
@@ -66,16 +76,16 @@ const V = {
   talk: () => {
     const p = person[arg], ts = p.topics.filter(t => met(t.needs)), st = S.cards.map(i => card[i]).filter(c => c.who === p.id), sayin = ui.say || { a: p.hello };
     return shell(`<div class="talk"><div class="who">${img(p.i, 'Chân dung ' + p.n)}<div><h1>${p.n}</h1><p class="muted">${p.role}</p><p style="margin-top:.3rem">${p.bio}</p></div></div><div>
-<div class="say" id="panel" tabindex="-1">${sayin.q ? `<p class="asked">${sayin.q}</p>` : ''}<div class="read">${paras(sayin.a)}</div>${(sayin.got || []).map(gotCard).join('')}</div>
+<div class="say" id="panel" tabindex="-1">${sayin.q ? `<p class="asked">${sayin.q}</p>` : ''}<div class="read">${paras(sayin.a)}</div>${(sayin.got || []).map(id => card[id].who ? gotCard(id) : evid(id, true)).join('')}</div>
 <div class="row" style="margin-top:1rem"><button class="btn" data-act="show">Đưa vật chứng</button><button class="btn go" data-act="break" ${st.length ? '' : 'disabled'}>Đối chất lời khai</button></div>
 <h2 style="margin-top:1.4rem">Hỏi</h2><ul class="asks" style="margin-top:.5rem">${ts.map(t => `<li><button data-topic="${t.id}" class="${S.asked[p.id + t.id] ? 'old' : ''}"><i></i>${t.q}${S.asked[p.id + t.id] ? '<span class="sr"> (đã hỏi)</span>' : ''}</button></li>`).join('')}</ul>
 <p style="margin-top:1rem"><button class="link" data-go="folk">Gặp người khác</button></p></div></div>`);
   },
 
   notes: () => {
-    const f = ui.f || 'all', list = S.cards.map(i => card[i]).filter(c => f === 'all' || c.k === f).reverse();
+    const f = ui.f || 'all';
     return shell(`<h1>Sổ tay</h1><div class="tabs" role="tablist">${[['all', 'Tất cả'], ...Object.entries(kinds), ['mine', 'Ghi chú của tôi']].map(([k, l]) => `<button role="tab" aria-selected="${f === k}" data-f="${k}">${l}${k === 'mine' ? '' : ` (${k === 'all' ? S.cards.length : S.cards.filter(i => card[i].k === k).length})`}</button>`).join('')}</div>
-${f === 'mine' ? `<label for="note">Viết gì tùy bạn, tự lưu.</label><textarea id="note" style="margin-top:.5rem">${esc(S.note)}</textarea>` : list.length ? `<ul class="cards">${list.map(c => `<li><button data-card="${c.id}">${thumb(c)}<span>${c.n}<small class="${S.fresh.includes(c.id) ? 'new' : ''}">${S.fresh.includes(c.id) ? 'Mới, chưa đọc' : kinds[c.k]}</small></span></button></li>`).join('')}</ul>` : '<p class="read">Chưa có gì ở đây. Bắt đầu từ hải đồ: chọn một nơi rồi xem từng chỗ.</p>'}`);
+${f === 'mine' ? `<label for="note">Viết gì tùy bạn, tự lưu.</label><textarea id="note" style="margin-top:.5rem">${esc(S.note)}</textarea>` : S.cards.length ? `<input type="search" class="search" id="nq" placeholder="Tìm trong sổ tay" aria-label="Tìm trong sổ tay" value="${esc(ui.nq || '')}"><div id="nlist">${noteList()}</div>` : '<p class="read">Chưa có gì ở đây. Bắt đầu từ hải đồ: chọn một nơi rồi xem từng chỗ.</p>'}`);
   },
 
   think: () => {
@@ -87,7 +97,7 @@ ${f === 'mine' ? `<label for="note">Viết gì tùy bạn, tự lưu.</label><te
     const h = nextHint(), lv = S.hints[h.until] || 0;
     return shell(`<div class="talk"><div class="who">${img(D.nhan, 'Chân dung thượng sĩ Nhàn')}<div><h1>Nhàn</h1><p class="muted">Thượng sĩ, trợ lý của bạn</p></div></div><div><div class="say" id="panel" tabindex="-1"><div class="read">${lv ? h.h.slice(0, lv).map((x, i) => `<p>${i === 2 ? '<b>Nói thẳng nhé.</b> ' : ''}${x}</p>`).join('') : '<p>“Thủ trưởng bí à? Em gợi ý được, từ xa tới gần. Bậc đầu em chỉ hướng thôi, bậc ba là em nói gần hết.”</p>'}</div></div>
 <div class="row" style="margin-top:1rem">${lv < 3 ? `<button class="btn go" data-act="hint">${['Xin gợi ý nhẹ', 'Gợi ý rõ hơn', 'Nói thẳng cho tôi'][lv]}</button>` : '<p class="muted">Hết bậc gợi ý cho bước này. Làm xong bước này sẽ có gợi ý cho bước kế.</p>'}</div>
-<h2 style="margin-top:1.6rem">Tình hình</h2><p style="margin-top:.4rem">Đã trả lời ${Object.keys(S.q).length}/${D.questions.filter(q => q.ch <= S.ch).length} câu hỏi đang mở. Đã xem ${D.scenes.filter(s => s.ch <= S.ch).reduce((n, s) => n + s.spots.filter((_, i) => S.spots[s.id + i]).length, 0)}/${D.scenes.filter(s => s.ch <= S.ch).reduce((n, s) => n + s.spots.length, 0)} chỗ. Đã xin ${S.hintN} lần gợi ý.</p>
+<h2 style="margin-top:1.6rem">Tình hình</h2><p style="margin-top:.4rem">Đã trả lời ${Object.keys(S.q).length}/${D.questions.filter(askable).length} câu hỏi đã mở. Đã xem ${D.scenes.filter(s => s.ch <= S.ch).reduce((n, s) => n + s.spots.filter((_, i) => S.spots[s.id + i]).length, 0)}/${D.scenes.filter(s => s.ch <= S.ch).reduce((n, s) => n + s.spots.length, 0)} chỗ. Đã xin ${S.hintN} lần gợi ý.</p>
 <p style="margin-top:1.4rem"><button class="link" data-act="cover">Về màn hình đầu</button></p></div></div>`);
   },
 
@@ -95,11 +105,19 @@ ${f === 'mine' ? `<label for="note">Viết gì tùy bạn, tự lưu.</label><te
     const F = D.accuse.final, st = F.steps[S.fin], m = ui.fb;
     if (!st) return shell(`<div class="final"><h1>Phòng khách, 14 giờ 10</h1><div class="read" style="margin-top:1rem" id="panel" tabindex="-1">${m ? paras(m.t) : ''}<p>${F.last}</p></div><p style="margin-top:1.4rem"><button class="btn go" data-act="end">Nghe anh ta nói</button></p></div>`);
     return shell(`<div class="final"><h1>Phòng khách, 14 giờ</h1><div style="margin-top:1rem" id="panel" tabindex="-1">${S.fin === 0 && !m ? `<div class="read">${paras(F.intro)}</div>` : ''}${m ? (m.good ? `<div class="read">${paras(m.t)}</div>` : `<div class="fb">${paras(m.t)}</div>`) : ''}
-<div class="say read" style="margin-top:1rem">${paras(st.say)}</div><h2 style="margin-top:1.2rem">${st.ask}</h2><div class="row" style="margin-top:.8rem"><button class="btn go" data-act="answer">Chọn vật chứng</button><button class="btn" data-go="map">Tạm dừng, tìm thêm</button></div><p class="muted" style="margin-top:1rem">Phản biện ${S.fin + 1} trên ${F.steps.length}</p></div></div>`);
+<div class="say read" style="margin-top:1rem">${paras(st.say)}</div><h2 style="margin-top:1.2rem">${st.ask}</h2><div class="row" style="margin-top:.8rem"><button class="btn go" data-act="answer">Chọn vật chứng</button><button class="btn" data-go="map">Tạm dừng, tìm thêm</button><button class="btn" data-act="withdraw">Rút lời buộc tội</button></div><p class="muted" style="margin-top:1rem">Câu ${S.fin + 1} trên ${F.steps.length}. Rút lời thì các lựa chọn cũ vẫn còn, bạn sửa rồi buộc tội lại được.</p></div></div>`);
   },
   ending: () => endingView(),
 };
+function noteList() {
+  const f = ui.f || 'all', list = find(S.cards.map(i => card[i]).filter(c => f === 'all' || c.k === f).reverse(), ui.nq || ''), fresh = list.filter(c => S.fresh.includes(c.id));
+  const grid = l => `<ul class="cards">${l.map(c => `<li><button data-card="${c.id}">${thumb(c)}<span>${c.n}<small class="${S.fresh.includes(c.id) ? 'new' : ''}">${S.fresh.includes(c.id) ? 'Mới, chưa đọc' : kinds[c.k]}</small></span></button></li>`).join('')}</ul>`;
+  return !list.length ? '<p class="read">Không có mục nào khớp.</p>' : (fresh.length ? `<h2 class="gh">Chưa đọc</h2>${grid(fresh)}` : '') + groups(list.filter(c => !fresh.includes(c))).map(([n, l]) => `<h2 class="gh">${n}</h2>${grid(l)}`).join('');
+}
 const gotCard = id => { const c = card[id]; return `<button class="gotcard" data-card="${id}">${thumb(c)}<span><b>${c.n}</b><small>${kinds[c.k]}, đã ghi vào sổ tay. Bấm để đọc.</small></span></button>`; };
+// evidence shown in place, picture and text together
+const body = c => `${c.i === 'chart' ? '' : c.i ? img(c.i, c.n) : ''}<div class="read stack">${c.h}${c.i === 'chart' ? tideChart() : ''}</div>`;
+const evid = (id, open) => { const c = card[id]; if (open) S.fresh = S.fresh.filter(x => x !== id); return `<details class="evid" data-ev="${id}" ${open ? 'open' : ''}><summary>${c.n}</summary><div class="ebody">${body(c)}<p class="muted" style="margin-top:.7rem">${kinds[c.k]}, đã ghi vào Sổ tay.</p></div></details>`; };
 
 // ---------- questions
 const pinRow = (list, act) => `<div class="pins">${list.map(id => `<span class="pin"><button data-card="${id}">${card[id].n}</button><button class="del" data-unpin="${id}" data-in="${act}" aria-label="Gỡ ${esc(card[id].n)}">×</button></span>`).join('')}<button class="btn" data-pin="${act}">${list.length ? 'Ghim thêm' : 'Ghim đầu mối'}</button></div>`;
@@ -107,12 +125,13 @@ const timeBox = (id, a, v) => `<div class="time"><div class="row"><button class=
 const radios = (n, opts, v) => `<div class="opts" role="radiogroup">${opts.map(([k, l]) => `<label><input type="radio" name="${n}" value="${k}" ${v === k ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>`;
 const folkOpts = () => D.people.map(p => [p.id, p.n]);
 function thinkQ() {
-  const qs = D.questions.filter(q => q.ch <= S.ch);
+  const qs = D.questions.filter(askable), solved = qs.filter(q => S.q[q.id]);
   const cur = ui.q === undefined ? (openQs()[0] || {}).id : ui.q;
-  return `<p class="read" style="margin-bottom:1rem">Mỗi câu cần một lời đáp và những đầu mối chống đỡ cho nó. Ghim từ sổ tay rồi thử lập luận.</p>` + [...qs].sort((a, b) => !!S.q[a.id] - !!S.q[b.id]).map(q => {
+  const one = q => {
     const ok = S.q[q.id], op = cur === q.id, pins = S.pins[q.id] || [], a = q.ans;
     return `<section class="q ${ok ? 'ok' : ''}" id="q-${q.id}"><button data-q="${q.id}" aria-expanded="${op}">${q.n}<small>${ok ? 'Đã rõ' : 'Chưa rõ'}</small></button>${op ? `<div class="bd">${ok ? `<div class="read"><p>${q.done}</p></div>${pinList(pins)}` : `<p class="read">${q.p}</p>${a && a.type === 'time' ? timeBox(q.id, a, S.ans[q.id] || a.min) : a ? radios(q.id, a.opts === 'people' ? folkOpts() : a.opts, S.ans[q.id]) : ''}${pinRow(pins, 'q:' + q.id)}${ui.fbq === q.id && ui.fb ? `<div class="fb" role="alert">${paras(ui.fb)}</div>` : ''}<button class="btn go" data-try="${q.id}">Thử lập luận</button>`}</div>` : ''}</section>`;
-  }).join('') + (S.ch < 4 ? '' : openQs().length ? '' : `<p class="read">Mọi câu hỏi đã có lời đáp. Bước tiếp theo là <button class="link" data-t="al">Bảng giờ</button> hoặc <button class="link" data-t="ac">Buộc tội</button>.</p>`);
+  };
+  return (solved.length ? '' : '<p class="read" style="margin-bottom:1rem">Mỗi câu cần một lời đáp và những đầu mối chống đỡ cho nó. Ghim từ sổ tay rồi thử lập luận.</p>') + openQs().map(one).join('') + (solved.length ? `<details class="solved" ${ui.solved || solved.some(q => q.id === cur) ? 'open' : ''}><summary>Đã rõ (${solved.length})</summary>${solved.map(one).join('')}</details>` : '') + (openQs().length ? '' : S.ch < 4 ? '<p class="read">Chưa có câu hỏi mới.</p>' : `<p class="read">Mọi câu hỏi đã có lời đáp. Bước tiếp theo là <button class="link" data-t="al">Bảng giờ</button> hoặc <button class="link" data-t="ac">Buộc tội</button>.</p>`);
 }
 const pinList = pins => pins.length ? `<div class="pins">${pins.map(id => `<span class="pin"><button data-card="${id}">${card[id].n}</button></span>`).join('')}</div>` : '';
 // every group needs its own card
@@ -128,7 +147,7 @@ function judge(o, pins) {
 function tryQ(id) {
   const q = quest[id], pins = S.pins[id] || [], a = q.ans; let v = S.ans[id]; if (a && a.type === 'time' && v === undefined) v = a.min;
   let fb = a && v === undefined ? 'Bạn chưa chọn câu trả lời.' : judge(q, pins);
-  if (!fb && a) { const right = a.type === 'time' ? v >= a.ok[0] && v <= a.ok[1] : a.ok.includes(v); if (!right) fb = q.wrongAns; }
+  if (!fb && a) { const right = a.type === 'time' ? v >= a.ok[0] && v <= a.ok[1] : a.ok.includes(v); if (!right) { const n = S.miss[id] = (S.miss[id] || 0) + 1; fb = n > 1 && q.wrong2 ? q.wrong2 : q.wrongAns; } }
   if (fb) { S.tries++; ui.fb = fb; ui.fbq = id; save(); return draw('.fb'); }
   S.q[id] = 1; give(q.g); ui.fb = null; ui.q = id;
   const next = Math.max(...D.questions.filter(x => x.open && S.q[x.id] && (x.openNeeds || []).every(n => S.q[n])).map(x => x.open), S.ch);
@@ -143,7 +162,7 @@ const T0 = mins('22:00'), T1 = mins('24:00'), pc = m => (Math.min(T1, Math.max(T
 function thinkAl() {
   const n = D.alibis.filter(a => S.al[a.who]).length;
   return `<p class="read">${D.board.t}</p><p class="muted" style="margin:.5rem 0 1rem">Đã soi ${n}/${D.alibis.length} người. Vạch hồng là khoảng cần soi.</p>` + D.alibis.map(a => {
-    const p = person[a.who], r = S.al[a.who], pins = S.apins[a.who] || [], cl = a.claim2 && has(a.claim2[0]) ? a.claim2[1] : a.claim;
+    const p = person[a.who], r = S.al[a.who], pins = S.apins[a.who] || [], cl = a.claim2 && has(a.claim2[0]) ? 'Đã khai lại: ' + a.claim2[1] : a.claim;
     return `<section class="ally ${r ? (a.ok ? 'ok' : 'no') : ''}" id="al-${a.who}"><div class="hd">${img(p.i)}<div><h3>${p.n}</h3><p>${cl}</p></div>${r ? `<span class="stamp ${a.ok ? 'ok' : 'no'}">${a.ok ? 'Đứng vững' : 'Sụp đổ'}</span>` : ''}</div>
 <div class="bar" aria-hidden="true">${a.seg.map(([x, y]) => `<span class="s" style="left:${pc(mins(x))}%;width:${pc(mins(y)) - pc(mins(x))}%"></span>`).join('')}<span class="w" style="left:${pc(mins(D.board.a))}%;width:${pc(mins(D.board.b)) - pc(mins(D.board.a))}%"></span></div><div class="scale" aria-hidden="true"><span>22:00</span><span>22:30</span><span>23:00</span><span>23:30</span><span>24:00</span></div>
 ${r ? `<p class="read" style="margin-top:.5rem">${a.done}</p>` : `${pinRow(pins, 'a:' + a.who)}${ui.fbq === a.who && ui.fb ? `<div class="fb" role="alert">${paras(ui.fb)}</div>` : ''}<div class="row"><button class="btn" data-al="1" data-who="${a.who}">Lời khai đứng vững</button><button class="btn" data-al="0" data-who="${a.who}">Lời khai không đứng vững</button></div>`}</section>`;
@@ -161,8 +180,8 @@ function tryAl(who, v) {
 // ---------- accusation
 function thinkAc() {
   const f = S.form, A = D.accuse, sel = k => f[k] ? `<div class="pins"><span class="pin"><button data-card="${f[k]}">${card[f[k]].n}</button></span><button class="btn" data-fpick="${k}">Đổi</button></div>` : `<div class="pins"><button class="btn" data-fpick="${k}">Chọn từ sổ tay</button></div>`;
-  if (S.fin >= 0) return `<p class="read">Bạn đang đối mặt với người bạn buộc tội.</p><p style="margin-top:1rem"><button class="btn go" data-go="final">Quay lại phòng khách</button></p>`;
-  return `<p class="read">Tên thôi chưa đủ. Phải nói được ở đâu, lúc nào và bằng cách nào. Sau đó người bị buộc tội sẽ phản biện, và bạn trả lời bằng vật chứng.</p>
+  if (S.fin >= 0) return `<p class="read">Bạn đang đối mặt với người bạn buộc tội.</p><p style="margin-top:1rem"><button class="btn go" data-go="final">Quay lại phòng khách</button> <button class="btn" data-act="withdraw">Rút lời buộc tội</button></p>`;
+  return `<p class="read">Tên thôi chưa đủ. Phải nói được ở đâu, lúc nào và bằng cách nào. Sau đó người bị buộc tội sẽ cãi lại, và bạn trả lời bằng vật chứng.</p>
 <div class="field" style="margin-top:1rem"><h3>Ai đã ra tay?</h3>${radios('who', [...folkOpts(), ...A.who], f.who)}</div>
 <div class="field"><h3>Ở đâu?</h3>${radios('place', A.places, f.place)}</div>
 <div class="field"><h3>Lúc mấy giờ?</h3>${timeBox('acc', { min: mins('21:45'), max: mins('24:30') }, f.time || mins('21:45'))}</div>
@@ -186,13 +205,14 @@ function accuse() {
 function nextHint() { const ok = u => u === 'end' ? false : u === 'alibi' ? D.alibis.every(a => S.al[a.who]) : quest[u] ? S.q[u] : has(u); return D.hints.find(h => !ok(h.until)); }
 
 // ---------- ending
-const spotAt = { nha: [31, 37], thap: [62, 38], bendau: [71, 73], ghenh: [73, 20], bencap: [13, 17], bien: [85, 50], datlien: [8, 78] };
+const spotAt = { nha: [31, 45], thap: [66, 41], bendau: [72, 63], ghenh: [71, 20], bencap: [13, 24], bien: [90, 52], datlien: [8, 80] };
+const around = [[0, 0], [-8.6, 0], [8.6, 0], [-4.3, 11], [4.3, 11], [-12.9, 11], [12.9, 11]], row = [[0, 0], [8.6, 0], [17.2, 0], [4.3, 11], [12.9, 11]];
 function endingView() {
   const E = D.ending, n = S.end, wrap = (h, body, b) => `<main class="page" id="main" tabindex="-1" style="place-items:start center"><div style="width:min(46rem,100%)"><h1>${h}</h1>${body}${b}</div></main>`, nextB = l => `<button class="btn" data-act="end-next">${l}</button>`;
   if (n === 0) return wrap(E.t, `<div class="read">${paras(E.confess)}</div>`, nextB('Dựng lại đêm ấy'));
   if (n === 1) {
     const st = D.truth.steps, i = ui.i || 0, at = w => { let p = 'nha'; for (const [t, pl] of D.truth.at[w]) if (mins(t) <= mins(st[i][0])) p = pl; return p; };
-    const cnt = {}, dots = Object.keys(D.truth.at).map(w => { const p = at(w), k = cnt[p] = (cnt[p] || 0) + 1; const [x, y] = spotAt[p]; return `<span class="dot ${!person[w] ? 'v' : ''}" data-w="${w}" style="left:${x + ((k - 1) % 3 - 1) * 6.2}%;top:${y + 9 + Math.floor((k - 1) / 3) * 9}%">${!person[w] ? 'B' : img(person[w].i, person[w].n)}</span>`; }).join('');
+    const cnt = {}, dots = Object.keys(D.truth.at).map(w => { const p = at(w), k = cnt[p] = (cnt[p] || 0) + 1; const [x, y] = spotAt[p], [dx, dy] = p === 'nha' ? around[k - 1] : [row[k - 1][0] * (x > 50 ? -1 : 1), row[k - 1][1]]; return `<span class="dot ${!person[w] ? 'v' : ''}" data-w="${w}" style="left:${x + dx}%;top:${y + dy}%">${!person[w] ? 'B' : img(person[w].i, person[w].n)}</span>`; }).join('');
     return shell2(`<h1>Dựng lại đêm ấy</h1><div class="split" style="margin-top:1rem"><div class="chart"><div>${img('hd', 'Hải đồ với vị trí từng người')}${dots}</div></div><div><p style="font:800 2.6rem/1 var(--read)">${st[i][0]}</p><p class="read" id="panel" tabindex="-1" style="margin:.7rem 0 1rem;min-height:9rem">${st[i][1]}</p><div class="row"><button class="btn" data-rep="-1" ${i ? '' : 'disabled'}>Lùi</button>${i < st.length - 1 ? '<button class="btn go" data-rep="1">Tiếp</button>' : '<button class="btn go" data-act="end-next">Sau đêm ấy</button>'}<span class="muted">${i + 1}/${st.length}</span></div><p class="muted" style="margin-top:1rem">${E.dot}</p></div></div>`);
   }
   if (n === 2) return wrap('Sau đêm ấy', `<div class="read">${paras(E.epi)}</div>`, nextB('Xem lại các đầu mối'));
@@ -200,7 +220,6 @@ function endingView() {
   return shell2(`<h1>Các đầu mối</h1><div class="stats"><p><b>${seen.length}/${all.length}</b> đầu mối đã thấy</p><p><b>${S.acc}</b> lần buộc tội sai</p><p><b>${S.tries}</b> lập luận hỏng</p><p><b>${S.hintN}</b> lần hỏi Nhàn</p></div>
 ${miss.length ? `<h2>Bạn đã bỏ sót</h2><ul class="ledger" style="margin:.6rem 0 2rem">${miss.map(li).join('')}</ul>` : '<p class="read" style="margin-bottom:1.5rem">Bạn không bỏ sót đầu mối nào.</p>'}<h2>Bạn đã thấy</h2><ul class="ledger" style="margin-top:.6rem">${seen.map(li).join('')}</ul>
 <section style="background:var(--ink);color:#eef4f2;padding:1.4rem;margin-top:2rem"><h2>${E.source.t}</h2><div class="read" style="margin-top:.7rem">${paras(E.source.x)}</div></section>
-<details style="margin-top:1.4rem"><summary>Lời nhắc vẽ tranh cho các vật chứng</summary><p>Đoạn phong cách chung nằm trong tệp HUONG-DAN-ANH.md. Thêm một trong các mô tả sau.</p><ul class="ledger">${D.latePrompts.map(([k, t]) => `<li><b>${k}</b><span></span><p>${t}.</p></li>`).join('')}</ul></details>
 <div class="row" style="margin-top:1.6rem"><button class="btn" data-act="end-back">Xem lại bản dựng</button><button class="btn" data-act="ask-reset">Chơi lại từ đầu</button></div>`);
 }
 const shell2 = h => `<div><header class="top"><b>Đêm cuối của ngọn đèn</b><span>Hồ sơ đã khép</span></header><main id="main" tabindex="-1">${h}</main></div>`;
@@ -213,6 +232,7 @@ function draw(focus) {
   if ($('.tabs')) $('.tabs').scrollLeft = sx;
   if (old.length) { const now = new Map([...document.querySelectorAll('.dot')].map(d => [d.dataset.w, d])); for (const [w, l, t] of old) { const d = now.get(w); if (!d) continue; const nl = d.style.left, nt = d.style.top; d.style.transition = 'none'; d.style.left = l; d.style.top = t; d.offsetWidth; d.style.transition = ''; d.style.left = nl; d.style.top = nt; } }
   if (view === 'cover') placeBeam();
+  wireTide(app); for (const e of app.querySelectorAll('.evid')) e.addEventListener('toggle', () => { const id = e.dataset.ev; if (e.open && S.fresh.includes(id)) { S.fresh = S.fresh.filter(x => x !== id); save(); const b = $('.nav .badge'); if (b) S.fresh.length ? b.textContent = S.fresh.length : b.remove(); } });
   if (focus) { const e = $(focus); if (e) { if (!e.hasAttribute('tabindex')) e.tabIndex = -1; e.focus({ preventScroll: true }); const r = e.getBoundingClientRect(), low = innerWidth < 960 ? 74 : 0; if (r.top < 0 || r.bottom > innerHeight - low) e.scrollIntoView({ block: r.height > innerHeight * .7 ? 'start' : 'center' }); } }
 }
 function go(v, a = null, keep) { view = v; arg = a; ui = keep || {}; draw(); scrollTo(0, 0); const m = $('#main'); if (m) m.focus({ preventScroll: true }); }
@@ -237,24 +257,28 @@ function tideChart() {
 function wireTide(d) { const r = d.querySelector('#tr'); if (!r) return; const t = D.tide.map(([a, b]) => [mins(a), b]), up = () => { const m = +r.value; let i = t.findIndex(x => x[0] >= m); i = Math.max(1, i); const [a, b] = [t[i - 1], t[i]], v = a[1] + (b[1] - a[1]) * (m - a[0]) / (b[0] - a[0]), z = t[t.length - 1][0], x = 44 + (m - t[0][0]) / (z - t[0][0]) * 540; d.querySelector('#tl').setAttribute('d', `M${x} 20V214`); d.querySelector('#td').setAttribute('cx', x); d.querySelector('#td').setAttribute('cy', 214 - v * 88); const s = `${clock(m)}, mực nước ${v.toFixed(2).replace('.', ',')} mét`; d.querySelector('#to').textContent = s; r.setAttribute('aria-valuetext', s); }; r.oninput = up; up(); }
 function readCard(id) {
   const c = card[id]; S.fresh = S.fresh.filter(x => x !== id); save();
-  const d = dialog(c.n, `${c.i === 'chart' ? '' : c.i ? img(c.i, c.n) : ''}<div class="read stack">${c.h}${c.i === 'chart' ? tideChart() : ''}</div><p class="muted" style="margin-top:1rem">${c.who ? 'Lời khai của ' + person[c.who].full : kinds[c.k] + (c.src ? '. ' + c.src : '')}</p>`, '', () => { if (view === 'notes' && !$('dialog')) { const y = scrollY; draw(); scrollTo(0, y); const b = $(`[data-card="${id}"]`); if (b) b.focus({ preventScroll: true }); } });
+  const d = dialog(c.n, `${body(c)}<p class="muted" style="margin-top:1rem">${c.who ? 'Lời khai của ' + person[c.who].full : kinds[c.k] + (c.src ? '. ' + c.src : '')}</p>`, '', () => { if (view === 'notes' && !$('dialog')) { const y = scrollY; draw(); scrollTo(0, y); const b = $(`[data-card="${id}"]`); if (b) b.focus({ preventScroll: true }); } });
   wireTide(d);
 }
+let pickMode = 'by';
 function pickCards({ title, note = '', max = 5, chosen = [], filter, cta, done }) {
-  let sel = [...chosen], f = 'all';
-  const d = dialog(title, `${note ? `<p style="margin-bottom:.8rem">${note}</p>` : ''}<div class="tabs"></div><ul class="pick"></ul>`, `<span id="cnt"></span><button class="btn go" data-ok>${cta}</button>`, v => { if (v === 'ok') done(sel); });
-  const list = () => S.cards.map(i => card[i]).filter(c => (!filter || filter(c)));
+  let sel = [...chosen], q = ''; const all = S.cards.map(i => card[i]).filter(c => !filter || filter(c)), short = all.length <= 10, used = new Set(D.questions.filter(x => S.q[x.id]).flatMap(x => S.pins[x.id] || []));
+  const open = new Set(all.filter(c => sel.includes(c.id)).map(c => origin[c.id]));
+  const d = dialog(title, `${note ? `<p style="margin-bottom:.8rem">${note}</p>` : ''}${short ? '' : '<input type="search" class="search" placeholder="Tìm theo tên hoặc nội dung" aria-label="Tìm đầu mối"><div class="tabs"></div>'}<div class="pick"></div>`, `<span id="cnt" aria-live="polite"></span><button class="btn go" data-ok>${cta}</button>`, v => { if (v === 'ok') done(sel); });
+  const item = c => `<li><button class="p" data-sel="${c.id}" aria-pressed="${sel.includes(c.id)}">${thumb(c)}<b>${c.n}<small>${sel.includes(c.id) ? 'Đang chọn' : kinds[c.k] + (used.has(c.id) ? ', đã dùng' : '')}</small></b></button><button class="rd" data-rd="${c.id}" aria-label="Đọc ${esc(c.n)}">Đọc</button></li>`;
   const paint = () => {
-    const ks = Object.entries(kinds).filter(([k]) => list().some(c => c.k === k)), st = d.scrollTop;
-    d.querySelector('.tabs').innerHTML = [['all', 'Tất cả'], ...ks].map(([k, l]) => `<button aria-selected="${f === k}" data-pf="${k}">${l}</button>`).join('');
-    d.querySelector('.pick').innerHTML = list().filter(c => f === 'all' || c.k === f).reverse().map(c => `<li><button class="p" data-sel="${c.id}" aria-pressed="${sel.includes(c.id)}">${thumb(c)}<b>${c.n}<small>${sel.includes(c.id) ? 'Đang chọn' : kinds[c.k]}</small></b></button><button class="rd" data-rd="${c.id}" aria-label="Đọc ${esc(c.n)}">Đọc</button></li>`).join('');
-    d.querySelector('#cnt').textContent = max > 1 ? `Đang chọn ${sel.length}/${max}` : ''; d.querySelector('[data-ok]').disabled = !sel.length && max === 1; d.scrollTop = st;
+    const st = d.scrollTop, list = find([...all].reverse(), q), tabs = d.querySelector('.tabs');
+    if (tabs) tabs.innerHTML = [['by', 'Theo nơi và người'], ['new', 'Mới nhất']].map(([k, l]) => `<button aria-selected="${pickMode === k}" data-pm="${k}">${l}</button>`).join('');
+    d.querySelector('.pick').innerHTML = !list.length ? '<p class="read">Không có đầu mối nào khớp.</p>' : short || q || pickMode === 'new' ? `<ul>${list.map(item).join('')}</ul>` : groups(list).map(([n, l]) => { const k = l.filter(c => sel.includes(c.id)).length; return `<section><button class="grp" data-grp="${esc(n)}" aria-expanded="${open.has(n)}">${n}<small>${k ? `chọn ${k} / ` : ''}${l.length}</small></button>${open.has(n) ? `<ul>${l.map(item).join('')}</ul>` : ''}</section>`; }).join('');
+    d.querySelector('#cnt').textContent = max > 1 ? `Đang chọn ${sel.length}/${max}` : sel.length ? card[sel[0]].n : ''; d.querySelector('[data-ok]').disabled = !sel.length && max === 1; d.scrollTop = st;
   };
+  d.addEventListener('input', e => { if (e.target.type === 'search') { q = e.target.value; paint(); } });
   d.addEventListener('click', e => {
-    const s = e.target.closest('[data-sel]'), r = e.target.closest('[data-rd]'), p = e.target.closest('[data-pf]');
+    const s = e.target.closest('[data-sel]'), r = e.target.closest('[data-rd]'), m = e.target.closest('[data-pm]'), g = e.target.closest('[data-grp]');
     if (e.target.closest('[data-ok]')) return d.close('ok');
     if (r) { e.stopPropagation(); return readCard(r.dataset.rd); }
-    if (p) { f = p.dataset.pf; paint(); d.querySelector(`[data-pf="${f}"]`).focus(); }
+    if (m) { pickMode = m.dataset.pm; paint(); d.querySelector(`[data-pm="${pickMode}"]`).focus(); }
+    if (g) { const n = g.dataset.grp; open.has(n) ? open.delete(n) : open.add(n); paint(); d.querySelector(`[data-grp="${CSS.escape(n)}"]`).focus({ preventScroll: true }); }
     if (s) { const id = s.dataset.sel; if (sel.includes(id)) sel = sel.filter(x => x !== id); else if (max === 1) sel = [id]; else if (sel.length < max) sel.push(id); else { d.querySelector('#cnt').textContent = `Tối đa ${max}. Bỏ bớt một thứ đã.`; return; } paint(); d.querySelector(`[data-sel="${id}"]`).focus({ preventScroll: true }); }
   });
   paint();
@@ -275,7 +299,7 @@ function confront() {
   pickCards({ title: 'Đối chất: câu nào?', note: `Chọn câu ${p.n} đã khai mà bạn không tin.`, max: 1, filter: c => c.who === p.id, cta: 'Tiếp', done: ([st]) => pickCards({ title: 'Bằng gì?', note: `“${card[st].n}”. Chọn thứ chứng minh câu này sai.`, max: 1, filter: c => c.who !== p.id, cta: 'Đặt lên bàn', done: ([ev]) => {
     const b = p.breaks.find(x => x.on === st), q = `Bạn đặt “${card[ev].n}” cạnh câu “${card[st].n}”`;
     if (b && b.with.includes(ev)) { S.broke[p.id + st] = 1; const got = give(b.gives); return speak({ q, a: b.a, got: b.gives && b.gives.length ? b.gives : got }); }
-    S.tries++; save(); speak({ q, a: b ? (S.broke[p.id + st] ? '“Chuyện ấy nói rồi mà.”' : `${p.n} nhìn, rồi nhìn bạn. Câu ấy có vẻ đúng là chỗ yếu, nhưng thứ bạn vừa đưa ra chưa chạm tới nó.`) : p.no[noI++ % p.no.length] + '\n\nCâu này xem ra không có gì mâu thuẫn với thứ bạn cầm.' });
+    S.tries++; save(); if (b && !S.broke[p.id + st] && b.near && b.near[ev]) return speak({ q, a: b.near[ev] }); speak({ q, a: b ? (S.broke[p.id + st] ? '“Chuyện ấy nói rồi mà.”' : `${p.n} nhìn, rồi nhìn bạn. Câu ấy có vẻ đúng là chỗ yếu, nhưng thứ bạn vừa đưa ra chưa chạm tới nó.`) : p.no[noI++ % p.no.length] + '\n\nCâu này xem ra không có gì mâu thuẫn với thứ bạn cầm.' });
   } }) });
 }
 
@@ -284,11 +308,11 @@ app.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset;
   if (d.go) return go(d.go);
   if (d.scene) { const s = scene[d.scene]; if (S.ch < s.ch) return popup(s.n, `<div class="read"><p>${s.shut}</p></div>`, 'Để sau'); return go('scene', d.scene); }
-  if (d.spot !== undefined) { const i = +d.spot; if (i < 0) { ui.spot = undefined; return draw('#panel'); } const s = scene[arg]; ui.spot = i; S.spots[s.id + i] = 1; give(s.spots[i].g); save(); return draw('#panel'); }
-  if (d.more !== undefined) { const s = scene[arg], k = s.id + ui.spot + '.' + d.more; S.more[k] = 1; const g = s.spots[ui.spot].more[+d.more].g; give(g); draw(`[data-card="${g[0]}"]`); return readCard(g[0]); }
+  if (d.spot !== undefined) { const i = +d.spot; if (i < 0) { ui.spot = undefined; return draw('#panel'); } const s = scene[arg]; ui.spot = i; const first = !S.spots[s.id + i]; S.spots[s.id + i] = 1; give(s.spots[i].g); ui.just = first || (s.spots[i].g || []).length === 1 ? s.spots[i].g || [] : []; draw('#panel'); return save(); }
+  if (d.more !== undefined) { const s = scene[arg], k = s.id + ui.spot + '.' + d.more; S.more[k] = 1; const g = s.spots[ui.spot].more[+d.more].g; give(g); ui.just = g; draw(`[data-ev="${g[0]}"]`); return save(); }
   if (d.card) return readCard(d.card);
   if (d.talk) return go('talk', d.talk);
-  if (d.topic) { const p = person[arg], t = p.topics.find(x => x.id === d.topic); S.asked[p.id + t.id] = 1; give(t.gives); save(); return speak({ q: t.q, a: t.a, got: t.gives }); }
+  if (d.topic) { const p = person[arg], t = p.topics.find(x => x.id === d.topic); S.asked[p.id + t.id] = 1; give(t.gives); speak({ q: t.q, a: t.a, got: t.gives }); return save(); }
   if (d.f) { ui.f = d.f; return draw(`[data-f="${d.f}"]`); }
   if (d.t) { ui = { t: d.t }; return draw(`[data-t="${d.t}"]`); }
   if (d.q) { const was = b.getAttribute('aria-expanded') === 'true'; ui.q = was ? null : d.q; ui.fb = null; return draw(`[data-q="${d.q}"]`); }
@@ -308,13 +332,14 @@ app.addEventListener('click', e => {
     break() { confront(); },
     hint() { const h = nextHint(); S.hints[h.until] = (S.hints[h.until] || 0) + 1; S.hintN++; save(); draw('#panel'); },
     accuse() { accuse(); },
+    withdraw() { S.fin = -1; ui = { t: 'ac' }; save(); view = 'think'; draw('#main'); scrollTo(0, 0); },
     answer() { const st = D.accuse.final.steps[S.fin]; pickCards({ title: st.ask, max: 1, cta: 'Đặt lên bàn', done: ([id]) => { if (st.ok.includes(id)) { S.fin++; ui.fb = { good: 1, t: st.win }; } else { S.tries++; ui.fb = { t: st.no }; } save(); draw('#panel'); } }); },
     end() { S.end = 0; save(); go('ending'); }, 'end-next'() { S.end++; save(); go('ending'); }, 'end-back'() { S.end = 1; save(); go('ending'); },
   };
   if (d.act) act[d.act]();
 });
 function setTime(r) { const id = r.dataset.range, v = +r.value; $('#o-' + id).textContent = clock(v); r.setAttribute('aria-valuetext', clock(v)); if (id === 'acc') S.form.time = v; else S.ans[id] = v; save(); }
-app.addEventListener('input', e => { const t = e.target; if (t.dataset.range) setTime(t); if (t.id === 'note') { S.note = t.value; save(); } });
+app.addEventListener('input', e => { const t = e.target; if (t.dataset.range) setTime(t); if (t.id === 'nq') { ui.nq = t.value; $('#nlist').innerHTML = noteList(); } if (t.id === 'note') { S.note = t.value; save(); } });
 app.addEventListener('change', e => { const t = e.target; if (t.type !== 'radio') return; if (t.name === 'who' || t.name === 'place') S.form[t.name] = t.value; else S.ans[t.name] = t.value; save(); });
 document.addEventListener('click', e => { const c = e.target.closest('dialog [data-card]'); if (c) { e.stopPropagation(); readCard(c.dataset.card); } });
 document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || $('dialog') || /TEXTAREA|INPUT/.test(e.target.tagName) || !S.on || !parentOf[view]) return; const n = nav[+e.key - 1]; if (n) go(n[0]); });

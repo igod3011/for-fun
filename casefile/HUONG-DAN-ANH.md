@@ -1,6 +1,6 @@
 # Lời nhắc vẽ tranh bằng Gemini
 
-Tệp này an toàn cho người chưa chơi. Tranh vật chứng và hai cảnh sau (`canh-09`, `canh-10`) lộ đầu mối, nên lời nhắc của chúng nằm ở cuối trang tổng kết trong trò chơi, mở ra sau khi phá án.
+Tệp này an toàn cho người chưa chơi. Tranh vật chứng và hai cảnh sau (`canh-09`, `canh-10`) lộ đầu mối, nên lời nhắc của chúng nằm riêng trong `ho-so-kin/loi-nhac-vat-chung.md`. Phá án xong hãy mở.
 
 ## Cách làm
 
@@ -20,7 +20,7 @@ Trong các cảnh, vị trí đồ vật rất quan trọng: trò chơi đặt c
 > Night. A stone lighthouse on a black rocky headland, standing in the right-centre of the picture, its lantern lit warm yellow, no light beam drawn. A small house with two lit windows far right. Dark sea and stars on the left; keep the lower left third dark and empty for a title.
 
 **`hd`** (10:7). Nên giữ tranh vẽ sẵn, vì các điểm đến phải trùng vị trí.
-> Old nautical chart of a small bean-shaped island seen from above, wider than tall, land in buff with thin contour lines, sea in stepped pale blue tints. A jetty at the upper left corner, reefs at the upper right, a small cove at the lower right, a lighthouse symbol right of centre, two small buildings left of centre. Dotted footpaths join them. Compass rose lower right.
+> Old nautical chart of a small bean-shaped island seen from above, wider than tall, land in buff with thin contour lines, sea in stepped pale blue tints. A jetty at the upper left corner, reefs at the upper right, a small cove at the lower right, a lighthouse symbol on the edge of the eastern cliff, at 74% of the width and 41% of the height, two small buildings left of centre. Dotted footpaths join them. Compass rose lower right.
 
 ## Cảnh (10:7, ít nhất 1200 px ngang)
 
@@ -34,7 +34,7 @@ Trong các cảnh, vị trí đồ vật rất quan trọng: trò chơi đặt c
 > Corridor of a simple guest house with four open doors in a row, at 14%, 34%, 58% and 80% of the width. First room: a suitcase on a neat bed. Second: a messy bed. Third: a desk covered in newspapers. Fourth: a very tidy bed with folded blanket. A white medical bag on the corridor floor at the centre bottom.
 
 **`canh-04`**
-> Grey morning on a rocky shore. A white lighthouse on a cliff at upper left, its gallery at 27% of the width and 22% of the height. Black sharp rocks below. In the lower centre, a plain tan tarpaulin laid flat over something between two rocks, no body visible. Open sea on the right.
+> Grey morning on a rocky shore. On the left a sheer cliff. A white lighthouse stands at the very edge of it, its gallery at 34% of the width and 8% of the height, directly above open water. Black sharp rocks below. In the lower centre, a plain tan tarpaulin laid flat over something between two rocks, no body visible. Open sea on the right.
 
 **`canh-05`**
 > Tiled wooden veranda by day, looking out. On the left wall a wooden rack with six hooks and a few white raincoats hanging. A low tea table with four cups in the centre, 74% down. An empty camera tripod at 70% of the width. A white lighthouse seen through the opening at 81% of the width, upper third.
@@ -43,10 +43,10 @@ Trong các cảnh, vị trí đồ vật rất quan trọng: trò chơi đặt c
 > Small wooden jetty seen from the shore, by day. Rusty iron railing on the left at 24% of the width. A blue wooden fishing boat moored at the centre right, a pile of green nets on its deck at 62% of the width, two thirds down. A small red-orange buoy far out at sea at 84% of the width, one third down.
 
 **`canh-07`**
-> Round machine room at the top of a lighthouse, by day. A brass clockwork mechanism with gears and a bell on top at the centre. A desk on the left with an open ledger, and a stack of typed pages at the far left. A plain iron tool hanging on the wall at one third of the width, upper third. An open door on the right leads to a gallery with an iron railing and the sea beyond.
+> Round machine room at the top of a lighthouse, by day. A brass clockwork mechanism with gears and a bell on top at the centre. A desk on the left with an open ledger, and a stack of typed pages at the far left. Several plain iron hand tools hanging in a row on wall hooks around one third of the width, upper third. An open door on the right leads to a gallery with an iron railing and the sea beyond.
 
 **`canh-08`**
-> Base of a white stone lighthouse. An iron-bound wooden door in the centre with a large brass padlock hanging open. To the right, a wooden shelf with six compartments holding sandbags. On the left, a footpath leads away behind the tower, blocked by a loose bamboo pole.
+> Base of a white stone lighthouse. An iron-bound wooden door in the centre with a large brass padlock hanging open. To the right, a wooden shelf with six compartments holding sandbags. On the left, a footpath leads away behind the tower, blocked by a loose bamboo pole. On the far right the grass ends one step from the wall in a sheer drop to the sea.
 
 ## Người (chân dung đứng 5:6, ít nhất 800 px ngang, nhìn thẳng, từ vai lên, nền một màu)
 
@@ -76,4 +76,4 @@ Trong các cảnh, vị trí đồ vật rất quan trọng: trò chơi đặt c
 
 ## Vật chứng (`vat-01` tới `vat-24`, tỉ lệ 3:2)
 
-Nên giữ tranh vẽ sẵn. Mỗi tranh mang những chi tiết khớp từng chữ với lời mô tả, và máy vẽ tranh hay làm sai số, vị trí và chữ viết. Nếu vẫn muốn thay, hãy phá án trước rồi lấy lời nhắc ở trang tổng kết.
+Nên giữ tranh vẽ sẵn. Mỗi tranh mang những chi tiết khớp từng chữ với lời mô tả, và máy vẽ tranh hay làm sai số, vị trí và chữ viết. Nếu vẫn muốn thay, hãy phá án trước rồi lấy lời nhắc trong `ho-so-kin/loi-nhac-vat-chung.md`.
