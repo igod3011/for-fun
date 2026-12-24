@@ -19,7 +19,7 @@ const say = t => { const l = $('#live'); l.textContent = ''; setTimeout(() => l.
 const SLOT = 'benchua.v1'; let canSave = true;
 const blank = () => ({ v: 1, on: 0, ch: 0, cards: [], fresh: [], spots: {}, more: {}, asked: {}, broke: {}, q: {}, pins: {}, ans: {}, tries: 0, miss: {}, al: {}, apins: {}, hints: {}, hintN: 0, acc: 0, form: {}, fin: -1, end: -1, note: '' });
 let S = blank();
-try { const t = localStorage.getItem(SLOT); if (t) { const o = JSON.parse(t); if (o && o.v === 1) S = Object.assign(blank(), o); } } catch (e) { canSave = false; }
+try { const t = localStorage.getItem(SLOT); if (t) { const o = JSON.parse(t); if (o && o.v === 1) S = Object.assign(blank(), o); } } catch (e) { S = blank(); try { localStorage.removeItem(SLOT); } catch (e2) { canSave = false; } }
 const save = () => { try { localStorage.setItem(SLOT, JSON.stringify(S)); canSave = true; } catch (e) { canSave = false; } };
 const has = id => S.cards.includes(id);
 const met = n => !n || (Array.isArray(n) ? n : [n]).every(x => /^ch\d$/.test(x) ? S.ch >= +x[2] : has(x));
