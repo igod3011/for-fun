@@ -41,7 +41,7 @@ const scenes = [
     { x: 80, y: 40, l: 'Điện thoại', t: 'Cả khu dùng chung một máy. Chị Khuê đã nhờ tỉnh hỏi về nhà sách Tâm Việt.', g: ['nhasach'],
       more: [{ l: 'Đọc tờ fax mới gửi tới', needs: 'ch3', g: ['bienbanbac'] }] },
     { x: 44, y: 28, l: 'Đường ra nhà máy cũ', t: 'Con đường chạy thẳng tới cổng nhà máy dệt. Buổi tối đèn đường cái sáng cái tắt, chỉ có hàng ngô nướng là đỏ lửa.',
-      more: [{ l: 'Nhờ thiếu úy Hưng hỏi hàng ngô nướng', needs: ['ch3', 'suu3'], g: ['hangngo'] }] } ] },
+      more: [{ l: 'Hàng ngô vừa nhóm lò, ra hỏi bà bán hàng', needs: ['ch4', 'suu3'], g: ['hangngo'] }] } ] },
 
 { id: 'phongdoc', n: 'Phòng đọc cũ của nhà máy', ch: 2, shut: 'Phòng đọc cũ ở tận cuối phố, đi bộ 12 phút. Chưa có lý do để ra đó.', x: 14, y: 82, lab: 'r',
   intro: 'Nhà máy giải thể, phòng đọc bỏ không. Kệ sách trống trơn. Giữa phòng còn một cái bàn, một cái ghế và một cây đèn. Thầy Nhã đã ngồi đây mười sáu tối.',
@@ -63,7 +63,7 @@ const scenes = [
   intro: 'Gian nhà nhỏ xây áp vào đầu hồi Đông. Tủ kính bày nhẫn và dây chuyền. Tủ kính lau rất sạch, nhưng dưới sàn có bụi vữa.',
   spots: [
     { x: 30, y: 38, l: 'Tấm lịch to trên tường', t: 'Tấm lịch năm mới treo thấp hơn bình thường. Bụi vữa rơi nhiều nhất ở ngay dưới nó. Chị Khuê nhấc tấm lịch ra.', g: ['hoctuong'],
-      more: [{ l: 'Hỏi người thợ đục cái hốc này', needs: 'hoctuong', g: ['thocuu'] }, { l: 'Xem đáy hộp sắt', needs: ['ch4', 'hoctuong'], g: ['soho'] }] },
+      more: [{ l: 'Hỏi người thợ đục, vừa đi làm về', needs: ['ch4', 'hoctuong'], g: ['thocuu'] }, { l: 'Xem đáy hộp sắt', needs: ['ch4', 'hoctuong'], g: ['soho'] }] },
     { x: 62, y: 62, l: 'Tủ kính', t: 'Nhẫn, dây chuyền, hoa tai. Mỗi món một mảnh giấy ghi giá.' },
     { x: 86, y: 48, l: 'Cửa ra buồng trong', t: 'Em Mận, mười chín tuổi, giúp việc cho tiệm. Em bưng nước ra rồi đi vào ngay.', more: [{ l: 'Hỏi em Mận về đêm qua', needs: 'phuong4', g: ['gapman'] }] } ] },
 
@@ -130,8 +130,8 @@ const questions = [
   g: ['s5'], done: 'Người ấy đi lối cầu thang phía Tây và khóa cửa lại từ phía cầu thang.' },
 { id: 'q7', ch: 3, n: 'Bà Phượng đục tường để làm gì?', p: 'Tối nào cũng có tiếng đục, đúng vào những giờ thầy Nhã vắng nhà.',
   ans: { opts: [['trom', 'Mở đường cho kẻ trộm vào tiệm'], ['len', 'Mở đường lên phòng thầy Nhã'], ['giau', 'Làm chỗ giấu vàng của mình'], ['sua', 'Sửa lại tường bị ẩm']], ok: ['giau'] },
-  need: [['hoctuong'], ['thocuu', 'phuong3']], extra: ['thumoi', 'soquy'],
-  miss: ['Cần xem tận mắt chỗ bị đục.', 'Cần có người nói rõ việc này.'],
+  need: [['hoctuong'], ['phuong3']], extra: ['thumoi', 'soquy'],
+  miss: ['Cần xem tận mắt chỗ bị đục.', 'Cần có lời khai rõ ràng về việc này.'],
   wrongs: { trom: 'Hốc tường nằm phía trong tiệm và không thông ra ngoài.', len: 'Hốc chỉ sâu 20 cm, trong cùng là gạch nguyên. Nó không chạm tới ống khói.', sua: 'Sửa tường ẩm thì không ai làm lén ban đêm rồi treo lịch che đi.' },
   g: ['s6'], open: 4, openNeeds: ['q5', 'q6'], done: 'Bà Phượng giấu vàng của tiệm. Không ai đào vào tiệm vàng cả.' },
 

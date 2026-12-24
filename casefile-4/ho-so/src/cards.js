@@ -46,7 +46,7 @@ const cards = [
 <p>Không có dấu vật lộn. Không có rượu, không có thuốc ngủ. Trong dạ dày có nước chè mới uống.</p>
 <p>Đầu ngón cái và ngón trỏ tay phải dính <b>mực xanh đen</b>, còn mới. Hai tay không nắm vật gì.</p></div>`,
   y: 'Mực xanh đen trên tay thầy là mực của phòng đọc, nơi thầy ngồi chép tới 21 giờ đêm đó.',
-  f: [{ t: 'cause', q: 'Chết ngay do rơi từ trên cao' }, { t: 'noFight', q: 'Không có dấu vật lộn' }, { t: 'inkHand', c: 'xanh đen', q: 'mực xanh đen' }] },
+  f: [{ t: 'cause', q: 'Chết ngay do rơi từ trên cao' }, { t: 'height', m: 13, q: 'chừng 13 mét' }, { t: 'noFight', q: 'Không có dấu vật lộn' }, { t: 'inkHand', c: 'xanh đen', q: 'mực xanh đen' }] },
 
 { id: 'lichtruc', k: 'giay', ch: 1, pl: 'sansau', n: 'Lịch trực bể nước', src: 'Dán cạnh nhà để xe', opt: 1,
   h: `<div class="doc"><h4>Trực bể nước, 21 giờ 30</h4><table><tr><th>Thứ Hai</th><td>P.302</td></tr><tr><th>Thứ Ba</th><td>P.403</td></tr><tr><th>Thứ Tư</th><td>P.206</td></tr><tr><th>Thứ Năm</th><td>P.401, thầy Nhã</td></tr><tr><th>Thứ Sáu</th><td>P.305</td></tr><tr><th>Thứ Bảy</th><td>P.105</td></tr></table>
@@ -197,7 +197,7 @@ const cards = [
   h: `<p>Hai phong bì, viết toàn chữ in hoa. Cái đầu đề ngày 5/1:</p>
 <div class="doc"><p>TÔI THUÊ PHÒNG ĐỌC CŨ TỪ 11 THÁNG 1. MỖI THÁNG 100.000. BÁC BỎ HAI CHÌA KHÓA VÀO Ô THƯ 304. ĐỪNG HỎI THÊM.</p></div>
 <p>Cái thứ hai mới tới chiều thứ Tư 27/1:</p>
-<div class="doc"><p>TIỀN THÁNG NÀY ĐỂ Ở PHÒNG ĐỌC. LẤY SAU 9 GIỜ TỐI THỨ NĂM 28.</p></div>`,
+<div class="doc"><p>TIỀN THÁNG SAU ĐỂ Ở PHÒNG ĐỌC. LẤY SAU 9 GIỜ TỐI THỨ NĂM 28.</p></div>`,
   y: 'Người thuê cố ý kéo chú Sửu rời cổng đúng đêm 28/1.',
   f: [{ t: 'lured', q: 'LẤY SAU 9 GIỜ TỐI THỨ NĂM 28' }, { t: 'rent', q: 'TÔI THUÊ PHÒNG ĐỌC CŨ' }] },
 
@@ -243,13 +243,13 @@ const cards = [
 <p>Bụi trên bóng có một chỗ bị quệt sạch, đúng chỗ người ta nắm để vặn.</p>`,
   y: 'Có người vặn lỏng bóng đèn để không ai nhìn thấy mình trên cầu thang.', f: [{ t: 'bulbLoose', q: 'vặn vào nửa vòng thì đèn sáng' }] },
 
-{ id: 'bienbanbac', k: 'giay', ch: 3, pl: 'cong', n: 'Biên bản của công an phường Ga', src: 'Fax lúc 13 giờ 29/1', key: 1,
+{ id: 'bienbanbac', k: 'giay', ch: 3, pl: 'cong', n: 'Biên bản của công an phường Ga', src: 'Fax trưa 29/1', key: 1,
   h: `<div class="doc typed"><p>Hồi <b>21 giờ 40</b> ngày 28/1/1999, tại quán nước số 6 phố Ga, bắt quả tang năm người đánh bạc. Trong đó có: Đàm Việt Dũng, 26 tuổi, trú tại nhà tập thể Dệt.</p>
 <p>Chủ quán khai anh Dũng ngồi tại quán từ 19 giờ 30. Lập biên bản, phạt tiền, cho về lúc 22 giờ 40.</p></div>`,
   y: 'Lúc thầy Nhã rơi, anh Dũng đang ngồi trước mặt công an phường Ga.',
   f: [{ t: 'present', who: 'dung', at: 'GA', a: M('19:31'), b: M('22:40'), q: 'Trong đó có: Đàm Việt Dũng' }] },
 
-{ id: 'hangngo', k: 'giay', ch: 3, pl: 'cong', n: 'Lời bà Ngọ bán ngô nướng', src: 'Cạnh cổng nhà máy cũ',
+{ id: 'hangngo', k: 'giay', ch: 4, pl: 'cong', n: 'Lời bà Ngọ bán ngô nướng', src: 'Cạnh cổng nhà máy cũ',
   h: `<div class="doc hand"><p>Chú Sửu bảo vệ thì tôi quen. Tối qua loa phố vừa báo 21 giờ 30 một chút thì chú ở trong nhà máy đi ra, ngồi ăn hai bắp ngô, chừng mười phút. Chú đi lúc <b>21 giờ 42</b>, tôi nhìn đồng hồ vì chú trả tiền xong tôi dọn hàng.</p></div>
 <p>Hàng ngô ở cách khu nhà 11 phút đi bộ.</p>`,
   y: 'Lúc 21 giờ 44 chú Sửu còn cách khu nhà hơn chín phút đi bộ.',
@@ -266,7 +266,7 @@ const cards = [
 <p>Trong hốc có một cái hộp sắt, bên trong là vàng của tiệm.</p>`,
   y: 'Tiếng đục tường hằng đêm chỉ là bà Phượng làm chỗ giấu vàng.', f: [{ t: 'holeShallow', cm: 20, q: 'Hốc không thông sang đâu cả' }] },
 
-{ id: 'thocuu', k: 'giay', ch: 3, pl: 'tiemvang', n: 'Lời ông Cửu thợ nề', src: 'Người đục tường',
+{ id: 'thocuu', k: 'giay', ch: 4, pl: 'tiemvang', n: 'Lời ông Cửu thợ nề', src: 'Người đục tường',
   h: `<div class="doc hand"><p>Bà Phượng thuê tôi làm buổi tối cho khỏi ai để ý. Hôm qua tôi đục từ <b>20 giờ 30 tới 21 giờ 50</b>. Bà ấy đứng cầm đèn soi cho tôi từ đầu tới cuối, sợ tôi thấy hộp vàng rồi nảy lòng tham.</p>
 <p>Đang đục thì nghe ngoài sân kêu, hai chúng tôi cùng chạy ra.</p></div>`,
   y: 'Bà Phượng ở trong tiệm suốt lúc thầy Nhã rơi.', f: [{ t: 'present', who: 'phuong', at: 'TV', a: M('20:30'), b: M('21:50'), q: 'Bà ấy đứng cầm đèn soi cho tôi từ đầu tới cuối' }] },
