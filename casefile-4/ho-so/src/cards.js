@@ -63,7 +63,7 @@ const cards = [
 
 { id: 'vanbe', k: 'vat', ch: 1, pl: 'santhuong', n: 'Van bể nước còn mở', src: 'Sân thượng', opt: 1,
   h: `<p>Van nước vào bể mở hết cỡ. Sáng nay người ta mới khóa lại.</p>
-<p>Bà Tý kể: đêm qua khoảng 22 giờ 10, nước tràn từ trên mái xuống sân, công an phường phải chạy lên khóa tạm ở dưới.</p>
+<p>Bà Tý kể: đêm qua khoảng 22 giờ 10, nước tràn từ trên mái xuống sân. Người ta phải chạy đi tắt máy bơm.</p>
 <p>Người trực đứng đợi nước đầy thì khóa van. Thầy Nhã mở van rồi mà chưa khóa.</p>`,
   y: 'Việc trực nước mới làm được một nửa. Người định chết thường không mở van rồi ngồi uống chè chờ nước đầy.',
   f: [{ t: 'taskHalf', q: 'mở van rồi mà chưa khóa' }] },
@@ -87,7 +87,7 @@ const cards = [
   y: 'Bộ sáu chén thiếu hai. Người uống chè một mình thì chỉ cần mang đi một cái.',
   f: [{ t: 'cupTray', n: 4, set: 6, q: 'bốn cái' }] },
 
-{ id: 'muctim', k: 'vat', ch: 1, pl: 'p401', n: 'Lọ mực tím và chồng vở', src: 'Bàn viết của thầy Nhã',
+{ id: 'muctim', k: 'vat', ch: 1, pl: 'p401', n: 'Lọ mực tím và chồng vở', i: 'v-muctim', src: 'Bàn viết của thầy Nhã',
   h: `<p>Trên bàn có một lọ mực tím, một cây bút sắt chấm mực và một chồng vở học trò kẻ ô.</p>
 <p>Lục cả ngăn kéo cũng chỉ có mực tím và giấy kẻ ô. Không có mực màu khác, không có tờ giấy trắng dày nào.</p>`,
   y: 'Ở nhà thầy không có loại giấy và loại mực của lá thư.',
@@ -150,7 +150,7 @@ const cards = [
 { id: 'biennhan', k: 'giay', ch: 2, pl: 'p401', n: 'Biên nhận của người thuê chép', src: 'Kẹp ở trang 22/1 của lịch bàn', key: 1,
   h: `<div class="doc"><p>ĐÃ NHẬN TRANG 46 ĐẾN 49 VÀ MỘT TỜ THƯ RỜI. CÔNG 30.000 ĐỒNG.</p></div>
 <p>Một mẩu giấy nhỏ, viết toàn chữ in hoa, không ký tên. Có lẽ nó nằm trong ngăn kéo phòng đọc cùng với tiền công tối 21/1.</p>
-<p>Phía dưới thầy Nhã ghi bút chì: “Cẩn thận quá, đúng là người quen làm sổ sách.”</p>`,
+<p>Phía dưới thầy Nhã ghi bút chì: “Cẩn thận quá. Đúng tính người ấy.”</p>`,
   y: 'Từ ngày 22/1 lá thư nằm trong tay người thuê. Đêm 28/1 chỉ người ấy mới đem nó lên sân thượng được.',
   f: [{ t: 'handedOver', q: 'MỘT TỜ THƯ RỜI' }] },
 
@@ -168,7 +168,7 @@ const cards = [
   y: 'Lá thư được viết khi nó nằm ngay trên tờ 49, tức là tối 21/1, giữa lúc chép sách.',
   f: [{ t: 'impression', q: 'trùng khít với lá thư trên sân thượng' }] },
 
-{ id: 'giaytrang', k: 'vat', ch: 2, pl: 'phongdoc', n: 'Xấp giấy và lọ mực ở phòng đọc', src: 'Trên bàn phòng đọc cũ',
+{ id: 'giaytrang', k: 'vat', ch: 2, pl: 'phongdoc', n: 'Xấp giấy và lọ mực ở phòng đọc', i: 'v-giaytrang', src: 'Trên bàn phòng đọc cũ',
   h: `<p>Giấy trắng, dày, không kẻ dòng. Bao giấy in chữ “100 tờ”. Bạn đếm lại, còn <b>19 tờ</b>.</p>
 <p>Lọ mực màu xanh đen, vơi quá nửa. Bên cạnh là cây bút sắt đã rửa sạch, đặt ngay ngắn trên miếng giấy thấm.</p>`,
   y: '79 trang, một tờ thư, một tờ hỏng, 19 tờ trắng: vừa đúng 100. Lá thư được viết bằng giấy và mực ở đây.',
@@ -201,7 +201,7 @@ const cards = [
   y: 'Người thuê cố ý kéo chú Sửu rời cổng đúng đêm 28/1.',
   f: [{ t: 'lured', q: 'LẤY SAU 9 GIỜ TỐI THỨ NĂM 28' }, { t: 'rent', q: 'TÔI THUÊ PHÒNG ĐỌC CŨ' }] },
 
-{ id: 'othu', k: 'vat', ch: 2, pl: 'cong', n: 'Ô thư số 304', src: 'Dãy ô thư cạnh cổng', opt: 1,
+{ id: 'othu', k: 'vat', ch: 2, pl: 'cong', n: 'Ô thư số 304', i: 'v-othu', src: 'Dãy ô thư cạnh cổng', opt: 1,
   h: `<p>Căn 304 bỏ trống hai năm nay. Ô thư của các căn khác phủ bụi ở góc trong. Đáy ô 304 thì <b>sạch bóng</b>.</p>
 <p>Ô thư không có khóa. Ai đi ngang cũng bỏ vào hoặc lấy ra được.</p>`,
   y: 'Người giấu mặt dùng ô thư này để đưa và nhận giấy tờ, không cần gặp ai.', f: [{ t: 'dropBox', q: 'sạch bóng' }] },
@@ -238,7 +238,7 @@ const cards = [
 <p>Bể sâu hơn một mét. Ban đêm đứng trên nhìn xuống thì không thấy đáy.</p>`,
   y: 'Chén của người thứ hai. Tay áo quệt nó rơi xuống bể.', f: [{ t: 'cupTank', n: 1, q: 'một cái chén' }] },
 
-{ id: 'bongden', k: 'vat', ch: 3, pl: 'santhuong', n: 'Bóng đèn cầu thang Tây', src: 'Cầu thang Tây, tầng bốn', opt: 1,
+{ id: 'bongden', k: 'vat', ch: 3, pl: 'santhuong', n: 'Bóng đèn cầu thang Tây', i: 'v-bongden', src: 'Cầu thang Tây, tầng bốn', opt: 1,
   h: `<p>Bóng đèn tối, nhưng dây tóc còn nguyên. Bạn vặn vào nửa vòng thì đèn sáng.</p>
 <p>Bụi trên bóng có một chỗ bị quệt sạch, đúng chỗ người ta nắm để vặn.</p>`,
   y: 'Có người vặn lỏng bóng đèn để không ai nhìn thấy mình trên cầu thang.', f: [{ t: 'bulbLoose', q: 'vặn vào nửa vòng thì đèn sáng' }] },
@@ -311,7 +311,7 @@ const cards = [
   y: 'Tiến Vũ là Vũ Tiến Lộc viết ngược lại. Ông là tác giả cuốn truyện.', f: [{ t: 'author', who: 'loc', q: 'Trong khu nhà này bây giờ chỉ còn một người: Vũ Tiến Lộc' }] },
 
 { id: 'cuonphieu', k: 'vat', ch: 4, pl: 'p208', n: 'Cuốn phiếu xuất kho dùng dở', i: 'v-cuonphieu', src: 'Cạnh bàn cờ, phòng 208', key: 1,
-  h: `<p>Bìa ghi: 100 tờ, số 004401 tới 004500. Trong cuốn chỉ còn bốn tờ cuối, từ <b>004497</b>.</p>
+  h: `<p>Bìa ghi: 100 tờ, số 004401 tới 004500. Trong cuốn chỉ còn bốn tờ cuối, từ <b>004497</b>. Tám tờ đầu kẹp dưới bàn cờ, ghi mấy ván hồi tháng 11.</p>
 <p>Ông Lộc nói ông xé dần làm giấy ghi cờ.</p>`,
   y: 'Sau tờ ghi cờ 004416 thiếu 80 tờ liền: đúng bằng 79 trang truyện và một lá thư.',
   f: [{ t: 'formsBlock', who: 'loc', a: 4401, b: 4500, rest: 4497, q: 'từ 004497' }] },
