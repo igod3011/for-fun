@@ -60,7 +60,11 @@ const past = { '22:00': 1, '00:30': 1, '01:00': 1, '01:40': 1, '02:20': 1, '03:0
 const photos = ['17:16', '17:24', '17:33', '17:41', '17:49', '17:58'];
 const need = { swapOne: 3, swapAll: 12, visit: 5 };                                       // minutes: one rope, four ropes, across + blow + back
 
-module.exports = { M, clock, size, wood, draft, dip, water, depth, deckTop, places, walk, go, names, at, marks, past, photos, need };
+// the right answers. world.js is compared with this
+const truth = { who: 'quyen', cach: 'buc', kill: '22:21', vat: 'ca', q: { q1: ['22'], q2: ['kho'], q3: ['noi'], q4: ['buc'], q5: ['cap'], q6: ['bo'], q7: ['chieu'], q8: ['ban', 'ruong'], q9: ['lanh'], q10: ['quyen'] },
+  born: { quyen: 1978, dinh: 1955 }, age: { thanh: 68, huy: 41, ngan: 36, dau: 57, huong: 62, dinh: 54, quyen: 31, ha: 46 }, year: 2009, flood: 1996, boxes: 14, saved: 5, lanterns: 12, bag: 200, hush: 500 };
+
+module.exports = { M, clock, size, wood, draft, dip, water, depth, deckTop, places, walk, go, names, at, marks, past, photos, need, truth };
 if (require.main === module) {
   console.log('thể tích', wood.vol.toFixed(4), 'm3; nặng', wood.kg.toFixed(0), 'kg; gánh thêm', wood.spare.toFixed(0), 'kg; mớn nước', wood.draft.toFixed(3), 'm; mặt bục hở', (wood.free * 100).toFixed(1), 'cm; mỗi dây căng', wood.pull.toFixed(0), 'kg; mép bục chúi khi có người', (dip(size.killer) * 100).toFixed(1), 'cm (50 kg)', (dip(size.heavy) * 100).toFixed(1), 'cm (75 kg)');
   for (const t of ['17:50', '17:58', '18:00', '21:00', '22:00', '22:12', '22:25', '22:30', '23:05', '00:00', '05:00', '05:10']) console.log(t, 'nước', depth(M(t)).toFixed(2), 'mặt bục', deckTop(M(t)).toFixed(2), 'thấp hơn hiên', (size.floorH - deckTop(M(t))).toFixed(2));
