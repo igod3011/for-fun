@@ -109,6 +109,15 @@ for (const k in W.accuse.cards) for (const x of [...W.accuse.cards[k].ok, ...Obj
 
 // ---------- 6
 if (duel) { const S = duel.final.steps; let n = 0; for (const s of S) { const ok = s.ok || (s.need || []).flat(); if (!ok.length) fail(s.id + ': không có vật chứng'); for (const x of [...ok, ...Object.keys(s.nos || {}), ...Object.keys(s.opens || {})]) { if (!card[x]) fail(`${s.id}: không có thẻ ${x}`); else n++; } for (const x of Object.keys(s.nos || {})) if (ok.includes(x)) fail(`${s.id}: ${x} vừa đúng vừa sai`); for (const k of ['say', 'ask', 'win', 'no', 'done']) if (!s[k]) fail(`${s.id}: thiếu ${k}`); }
+  // miss any one card: either the accusation stays shut, or every step can still be answered and everything laid on the table is there
+  const LAY = { f1: ['banthan'], f2: ['biennhan', 'giaytrang', 'vethan'], f3: ['chenbe', 'khaychen', 'phich', 'suu4'], f4: ['cuataysoi', 'khachao'], f5: ['sochia', 'chiatay'], f6: ['gangtay', 'xoxi'], f7: ['bienbanbac', 'hangngo', 'thocuu', 'khachao', 'gapman'], f8: ['noisan'], f9: ['phieunhap', 'cuonphieu', 'goiqua'], f10: ['soho', 'soquy', 'phuong4'], f11: ['lichban', 'dung4'], f12: ['xoxi', 'gapman'], last: ['trangcuoi', 'goiqua'] };
+  // these come together with the second card (same picture, same drawer), so they cannot be the only one missing
+  const PAIR = ['khaychen', 'lichban', 'cuonphieu'];
+  let shut = 0; for (const x of ids) { if (card[x].k === 'suy' || PAIR.includes(x)) continue; const p = play(null, [x]), ready = p.ch === 4 && W.accuse.needs.every(n => p.got.has(n) || p.q.has(n)); if (!ready) { shut++; continue; }
+    for (const s of S) { const g = s.need || [s.ok]; if (!g.every(o => o.some(c => p.got.has(c)))) fail(`${s.id}: thiếu ${x} thì không trả lời được`); }
+    for (const k in LAY) for (const c of LAY[k]) if (!p.got.has(c)) fail(`${k}: bày ra ${c} mà người chơi có thể chưa tìm được (thiếu ${x})`); }
+  console.log(`   Thiếu một thẻ bất kỳ: ${shut} thẻ thì phần buộc tội còn khóa, các thẻ khác thiếu vẫn đi hết màn đối chất`);
+  for (const [c] of W.accuse.locks) if (!W.accuse.needs.includes(c)) fail('locks ' + c);
   if (new Set(S.map(s => s.say)).size !== S.length) fail('lời cãi lặp lại'); console.log(`6. Màn đối chất ${S.length} bước, ${n} vật chứng đều có thẻ`); } else console.log('6. (chưa có doichat.js)');
 if (tips) { for (const h of tips.hints) { if (h.h.length !== 3) fail('gợi ý ' + h.until); const u = h.until; if (!['alibi', 'end'].includes(u) && !card[u] && !/^q\d+$/.test(u) && !(/^x:/.test(u) && card[u.slice(2)])) fail('gợi ý tới ' + u); }
   for (const f of W.accuse.fields) { const have = (tips.sai || {})[f.id] || {}, L = f.type === 'people' ? [...WHO, ...arr(f.more).map(x => x[0])] : f.opts.map(o => o[0]); for (const k of L) if (k !== f.ok && !have[k] && !have['*']) fail(`thiếu lời đáp buộc tội sai ${f.id}.${k}`); } console.log(`   ${tips.hints.length} bậc gợi ý, lời đáp buộc tội sai đủ`); } else console.log('   (chưa có goiy.js)');

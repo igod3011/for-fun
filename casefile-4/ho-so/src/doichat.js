@@ -215,14 +215,14 @@ const final = {
       } },
 
     { id: 'f8', m: 'cai',
-      say: 'Ông Lộc uống một ngụm nước, đặt cốc xuống đúng chỗ cũ. “Tôi xin nói một điều về cách tính của đồng chí. Từ đầu tới giờ đồng chí bảo: người giữ lá thư là người thuê ông Nhã chép sách, và chính người ấy đã ở trên sân thượng. Đúng không?”\n\n“Nếu đúng thì đồng chí nhầm người rồi. Tôi là kế toán kho. Cả đời tôi viết con số. Tôi không viết truyện, không thuê ai chép, không biết nhà sách nào hết. Đồng chí cứ tìm ra người viết cuốn truyện ấy đi, rồi hãy quay lại nói chuyện cái chìa với tôi.”',
+      say: 'Ông Lộc uống một ngụm nước, đặt cốc xuống đúng chỗ cũ. “Tôi xin nói một điều về cách tính của đồng chí. Từ đầu tới giờ đồng chí bảo: người giữ lá thư là người thuê ông Nhã chép sách, và chính người ấy đã ở trên sân thượng. Đúng không?”\n\n“Nếu đúng thì đồng chí nhầm người rồi. Tôi là kế toán kho. Cả đời tôi viết con số. Cuốn truyện bảy mươi chín trang ấy không phải của tôi. Tôi không thuê ai chép, không biết nhà sách nào hết. Đồng chí cứ tìm ra người viết cuốn truyện ấy đi, rồi hãy quay lại nói chuyện cái chìa với tôi.”',
       ask: 'Đưa ra bằng chứng cho biết ai là tác giả cuốn truyện thầy Nhã đã chép.',
       ok: ['noisan', 's8', 'loc6'],
       opens: {
         s8: 'Bạn nói điều mình đã kết luận: người viết “Người coi kho” đang ngồi trong phòng này. Chị Khuê lấy trong tủ sách ngay sau lưng ông Lộc ra tờ nội san nhà máy, số Tết 1979, mở sẵn trang có truyện ấy.',
         loc6: 'Bạn nhắc lại lời chính ông Lộc đã khai. Rồi bạn đặt lên bàn tờ nội san nhà máy, số Tết 1979, mở ở trang có truyện “Người coi kho”.',
       },
-      win: 'Bạn đặt lên bàn tờ nội san nhà máy, số Tết 1979, mở ở trang có truyện “Người coi kho”.\n\nChị Khuê đọc: “Ông coi kho có thói quen đếm mọi thứ. Ông đếm bậc thang, đếm cúc áo, đếm cả những ngày vợ đi vắng.” Rồi chị đọc trang 1 của cuốn truyện cô Thoa đánh máy. Không khác một chữ.\n\n“Tác giả ký là Tiến Vũ, tổ kho sợi,” chị nói. “Năm 1979 tổ ấy có sáu người. Bây giờ trong khu này còn một. Ông tên là Vũ Tiến Lộc. Bỏ chữ Lộc, đảo hai chữ kia lại thì ra Tiến Vũ.”\n\n“Tôi ở cạnh ông gần ba mươi năm,” bà Tý nói. “Tôi không biết ông viết truyện đấy.”\n\n“Có một truyện thôi,” ông Lộc nói. Ông với tay sờ mép tờ nội san đã ố vàng. “Tôi tưởng không còn ai giữ số báo này.”',
+      win: 'Bạn đặt lên bàn tờ nội san nhà máy, số Tết 1979, mở ở trang có truyện “Người coi kho”.\n\nChị Khuê đọc: “Ông coi kho có thói quen đếm mọi thứ. Ông đếm bậc thang, đếm cúc áo, đếm cả những ngày vợ đi vắng.” Rồi chị đọc trang 1 của cuốn truyện cô Thoa đánh máy. Không khác một chữ.\n\n“Tác giả ký là Tiến Vũ, tổ kho sợi,” chị nói. “Năm 1979 tổ ấy có sáu người. Bây giờ trong khu này còn một. Ông tên là Vũ Tiến Lộc. Bỏ chữ Lộc, đảo hai chữ kia lại thì ra Tiến Vũ.”\n\n“Tôi ở cạnh ông gần ba mươi năm,” bà Tý nói. “Tôi không biết ông viết truyện đấy.”\n\n“Có một truyện thôi,” ông Lộc nói. Ông với tay sờ mép tờ nội san đã ố vàng. “Hai mươi năm rồi.”',
       done: 'tác giả cuốn truyện là Tiến Vũ, tức là ông Vũ Tiến Lộc',
       no: '“Tôi hỏi ai viết cuốn truyện,” ông Lộc nói. “Món này không có tên ai cả.”',
       nos: {

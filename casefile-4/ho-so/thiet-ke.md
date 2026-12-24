@@ -248,7 +248,7 @@ Chốt: Ông Lộc gửi lãi cả hai lần, mỗi lần 87 triệu. Dây họ 
 Chốt: Ông Lộc viết truyện, thuê đánh máy và thuê thầy Nhã chép.
 
 **q10 (chương 4). Ai mở được cửa Tây?**  
-Đáp án: Ông Lộc. Cần: `sochia` + `chiatay` hoặc `gangtay`.  
+Đáp án: Ông Lộc. Cần: `sochia` + `chiatay`.  
 Chốt: Cửa Tây có một chìa duy nhất. Ông Lộc mượn năm 1992, và đêm qua đã dùng nó.
 
 **q11 (chương 4). Ai không có người làm chứng lúc 21 giờ 44?**  
@@ -305,10 +305,13 @@ Chốt: Bốn người có người ngoài làm chứng. Chỉ có ông Lộc l�
 - `muctim`: Chữ là chữ thầy. Còn giấy với mực là của ai? / Lá thư viết mực xanh đen, trên giấy trắng không kẻ. Trên bàn thầy có những loại nào? / Vào Phòng 401, bấm “Bàn viết”, rồi xem lọ mực và chồng vở.
 - `q2`: So lá thư với bàn viết của thầy. Có khớp không? / Ở nhà thầy chỉ có mực tím và giấy kẻ ô. / Vào Suy luận, chọn “Không, thầy viết ở nơi khác”. Ghim lá thư trên sân thượng với lọ mực tím và chồng vở.
 - `lichban`: Mười sáu tối thầy đi chép sách. Thầy là người hay ghi. Thầy ghi ở đâu? / Trên kệ con cạnh cửa sổ có một món ngày nào thầy cũng viết vào. / Vào Phòng 401, bấm “Quyển lịch trên kệ con cạnh cửa sổ”. Xem luôn mẩu giấy kẹp ở ngày 22/1.
+- `biennhan`: Chép xong thì có người tới nhận. Người ấy có để lại gì không? / Có một món thầy kẹp vào quyển lịch, ngay sau hôm chép tờ 49. / Vào Phòng 401, bấm “Quyển lịch trên kệ con cạnh cửa sổ”, rồi bấm “Xem mẩu giấy kẹp ở ngày 22/1”.
 - `giayhong`: Trong phòng thầy có một tờ giấy không phải giấy nhà thầy. Đồng chí thấy chưa? / Người tiết kiệm thì không vứt giấy hỏng. Người ta dùng mặt sau. / Vào Phòng 401, bấm “Tờ giấy ghim cạnh cửa”.
 - `vethan`: Thầy viết bằng ngòi sắt, tay ấn mạnh. Tờ nằm bên dưới thì sao? / Tờ giấy ghi đồ Tết còn một khoảng trắng. Nhìn thẳng thì không thấy gì. Nhìn nghiêng thì sao? / Vào Phòng 401, bấm “Tờ giấy ghim cạnh cửa”, rồi bấm “Soi đèn pin nghiêng”.
 - `q3`: Tờ hỏng mang số 49. Tìm xem thầy chép tới số ấy vào hôm nào. / Quyển lịch ghi từng tối. Có một tối thầy ghi: hỏng một tờ. / Vào Suy luận, chọn “Thứ Năm 21/1”. Ghim vết hằn trên tờ 49 với lịch bàn của thầy Nhã.
 - `quydinh`: Biết ngày viết rồi thì tới tận chỗ viết mà xem. / Người thuê không ngồi đó, nhưng có để lại lời dặn. / Vào Phòng đọc cũ, bấm “Tờ giấy dán góc bàn”.
+- `giaytrang`: Người ta đưa thầy bao nhiêu tờ giấy? Dùng hết bao nhiêu? Đếm được thì cứ đếm. / Xấp giấy còn nằm ở chỗ thầy ngồi chép. / Vào Phòng đọc cũ, bấm “Mặt bàn”.
+- `trangcuoi`: Đêm qua thầy vẫn đi chép. Năm trang ấy giờ ở đâu? / Tờ dặn bảo chép xong thì để ở đâu? Xem đúng chỗ ấy. / Vào Phòng đọc cũ, bấm “Ngăn kéo”.
 - `taythoa`: Thư mời, tờ dặn, bản truyện: chữ g nào cũng cụt đuôi. Vậy là có mấy cái máy chữ? / Trong khu này có một người mà mấy đầu ngón tay lúc nào cũng đen. Nhìn tay người ta trước khi hỏi. / Vào Phòng 408, bấm “Cô Thoa”. Ghép ngón tay lem đen với tờ giấy đen dưới tập vải.
 - `x:thoa1`: Cô Thoa bảo cô chỉ may. Đồng chí có tin không? / Hỏi cô về tối qua trước đã. Rồi đặt cạnh câu trả lời của cô một món cho thấy cô có đánh máy. / Gặp Cô Thoa, bấm Đối chất. Chọn câu “không nghe thấy gì”, rồi đưa “Cô Thoa vừa đánh máy” hoặc cái máy chữ.
 - `banthan`: Người đánh máy cẩn thận thì giữ lại một bản cho mình. / Cô Thoa đã khai chuyện đánh máy. Giờ cô sẽ cho xem chỗ cô cất giấy tờ. / Vào Phòng 408, bấm “Tủ vải”.
@@ -318,6 +321,7 @@ Chốt: Bốn người có người ngoài làm chứng. Chỉ có ông Lộc l�
 - `x:dung1`: Có giấy rồi thì đem cho người có tên trong giấy đọc. / Đặt tờ biên bản cạnh câu anh Dũng kể về tối qua. / Gặp Anh Dũng, bấm Đối chất. Chọn câu “chạy xe cả tối”, rồi đưa biên bản của công an phường Ga.
 - `x:dung3`: Người thua bạc thì cần tiền. Trong nhà anh Dũng có một cái rương. / Anh vừa nói không biết gì về cái rương. Trong rương thì còn sót một mẩu giấy. / Gặp Anh Dũng, bấm Đối chất. Chọn câu “đánh bạc ở phố Ga”, rồi đưa mẩu giấy báo trong rương.
 - `q5`: Mẩu giấy ấy to bằng cái gì? Đồng chí đã thấy tôi ướm rồi đấy. / Anh Dũng là người duy nhất chịu nói đã nhìn vào bên trong gói. / Vào Suy luận, chọn “Giấy báo cắt giống tiền”. Ghim mẩu giấy báo trong rương với lời anh Dũng về hai gói giấy báo.
+- `chenbe`: Bộ chén sáu cái. Đồng chí mới thấy có năm. / Người ta ngồi uống chè trên gờ bể. Đồ rơi ở đó thì rơi vào đâu? / Vào Sân thượng, bấm “Gờ bể nước”, rồi bấm “Nhờ rút nước, xem đáy bể”.
 - `cuataysoi`: Cửa Đông cài trong. Còn một cánh cửa nữa, ai cũng bảo mất chìa. Ai cũng bảo thì đã chắc chưa? / Hôm trước mới xem cửa ấy từ phía sân thượng. Khóa thì nằm ở phía bên kia. / Vào Sân thượng, bấm “Mặt ngoài cửa Tây”. Ghép vệt dầu ở lỗ khóa với mạng nhện rách.
 - `q6`: Loại từng lối một. Lối nào còn lại thì đi lối ấy. / Cái khóa cửa Tây vừa được tra dầu. Còn cửa Đông thì người đã ra khỏi không cài then lại được. / Vào Suy luận, chọn “Cửa Tây”. Ghim “Cửa Tây vừa được mở bằng chìa” với biên bản của công an phường.
 - `hoctuong`: Tối nào cũng có tiếng đục. Đục ở đâu thì phải rơi vữa ở đấy. / Nhìn sàn tiệm vàng, rồi nhìn lên tường ngay phía trên. / Vào Tiệm vàng Kim Phượng, bấm “Tấm lịch to trên tường”.
@@ -335,13 +339,16 @@ Chốt: Bốn người có người ngoài làm chứng. Chỉ có ông Lộc l�
 - `sochia`: Cửa Tây mở bằng chìa. Chìa thì phải có người mượn. / Chú Sửu lục tủ từ sáng. Giờ chú tìm được rồi. / Vào Phòng sinh hoạt, bấm “Tủ sắt của nhà máy”, rồi bấm “Xem cuốn sổ chú Sửu vừa tìm thấy”.
 - `xoxi`: Từ 22 giờ 05 không ai ra khỏi cổng. Muốn vứt đồ thì vứt vào đâu? / Xe rác sáng nay không vào được. Nhà nào cũng còn nguyên một cái xô. / Vào Phòng 208, bấm “Xô xỉ ngoài hành lang”.
 - `chiatay`: Lửa đốt được giấy. Sắt thì không. / Đừng nhìn mặt trên của cái xô. Tới tận đáy. / Vào Phòng 208, bấm “Xô xỉ ngoài hành lang”, rồi bấm “Đổ xỉ ra tờ báo, bới kỹ”.
-- `q10`: Có mấy cái chìa? Ai mượn? Giờ nó nằm ở đâu? / Cuốn sổ cho biết tên người mượn. Cái xô cho biết chìa vừa ở đâu. / Vào Suy luận, chọn ông Lộc. Ghim sổ mượn chìa khóa cũ với cái chìa trong xô xỉ.
+- `gangtay`: Cái xô để ngoài hành lang, ai đi qua cũng bỏ đồ vào được. Phải có thêm một món ở trong phòng. / Khóa vừa tra dầu thì dây dầu ra chỗ cầm. Mùa này người ta cầm khóa bằng gì? / Vào Phòng 208, bấm “Trong phòng”, rồi xem đôi găng tay len trên thành bếp.
+- `q10`: Có mấy cái chìa? Ai mượn? Giờ nó nằm ở đâu? / Cuốn sổ cho biết tên người mượn. Cái xô và đôi găng cho biết người ấy vừa dùng cái khóa. / Vào Suy luận, chọn ông Lộc. Ghim sổ mượn chìa khóa cũ, cái chìa trong xô xỉ và đôi găng tay len.
 - `phongbi`: Bốn người kia cũng phải xét cho công bằng. Bắt đầu từ người gác cổng. / Chú Sửu có nhận một món gì đó mà chú cất kỹ. / Vào Cổng và phòng bảo vệ, bấm “Ngăn bàn chú Sửu”.
 - `x:suu1`: Người ta hẹn chú lấy tiền tối thứ Năm. Mà chú bảo ngồi ở cổng cả tối. / Hỏi chú về tối qua, rồi để hai cái phong bì cạnh câu trả lời. / Gặp Chú Sửu, bấm Đối chất. Chọn câu “ngồi ở cổng cả tối”, rồi đưa phong bì trong ngăn bàn chú.
 - `hangngo`: Chú Sửu nói mình đi đâu thì phải có người thấy. / Chú kể có ngồi ở một hàng ngô. Chiều rồi, hàng ấy vừa nhóm lò. / Vào Cổng và phòng bảo vệ, bấm “Đường ra nhà máy cũ”, rồi bấm “Hàng ngô vừa nhóm lò, ra hỏi bà bán hàng”.
 - `khachao`: Cô Thoa bảo tối qua có khách. Khách ấy có tai, có mắt. / Thợ may thì có quyển hẹn. Hôm trước cô tìm chưa ra. / Vào Phòng 408, bấm “Quyển hẹn thử áo”.
 - `thoa4`: Hai người đứng chung một phòng. Một người nghe thấy, một người bảo không. / Đặt lời bà khách cạnh lời cô Thoa. / Gặp Cô Thoa, bấm Đối chất. Chọn câu “không nghe thấy gì”, rồi đưa lời bà Nhàn.
 - `thocuu`: Bà Phượng nói tối qua đứng soi đèn. Soi cho ai thì hỏi người ấy. / Người thợ đục tường giờ đã đi làm về. / Vào Tiệm vàng Kim Phượng, bấm “Tấm lịch to trên tường”, rồi bấm “Hỏi người thợ đục, vừa đi làm về”.
+- `suu4`: Thầy đi chép về thì phải qua cổng. Ở cổng có người. / Chú Sửu đã nhận là bỏ gác. Vậy chú không còn lý do gì để giấu nốt câu chuyện lúc 21 giờ 12. / Gặp Chú Sửu, hỏi “Lúc 21 giờ 12, thầy có nói gì với chú không?”.
+- `goiqua`: Trên bàn thầy còn một mẩu giấy đồng chí chưa đọc. / Nó nằm dưới cái chặn giấy. / Vào Phòng 401, bấm “Bàn viết”, rồi xem mẩu giấy dưới cái chặn giấy.
 - `alibi`: Năm người. Xét từng người một, đừng bỏ ai, kể cả người đồng chí quý. / Mỗi người cần hai món: lời khai thật của họ, và một người ngoài nhìn thấy họ. Ai không có người ngoài thì lời khai ấy chưa tin được. / Vào Suy luận, mở Bảng giờ. Anh Dũng với biên bản phường Ga, bà Phượng với ông Cửu, chú Sửu với bà Ngọ, cô Thoa với bà Nhàn. Ông Lộc thì chọn lời khai chưa tin được, ghim lời em Mận và cái chìa trong xô xỉ.
 - `q11`: Xét xong từng người rồi thì cộng lại. / Bốn người có người ngoài làm chứng. Còn một người thì chỉ có tiếng đài. / Vào Suy luận, chọn ông Lộc. Ghim biên bản phường Ga, lời ông Cửu, lời bà Ngọ, lời bà Nhàn và lời em Mận.
 - `end`: Đủ rồi. Vào Suy luận, mở phần Buộc tội. / Phải nói được bốn điều: ai, bằng cách nào, lá thư ở đâu ra, và vì sao. Rồi thêm hai bằng chứng, một về người, một về lý do. / Ông Lộc. Đẩy thầy, rồi ra bằng cửa Tây và khóa lại. Lá thư là một tờ thầy chép thuê từ cuốn truyện. Ông cần một người chết nhận thay chỗ tiền đã mất. Bằng chứng: cái chìa trong xô xỉ, và cuốn sổ họ của bà Phượng.
@@ -567,7 +574,7 @@ Chốt: Bốn người có người ngoài làm chứng. Chỉ có ông Lộc l�
 
 ### f6. găng tay của ông Lộc dính đúng dầu và gỉ của khóa cửa Tây
 
-**Ông Lộc:** “Đồng chí xem lại cho kỹ. Cái xô xỉ để ngoài hành lang tầng hai, cả ngày người ta đi qua. Từ đêm qua cổng khóa, kẻ nào có cái chìa trong túi thì phải tìm chỗ mà bỏ. Bỏ vào xô nhà khác là khéo nhất.” “Tôi làm kế toán ba mươi năm, tôi cẩn thận tới từng hào. Nếu tôi làm chuyện ấy, tôi có để tang chứng ngay trước cửa nhà mình không? Kẻ nào muốn đổ cho tôi thì mới làm thế. Mà người ta chọn tôi, vì trong sổ còn cái tên tôi.”
+**Ông Lộc:** “Đồng chí xem lại cho kỹ. Cái xô xỉ để ngoài hành lang tầng hai, cả ngày người ta đi qua. Từ đêm qua cổng khóa, kẻ nào có cái chìa trong túi thì phải tìm chỗ mà bỏ. Bỏ vào xô nhà khác là khéo nhất.” “Tôi làm kế toán hơn hai chục năm, tôi cẩn thận tới từng hào. Nếu tôi làm chuyện ấy, tôi có để tang chứng ngay trước cửa nhà mình không? Kẻ nào muốn đổ cho tôi thì mới làm thế. Mà người ta chọn tôi, vì trong sổ còn cái tên tôi.”
 
 **Cần:** Đưa ra một bằng chứng không nằm ngoài hành lang, nối chính tay ông Lộc với ổ khóa cửa Tây. `gangtay`
 
@@ -601,7 +608,7 @@ Chốt: Bốn người có người ngoài làm chứng. Chỉ có ông Lộc l�
 
 **Cần:** Đưa ra bằng chứng cho biết cả bốn người kia ở đâu lúc 21 giờ 44. `s10`
 
-**Bẻ:** Bạn trải Bảng giờ ra giữa bàn. “Tôi hỏi rồi, hỏi đủ bốn người,” chị Khuê nói. “Anh Dũng: 21 giờ 40, công an phường Ga ghi tên anh giữa đám đánh bạc, cách đây 10 phút đi bộ. Chú Sửu: 21 giờ 42 chú mới trả tiền ngô, cách đây 11 phút. Bà Phượng cầm đèn cho ông Cửu đục tường. Cô Thoa đang ghim áo trên người bà Nhàn. Cả bốn đều có người ngoài làm chứng.” “Còn ông thì ngủ,” chị nói. “21 giờ 35, em Mận vừa gõ vừa gọi suốt ba phút ngay ngoài cửa phòng, ông không nghe. 21 giờ 48, bà Tý kêu ở tận dưới sân sau, thì ông nghe thấy.” Bà Tý ngẩng lên. “Tôi kêu được chừng hai phút là ông ấy đã đứng cạnh tôi. Áo bông cài kín cổ, tay đi găng.” Bà ngập ngừng. “Người đang ngủ mà nhanh thế, hả ông Lộc?” Ông Lộc không nhìn bà. Bà Phượng nói nhỏ, không rõ nói với ai: “Tôi sai con Mận lên lúc ấy. Hóa ra trong phòng không có ai.”
+**Bẻ:** Bạn trải Bảng giờ ra giữa bàn. “Tôi hỏi rồi, hỏi đủ bốn người,” chị Khuê nói. “Anh Dũng: 21 giờ 40, công an phường Ga ghi tên anh giữa đám đánh bạc, cách đây 10 phút đi bộ. Chú Sửu: 21 giờ 42 chú mới trả tiền ngô, cách đây 11 phút. Bà Phượng cầm đèn cho ông Cửu đục tường. Cô Thoa đang ghim áo trên người bà Nhàn. Cả bốn đều có người ngoài làm chứng.” “Còn ông thì ngủ,” chị nói. “21 giờ 35, em Mận vừa gõ vừa gọi suốt ba phút ngay ngoài cửa phòng, ông không nghe. 21 giờ 48, bà Tý kêu ở tận dưới sân sau, thì ông nghe thấy.” Bà Tý ngẩng lên. “Tôi kêu được chừng hai phút là ông ấy đã đứng cạnh tôi. Áo bông cài kín cổ, chỉnh tề lắm.” Bà ngập ngừng. “Người đang ngủ mà nhanh thế, hả ông Lộc?” Ông Lộc không nhìn bà. Bà Phượng nói nhỏ, không rõ nói với ai: “Tôi sai con Mận lên lúc ấy. Hóa ra trong phòng không có ai.”
 
 **Đưa sai:** “Tôi hỏi về bốn người kia,” ông Lộc nói. “Đồng chí chưa trả lời.”
 - `bienbanbac`: “Cháu Dũng đánh bạc ở phố Ga. Được, đó là một người. Còn ba người nữa.”
@@ -636,18 +643,18 @@ Chốt: Bốn người có người ngoài làm chứng. Chỉ có ông Lộc l�
 
 ### f8. tác giả cuốn truyện là Tiến Vũ, tức là ông Vũ Tiến Lộc
 
-**Ông Lộc:** Ông Lộc uống một ngụm nước, đặt cốc xuống đúng chỗ cũ. “Tôi xin nói một điều về cách tính của đồng chí. Từ đầu tới giờ đồng chí bảo: người giữ lá thư là người thuê ông Nhã chép sách, và chính người ấy đã ở trên sân thượng. Đúng không?” “Nếu đúng thì đồng chí nhầm người rồi. Tôi là kế toán kho. Cả đời tôi viết con số. Tôi không viết truyện, không thuê ai chép, không biết nhà sách nào hết. Đồng chí cứ tìm ra người viết cuốn truyện ấy đi, rồi hãy quay lại nói chuyện cái chìa với tôi.”
+**Ông Lộc:** Ông Lộc uống một ngụm nước, đặt cốc xuống đúng chỗ cũ. “Tôi xin nói một điều về cách tính của đồng chí. Từ đầu tới giờ đồng chí bảo: người giữ lá thư là người thuê ông Nhã chép sách, và chính người ấy đã ở trên sân thượng. Đúng không?” “Nếu đúng thì đồng chí nhầm người rồi. Tôi là kế toán kho. Cả đời tôi viết con số. Cuốn truyện bảy mươi chín trang ấy không phải của tôi. Tôi không thuê ai chép, không biết nhà sách nào hết. Đồng chí cứ tìm ra người viết cuốn truyện ấy đi, rồi hãy quay lại nói chuyện cái chìa với tôi.”
 
 **Cần:** Đưa ra bằng chứng cho biết ai là tác giả cuốn truyện thầy Nhã đã chép. `noisan`, `s8`, `loc6`
 
-**Bẻ:** Bạn đặt lên bàn tờ nội san nhà máy, số Tết 1979, mở ở trang có truyện “Người coi kho”. Chị Khuê đọc: “Ông coi kho có thói quen đếm mọi thứ. Ông đếm bậc thang, đếm cúc áo, đếm cả những ngày vợ đi vắng.” Rồi chị đọc trang 1 của cuốn truyện cô Thoa đánh máy. Không khác một chữ. “Tác giả ký là Tiến Vũ, tổ kho sợi,” chị nói. “Năm 1979 tổ ấy có sáu người. Bây giờ trong khu này còn một. Ông tên là Vũ Tiến Lộc. Bỏ chữ Lộc, đảo hai chữ kia lại thì ra Tiến Vũ.” “Tôi ở cạnh ông gần ba mươi năm,” bà Tý nói. “Tôi không biết ông viết truyện đấy.” “Có một truyện thôi,” ông Lộc nói. Ông với tay sờ mép tờ nội san đã ố vàng. “Tôi tưởng không còn ai giữ số báo này.”
+**Bẻ:** Bạn đặt lên bàn tờ nội san nhà máy, số Tết 1979, mở ở trang có truyện “Người coi kho”. Chị Khuê đọc: “Ông coi kho có thói quen đếm mọi thứ. Ông đếm bậc thang, đếm cúc áo, đếm cả những ngày vợ đi vắng.” Rồi chị đọc trang 1 của cuốn truyện cô Thoa đánh máy. Không khác một chữ. “Tác giả ký là Tiến Vũ, tổ kho sợi,” chị nói. “Năm 1979 tổ ấy có sáu người. Bây giờ trong khu này còn một. Ông tên là Vũ Tiến Lộc. Bỏ chữ Lộc, đảo hai chữ kia lại thì ra Tiến Vũ.” “Tôi ở cạnh ông gần ba mươi năm,” bà Tý nói. “Tôi không biết ông viết truyện đấy.” “Có một truyện thôi,” ông Lộc nói. Ông với tay sờ mép tờ nội san đã ố vàng. “Hai mươi năm rồi.”
 
 **Đưa sai:** “Tôi hỏi ai viết cuốn truyện,” ông Lộc nói. “Món này không có tên ai cả.”
 - `banthan`: “Trên bản này có đề tên tác giả không? Không. Tôi đọc rồi.”
 - `thumoi`: “Nhà sách Tâm Việt. Đồng chí thấy đấy, có phải tên tôi đâu.”
 - `nhasach`: “Không có nhà sách ấy thì người ta bịa ra. Ai bịa thì giấy này không nói.”
-- `biennhan`: “Ông Nhã đoán là người quen làm sổ sách. Cả tỉnh này người làm sổ sách có đến mấy nghìn.”
-- `lichban`: “Ông ấy viết ‘Hóa ra là vậy’. Vậy là vậy thế nào thì ông ấy có viết ra đâu.”
+- `biennhan`: “Ông Nhã ghi ‘Đúng tính người ấy’. Người ấy là người nào thì ông ấy có viết tên ra đâu.”
+- `lichban`: “Ông ấy viết ‘Hóa ra là vậy’. Chuyện cái chăn nào, chăn của ai, thì ông ấy có viết ra đâu.”
 - `suu5`: “Ông ấy bảo biết ai thuê, mà ông ấy không nói tên. Chính chú Sửu kể thế.”
 - `thoa2`: “Cô Thoa đánh máy thuê, chưa gặp người ta bao giờ. Cô ấy biết là ai được.”
 - `thoa3`: “Cô Thoa đánh máy thuê, chưa gặp người ta bao giờ. Cô ấy biết là ai được.”
@@ -674,13 +681,13 @@ Chốt: Bốn người có người ngoài làm chứng. Chỉ có ông Lộc l�
 
 ### f9. ông Lộc viết bản nháp sau ngày 20/12, thuê cô Thoa đánh máy và thuê thầy Nhã chép
 
-**Ông Lộc:** “Phải, Tiến Vũ là tôi. Tôi in đúng một truyện, từ hai mươi năm trước. In ra thì cả nhà máy đọc, mấy trăm người. Phần sau tôi viết tay, bỏ lại ở kho sợi. Nhà máy giải thể, ai dọn kho thì người ấy lấy.” “Vậy người nào nhặt được cũng thuê đánh máy được. Truyện là của tôi, nhưng đem nó ra dùng thì không phải tôi. Đồng chí nghĩ mà xem: nếu tôi định làm chuyện xấu, tôi dại gì lấy đúng cái truyện đã từng in tên mình?”
+**Ông Lộc:** “Phải, Tiến Vũ là tôi. Tôi in đúng một truyện, từ hai mươi năm trước. In ra thì cả nhà máy đọc, mấy trăm người. Phần sau tôi viết tay, bỏ lại ở kho sợi. Nhà máy giải thể, ai dọn kho thì người ấy lấy.” “Vậy người nào nhặt được cũng thuê đánh máy được. Truyện là của tôi, nhưng đem truyện ra dùng thì không phải tôi. Đồng chí nghĩ mà xem: nếu tôi định làm chuyện xấu, tôi dại gì lấy đúng cái truyện đã từng in tên mình?”
 
 **Cần:** Đưa ra hai bằng chứng: bản nháp giao cho cô Thoa viết trên giấy nào, và giấy ấy ở nhà ai ra. `phieunhap`, `s11`, `s8` + `cuonphieu`, `s11`, `s8`
 
-**Bẻ:** Bạn đặt lên bàn tờ nháp trang 30 kẹt dưới máy chữ của cô Thoa. Cạnh đó, bạn đặt cuốn phiếu xuất kho dùng dở lấy ở phòng 208. Chị Khuê lật cả hai lên, để lộ dãy số in sẵn. “Cuốn này 100 tờ, từ 004401 tới 004500,” chị nói. “Tập ghi cờ dùng tới tờ 004416, ván cuối ngày 20/12. Trong phòng ông còn bốn tờ, từ 004497. Ở giữa thiếu 80 tờ. Cuốn truyện có 79 trang và một lá thư. Cộng lại cũng là 80.” “Phiếu cũ thì nhà nào chẳng có,” ông Lộc nói. “Phiếu thì có. Nhưng mỗi cuốn một dãy số,” chị Khuê đáp. “Tờ 004417 là trang 1, thì trang 30 phải là tờ 004446. Ông đọc số trên tờ nháp đi.” Ông Lộc không đọc. “Vậy bản nháp mới viết sau ngày 20/12 vừa rồi, trên giấy xé ở cạnh bàn cờ nhà ông. Không phải bản thảo cũ bỏ ở kho. Có ai vào phòng ông xé tám mươi tờ giấy mà ông không biết không?” Chú Sửu bỗng ngẩng lên. “Năm giờ sáng nào bác cũng ra cổng. Bác bảo đi bộ cho đỡ đau gối. Mà đi về phía nhà máy.” Chú nuốt khan. “Bác ra phòng đọc lấy trang thầy chép, phải không bác?” Có tiếng gõ cửa. Thiếu úy Hưng bước vào, đặt lên bàn một gói giấy vuông vức. “Hiệu đóng sách Minh Ký vừa làm xong ạ. Thầy Nhã đặt, hẹn lấy chiều nay.” Trên gói đề ba chữ: “Biếu tác giả.” Chị Khuê đọc rồi để gói giấy trước cái ghế trống. “Bây giờ thì biết phải đưa cho ai rồi,” chị nói. “Nhưng khoan mở.”
+**Bẻ:** Bạn đặt lên bàn tờ nháp trang 30 kẹt dưới máy chữ của cô Thoa. Cạnh đó, bạn đặt cuốn phiếu xuất kho dùng dở lấy ở phòng 208. Chị Khuê lật cả hai lên, để lộ dãy số in sẵn. “Cuốn này 100 tờ, từ 004401 tới 004500,” chị nói. “Tập ghi cờ dùng tới tờ 004416, ván cuối ngày 20/12. Trong phòng ông còn bốn tờ, từ 004497. Ở giữa thiếu 80 tờ. Cuốn truyện có 79 trang và một lá thư. Cộng lại cũng là 80.” “Phiếu cũ thì nhà nào chẳng có,” ông Lộc nói. “Phiếu thì có. Nhưng mỗi cuốn một dãy số,” chị Khuê đáp. “Tờ 004417 là trang 1, thì trang 30 phải là tờ 004446. Ông đọc số trên tờ nháp đi.” Ông Lộc không đọc. “Vậy bản nháp mới viết sau ngày 20/12 vừa rồi, trên giấy xé ở cạnh bàn cờ nhà ông. Không phải bản thảo cũ bỏ ở kho. Có ai vào phòng ông xé tám mươi tờ giấy mà ông không biết không?” Chú Sửu bỗng ngẩng lên. “Năm giờ sáng nào bác cũng ra cổng. Bác bảo đi bộ cho đỡ đau gối. Mà đi về phía nhà máy.” Chú nuốt khan. “Bác ra phòng đọc lấy trang thầy chép, phải không bác?” Có tiếng gõ cửa. Thiếu úy Hưng bước vào, đặt lên bàn một gói giấy vuông vức. “Hiệu đóng sách Minh Ký vừa làm xong ạ. Thầy Nhã đặt từ tuần trước.” Trên gói đề ba chữ: “Biếu tác giả.” Chị Khuê đọc rồi để gói giấy trước cái ghế trống. “Bây giờ thì biết phải đưa cho ai rồi,” chị nói. “Nhưng khoan mở.”
 
-**Đưa sai:** “Tôi đã nhận truyện là của tôi,” ông Lộc nói. “Đồng chí phải chỉ ra chính tôi đem nó đi thuê người chép kia.”
+**Đưa sai:** “Tôi đã nhận truyện là của tôi,” ông Lộc nói. “Đồng chí phải chỉ ra chính tôi đem truyện đi thuê người chép kia.”
 - `noisan`: “Tôi nhận rồi mà. In từ năm 1979, ai có số nội san ấy cũng đọc được.”
 - `loc6`: “Tôi nhận rồi mà. In từ năm 1979, ai có số nội san ấy cũng đọc được.”
 - `ghico`: “Tập ghi cờ là của ông Nhã, để ở nhà ông Nhã. Số phiếu gần nhau thì đồng chí phải hỏi ông Nhã chứ.”
@@ -711,7 +718,7 @@ Chốt: Bốn người có người ngoài làm chứng. Chỉ có ông Lộc l�
 
 **Cần:** Đưa ra bằng chứng cho biết tiền thật của bà con đã đi đâu. `soho`, `s7`, `phuong4`
 
-**Bẻ:** Bạn đặt cuốn sổ họ của bà Phượng lên bàn, mở ở trang tháng 10 và tháng 11 năm ngoái. “15/10 và 15/11,” chị Khuê đọc. “Anh L. kho sợi gửi lãi, mỗi lần 87 triệu. Đúng hai ngày thu quỹ mua nhà.” “Anh L. là ông Lộc,” bà Phượng nói. Giọng bà không còn ngọt nữa. “Tôi không đổi tiền, cũng không gói gói nào cả. Hồi tháng Mười ông ấy xin tôi hai tờ giấy gói có dấu tiệm, dặn ai hỏi thì bảo là tôi gói. 8/12 họ vỡ, mất hết. Đêm qua nghe nói thầy Nhã tiêu tiền, tôi biết là sai. Tôi sợ đi tù nên tôi im. Tôi hèn lắm.” Ngoài cửa sổ nổi lên tiếng xôn xao. Chị Khuê giơ tay, đợi cho im rồi mới nói tiếp. “Sổ quỹ ông ghi mỗi đợt đủ 90 triệu. Ông chỉ gửi được 87. Thiếu 3 triệu, đúng một suất. Trong 30 hộ có một hộ không đóng được tiền, mà người ghi sổ vẫn ghi là đã nộp.” Chị nhìn thẳng vào ông Lộc. “Ông hỏi ông được gì. Sáng thứ Hai này, hai gói trong rương phải mở ra trước mặt mọi người, mà bên trong chỉ có giấy báo. Ông cần một người nhận tội thay ông trước ngày ấy. Người ấy phải chết rồi thì mới không cãi.” Anh Dũng chống hai tay xuống bàn, mặt trắng bệch. “Bác sang nhà em ăn cơm suốt,” anh nói.
+**Bẻ:** Bạn đặt cuốn sổ họ của bà Phượng lên bàn, mở ở trang tháng 10 và tháng 11 năm ngoái. “15/10 và 15/11,” chị Khuê đọc. “Anh L. kho sợi gửi lãi, mỗi lần 87 triệu. Đúng hai ngày thu quỹ mua nhà.” “Anh L. là ông Lộc,” bà Phượng nói. Giọng bà không còn ngọt nữa. “Tôi không đổi tiền, cũng không gói gói nào cả. Hồi tháng 10 ông ấy xin tôi hai tờ giấy gói có dấu tiệm, dặn ai hỏi thì bảo là tôi gói. 8/12 họ vỡ, mất hết. Đêm qua nghe nói thầy Nhã tiêu tiền, tôi biết là sai. Tôi sợ đi tù nên tôi im. Tôi hèn lắm.” Ngoài cửa sổ nổi lên tiếng xôn xao. Chị Khuê giơ tay, đợi cho im rồi mới nói tiếp. “Sổ quỹ ông ghi mỗi đợt đủ 90 triệu. Ông chỉ gửi được 87. Thiếu 3 triệu, đúng một suất. Trong 30 hộ có một hộ không đóng được tiền, mà người ghi sổ vẫn ghi là đã nộp.” Chị nhìn thẳng vào ông Lộc. “Ông hỏi ông được gì. Sáng thứ Hai này, hai gói trong rương phải mở ra trước mặt mọi người, mà bên trong chỉ có giấy báo. Ông cần một người nhận tội thay ông trước ngày ấy. Người ấy phải chết rồi thì mới không cãi.” Anh Dũng chống hai tay xuống bàn, mặt trắng bệch. “Bác sang nhà em ăn cơm suốt,” anh nói.
 
 **Đưa sai:** “Món này không cho biết tiền đi đâu,” ông Lộc nói. “Rương ở nhà ông Nhã. Đồng chí cứ hỏi cái rương ấy.”
 - `soquy`: “Đấy, sổ tôi ghi đủ, ông ấy ký đủ. Tôi có nói sai đâu.”
@@ -749,7 +756,7 @@ Chốt: Bốn người có người ngoài làm chứng. Chỉ có ông Lộc l�
 
 **Cần:** Đưa ra bằng chứng cho biết khi còn sống, thầy Nhã tin trong hai gói có gì. `lichban`, `s4`
 
-**Bẻ:** Bạn đặt lên bàn cuốn lịch bàn của thầy Nhã, mở ở trang Chủ nhật 24/1. Chị Khuê đọc: “Xem rương. Còn đủ hai gói, niêm phong nguyên.” “Lịch này thầy viết cho một mình thầy đọc,” chị nói. “Sổ quỹ thì ký trước mặt bà con, có thể ký cho người ta xem. Còn dòng này thì viết cho ai xem? Người biết trong gói là giấy báo, thì Chủ nhật mở rương ra kiểm lại để làm gì? Thầy kiểm, vì thầy tin đó là tiền của ba mươi nhà. Bốn ngày sau thầy chết.” Anh Dũng ngồi phịch xuống ghế. “Hôm 26 em mở trộm rương. Em xé góc gói, thấy giấy báo, em tưởng chú tiêu hết tiền của người ta. Từ hôm ấy em không nhìn mặt chú nữa.” Anh úp mặt vào hai bàn tay. “Chú có biết gì đâu. Chú còn hỏi sao em bỏ cơm.” Ông Lộc đưa tay định vỗ vai anh. Tay ông dừng lại giữa chừng, rồi rút về.
+**Bẻ:** Bạn đặt lên bàn cuốn lịch bàn của thầy Nhã, mở ở trang Chủ nhật 24/1. Chị Khuê đọc: “Xem rương. Còn đủ hai gói, niêm phong nguyên.” “Lịch này thầy viết cho một mình thầy đọc,” chị nói. “Sổ quỹ thì ký trước mặt bà con, có thể ký cho người ta xem. Còn dòng này thì viết cho ai xem? Người biết trong gói là giấy báo, thì Chủ nhật mở rương ra kiểm lại để làm gì? Thầy kiểm, vì thầy tin đó là tiền của ba mươi nhà.” “Ông ấy xem niêm phong có còn kín không thôi,” ông Lộc nói. “Sợ cháu Dũng động vào.” “Nếu biết họ đã vỡ, biết thứ Hai này mọi chuyện lộ ra, thì thầy còn lòng nào ghi giấy mua gạo nếp, mua giày cho cháu?” chị Khuê đáp. “Và nếu hai ông cùng làm, ông cần gì giấu tên, thuê thầy chép một lá thư nhận tội? Ông phải lừa thầy mới có được lá thư ấy. Vì thầy không biết mình có tội gì.” Anh Dũng ngồi phịch xuống ghế. “Hôm 26 em mở trộm rương. Em xé góc gói, thấy giấy báo, em tưởng chú tiêu hết tiền của người ta. Từ hôm ấy em không nhìn mặt chú nữa.” Anh úp mặt vào hai bàn tay. “Chú có biết gì đâu. Chú còn hỏi sao em bỏ cơm.” Ông Lộc đưa tay định vỗ vai anh. Tay ông dừng lại giữa chừng, rồi rút về.
 
 **Đưa sai:** “Món này không cho biết ông Nhã biết hay không biết,” ông Lộc nói. “Tôi nói rồi, chỉ có hai chúng tôi biết.”
 - `soquy`: “Ông ấy ký trước mặt bà con. Ký cho người ta xem thì phải viết là nguyên niêm phong chứ.”
@@ -830,19 +837,19 @@ Chị Khuê rót cho ông một cốc nước. Ông không uống. Mãi sau ông
 
 “Tất cả bắt đầu từ sáu triệu. Phần đóng của nhà tôi là sáu triệu, mà tôi không có. Lương hưu của tôi mỗi tháng ba trăm nghìn. Sáu triệu là hai mươi tháng nhịn ăn. Tôi là người đi thu tiền của bà con, mà tôi là người duy nhất không đóng nổi. Tôi xấu hổ quá, không nói ra được. Tôi ghi vào sổ là tôi đã nộp.”
 
-“Tôi đem tiền thu được gửi lãi chỗ cô Phượng. Mỗi lần 87 triệu, ba phân một tháng. Tôi tính cuối tháng Giêng này rút ra, được hơn mười lăm triệu tiền lãi. Đủ bù phần tôi, đủ trả cho bà con, không ai mất gì. Tôi tính đúng cả, chỉ không tính tới chuyện người ta bỏ trốn.”
+“Tôi đem tiền thu được gửi lãi chỗ cô Phượng. Mỗi lần 87 triệu, ba phân một tháng. Tôi tính cuối tháng 1 này rút ra, được hơn mười lăm triệu tiền lãi. Đủ bù phần tôi, đủ trả cho bà con, không ai mất gì. Tôi tính đúng cả, chỉ không tính tới chuyện người ta bỏ trốn.”
 
 “Muốn gửi thì phải có hai gói đưa cho ông Nhã giữ. Tôi cắt hai mươi số báo Bút Mới. Ba nghìn sáu trăm mảnh. Cắt xong tôi bọc bằng giấy của tiệm cô Phượng, niêm phong, ký tên. Ông Nhã nhận bằng hai tay. Ông ấy bảo: ‘Ông đếm rồi thì tôi đếm làm gì.’”
 
-“Mồng tám tháng Mười hai, họ vỡ. Đêm ấy tôi ngồi tới sáng. Nói thật thì đi tù, mà ba mươi nhà mất chỗ ở. Bỏ trốn thì tôi trốn đi đâu, tuổi này. Dựng chuyện mất trộm thì công an sẽ hỏi hai gói ấy ai gói. Tôi nghĩ mãi chỉ ra một cách. Phải có một người nhận là mình tiêu, rồi người ấy không còn nói được nữa.”
+“Ngày 8/12 họ vỡ. Đêm ấy tôi ngồi tới sáng. Nói thật thì đi tù, mà ba mươi nhà mất chỗ ở. Bỏ trốn thì tôi trốn đi đâu, tuổi này. Dựng chuyện mất trộm thì công an sẽ hỏi hai gói ấy ai gói. Tôi nghĩ mãi chỉ ra một cách. Phải có một người nhận là mình tiêu, rồi người ấy không còn nói được nữa.”
 
 “Mà bà con chỉ tin khi thấy chữ ông Nhã. Chữ ông ấy thì ai cũng quen, không giả được. Phải chính tay ông ấy viết.”
 
 Ông chạm vào tờ nội san cũ. “Tôi có cái truyện viết dở từ hồi trẻ. Tôi viết nốt. Tôi cho thêm một ông thủ quỹ nghèo vào, cho ông ấy tiêu hết tiền của người ta, rồi để lại một lá thư. Tôi viết lá thư ấy trước. Bảy mươi chín trang kia là để che cho một tờ giấy.”
 
-“Mồng ba tháng Giêng, tôi nhét bản nháp với tiền công qua khe cửa phòng cô Thoa. Tôi viết chữ in hoa, vì ông Nhã quen mặt chữ tôi. Phòng đọc thì tôi thuê của chú Sửu, cũng bằng phong bì. Cô chú không biết gì cả. Tôi xin nói rõ như thế.”
+“Ngày 3/1 tôi nhét bản nháp với tiền công qua khe cửa phòng cô Thoa. Tôi viết chữ in hoa, vì ông Nhã quen mặt chữ tôi. Phòng đọc thì tôi thuê của chú Sửu, cũng bằng phong bì. Cô chú không biết gì cả. Tôi xin nói rõ như thế.”
 
-“Ông Nhã đi chép từ 11 tháng Giêng. Sáng nào 5 giờ tôi cũng ra phòng đọc lấy trang ông ấy chép, để tiền công lại, rồi mang về đốt. Tôi có viết biên nhận cho từng tối. Làm kế toán ba mươi năm, nhận của người ta cái gì mà không viết biên nhận thì tôi không chịu được.” Ông cười, tiếng cười rất khô. “Tôi viết cả tờ thư vào đó.”
+“Ông Nhã đi chép từ ngày 11/1. Sáng nào 5 giờ tôi cũng ra phòng đọc lấy trang ông ấy chép, để tiền công lại, rồi mang về đốt. Tôi có viết biên nhận cho từng tối. Làm kế toán hơn hai chục năm, nhận của người ta cái gì mà không viết biên nhận thì tôi không chịu được.” Ông cười, tiếng cười rất khô. “Tôi viết cả tờ thư vào đó.”
 
 “Có hôm bên lề một trang, ông ấy ghi: ‘Đoạn này thật lắm.’ Tôi đọc mà tay tôi run. Sáng ấy tôi đã định thôi. Tôi đi bộ về tới cổng, thấy bà con đang bàn sơn lại nhà sau khi mua xong. Thế là tôi không thôi được nữa.”
 
@@ -856,11 +863,11 @@ Chị Khuê rót cho ông một cốc nước. Ông không uống. Mãi sau ông
 
 “Ông ấy lên sau tôi. Ông ấy hỏi sao tôi vào được, tôi bảo tìm thấy chìa cũ. Ông ấy mừng, bảo thế thì từ nay lên đây khỏi vòng sang đầu kia. Tôi cài then cửa Đông, tôi bảo cho đỡ gió. Đêm qua có trăng. Ông ấy rót chè cho tôi trước.”
 
-“Rồi ông ấy đứng dậy, ra sát lan can, chỉ xuống dưới. ‘Ông còn nhớ cái cửa sổ kia không?’ Đó là căn phòng hai chúng tôi ở chung năm 1969. Tấm ảnh trên tường nhà tôi chụp trước chính cái cửa sổ ấy. Mùa đông năm đầu, hai người có một cái chăn. Ông ấy cúi xuống chỉ, và ông ấy cười.”
+“Rồi ông ấy đứng dậy, ra sát lan can, chỉ xuống dưới. ‘Ông còn nhớ cái cửa sổ kia không?’ Đó là căn phòng hai chúng tôi ở chung năm 1969. Ông ấy về dạy lớp buổi tối cho công nhân, tôi về kho sợi. Tấm ảnh trên tường nhà tôi chụp trước chính cái cửa sổ ấy. Mùa đông năm ấy hai chúng tôi chung một cái chăn. Tôi viết chuyện cái chăn vào trang 14, tôi quên mất là chỉ có hai người biết. Ông ấy cúi xuống chỉ, và ông ấy cười.”
 
 Ông Lộc dừng lại rất lâu. “Ông ấy chưa cười xong thì tôi đẩy.”
 
-“Tôi vơ cái chén của tôi mà tay áo quệt nó rơi xuống bể. Tối quá, tôi không vớt được. Tôi đặt tờ thư dưới cái phích, ra cửa Tây, khóa lại. Về tới phòng, tôi thả cái chìa vào bếp than. Nghe bà Tý kêu, tôi xuống ngay. Tôi đứng cạnh bà ấy tôi khóc. Cái ấy tôi không đóng kịch.”
+“Tay áo tôi quệt phải cái chén của tôi, chén rơi xuống bể. Tối quá, tôi không vớt được. Tôi đặt tờ thư dưới cái phích, ra cửa Tây, khóa lại. Về tới phòng, tôi thả cái chìa vào bếp than. Nghe bà Tý kêu, tôi xuống ngay. Tôi đứng cạnh bà ấy tôi khóc. Tôi không đóng kịch đâu.”
 
 “Khuya tôi trút xỉ vào xô, đợi xe rác. Phòng đọc thì tôi định 5 giờ sáng ra dọn nốt, lấy năm trang cuối, bóc tờ dặn trên bàn. Nhưng cổng khóa rồi. Cả sáng nay tôi ngồi trong phòng nhìn cái xô ngoài hành lang, không dám bê đi đâu. Người đi qua đi lại, ai cũng chào tôi.”
 
@@ -902,7 +909,7 @@ Em Mận đổi chỗ làm, sang học may với cô Thoa.
 
 Anh Dũng thôi đánh bạc. Anh ở lại phòng 401, giữ nguyên cái bàn viết và lọ mực tím. Trong danh sách đi chợ Tết của thầy có một dòng: “Mua cho Dũng đôi giày.” Sáng mồng một, anh mở cửa thì thấy một đôi giày mới đặt ngay ngắn trước ngưỡng cửa, đúng cỡ chân. Hỏi cả khu, không ai nhận.
 
-Cái bìa sách bọc vải xanh nằm trong hồ sơ vụ án. Khi phiên tòa xong, chị Khuê ký giấy trả nó về cho người nhà thầy.
+Cái bìa sách bọc vải xanh nằm trong hồ sơ vụ án. Khi phiên tòa xong, chị Khuê ký giấy trả cái bìa về cho người nhà thầy.
 
 Mùa thu, anh Dũng nhận được một phong thư từ trại giam. Trong đó có đúng một tờ giấy, chữ viết thường, rõ ràng, có ký tên. Trên góc đề: “Trang 80.” Trong trang ấy, ông thủ quỹ nghèo tỉnh dậy vào buổi sáng, thấy cửa sổ mở, và có người đã pha sẵn chè.
 

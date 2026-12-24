@@ -149,8 +149,8 @@ const questions = [
   g: ['s8'], done: 'Ông Lộc viết truyện, thuê đánh máy và thuê thầy Nhã chép.' },
 { id: 'q10', ch: 4, n: 'Ai mở được cửa Tây?', p: 'Khóa không bị cạy. Hãy tìm xem có mấy cái chìa, và ai giữ.',
   ans: { opts: 'people', ok: ['loc'] },
-  need: [['sochia'], ['chiatay', 'gangtay']], extra: ['cuataysoi', 'xoxi', 'cuatay'],
-  miss: ['Cần biết ai đã mượn chìa.', 'Cần có vật cho thấy người ấy vừa dùng cái khóa.'],
+  need: [['sochia'], ['chiatay']], extra: ['gangtay', 'cuataysoi', 'xoxi', 'cuatay'],
+  miss: ['Cần biết ai đã mượn chìa.', 'Cần biết cái chìa ấy bây giờ nằm ở đâu.'],
   wrongAns: 'Chưa có gì cho thấy người này từng giữ chìa cửa Tây.',
   g: ['s9'], done: 'Cửa Tây có một chìa duy nhất. Ông Lộc mượn năm 1992, và đêm qua đã dùng nó.' },
 { id: 'q11', ch: 4, n: 'Ai không có người làm chứng lúc 21 giờ 44?', p: 'Năm người, năm lời khai về tối qua. Hãy xét từng người trong Bảng giờ trước, rồi ghim người làm chứng của bốn người kia và thứ cho thấy người còn lại nói sai.',
@@ -183,7 +183,17 @@ const alibis = [
   wrong: 'Có người gõ cửa phòng ông ba phút mà không ai mở. Lời khai này chưa tin được.', done: 'Lúc 21 giờ 35 phòng 208 có đèn, có tiếng đài, mà không ai mở cửa. Và ông đã dùng cái khóa cửa Tây.' },
 ];
 
-const accuse = { ch: 4, needs: ['q8', 'q9', 'q10'], lock: 'Còn câu hỏi của chương 4 chưa trả lời. Phải biết đủ cả người, cách làm và lý do.',
+const accuse = { ch: 4, needs: ['q8', 'q9', 'q10', 'q11', 'biennhan', 'giaytrang', 'trangcuoi', 'goiqua', 'chenbe', 'suu4', 'xoxi', 'gangtay'],
+  // all questions are answered, but the showdown will put this on the table: chị Khuê says where it is
+  locks: [['biennhan', '“Khoan đã,” chị Khuê nói. “Người ta sẽ bảo thầy tự giữ lá thư. Xem lại quyển lịch ở phòng 401, chỗ có mẩu giấy kẹp.”'],
+    ['giaytrang', '“Khoan đã,” chị Khuê nói. “Mình chưa đếm giấy. Ra phòng đọc cũ, xem trên mặt bàn còn mấy tờ.”'],
+    ['trangcuoi', '“Khoan đã,” chị Khuê nói. “Đêm cuối thầy chép những gì, mình chưa đọc. Mở ngăn kéo ở phòng đọc cũ đi.”'],
+    ['goiqua', '“Khoan đã,” chị Khuê nói. “Trên bàn viết của thầy còn một mẩu giấy dưới cái chặn giấy. Đọc nó đi.”'],
+    ['chenbe', '“Khoan đã,” chị Khuê nói. “Bộ chén vẫn thiếu một cái. Lên sân thượng, xem cho hết quanh bể nước.”'],
+    ['suu4', '“Khoan đã,” chị Khuê nói. “Chú Sửu là người cuối cùng nói chuyện với thầy ở cổng. Hỏi chú xem thầy đã nói gì.”'],
+    ['xoxi', '“Khoan đã,” chị Khuê nói. “Phòng 208 còn một món để ngoài hành lang. Mình chưa xem.”'],
+    ['gangtay', '“Khoan đã,” chị Khuê nói. “Đồ để ngoài hành lang thì ai chạm vào cũng được. Tìm món nào nằm hẳn trong phòng 208.”']],
+  lock: 'Còn câu hỏi của chương 4 chưa trả lời. Phải biết đủ cả người, cách làm và lý do.',
   t: 'Chị Khuê đặt lên bàn một tờ giấy trắng. “Đồng chí viết đi. Ai, bằng cách nào, lá thư ở đâu ra, và vì sao. Thiếu một câu thì tôi chưa gọi người.”',
   fields: [
     { id: 'who', l: 'Ai là người thứ hai trên sân thượng?', short: 'người ra tay', type: 'people', more: [['nguoila', 'Một người ngoài khu nhà'], ['khongai', 'Không có ai, thầy tự tử']], ok: 'loc' },
