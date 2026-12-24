@@ -17,6 +17,7 @@ const final = {
   last: 'Anh Chương nhìn lá thư viết dở của chú ruột mình. Anh đọc tới chỗ câu chữ bỏ dở, rồi anh không đọc nữa.\n\nAnh ngồi im rất lâu. Ngoài bến có tiếng máy đò nổ rồi tắt.',
   steps: [
   { id: 'f1', m: 'binh',
+    h: ['“Trên người ông Bảy có một món còn giữ nguyên hình chỗ ông nằm.”', '“Lật cái áo của ông ra coi, cán bộ. Phần lưng đó.”'],
     say: '“Chú Bảy chết dưới giàn phơi. Sáng ra cả nhà đứng đó nhìn. Chị Thắm thấy trước, má tui thấy sau, chú Mẫn tới coi.”\n\n“Cán bộ muốn nói chú chết chỗ khác thì phải có cái gì đưa ra đây. Chứ nói miệng thì ai nói chẳng được.”',
     ask: 'Đưa ra vật chứng cho thấy ông Bảy đã nằm ở một chỗ khác, trước khi ra sân phơi.',
     done: 'ông Bảy không chết ở sân phơi',
@@ -33,6 +34,7 @@ const final = {
       beloc: '“Mép bể có sợi tóc bạc hả? Chú tui đứng đó lọc đất hoài, rụng sợi tóc cũng đâu có gì lạ.”' } },
 
   { id: 'f2', m: 'binh',
+    h: ['“Bột thạch cao trong xưởng đâu phải chỉ có một loại.”', '“So màu bột đi. Bao nào mới rạch, rạch lúc mấy giờ, thì chị Thắm có nói đó.”'],
     say: '“Thạch cao,” anh Chương nói. “Chuyện thạch cao thì cán bộ nghe tui nói.”\n\n“Chú Bảy là thợ cả. Chú đổ khuôn, chú trộn thạch cao, áo chú lúc nào chẳng dính. Hôm qua chú ở buồng khuôn từ sáng tới chiều, ai cũng thấy.”\n\n“Dính từ chiều, rồi đêm ra sân phơi bị giàn đè, thì cũng ra y như vậy thôi.”',
     ask: 'Đưa ra vật chứng cho thấy thạch cao trên áo không thể dính từ buổi chiều.',
     done: 'thạch cao dính lên áo ông sau tám giờ tối, và ông đã nằm yên trong buồng khuôn cho tới khi thạch cao cứng lại',
@@ -47,6 +49,7 @@ const final = {
       depky: '“Đó, ông Kỳ cũng dính thạch cao đó. Vô buồng khuôn là dính, có gì đâu.”' } },
 
   { id: 'f3', m: 'canh',
+    h: ['“Vô buồng khuôn làm chừng đó chuyện, thế nào cũng để lại dấu của chính mình.”', '“Lấy dấu dép, hoặc lấy dấu tay trên cái xô mà so với tay từng người.”'],
     say: '“Được. Cứ cho là chú Bảy chết trong buồng khuôn.”\n\nAnh Chương ngồi thẳng lên một chút.\n\n“Buồng khuôn không bao giờ khóa cửa. Ai muốn vô thì vô, ngày cũng như đêm. Chị Thắm vô lấy men, thằng Nghĩa vô lấy bao tay, má tui vô coi hàng.”\n\n“Chú tui chết trong đó thì mắc gì phải là tui làm?”',
     ask: 'Đưa ra vật chứng cho thấy đêm đó chính anh ta ở trong buồng khuôn.',
     done: 'đêm đó chính anh Chương ở trong buồng khuôn',
@@ -64,6 +67,7 @@ const final = {
       beloc: '“Cái bể đó tui xây năm 2003. Tui xây thì tui có tội hả cán bộ?”' } },
 
   { id: 'f4', m: 'canh',
+    h: ['“Ảnh nói sáng nay mới giẫm. Vậy lúc nghe la, ảnh mang gì dưới chân?”', '“Bà Sáu có kể lúc đó anh Chương chạy ra ra sao. Đưa lời bà ra.”'],
     say: 'Anh Chương nhìn tấm ảnh một lúc lâu. Rồi anh gật đầu, như người ta gật đầu khi cộng sổ thấy đúng.\n\n“Dép đó là dép tui. Tui nhận.”\n\n“Mà sáng nay nghe chị Thắm la, tui chạy khắp xưởng. Tui chạy vô buồng khuôn ngó một cái rồi chạy ra. Giẫm nhằm chỗ đó thì cũng thường thôi.”\n\n“Cán bộ có chắc cái dấu đó in hồi đêm, chứ không phải hồi sáng không?”',
     ask: 'Đưa ra bằng chứng cho thấy sáng nay anh ta không thể in dấu dép ấy.',
     done: 'dấu dép in trong đêm, vì sáng ra anh Chương chạy chân đất',
@@ -78,6 +82,7 @@ const final = {
       ranh: '“Nắp rãnh thì vẫn nằm đó. Tui đang hỏi cán bộ chuyện giờ giấc.”' } },
 
   { id: 'f5', m: 'dong',
+    h: ['“Ngồi canh thì phải bỏ củi. Củi đốt bao nhiêu là đếm được.”', '“Đống củi, mấy cái côn, ba dòng sổ, lời chú Tám: món nào cũng nói được chuyện đó.”'],
     say: 'Anh Chương im một lát. Khi nói lại, giọng anh vẫn đều.\n\n“Thôi được. Cán bộ nói đêm đó tui có vô buồng khuôn. Vậy thì vô lúc nào?”\n\n“Một giờ tới ba giờ là ca lò của tui. Lò củi mà bỏ hai chục phút là lửa tụt. Tui ngồi ở miệng lò suốt ca, cứ hai chục phút bỏ củi một đợt, đợt nào tui cũng ghi sổ. Cán bộ coi sổ rồi đó.”',
     ask: 'Đưa ra vật chứng cho thấy có một lúc không ai trông lò.',
     done: 'lò lỡ ba đợt củi ngay giữa ca của anh Chương, và ba dòng sổ là ghi bù',
@@ -95,6 +100,7 @@ const final = {
       bangca: '“Bảng ca thì tui dán. Tui có tên trong đó, đúng rồi.”' } },
 
   { id: 'f6', m: 'dong',
+    h: ['“Mẻ này đâu phải chỉ cúp điện một lần.”', '“Mở sổ lò trang đêm đầu ra coi, hoặc nhắc lại lời chú Tám nói về cái lò.”'],
     say: '“Cúp điện,” anh Chương nói ngay. “Một giờ mười hai, cả xóm cúp điện. Quạt thổi lò tắt ngóm. Quạt tắt thì lửa xuống, lửa xuống thì côn đâu có ngã. Chuyện đó tui ghi vô sổ đàng hoàng.”\n\n“Còn củi dư bốn bó thì chắc thằng Nghĩa xếp lộn. Nó mới làm, nó đếm trật hoài.”\n\nÚt Nghĩa mở miệng định nói, rồi thôi.',
     ask: 'Đưa ra bằng chứng cho thấy cúp điện không làm lửa tụt.',
     done: 'lửa tụt vì không ai bỏ củi, chứ không phải vì cúp điện',
@@ -110,6 +116,7 @@ const final = {
       netchu: '“Chữ tui đẹp thì cũng đâu có thổi tắt được lò.”' } },
 
   { id: 'f7', m: 'gan',
+    h: ['“Ông Bảy đâu có tự đi ra sân. Có một món đã đưa ông ra đó.”', '“Chiếc xe rùa, hoặc lời của người đã thấy nó chạy qua.”'],
     say: 'Cổ anh Chương đỏ lên. Lần đầu tiên anh nói nhanh.\n\n“Giả sử tui có rời miệng lò đi. Rời lò là giết người hả cán bộ?”\n\n“Đêm đó mưa, tui chạy đi coi hàng, tui đi tiểu, tui làm gì mà chẳng được. Còn chú tui nằm ngoài sân phơi. Ai đem chú ra đó? Cán bộ có thấy không?”',
     ask: 'Đưa ra vật chứng cho thấy ông Bảy được chở ra sân phơi trong đêm.',
     done: 'ông Bảy được chở ra sân phơi bằng xe rùa, và anh Chương nhận mình là người chở',
@@ -125,6 +132,7 @@ const final = {
       gianphoi: '“Giàn phơi đổ thì ai cũng thấy. Tui hỏi ai đem chú tui ra đó kìa.”' } },
 
   { id: 'f8', m: 'canh',
+    h: ['“Sợ xưởng đóng cửa thì giấu cái xác thôi. Đằng này còn giấu thêm mấy món nữa.”', '“Tủ khuôn khóa lại, thùng gỗ giấu sau đống đất, mảnh khuôn dưới hố tro. Đưa một món ra.”'],
     say: '“Mà cán bộ hiểu ngược rồi,” anh Chương nói tiếp.\n\n“Tui vô buồng khuôn thì thấy chú nằm đó, chú chết rồi. Tui sợ. Nhà này đang nợ một trăm tám chục triệu, hạn cuối tháng tám. Thợ cả chết trong buồng khuôn giữa đêm thì công an xuống, xưởng đóng cửa, má tui mất lò.”\n\n“Nên tui đem chú ra sân phơi cho giống tai nạn. Chuyện đó tui có lỗi, cán bộ muốn xử sao thì xử.”\n\n“Nhưng tui không giết chú tui.”',
     ask: 'Anh ta nói mình chỉ sợ xưởng đóng cửa. Nhưng đêm đó có người còn giấu cả việc ông Bảy đang làm trong buồng khuôn. Đưa ra vật chứng cho thấy điều ấy.',
     done: 'anh Chương giấu cả chuyện ông Bảy đang lấy khuôn ra khỏi tủ',
@@ -134,7 +142,7 @@ const final = {
       s6: 'Bạn nói ra chuyện hai cái chìa. Chú Mẫn đặt lên bàn ba cái khuôn thạch cao, rồi tới tấm ảnh chụp mấy cái ngăn tủ lúc sáng.',
       ketgo: 'Bạn đặt cái thùng gỗ lên bàn, bên trong còn nguyên rơm và cây đèn pin. Chú Mẫn đặt cạnh nó ba cái khuôn thạch cao, rồi tới tấm ảnh chụp mấy cái ngăn tủ lúc sáng.',
       manhkhuon: 'Bạn mở cái bao vớt dưới hố tro ra, để lộ mấy mảnh khuôn vỡ. Chú Mẫn đặt cạnh nó ba cái khuôn còn nguyên, rồi tới tấm ảnh chụp mấy cái ngăn tủ lúc sáng.' },
-    win: 'Chú Mẫn đặt lên bàn ba cái khuôn thạch cao, rồi tới tấm ảnh chụp mấy cái ngăn tủ lúc sáng.\n\n“Thấy chú mình chết rồi sợ, thì người ta chỉ lo cái xác. Còn anh thì xếp ba cái khuôn này vào tủ, tối quá nên nhầm ngăn. Anh giấu thùng gỗ và cây đèn pin của ông trong kho củi. Mảnh khuôn vỡ thì anh vùi dưới hố tro.”\n\n“Rồi anh khóa tủ. Chìa của ông Bảy nằm trong túi quần, thạch cao bịt cứng miệng túi. Trong túi khô ráo, cái chìa sạch trơn, không ai đụng tới nó. Cái chìa còn lại đang đeo bên hông anh.”\n\n“Còn một chuyện nữa,” bác sĩ Đoan nói từ sau lưng bạn. “Ông ấy không chết liền. Ông còn thở thêm mấy phút.”\n\n“Người vô can thì đã kêu cứu,” bạn nói. “Cách đó hai phút đi bộ, có ba người đang ngồi uống trà.”\n\nChú Mẫn bước tới một bước, rồi đứng lại đó. Chú không nói gì.',
+    win: 'Chú Mẫn đặt lên bàn ba cái khuôn thạch cao, rồi tới tấm ảnh chụp mấy cái ngăn tủ lúc sáng.\n\n“Thấy chú mình chết rồi sợ, thì người ta chỉ lo cái xác. Còn anh thì xếp ba cái khuôn này vào tủ, tối quá nên nhầm ngăn. Anh giấu thùng gỗ và cây đèn pin của ông trong kho củi. Mảnh khuôn vỡ thì anh vùi dưới hố tro.”\n\n“Rồi anh khóa tủ. Ổ khóa đó bóp tay không ăn, phải có chìa mới khóa được. Chìa của ông Bảy nằm trong túi quần, thạch cao bịt cứng miệng túi. Trong túi khô ráo, cái chìa sạch trơn, không ai đụng tới nó. Cái chìa còn lại đang đeo bên hông anh.”\n\n“Còn một chuyện nữa,” bác sĩ Đoan nói từ sau lưng bạn. “Ông ấy không chết liền. Ông còn thở thêm mấy phút.”\n\n“Người vô can thì đã kêu cứu,” bạn nói. “Cách đó hai phút đi bộ, có ba người đang ngồi uống trà.”\n\nChú Mẫn bước tới một bước, rồi đứng lại đó. Chú không nói gì.',
     no: 'Anh Chương nhìn bạn, chờ. “Tui nhận là tui đem chú ra sân rồi. Cái này thì cũng vậy thôi.”',
     nos: { gianphoi: '“Giàn phơi là tui kéo đổ. Tui nhận hết rồi mà cán bộ.”',
       voinuoc: '“Thì tui xối nước. Máu chú tui đổ ra nền, tui để vậy sao được.” Anh nhìn bạn. “Rửa chỗ chú nằm thì cũng là sợ thôi, cán bộ.”',
@@ -145,6 +153,7 @@ const final = {
       khamnghiem: '“Chú chết vì đập gáy. Tui thấy vậy nên tui mới sợ.”' } },
 
   { id: 'f9', m: 'canh',
+    h: ['“Có một món ông Bảy viết, có một món ông Bảy kẹp dấu lại.”', '“Trang 44 trong cuốn sách ảnh, hoặc cuốn sổ của ông.”'],
     say: 'Anh Chương nhìn mấy món trên bàn. Anh không chối nữa, nhưng cũng không nhận.\n\n“Cán bộ giỏi,” anh nói, và nghe như anh nói thật. “Mà còn một chuyện cán bộ chưa nói được.”\n\n“Tui với chú Bảy không có chuyện gì hết. Năm tui tám tuổi chú cho tui nhồi đất. Chú không có con trai, chú coi tui như con. Đám cưới tui chú cho cặp bình chú giữ ba chục năm.”\n\nAnh nhìn thẳng vào mắt bạn. “Giết người thì phải có cớ chớ, cán bộ. Tui giết chú tui vì cái gì?”',
     ask: 'Bảy tuần cuối đời, ông Bảy đã tìm ra chuyện gì? Đưa ra vật chứng.',
     done: 'ông Bảy đã tìm ra gốc gác cái tô trong sách ảnh của ông Kỳ',
@@ -163,6 +172,7 @@ const final = {
       hungam: '“Mấy cái hũ đó ngâm đất. Đất ngâm lâu mới dẻo.”' } },
 
   { id: 'f10', m: 'dong',
+    h: ['“Cái tô nào cũng từ một cái khuôn mà ra. Khuôn đó giờ ở đâu?”', '“Bao mảnh khuôn chú cháu mình đào dưới hố tro đó.”'],
     say: '“Một cái tô in trong sách,” anh Chương nói. “Rồi sao?”\n\n“Tô hoa dây thì hồi xưa lò nào chẳng làm. Hoa dây là hoa dây, giống nhau là phải.”\n\n“Cán bộ lấy cái gì nói cái tô đó ra từ lò này?”',
     ask: 'Đưa ra vật đã in đường gân lên lòng cái tô.',
     done: 'cái tô “thế kỷ XVII” làm từ khuôn số 9 của xưởng này',
@@ -179,6 +189,7 @@ const final = {
       ky4: '“Ông Kỳ nói gì thì ông Kỳ chịu.”' } },
 
   { id: 'f11', m: 'vo',
+    h: ['“Trước khi chết, ông Bảy có viết, và có nói với người ta.”', '“Lá thư viết dở, cuốn sổ của ông, hoặc chuyện chị Thắm nghe sau bếp.”'],
     say: 'Anh Chương nhìn hai cái tô với tấm ảnh trong sách rất lâu.\n\n“Thì tui làm,” anh nói. “Tui nặn, tui ngâm, tui bán. Làm bằng tay tui, bằng men tui pha. Người ta thích thì người ta mua.”\n\n“Mà làm đồ giả là chuyện làm ăn, cán bộ. Đâu phải chuyện giết người. Chú Bảy biết từ hồi tháng sáu. Chú biết mà chú có đi báo ai đâu. Hai chú cháu cãi nhau mấy lần, rồi đâu lại vào đó.”\n\n“Chú thương tui. Chú không bao giờ làm vậy với tui.”',
     ask: 'Đưa ra bằng chứng cho thấy lần này ông Bảy không im nữa.',
     done: 'ông Bảy định sáng 21 đem mấy cái khuôn lên huyện',
@@ -191,6 +202,7 @@ const final = {
       s5: '“Chú gom khuôn thì biết đâu chú đem cất chỗ khác.”' } },
 
   { id: 'f12', m: 'guc',
+    h: ['“Vấp mà ngã thì hai bàn tay phải làm gì, cán bộ?”', '“Coi lại hai bàn tay của ông, với vết bầm ghi trong biên bản. Hoặc cái thùng gỗ.”'],
     say: 'Rất lâu sau anh mới nói, nhỏ, gần như chỉ nói cho mình nghe.\n\n“Chú tui ngã. Chú ôm cái thùng, chú bước lui, chú vấp ống nước rồi chú ngã ngửa. Tui đứng cách chú hai bước. Tui có đụng vô chú đâu.”\n\n“Lúc đó cán bộ có ở đó không? Không. Vậy cán bộ lấy gì nói tui làm chú tui ngã?”',
     ask: 'Đưa ra vật chứng cho thấy ông Bảy không tự vấp ngã.',
     done: 'có người giật mạnh cái thùng trong tay ông Bảy, nên ông mới ngã',
@@ -227,7 +239,7 @@ const truth = {
     ['01:07', 'Ông Bảy mở tủ khuôn bằng chìa của mình, bỏ chìa lại vào túi quần, rồi xếp bốn cái khuôn số 9, 11, 14, 16 vào thùng gỗ.'],
     ['01:10', 'Anh Chương thấy chú mình đi về phía buồng khuôn. Cái tô đúc dở của anh còn nằm trên bàn trong đó. Anh biểu Út Nghĩa đi ngủ, Nghĩa chui vào võng trong nhà kho củi.'],
     ['01:12', 'Cả xóm mất điện. Anh Chương ghi vào sổ rồi đi theo hiên sang buồng khuôn. Trong đó có ánh đèn pin.'],
-    ['01:15', 'Anh giằng cái thùng gỗ trong tay chú mình. Khuôn số 9 rơi xuống vỡ. Ông Bảy ngã ngửa, gáy đập vào mép bể lọc đất. Xô thạch cao trên bàn đổ theo, tràn ra nắp rãnh ngay dưới lưng ông, bịt kín miệng túi quần bên phải.'],
+    ['01:15', 'Anh giằng cái thùng gỗ trong tay chú mình. Khuôn số 9 rơi xuống vỡ. Ông Bảy ngã ngửa, gáy đập vào mép bể lọc đất. Xô thạch cao cạnh bàn đổ theo, tràn ra nắp rãnh ngay dưới lưng ông, bịt kín miệng túi quần bên phải.'],
     ['01:20', 'Ông Bảy tắt thở. Anh Chương ngồi cạnh từ đầu tới cuối, không kêu ai. Cùng lúc đó, chú Tám ngồi hút thuốc với bà Mười ngoài đầu ngõ.'],
     ['01:22', 'Vẫn chưa có điện. Anh mò trong bóng tối, xếp ba cái khuôn còn lại vào tủ, nhầm cả ba ngăn, rồi khóa tủ bằng chìa của mình.'],
     ['01:25', 'Có điện lại. Anh dựng cái xô dậy, hốt mảnh khuôn vỡ vào bao, xối nước rửa nền, lau mép bể. Thạch cao trên lưng ông Bảy cứng dần, in hàng vạch của cái nắp rãnh.'],
@@ -259,6 +271,7 @@ const ending = {
     '“Má tui vay một trăm tám chục triệu. Tui trả được bốn mươi lăm. Còn sáu món nữa giao cho ông Kỳ rồi, hai mươi tháng tám ổng trả nốt một trăm bốn chục triệu. Trả xong nợ là tui thôi, tui tính vậy.”',
     '“Tối qua chú Bảy kêu tui ra sau bếp. Chú nói: mày lấy cái tô của ông nội mày đúc khuôn làm đồ giả, mày đem cái tên của lò này đi bán. Sáng mai tao đem lên huyện.”',
     '“Tui quỳ xuống, cán bộ. Tui nói: chú chờ con tới tháng tám, trả xong nợ rồi chú muốn làm gì con thì làm. Chú nói: tao chờ mày cả tháng nay rồi.”',
+    '“Tui có chìa tủ. Nhưng tui lấy khuôn số 9 đem giấu thì chú biết liền, chú lên huyện tay không chú cũng nói. Tui để cho chú đem đi. Tui chỉ muốn giữ lại cho mình một cái giống như nó.”',
     '“Khuya đó tui đắp bờ đất, quét xà bông cho cái tô, tới gần một giờ mới trộn được thạch cao, tính đúc lén một cái khuôn khác. Mà tui làm nghề, tui biết: đất nung rồi thì co lại, lấy tô mà đúc ngược ra khuôn thì khuôn nhỏ đi. Không ra đúng cái tô đó nữa đâu.”',
     '“Mới rót được nửa cái tô thì tới giờ giao ca, tui bỏ đó chạy ra. Một giờ năm, chú ra miệng lò ngó lửa rồi đi về phía buồng khuôn. Cái tô đúc dở tui còn để trên bàn. Tui biểu thằng Nghĩa đi ngủ, rồi tui đi theo hiên qua đó. Cúp điện, tối thui, chỉ thấy ánh đèn pin.”',
     '“Chú đang ôm cái thùng. Khuôn số 9 nằm trên cùng. Tui nói chú đặt xuống. Chú nói: mày tránh ra.”',
@@ -268,7 +281,7 @@ const ending = {
     'Chị Lụa đứng dậy, đi ra hiên. Chị Thắm đi theo.',
     '“Tui không kêu, vì tui nghĩ: người ta thấy chú nằm đây thì sẽ hỏi chú vô đây làm gì. Rồi người ta mở cái thùng ra.”',
     '“Nên tui dọn. Tui xối nền, lau mép bể, đem chú ra sân, kéo cái giàn đổ xuống. Tui biết chị Thắm ngủ ngoài lán. Tui trùm áo mưa, lỡ có ai thấy thì cũng tưởng chú Bảy chở đất.”',
-    '“Mảnh khuôn thì tui vùi dưới hố tro, chờ chiều nước lên cho nó trôi. Rồi tui về miệng lò, ngồi ghi bù ba dòng sổ. Tui ghi cẩn thận, như mọi bữa.”',
+    '“Mảnh khuôn thì tui vùi dưới hố tro, chờ chiều nước lên cho nó trôi. Còn cái thùng, tui có tính bỏ vô lò. Mà cửa lò hẹp, thùng không lọt. Chẻ ra thì thằng Nghĩa nằm ngay trong kho, nó nghe liền. Tui giấu tạm, tính bữa sau chở đi. Rồi tui về miệng lò, ngồi ghi bù ba dòng sổ. Tui ghi cẩn thận, như mọi bữa.”',
     '“Hết ca tui giặt đồ, rửa tay. Đôi dép thì tui bỏ ngoài thềm. Tối quá, tui đâu có lật đế lên coi.”',
     'Anh ngẩng lên, nhìn Út Nghĩa. “Sáng ra tao biểu mày nói láo. Tao nói là để giữ việc cho mày. Không phải đâu. Tao có lỗi với mày.”',
     'Bà Sáu bước tới một bước. “Cán bộ,” bà nói. “Nợ đó là tui vay. Tờ biên nhận tui thấy từ tháng năm mà tui làm thinh. Cán bộ bắt tui đi.”',
@@ -287,7 +300,7 @@ const ending = {
     'Nghĩa không bị đuổi. Từ đó cậu trực ca nào cũng tự ghi sổ, chữ xấu và lem nhem.',
     'Chị Năm Thắm đem hai cái tô hàng dạt trả lại kho, rồi tự ghi vào sổ: “Thắm lấy 2 tô, đã trả.”',
     'Chị Lụa đem cuốn sổ của cha về chợ huyện. Ở trang cuối, chị viết thêm một dòng, đề ngày 21 tháng 7: “Cha đã đem lên huyện rồi.”',
-    'Bà Sáu Chiêu bán hai công ruộng ngoài đồng xa để trả nợ, giữ lại cái lò. Tháng nào bà cũng đi thăm con một lần, lần nào cũng đem theo một nắm đất sét gói trong lá chuối.',
+    'Bà Sáu Chiêu bán hết ruộng, trả được một phần nợ, phần còn lại xin khất dần. Bà giữ được cái lò. Tháng nào bà cũng đi thăm con một lần, lần nào cũng đem theo một nắm đất sét gói trong lá chuối.',
     'Trong tủ khuôn của xưởng gốm Hữu Thành, ngăn số 9 bỏ trống. Không ai đúc lại cái khuôn ấy.',
   ],
   source: {

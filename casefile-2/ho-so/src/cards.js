@@ -310,9 +310,10 @@ const cards = [
 { id: 'tukhuon', k: 'vat', n: 'Tủ khuôn', i: 'v-tukhuon', src: 'Buồng khuôn',
   h: `<p>Tủ gỗ hai cánh, bên trong chia 24 ngăn, ngăn nào cũng có số sơn đỏ. Mỗi ngăn để một cái khuôn thạch cao.</p>
 <p>Sáng nay cánh tủ <b>khóa</b>. Ổ khóa còn nguyên, không có vết cạy.</p>
+<p>Chú Mẫn bóp thử ổ khóa bằng tay: không ăn. “Ổ đời cũ, phải tra chìa vặn một vòng nó mới khóa.”</p>
 <p>Mở ra: <b>ngăn số 9 trống.</b> Khuôn 11 nằm ở ngăn 14, khuôn 14 nằm ở ngăn 16, khuôn 16 nằm ở ngăn 11.</p>
 <p>Đáy ngăn nào cũng có vệt bụi hình cái khuôn nằm lâu ngày. Ba cái khuôn kia đặt lệch khỏi vệt bụi, và cả ba đều <b>dính thạch cao trắng còn mới</b>.</p>`,
-  y: 'Có bốn cái khuôn bị lấy ra. Ba cái được xếp trả vội, nhầm ngăn, sau khi xô thạch cao đã đổ. Rồi có người khóa tủ lại. Riêng khuôn số 9 thì mất luôn.', key: 1,
+  y: 'Có bốn cái khuôn bị lấy ra. Ba cái được xếp trả vội, nhầm ngăn, sau khi xô thạch cao đã đổ. Rồi có người dùng chìa khóa tủ lại. Riêng khuôn số 9 thì mất luôn.', key: 1,
   f: [{ t: 'cabinetLocked', q: 'cánh tủ <b>khóa</b>' },
       { t: 'mouldsReturnedAfterSpill', q: 'dính thạch cao trắng còn mới' },
       { t: 'moldsMissing', n: 9, q: 'ngăn số 9 trống' }] },

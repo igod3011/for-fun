@@ -200,7 +200,7 @@ const questions = [
 
 const board = { t0: '00:30', t1: '03:00', a: '01:12', b: '01:55', needs: 'q8',
   lock: 'Muốn xem lại lời khai thì phải biết cần xem khoảng giờ nào. Hãy trả lời câu “Ông Bảy chết lúc mấy giờ?” trước.',
-  t: 'Ông Bảy chết trong khoảng 1 giờ 12 tới 1 giờ 30. Gần 2 giờ thì ông đã nằm ở sân phơi. Vậy từ 1 giờ 12 tới 1 giờ 55, mỗi người ở đâu, và ai làm chứng cho họ?',
+  t: 'Ông Bảy chết trong khoảng 1 giờ 12 tới 1 giờ 30. Gần 2 giờ thì ông đã nằm ở sân phơi. Vậy từ 1 giờ 12 tới 1 giờ 55, mỗi người ở đâu, và ai làm chứng cho họ? Với mỗi người, hãy ghim lời khai của chính họ, cùng một bằng chứng khác.',
   legend: { s: 'khoảng giờ người đó khai', w: 'khoảng giờ cần xem' } };
 
 // wrong: the reply when the pinned cards say the opposite of the verdict chosen

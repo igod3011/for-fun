@@ -101,9 +101,9 @@ ${f === 'mine' ? `<label for="note">Viết gì tùy bạn, tự lưu.</label><te
   },
 
   hint: () => {
-    const h = nextHint(), lv = h ? S.hints[h.until] || 0 : 3;
-    return shell(`<div class="talk"><div class="who">${img(D.man + '-' + D.moods.binh, 'Chân dung chú Mẫn')}<div><h1>Chú Mẫn</h1><p class="muted">Công an viên xã Bến Chùa</p><p style="margin-top:.3rem">Người trong ấp, biết từng nhà từng lối. Hôm nay chú đi cùng bạn.</p></div></div><div><div class="say" id="panel" tabindex="-1"><div class="read">${!h ? '<p>“Tới đây thì cán bộ hơn tui rồi. Cứ vào Buộc tội mà làm.”</p>' : lv ? h.h.slice(0, lv).map((x, i) => `<p>${i === 2 ? '<b>Thôi tui nói thẳng.</b> ' : ''}${x}</p>`).join('') : '<p>“Cán bộ bí hả? Để tui gợi, từ xa tới gần. Lần đầu tui chỉ hướng thôi. Tới lần thứ ba thì tui nói gần hết, mà nói rồi thì mất vui.”</p>'}</div></div>
-<div class="row" style="margin-top:1rem">${h && lv < 3 ? `<button class="btn go" data-act="hint">${['Nhờ chú chỉ hướng', 'Nhờ chú nói rõ hơn', 'Nhờ chú nói thẳng'][lv]}</button>` : '<p class="muted">Bước này chú Mẫn nói hết rồi. Làm xong thì chú gợi tiếp bước sau.</p>'}</div>
+    const h = nextHint(), lv = h ? S.hints[h.until] || 0 : 3, max = h ? h.h.length : 0;
+    return shell(`<div class="talk"><div class="who">${img(D.man + '-' + D.moods.binh, 'Chân dung chú Mẫn')}<div><h1>Chú Mẫn</h1><p class="muted">Công an viên xã Bến Chùa</p><p style="margin-top:.3rem">Người trong ấp, biết từng nhà từng lối. Hôm nay chú đi cùng bạn.</p></div></div><div><div class="say" id="panel" tabindex="-1"><div class="read">${!h ? '<p>“Tới đây thì cán bộ hơn tui rồi. Cứ vào Buộc tội mà làm.”</p>' : lv ? h.h.slice(0, lv).map((x, i) => `<p>${i === max - 1 ? '<b>Thôi tui nói thẳng.</b> ' : ''}${x}</p>`).join('') : '<p>“Cán bộ bí hả? Để tui gợi, từ xa tới gần. Lần đầu tui chỉ hướng thôi. Tới lần cuối thì tui nói gần hết, mà nói rồi thì mất vui.”</p>'}</div></div>
+<div class="row" style="margin-top:1rem">${h && lv < max ? `<button class="btn go" data-act="hint">${lv === max - 1 ? 'Nhờ chú nói thẳng' : ['Nhờ chú chỉ hướng', 'Nhờ chú nói rõ hơn'][lv]}</button>` : '<p class="muted">Bước này chú Mẫn nói hết rồi. Làm xong thì chú gợi tiếp bước sau.</p>'}</div>
 <h2 style="margin-top:1.6rem">Tình hình</h2><p style="margin-top:.4rem">Đã trả lời ${Object.keys(S.q).length}/${D.questions.filter(askable).length} câu hỏi đã mở. Đã xem ${D.scenes.filter(s => s.ch <= S.ch).reduce((n, s) => n + s.spots.filter((_, i) => S.spots[s.id + i]).length, 0)}/${D.scenes.filter(s => s.ch <= S.ch).reduce((n, s) => n + s.spots.filter((_, i) => shown(s, i)).length, 0)} chỗ. Đã nhờ chú Mẫn ${S.hintN} lần.</p>
 <p style="margin-top:1.4rem"><button class="link" data-act="cover">Về màn hình đầu</button></p></div></div>`);
   },
@@ -228,7 +228,8 @@ function accuse() {
 }
 
 // ---------- hints
-function nextHint() { const ok = u => u === 'end' ? false : u === 'alibi' ? D.alibis.every(a => S.al[a.who]) : quest[u] ? S.q[u] : has(u); return D.hints.find(h => !ok(h.until)); }
+// during the showdown chú Mẫn helps with the step the player is on
+function nextHint() { const st = S.fin >= 0 && D.accuse.final.steps[S.fin]; if (st) return { until: st.id, h: st.h }; const ok = u => u === 'end' ? false : u === 'alibi' ? D.alibis.every(a => S.al[a.who]) : quest[u] ? S.q[u] : has(u); return D.hints.find(h => !ok(h.until)); }
 
 // ---------- ending
 const spotAt = { ngo: [11, 88] }; for (const s of D.scenes) spotAt[s.id] = [s.x, s.y];

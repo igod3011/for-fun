@@ -173,7 +173,7 @@ const people = [
   ],
   breaks: [
     { on: 'tham5', with: ['vetbanh', 'xerua'], a: 'Chị nhìn xuống đất một lúc lâu, rồi lấy tay che mặt.', gives: ['tham4'], m: 'vo',
-      as: { vetbanh: 'Chị nhìn vệt bánh xe chạy ngang trước cửa lán, cách chỗ chị nằm có mấy bước. Rồi chị lấy tay che mặt.', xerua: 'Nghe tới chiếc xe rùa, chị nhìn xuống đất một lúc lâu, rồi lấy tay che mặt.' },
+      as: { vetbanh: 'Chị nhìn vệt bánh xe chạy vô tới chân giàn thứ ba, từ cửa lán ngó ra là thấy hết. Rồi chị lấy tay che mặt.', xerua: 'Nghe tới chiếc xe rùa, chị nhìn xuống đất một lúc lâu, rồi lấy tay che mặt.' },
       near: { gianphoi: '“Bạt tui phủ kín cả bốn cái giàn mà.” Chị ngập ngừng. “Chắc gió lật.”' } },
   ],
   holds: { tham5: ['s2'] },
@@ -230,7 +230,7 @@ const people = [
     { id: 't5', q: 'Cuốn sách ảnh này của ông?', needs: 'sachanh', a: '“Của tôi. Tôi in ba trăm cuốn, tặng người trong giới.”\n\n“Trang 44 là món tôi đắc ý nhất. Có người ở Hà Nội trả giá mà tôi chưa bán.”\n\nNói xong ông nhìn bạn, không cười nữa.', m: 'canh' },
   ],
   breaks: [
-    { on: 'ky1', with: ['hungam', 'tomau', 's9'], a: 'Ông đặt ly trà xuống, tháo kính ra lau rất lâu, rồi đeo lại.', gives: ['ky4', 'biennhan'], m: 'vo',
+    { on: 'ky1', with: ['hungam', 'tomau', 's9', 'biennhan'], a: 'Ông đặt ly trà xuống, tháo kính ra lau rất lâu, rồi đeo lại.', gives: ['ky4', 'biennhan'], m: 'vo',
       near: { sachanh: '“Sách in thì in rồi. Cán bộ bắt lỗi một cuốn sách à?”' } },
     { on: 'ky2', with: ['hungam', 'tomau', 's9', 'manhkhuon'], a: '“Rạch Giá…” Ông định nói tiếp rồi thôi. Ông tháo kính ra lau rất lâu, rồi đeo lại.', gives: ['ky4', 'biennhan'], m: 'vo',
       near: { sotaybay: '“Ông Lạc nghĩ gì thì ông ấy ghi. Tôi có giấy tờ.”' } },
