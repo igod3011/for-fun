@@ -13,17 +13,17 @@ const cards = [
 <p>Chết trong khoảng 0 giờ 30 đến 2 giờ 30 đêm 20 rạng 21/7.</p>
 <p>Nguyên nhân: vỡ xương sau gáy. Chỉ có một vết. Vết lõm thẳng cạnh, dài 9 phân, mép sắc. Trong vết có bột xi măng và cát mịn.</p>
 <p>Hai bàn tay không xây xát. Móng tay, khuỷu tay, đầu gối đều không có vết chống đỡ.</p>
-<p><b>Máu từ vết thương chảy ngược lên đỉnh đầu, qua tóc, tới sát chân tóc trên trán.</b> Mặt trước áo và ngực không dính máu.</p></div>
-<p>Bác sĩ Đoan gõ bút vào dòng cuối. “Máu chảy xuôi theo chiều người nằm, cán bộ. Máu chạy lên trán nghĩa là lúc chảy máu, ông này nằm ngửa, mặt hướng lên trời.”</p>
-<p>“Mà sáng nay ông nằm sấp. Giàn phơi đổ thì đổ, chứ nó không lật người ta.”</p>`,
-  y: 'Một nhát duy nhất vào sau gáy, mép thẳng, có xi măng. Và máu chảy ngược lên trán chứng tỏ ông nằm ngửa trong lúc chảy máu, rồi mới có người đặt ông nằm sấp xuống sân phơi.', key: 1,
+<p><b>Máu chỉ thấm vào tóc sau gáy và cổ áo phía sau.</b> Hai bên cổ, hai má, trán và ngực đều sạch, không có một vệt máu chảy nào.</p></div>
+<p>Bác sĩ Đoan gõ bút vào dòng cuối. “Máu chảy xuôi theo chiều người nằm, cán bộ. Máu đọng hết ở sau gáy nghĩa là lúc còn chảy máu, ông này nằm ngửa, mặt hướng lên trời.”</p>
+<p>“Nằm sấp như sáng nay thì máu phải chảy vòng xuống hai bên cổ, xuống mặt. Mặt ông sạch trơn. Mà giàn phơi đổ thì đổ, chứ nó không lật người ta.”</p>`,
+  y: 'Một nhát duy nhất vào sau gáy, mép thẳng, có xi măng. Máu chỉ đọng ở sau gáy chứ không chảy xuống mặt, nghĩa là ông nằm ngửa trong lúc còn chảy máu, rồi mới có người đặt ông nằm sấp xuống sân phơi.', key: 1,
   f: [{ t: 'deathBetween', a: M('00:30'), b: M('02:30'), q: '0 giờ 30 đến 2 giờ 30' },
       { t: 'woundEdge', len: 9, grit: 'xi măng', q: 'Vết lõm thẳng cạnh, dài 9 phân' },
       { t: 'noDefence', q: 'không có vết chống đỡ' },
-      { t: 'bledSupine', q: 'Máu từ vết thương chảy ngược lên đỉnh đầu' }] },
+      { t: 'bledSupine', q: 'Máu chỉ thấm vào tóc sau gáy và cổ áo phía sau' }] },
 
 { id: 'aobay', k: 'vat', n: 'Áo ông Bảy', i: 'v-aobay', src: 'Trên thi thể',
-  h: `<p>Áo bà ba nâu, vai phải và cả mảng lưng dính thạch cao. Thạch cao đã đông cứng, bẻ ra kêu rốp.</p>
+  h: `<p>Áo bà ba nâu, vai trái và cả mảng lưng dính thạch cao. Thạch cao đã đông cứng, bẻ ra kêu rốp.</p>
 <p>Thạch cao này <b>trắng tinh</b>, không ngả vàng.</p>
 <p>Ở bả vai trái, mảng thạch cao in rõ một hàng vạch song song, vạch cách vạch hai phân, hằn sâu như cái khuôn.</p>
 <p>Bác sĩ Đoan lật áo lên soi. “Hồ ướt đổ lên người rồi nó cứng tại chỗ. Lúc cứng thì ông ấy đang nằm ngửa, lưng đè lên cái gì có vạch.”</p>`,
@@ -34,7 +34,7 @@ const cards = [
 { id: 'taybay', k: 'vat', n: 'Hai bàn tay ông Bảy', i: 'v-taybay', src: 'Trên thi thể',
   h: `<p>Lòng bàn tay sạch, không trầy, không dính cát.</p>
 <p>Đầu mười ngón tay và kẽ móng đều dính bột thạch cao trắng.</p>
-<p>Mặt trong hai cẳng tay có hai vệt bầm dài, nằm ngang, cách nhau chừng một gang.</p>
+<p>Mặt trong hai cẳng tay có hai vệt bầm dài, nằm ngang, cách nhau chừng một gang rưỡi.</p>
 <p>“Người ta ngã ngửa thì theo phản xạ phải chống tay,” bác sĩ Đoan nói. “Ông này không chống. Hoặc hai tay đang bận bưng thứ gì, hoặc có ai giữ.”</p>`,
   y: 'Ông ngã ngửa mà không chống tay, vì hai tay đang bưng một vật nặng. Hai vệt bầm ngang cẳng tay là chỗ vật ấy tì vào.',
   f: [{ t: 'handsFull', q: 'hai tay đang bận bưng thứ gì' },
@@ -65,10 +65,10 @@ const cards = [
       { t: 'boardsClean', q: 'Không ván nào có máu hay tóc' }] },
 
 { id: 'catsan', k: 'vat', n: 'Chỗ cát dưới đầu', i: 'v-catsan', src: 'Sân phơi',
-  h: `<p>Cát ngay dưới gáy ông Bảy sạch. Không có vũng thấm, không có hạt cát nào đỏ.</p>
+  h: `<p>Cát ngay dưới đầu ông Bảy sạch. Không có vũng thấm, không có hạt cát nào đỏ.</p>
 <p>Chú Mẫn lấy que khoét sâu xuống bốn phân. Vẫn sạch.</p>
-<p>Vết thương sau gáy thì rộng và còn máu khô bám quanh mép.</p>`,
-  y: 'Vết thương ấy chảy máu. Nếu ông bị đánh hay bị ngã ngay tại sân phơi thì cát dưới đầu phải thấm máu.', key: 1,
+<p>Vết thương sau gáy thì rộng, máu khô bám quanh mép, tóc sau gáy bết cứng lại.</p>`,
+  y: 'Vết thương ấy chảy nhiều máu. Nếu ông ngã ngay tại sân phơi thì máu phải thấm xuống cát, nằm ngửa hay nằm sấp cũng vậy.', key: 1,
   f: [{ t: 'noBloodAt', place: 'sanphoi', q: 'Không có vũng thấm' }] },
 
 { id: 'vetbanh', k: 'vat', n: 'Vệt bánh xe trên cát', i: 'v-vetbanh', src: 'Sân phơi',
@@ -103,12 +103,14 @@ const cards = [
 <li><b>2</b><span>miệng lò → buồng khuôn</span></li>
 <li><b>1</b><span>miệng lò → nhà kho củi</span></li>
 <li><b>2</b><span>miệng lò → hố tro, bờ sông</span></li>
+<li><b>3</b><span>sân phơi → hố tro (vòng lối sau lò)</span></li>
+<li><b>4</b><span>miệng lò → nhà bà Mười ngoài ngõ</span></li>
 <li><b>2</b><span>nhà trên → buồng khuôn (theo hiên có mái, không bước xuống sân phơi)</span></li>
 <li><b>3</b><span>nhà trên → nhà bà Mười ngoài ngõ</span></li>
 </ol><p>Đẩy xe rùa có người nằm trong, từ buồng khuôn ra sân phơi: 4 phút một lượt. Chú Mẫn thử với một bao đất 60 ký.</p>
 <p>Dọn hiện trường, chở xác, kéo đổ giàn phơi, rửa xe: <b>ít nhất 25 phút</b>. Hai người làm cùng vẫn mất 18 phút.</p></div>`,
   y: 'Cả xưởng nằm gọn trong một khoảnh vài chục bước. Nhưng dựng lại hiện trường thì không ai làm xong dưới hai mươi lăm phút.', key: 1,
-  f: [{ t: 'travel', deed: 25, pair: 18, m: { 'nhatren>sanphoi': 1, 'sanphoi>nhatren': 1, 'nhatren>buongkhuon': 2, 'buongkhuon>nhatren': 2, 'nhatren>phonggiay': 1, 'phonggiay>nhatren': 1, 'sanphoi>buongkhuon': 2, 'buongkhuon>sanphoi': 2, 'sanphoi>lo': 2, 'lo>sanphoi': 2, 'lo>buongkhuon': 2, 'buongkhuon>lo': 2, 'lo>khocui': 1, 'khocui>lo': 1, 'lo>hotro': 2, 'hotro>lo': 2, 'nhatren>ngo': 3, 'ngo>nhatren': 3 }, q: 'Dọn hiện trường, chở xác, kéo đổ giàn phơi, rửa xe: <b>ít nhất 25 phút</b>' }] },
+  f: [{ t: 'travel', deed: 25, pair: 18, m: { 'nhatren>sanphoi': 1, 'sanphoi>nhatren': 1, 'nhatren>buongkhuon': 2, 'buongkhuon>nhatren': 2, 'nhatren>phonggiay': 1, 'phonggiay>nhatren': 1, 'sanphoi>buongkhuon': 2, 'buongkhuon>sanphoi': 2, 'sanphoi>lo': 2, 'lo>sanphoi': 2, 'lo>buongkhuon': 2, 'buongkhuon>lo': 2, 'lo>khocui': 1, 'khocui>lo': 1, 'lo>hotro': 2, 'hotro>lo': 2, 'sanphoi>hotro': 3, 'hotro>sanphoi': 3, 'lo>ngo': 4, 'ngo>lo': 4, 'nhatren>ngo': 3, 'ngo>nhatren': 3 }, q: 'Dọn hiện trường, chở xác, kéo đổ giàn phơi, rửa xe: <b>ít nhất 25 phút</b>' }] },
 
 // ---------------- lò
 { id: 'solo', k: 'giay', n: 'Sổ lò, đêm 20 rạng 21', src: 'Treo ở miệng lò',
@@ -179,13 +181,13 @@ const cards = [
 <p>Trên võng có mạt vỏ cây và hai cái đót thuốc lá.</p>
 <p>Chú Mẫn sờ thử rồi nói: “Mưa tạt vô tới tận đây. Chỗ khô này là có người nằm che nó, đúng lúc đang mưa.”</p>`,
   y: 'Có người nằm võng ở đây trong lúc trời mưa, tức là trong khoảng một giờ tới một rưỡi.',
-  f: [{ t: 'hammockWet', q: 'người nằm trùm lên nó trong lúc mưa' }] },
+  f: [{ t: 'hammockWet', q: 'Chỗ khô này là có người nằm che nó, đúng lúc đang mưa' }] },
 
 { id: 'aomua', k: 'vat', n: 'Áo mưa ni-lông sau cửa kho', i: 'v-aomua', src: 'Nhà kho củi',
   h: `<p>Áo mưa ni-lông màu xanh của xưởng, ai cần thì lấy. Treo sau cánh cửa kho củi.</p>
 <p>Mặt ngoài đã khô. Mặt trong còn ẩm và có mùi hôi của người mặc.</p>
 <p>Vạt trước dính mấy đốm thạch cao trắng bằng hạt gạo.</p>`,
-  y: 'Có người mặc áo mưa này trong cơn mưa đêm, và người ấy vừa ở chỗ có thạch cao mới ra.',
+  y: 'Có người vừa mặc chiếc áo mưa này đêm qua, và người ấy vừa ở chỗ có thạch cao mới ra. Mặc áo mưa lúc trời đã tạnh thì chỉ để che người mình.',
   f: [{ t: 'plasterNew', on: 'áo mưa', q: 'thạch cao trắng bằng hạt gạo' }] },
 
 { id: 'bantra', k: 'vat', n: 'Bàn nước buồng khách', i: 'v-bantra', src: 'Nhà trên',
@@ -236,9 +238,9 @@ const cards = [
   h: `<p>Thùng nhựa 20 lít, trộn hồ thạch cao để đổ khuôn. Hồ còn lại đã đông cứng trong thùng.</p>
 <p>Mặt hồ đông <b>nghiêng hẳn một bên</b>, cao thấp lệch nhau cả gang tay. Thùng để ngay ngắn thì mặt hồ phải phẳng.</p>
 <p>Mép thùng có một vết bàn tay quệt, năm ngón rõ ràng, in bằng chính hồ ấy.</p>
-<p>Chị Năm Thắm gõ gõ lên cục hồ: “Trộn xong chừng hai chục phút là nó đặc lại, rót không được nữa. Phải thêm nửa tiếng nữa nó mới cứng ngắc như vầy.”</p>`,
+<p>Chị Năm Thắm gõ gõ lên cục hồ: “Trộn xong chừng hai chục phút là nó đặc như cháo, rót vô khuôn không được nữa, mà hất ra thì vẫn đổ thành mảng. Phải thêm nửa tiếng nữa nó mới cứng ngắc như vầy.”</p>`,
   y: 'Thùng hồ bị đổ nghiêng rồi mới dựng lại, và lúc dựng lại hồ đã bắt đầu cứng. Có một bàn tay bám vào mép thùng.', key: 1,
-  f: [{ t: 'plasterSets', mins: 20, hard: 50, q: 'chừng hai chục phút là nó đặc lại' },
+  f: [{ t: 'plasterSets', mins: 20, hard: 50, q: 'chừng hai chục phút là nó đặc như cháo' },
       { t: 'bucketTipped', q: 'nghiêng hẳn một bên' }] },
 
 { id: 'baothachcao', k: 'vat', n: 'Hai bao thạch cao', i: 'v-baothachcao', src: 'Buồng khuôn',
@@ -336,7 +338,11 @@ const cards = [
 <li><b>Anh Chương</b><span>Dép rọ cao su, cỡ 42, vá ruột xe</span></li>
 </ol><p>Trong nhà không có đôi thứ tám nào cỡ 42.</p></div>`,
   y: 'Cả nhà chỉ có hai đôi cỡ 42, và hai đôi ấy vá bằng hai thứ khác nhau.', key: 1,
-  f: [{ t: 'allSandals', q: 'Trong nhà không có đôi thứ tám nào cỡ 42' }] },
+  f: [{ t: 'ownsSandal', who: 'sau', size: 37, patch: 'khong', q: 'Dép lê nhựa, cỡ 37' },
+      { t: 'ownsSandal', who: 'lua', size: 36, patch: 'khong', q: 'Dép quai nhựa, cỡ 36' },
+      { t: 'ownsSandal', who: 'tham', size: 36, patch: 'khong', q: 'Dép nhựa mỏng, cỡ 36' },
+      { t: 'ownsSandal', who: 'nghia', size: 39, patch: 'khong', q: 'Dép tổ ong, cỡ 39' },
+      { t: 'allSandals', q: 'Trong nhà không có đôi thứ tám nào cỡ 42' }] },
 
 // ---------------- phòng giấy
 { id: 'giayno', k: 'giay', n: 'Giấy vay tiền', src: 'Ngăn kéo bàn phòng giấy',
@@ -392,7 +398,7 @@ const cards = [
 <p>Hũ thứ hai ngâm <b>một cái tô men nâu</b>. Vớt lên thì men đã ngả màu, rạn li ti, chân tô bám một lớp bùn cứng như đồ vớt dưới sông lên.</p>
 <p>Trong lòng tô, chạy từ đáy lên thành, có một <b>đường gân nổi dài cỡ cái móng tay</b>.</p>`,
   y: 'Ở đây có người ngâm đồ mới cho ra vẻ đồ cũ. Và cái tô đang ngâm mang đúng cái gân của khuôn số 9.', key: 1,
-  f: [{ t: 'ageingJar', q: 'ngâm đồ mới cho ra vẻ đồ cũ' },
+  f: [{ t: 'ageingJar', q: 'men đã ngả màu, rạn li ti, chân tô bám một lớp bùn cứng như đồ vớt dưới sông lên' },
       { t: 'scarOnBowl', q: 'đường gân nổi dài cỡ cái móng tay' }] },
 
 { id: 'benso', k: 'vat', n: 'Bến đò và chiếc ghe của ông Kỳ', i: 'v-benso', src: 'Bờ sông sau lò',
@@ -400,7 +406,7 @@ const cards = [
 <p>Anh lái đò tên Thiện ngủ trong khoang suốt đêm, dậy nấu nước lúc 5 giờ. Anh nói ghe không rời bến, và ai bước xuống ghe thì sàn ghe kêu, anh phải biết.</p>
 <p>Trong khoang có hai thùng gỗ đã đóng nắp, dán giấy “HÀNG DỄ VỠ”.</p>`,
   y: 'Ông Kỳ không rời bến bằng ghe trong đêm. Và ông có hai thùng hàng đã đóng sẵn, chờ sáng chở đi.',
-  f: [{ t: 'present', who: 'ky', at: 'bensong', a: M('05:00'), b: M('05:00'), q: 'dậy nấu nước lúc 5 giờ' }] },
+  f: [{ t: 'boatStayed', who: 'ky', q: 'ghe không rời bến' }] },
 
 // ---------------- buồng ông Bảy
 { id: 'sotaybay', k: 'giay', n: 'Sổ tay ông Bảy', src: 'Dưới gối, buồng ông Bảy',
@@ -637,10 +643,12 @@ const cards = [
 { id: 'nghia2', k: 'loi', n: 'Nghĩa: cái võng', who: 'nghia',
   h: `<p>Cậu khóc trước khi nói, rồi nói một hơi.</p>
 <p>“Con ngủ. Một giờ mười con chui vô võng trong kho củi, con ngủ tới hai giờ rưỡi mới dậy. Anh Hai biểu con: mày chợp mắt đi, tao coi lò cho.”</p>
-<p>“Mưa tạt ướt chân võng, con co chân lên ngủ tiếp. Dậy thì lưng dính đầy mạt vỏ cây.”</p>
+<p>“Mưa tạt ướt đầu võng, con co chân lên ngủ tiếp. Dậy thì lưng dính đầy mạt vỏ cây.”
+<p>“Trước lúc đó một chút, chừng <b>một giờ năm</b>, con thấy chú Bảy đi ngang miệng lò, cầm cái đèn pin, đi về phía buồng khuôn. Chú không nói gì với tụi con hết. Anh Hai nhìn theo chú một hồi lâu.”</p>
 <p>“Con sợ bà Sáu đuổi. Má con mướn nhà, tiền nhà là anh Hai cho. Con xin lỗi.”</p>`,
-  y: 'Suốt từ 1 giờ 10 tới 2 giờ 30 Nghĩa ngủ trong kho củi. Không ai đứng ở miệng lò làm chứng cho ai hết.', key: 1,
+  y: 'Một giờ năm, ông Bảy còn sống và đang đi về phía buồng khuôn. Năm phút sau Nghĩa chui vào võng ngủ tới hai giờ rưỡi, nên từ đó không ai đứng ở miệng lò làm chứng cho ai hết.', key: 1,
   f: [{ t: 'asleep', who: 'nghia', a: M('01:10'), b: M('02:30'), at: 'khocui', q: 'Một giờ mười con chui vô võng' },
+      { t: 'victimAlive', at: M('01:05'), from: 'lo', q: 'chừng <b>một giờ năm</b>, con thấy chú Bảy đi ngang miệng lò' },
       { t: 'present', who: 'chuong', at: 'lo', a: M('01:00'), b: M('01:10'), q: 'anh Hai biểu con: mày chợp mắt đi, tao coi lò cho' }] },
 
 { id: 'nghia3', k: 'loi', n: 'Nghĩa: ai dặn khai thế nào', who: 'nghia',
@@ -702,9 +710,9 @@ const cards = [
 
 // ---------------- suy luận
 { id: 's1', k: 'suy', n: 'Giàn phơi không giết ông Bảy', h: `<p>Ván giàn phơi mép tròn, dính đất sét, không ván nào có máu hay tóc. Hai chân giàn gãy bật ra phía lối đi, nghĩa là giàn bị kéo đổ chứ không tự sụm.</p><p>Vết thương sau gáy thì thẳng cạnh, dài chín phân, trong vết có bột xi măng. Giàn phơi không có xi măng ở chỗ nào hết.</p>`, y: 'Người chơi gạt bỏ giả thuyết tai nạn ngay trong buổi sáng đầu tiên.' },
-{ id: 's2', k: 'suy', n: 'Xác được chở tới bằng xe rùa', h: `<p>Cát dưới gáy ông Bảy sạch, không thấm máu. Dép ông không dính một hạt cát nào.</p><p>Trên sân có một vệt bánh xe, đi vào thì sâu, đi ra thì nông, và nó nằm đè lên mặt cát mà mưa đã đập phẳng.</p><p>Vậy ông Bảy được chở ra sân phơi, bằng chiếc xe một bánh của xưởng, sau khi mưa tạnh.</p>`, y: 'Sân phơi chỉ là nơi người ta đặt ông xuống.' },
+{ id: 's2', k: 'suy', n: 'Xác được chở tới bằng xe rùa', h: `<p>Cát dưới đầu ông Bảy sạch, không thấm máu. Dép ông không dính một hạt cát nào.</p><p>Trên sân có một vệt bánh xe, đi vào thì sâu, đi ra thì nông, và nó nằm đè lên mặt cát mà mưa đã đập phẳng.</p><p>Vậy ông Bảy được chở ra sân phơi, bằng chiếc xe một bánh của xưởng, sau khi mưa tạnh.</p>`, y: 'Sân phơi chỉ là nơi người ta đặt ông xuống.' },
 { id: 's3', k: 'suy', n: 'Ông Bảy chết trong buồng khuôn', h: `<p>Thạch cao trắng đông cứng trên lưng áo ông, in vằn vạch cách nhau hai phân. Cả xưởng chỉ có một thứ có vằn như vậy: cái nắp rãnh thoát nước trong buồng khuôn.</p><p>Trong khe mép bể lọc đất có tóc bạc và một vệt sẫm. Thanh sắt nẹp mép bể dài hơn chín phân, đúng bằng vết lõm sau gáy ông.</p>`, y: 'Hiện trường thật là buồng khuôn, cách chỗ tìm thấy xác sáu chục bước.', key: 1 },
-{ id: 's4', k: 'suy', n: 'Ông Bảy chết sau nửa đêm, trước khi mưa tạnh', h: `<p>Tám giờ tối bao thạch cao mới còn nguyên. Vậy thạch cao trắng trên áo ông chỉ có thể dính sau lúc bao được rạch.</p><p>Hồ thạch cao đổ lên lưng ông lúc còn nhão rồi cứng lại ngay trên người ông, nên ông phải nằm ngửa yên một chỗ ít nhất hai mươi phút.</p><p>Máu chảy ngược lên trán cũng nói ông nằm ngửa trong lúc còn chảy máu. Vệt bánh xe thì in sau khi mưa tạnh lúc một rưỡi.</p>`, y: 'Khung giờ khép lại quanh khoảng một giờ sáng, trong lúc cả xóm mất điện.' },
+{ id: 's4', k: 'suy', n: 'Ông Bảy chết sau nửa đêm, trước khi mưa tạnh', h: `<p>Tám giờ tối bao thạch cao mới còn nguyên. Vậy thạch cao trắng trên áo ông chỉ có thể dính sau lúc bao được rạch.</p><p>Hồ thạch cao đổ lên lưng ông lúc còn nhão rồi cứng lại ngay trên người ông, nên ông phải nằm ngửa yên một chỗ ít nhất hai mươi phút.</p><p>Máu chỉ đọng sau gáy, không chảy xuống mặt, cũng nói ông nằm ngửa trong lúc còn chảy máu. Vệt bánh xe thì in sau khi mưa tạnh lúc một rưỡi.</p>`, y: 'Khung giờ khép lại quanh khoảng một giờ sáng, trong lúc cả xóm mất điện.' },
 { id: 's5', k: 'suy', n: 'Ông Bảy vào buồng khuôn để lấy khuôn ra', h: `<p>Ngăn số 9 trống, ba cái khuôn khác bị xếp nhầm ngăn và nằm đè lên vệt bụi của chính chúng.</p><p>Trong kho củi có một két gỗ giấu sau đống đất, lót rơm, đầy bột thạch cao trắng và hai mảnh khuôn vỡ. Hai tay nắm của két cách nhau đúng bằng hai vệt bầm trên cẳng tay ông.</p>`, y: 'Ông Bảy đang bưng két khuôn đi, bằng cả hai tay, nên ngã mà không chống tay được.', key: 1 },
 { id: 's6', k: 'suy', n: 'Người khóa tủ khuôn là người giữ chìa thứ hai', h: `<p>Tủ khuôn sáng nay khóa, ổ khóa không có vết cạy. Chìa của ông Bảy vẫn nằm trong túi quần ông.</p><p>Cả xưởng chỉ có hai chìa. Chìa còn lại nằm trong tay anh Hai Chương.</p>`, y: 'Sau khi ông Bảy chết, có người lấy chìa thứ hai khóa tủ lại.', key: 1 },
 { id: 's7', k: 'suy', n: 'Cái lò bị bỏ bốn mươi phút trong ca một giờ tới ba giờ', h: `<p>Sổ lò ghi đốt 76 bó, đếm lại thừa ra 4 bó chưa cháy. Bốn bó ấy rơi vào ba dòng 01:20, 01:40 và 02:00, ba dòng viết một lượt cùng màu mực.</p><p>Côn số 7 ở bầu sau tới ba giờ sáng còn đứng. Thợ lò nói muốn vậy thì phải bỏ lửa chừng bốn mươi phút. Đêm đầu của mẻ cũng cúp điện hai mươi hai phút mà lửa không tụt, vì vẫn có người tiếp củi.</p>`, y: 'Trong ca của anh Chương, từ khoảng một giờ mười tới hai giờ, không ai đứng ở miệng lò.', key: 1 },

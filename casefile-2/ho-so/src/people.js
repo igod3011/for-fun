@@ -20,7 +20,7 @@ const people = [
   ],
   show: {
     aobay: '“Thạch cao…” Bà sờ vào mảng cứng trên vai áo. “Cái vằn này tui coi quen mà tui không nhớ ra.”',
-    khamnghiem: 'Bà không đọc hết. Bà đọc tới dòng nói về máu trên trán chú mình thì đặt tờ giấy xuống và ngồi im rất lâu.',
+    khamnghiem: 'Bà không đọc hết. Bà đọc tới dòng nói về máu sau gáy ông Bảy thì đặt tờ giấy xuống và ngồi im rất lâu.',
     giayno: '“Giấy đó tui ký. Cán bộ muốn hỏi gì thì hỏi, nhưng đừng hỏi trước mặt thợ.”',
     xerua: '“Xe rùa mới rửa hả? Lạ thiệt. Cái xe đó quanh năm đóng đất, tui chưa thấy ai rửa nó bao giờ.”',
     sachanh: 'Bà lật trang 44, nhìn cái tô rất lâu. “Tô này… tô này giống đồ nhà mình.” Rồi bà ngừng, và không nói thêm câu nào.',
@@ -51,7 +51,7 @@ const people = [
     aobay: 'Anh nhìn mảng thạch cao trên vai áo. Tay anh để yên trên đầu gối, quá yên. “Chú Bảy đổ khuôn cả ngày hôm qua mà.”',
     khamnghiem: 'Anh đọc hết, chậm, như đọc một bản dự toán. Tới dòng cuối thì anh đọc lại lần nữa. “Nằm ngửa rồi mới sấp,” anh lặp lại. “Vậy à.”',
     tukhuon: '“Ngăn 9 trống thiệt. Chắc chú Bảy lấy ra coi.” Anh ngừng. “Chú là thợ cả, chú lấy gì thì lấy.”',
-    chiabay: 'Anh nhìn cái chìa trong túi quần chú mình. Anh không nói gì cả.',
+    chiabay: 'Anh nhìn cái chìa lấy từ túi quần chú ruột mình. Anh không nói gì cả.',
     hungam: '“Mấy cái hũ đó ngâm đất.” Anh trả lời nhanh hơn những câu khác.',
     tomau: 'Anh cầm cái tô lên bằng cả hai tay, theo kiểu người ta cầm đồ của mình. Rồi anh nhớ ra, và đặt nó xuống bàn. “Tô này ra lò tháng này. Hàng bán chợ.”',
     sotaychuong: '“Sổ men đó tui ghi chơi.” Anh với tay định cầm lại. “Mười mấy năm ghi chơi.”',

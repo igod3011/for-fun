@@ -455,7 +455,7 @@ IT('catsan', 26, '#C9B693', () => rect(40, 120, 400, 160, '#DCCBA8') + grain(44,
   + path('M160 160Q230 150 300 162L306 250Q230 262 156 250Z', '#C2AC85') + line('M160 160Q230 150 300 162L306 250Q230 262 156 250Z', '#8E7A5C', 2.4, 'stroke-dasharray="10 8"')
   + grain(170, 170, 126, 72, 90, '#D6C3A2', { r: 2.2, o: .7 })
   + line('M300 120L330 72M330 72L420 72', C.clay, 4) + tag(300, 40, 'khoét sâu 4 phân: vẫn sạch', 170).replace('font-size="21"', 'font-size="15"')
-  + tag(24, 36, 'cát ngay dưới gáy', 200));
+  + tag(24, 36, 'cát ngay dưới đầu', 200));
 
 IT('vetbanh', 27, '#C9B693', () => rect(0, 150, 480, 170, '#DCCBA8') + grain(0, 154, 480, 162, 420, '#BFA77F', { r: 2.4, o: .55 })
   + path('M0 250Q160 214 480 196L480 216Q170 236 10 272Z', '#A89272') + line('M0 254Q160 218 480 200', '#CBB690', 3)
@@ -512,7 +512,7 @@ IT('dauchanho', 33, '#99937F', () => rect(20, 40, 440, 260, '#C2BCA8') + grain(2
   + '</g>'
   + `<g transform="translate(120 230) rotate(-10) scale(.62)">` + path('M-110 -56Q-40 -74 50 -66Q116 -60 116 -6Q116 42 36 50Q-46 58 -110 42Q-130 -6 -110 -56Z', '#A8A290') + line('M-110 -56Q-40 -74 50 -66Q116 -60 116 -6Q116 42 36 50Q-46 58 -110 42Q-130 -6 -110 -56Z', C.soot, 4) + '</g>'
   + tag(240, 36, 'cỡ 42, quai vá hình vuông', 230).replace('font-size="21"', 'font-size="16"')
-  + tag(20, 286, 'dấu dép ông Bảy', 180).replace('font-size="21"', 'font-size="16"'));
+  + tag(20, 286, 'vệt kéo lê của ông Bảy', 180).replace('font-size="21"', 'font-size="16"'));
 
 IT('voinuoc', 34, '#99937F', () => circ(220, 150, 70, 'none', `stroke="#4A6B4A" stroke-width="26"`) + circ(220, 150, 40, 'none', `stroke="#4A6B4A" stroke-width="26"`)
   + line('M290 150q50 20 40 90', '#4A6B4A', 22) + rect(300, 246, 60, 36, C.steel)
@@ -610,7 +610,7 @@ IT('con7', 44, '#2E2419', () => circ(240, 170, 130, C.soot) + circ(240, 170, 112
 
 IT('demcui', 45, '#3E3024', () => [...Array(15)].map((_, i) => { const x = 40 + (i % 5) * 84, y = 90 + Math.floor(i / 5) * 72; return rect(x, y, 78, 62, i % 2 ? '#6B4F32' : '#53391F') + line(`M${x} ${y + 20}h78M${x} ${y + 42}h78`, C.soot, 2.4) + line(`M${x + 39} ${y}v62`, C.soot, 2) + path(`M${x + 30} ${y}q10 -8 20 0`, 'none') + line(`M${x + 28} ${y + 10}h24`, '#9AA089', 4); }).join('')
   + tag(24, 36, 'xếp mười bó một chồng', 240).replace('font-size="21"', 'font-size="16"')
-  + tag(250, 290, 'sổ bảo còn 58 — đếm được 62', 220).replace('font-size="21"', 'font-size="15"'));
+  + tag(250, 290, 'sổ bảo còn 44 — đếm được 48', 220).replace('font-size="21"', 'font-size="15"'));
 
 IT('vongnghia', 46, '#2E2419', () => line('M20 90L460 110', '#3A6B7A', 5)
   + path('M20 90Q240 280 460 110Q240 220 20 90Z', '#3A6B7A')
@@ -618,7 +618,7 @@ IT('vongnghia', 46, '#2E2419', () => line('M20 90L460 110', '#3A6B7A', 5)
   + line('M20 90Q240 280 460 110', C.soot, 3.4)
   + [[300, 180], [330, 190]].map(([x, y]) => path(`M${x} ${y}l22 -6l4 10l-22 6Z`, C.bone)).join('')
   + grain(340, 150, 90, 50, 50, '#8A7A5E', { r: 2.4, o: .6 })
-  + tag(24, 266, 'chân võng phía cửa: ướt', 230).replace('font-size="21"', 'font-size="16"')
+  + tag(24, 266, 'đầu võng phía cửa: ướt', 230).replace('font-size="21"', 'font-size="16"')
   + tag(280, 40, 'mạt vỏ cây', 150));
 
 IT('aomua', 47, '#4A3C2C', () => path('M160 60Q240 40 320 60Q350 120 340 200L326 300L154 300L140 200Q130 120 160 60Z', '#3E6B55')

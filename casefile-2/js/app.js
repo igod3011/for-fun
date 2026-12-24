@@ -339,7 +339,7 @@ app.addEventListener('click', e => {
     hint() { const h = nextHint(); if (!h) return; S.hints[h.until] = (S.hints[h.until] || 0) + 1; S.hintN++; save(); draw('#panel'); },
     accuse() { accuse(); },
     withdraw() { S.fin = -1; ui = { t: 'ac' }; save(); view = 'think'; draw('#main'); scrollTo(0, 0); },
-    answer() { const st = D.accuse.final.steps[S.fin]; pickCards({ title: st.ask, max: 1, cta: 'Đặt lên bàn', done: ([id]) => { if (st.ok.includes(id)) { S.fin++; ui.fb = { good: 1, t: st.win }; } else { S.tries++; ui.fb = { t: (st.nos && st.nos[id]) || st.no }; } save(); draw('#panel'); } }); },
+    answer() { const st = D.accuse.final.steps[S.fin]; pickCards({ title: st.ask, max: 1, cta: 'Đặt lên bàn', done: ([id]) => { if (st.ok.includes(id)) { S.fin++; ui.fb = { good: 1, t: st.opens && st.opens[id] ? [st.opens[id], ...st.win.split('\n\n').slice(1)].join('\n\n') : st.win }; } else { S.tries++; ui.fb = { t: (st.nos && st.nos[id]) || st.no }; } save(); draw('#panel'); } }); },
     end() { S.end = 0; save(); go('ending'); }, 'end-next'() { S.end++; save(); go('ending'); }, 'end-back'() { S.end = 1; save(); go('ending'); },
   };
   if (d.act) act[d.act]();
