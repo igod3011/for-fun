@@ -126,7 +126,8 @@ function mo(el, data, opt = {}) {
   const $ = s => el.querySelector(s);
   const ui = { root: $('.qs'), count: $('.qs-count'), stage: $('.qs-stage'), light: $('.qs-light'), pins: $('.qs-pins'), glass: $('.qs-glass'), lens: $('.qs-lens'), big: $('.qs-big'), near: $('.qs-near'), thread: $('.qs-thread path'), side: $('.qs-side'), live: $('.qs-live'), head: $('.qs-head h2') };
   ui.root.style.setProperty('--qs-r', pw / ph);
-  ui.root.style.setProperty('--qs-img', `url("${pic.src.replace(/"/g, '%22')}")`);
+  ui.root.style.setProperty('--qs-img', `url("${full(pic.src)}")`);
+  function full(src) { return new URL(src, document.baseURI).href.replace(/"/g, '%22'); }   // a relative address in a variable would be read from the folder of the stylesheet
   const speak = t => { if (opt.noi) return opt.noi(t); ui.live.textContent = ''; setTimeout(() => { if (!dead) ui.live.textContent = t; }, 40); };
 
   // a round cut-out of the picture around a detail
@@ -289,8 +290,9 @@ ${fb ? `<div class="qs-fb ${fb.hint ? 'hint' : ''}"><h3>${esc(fb.h)}</h3>${paras
       return keepFocus();
     }
     st.done[t.id] = picked.slice(); picked = []; choice = null; fb = { ok: true }; save(); side(); fb = null;
-    speak(`${C.yes}. ${t.n}. ${[].concat(t.done).join(' ')}`); focusTop();
+    focusTop();
     if (opt.xong) opt.xong({ id: t.id, the: t.g, chiTiet: st.done[t.id], het: allDone() && !left().length });
+    speak(`${C.yes}. ${t.n}. ${[].concat(t.done).join(' ')} ${C.noted}.`);
   }
   const keepFocus = () => { const b = ui.side.querySelector('[data-act="link"]'); if (b) b.focus({ preventScroll: true }); };
   const focusTop = () => { const h = ui.side.querySelector('.qs-q') || ui.head; h.focus({ preventScroll: true }); const r = ui.root.getBoundingClientRect(); if (r.top < 0 || r.top > root.innerHeight * .6) ui.root.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' }); };
@@ -379,8 +381,11 @@ if (root.document) {
       const game = mo(box, cfg, {
         luu: { doc: () => had, ghi: s => api.save(s) }, anh: id => api.pic(id), noi: t => api.say(t), tinh: api.reduced,
         thay: s => { if (s.g && s.g.length) api.give(s.g); },
-        xong: r => { if (r.the) api.give([r.the]); if (r.het) api.done(); },
+        // the card is already open in here, so the copy under the box stays folded
+        xong: r => { if (r.the) { api.give([r.the]); for (const d of document.querySelectorAll('#qsgot details')) d.open = false; } if (r.het) api.done(); },
       });
+      // the page has just moved to its text panel: bring the picture back into view
+      requestAnimationFrame(() => { const q = box.querySelector('.qs'); if (q) q.scrollIntoView({ block: 'start', behavior: 'instant' }); });
       return { unmount: () => game.dong() };
     },
   };

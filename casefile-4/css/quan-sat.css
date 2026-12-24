@@ -4,7 +4,7 @@
  --mark:var(--qs-nhan,#9B2F2B);--onmark:var(--qs-chutrennhan,#FFFFFF);--thread:var(--qs-chi,#C03A33);--good:var(--qs-tot,#2F6A48);--glow:var(--qs-sang,#F4C55A);
  --brass1:var(--qs-dong1,#F3DDA2);--brass2:var(--qs-dong2,#B98A3A);--brass3:var(--qs-dong3,#6A4617);--wood1:var(--qs-can1,#6B3B22);--wood2:var(--qs-can2,#2B140B);
  --ui:var(--qs-chu,inherit);--read:var(--qs-doc,var(--qs-chu,inherit));
- container:qs/inline-size;position:relative;color:var(--ink);font-family:var(--ui);line-height:1.45;text-align:left;overflow-x:clip;margin-inline:-8px;padding-inline:8px}
+ container:qs/inline-size;position:relative;color:var(--ink);font-family:var(--ui);line-height:1.45;text-align:left;overflow-x:clip;margin-inline:-8px;padding-inline:8px;scroll-margin-top:var(--qs-dinh,12px)}
 .qs *{box-sizing:border-box}
 .qs h2,.qs h3,.qs p,.qs ul{margin:0;padding:0}
 .qs h2{font-family:var(--qs-tuade,var(--read));font-weight:var(--qs-dam,800);font-size:1.4rem;line-height:1.2;text-wrap:balance}
@@ -119,7 +119,7 @@
 /* ---- wide: picture on the left, words on the right */
 @container qs (min-width:860px){
  .qs-in{--side:clamp(330px,34cqw,27rem);display:grid;grid-template-columns:auto var(--side);grid-template-rows:auto 1fr;gap:0 clamp(1.6rem,3cqw,3rem);justify-content:center}
- .qs-stage{--max:min(80svh,980px);grid-area:1/1/3/2;width:min(100cqw - var(--side) - clamp(1.6rem,3cqw,3rem),var(--max)*var(--qs-r));align-self:start;position:sticky;top:var(--qs-dinh,1rem)}
+ .qs-stage{--max:clamp(300px,100svh - var(--qs-che,9rem),980px);grid-area:1/1/3/2;width:min(100cqw - var(--side) - clamp(1.6rem,3cqw,3rem),var(--max)*var(--qs-r));align-self:start;position:sticky;top:var(--qs-dinh,1rem)}
  .qs-head{display:block;margin:0 0 .5rem}
  .qs h2{font-size:1.75rem}
  .qs-count{margin-top:.35rem!important}
@@ -132,3 +132,7 @@
 }
 @media(max-height:520px){.qs .qs-stage{--max:86svh}}
 @media(prefers-reduced-motion:reduce){.qs *,.qs *::before,.qs *::after{animation:none!important;transition:none!important}}
+
+/* ---- inside the shared engine: the whole width of the page, and the panel only keeps the cards */
+.split:has(>.watch){grid-template-columns:minmax(0,1fr)}
+.split:has(>.watch)>.panel>h2,.split:has(>.watch)>.panel>h2+.read{display:none}

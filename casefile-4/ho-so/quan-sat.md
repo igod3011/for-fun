@@ -83,7 +83,8 @@ casefile-3/ho-so/hop-dong.md, section 8. It uses `api.state, save, give, done, p
 - Load `css/quan-sat.css` before `css/theme.css`, and `js/quan-sat.js` before `js/app.js`.
 - Give the box the full width of the page. From 860 px box width the picture stands left and the text right; below that,
   one column. The box needs at least 8 px of space on both sides.
-- A sticky bar at the top: set `--qs-dinh` to its height plus a little. A fixed bar at the bottom: `scroll-padding-bottom` on html.
+- A sticky bar at the top: set `--qs-dinh` to its height plus a little, and `--qs-che` to all the height above and below the
+  picture that is not the picture (default 9rem). A fixed bar at the bottom: `scroll-padding-bottom` on html.
 - Do not redraw the page inside `give()` or `done()`: the player is still reading the card. Redraw when they leave.
 
 Without the engine:
