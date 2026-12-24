@@ -3,7 +3,7 @@ const M = require('./model').M;
 
 const scenes = [
 { id: 'phongong', n: 'Phòng ông Thạnh', ch: 1, x: 84, y: 40, lab: 't',
-  intro: 'Bạn và chị Hạ leo thang lên hiên nhà sau. Căn phòng thấp, vách gỗ tối màu. Ông Thạnh đã được đưa đi. Cái ghế ông ngồi vẫn quay vào vách.',
+  intro: 'Anh Tín căng dây quanh giữa sân, chỉ chừa một lối ván sát vách tường. Bạn và chị Hạ đi trên ván, rồi leo thang lên hiên nhà sau. Căn phòng thấp, vách gỗ tối màu. Ông Thạnh đã được đưa đi. Cái ghế ông ngồi vẫn quay vào vách.',
   spots: [
     { x: 24, y: 78, l: 'Bàn viết trong góc', t: 'Cái bàn nằm khuất sau tủ áo. Đứng ở cửa thì không thấy.', g: ['khamnghiem', 'banviet', 'trangcuoi'] },
     { x: 50, y: 66, l: 'Sàn phòng', t: 'Chị Hạ ngồi xổm xuống, nghiêng đầu nhìn sát mặt sàn.', g: ['sankho'] },
@@ -34,8 +34,8 @@ const scenes = [
     { x: 80, y: 24, l: 'Mái nhà', t: 'Mái ngói cũ phủ rêu, nối với đầu tường hai bên sân.', g: ['maingoi'] },
     { x: 16, y: 44, l: 'Đứng nhìn sang phòng ông Thạnh', t: 'Chị Hạ muốn biết từ hiên bên này thấy được những gì trong phòng bên kia.', needs: ['ch4', 'ngan5'], g: ['dungnhin'] } ] },
 
-{ id: 'san', n: 'Sân', ch: 2, needs: 'ch2', shut: 'Dưới sân còn nước bùn. Anh Tín cần chụp ảnh xong mới cho ai bước xuống.', x: 63, y: 70, lab: 'b',
-  intro: '8 giờ 30, sân đã rút hết nước. Anh Tín chụp ảnh từng chỗ rồi mới trải ván cho mọi người bước xuống. Mùi bùn hăng lên trong nắng.',
+{ id: 'san', n: 'Sân', ch: 2, needs: 'ch2', shut: 'Giữa sân còn căng dây. Đợi nước rút hết, anh Tín chụp ảnh xong mới cho vào.', x: 63, y: 70, lab: 'b',
+  intro: '8 giờ 30, sân đã rút hết nước. Anh Tín chụp ảnh từng chỗ xong mới gỡ dây cho mọi người vào. Mùi bùn hăng lên trong nắng.',
   spots: [
     { x: 50, y: 62, l: 'Cái bục gỗ', t: 'Cái bục nằm giữa sân, kéo dài từ chân hiên này gần tới chân hiên kia.', g: ['bucgo'] },
     { x: 38, y: 56, l: 'Hoa giấy trên mặt bục', t: 'Chị Hạ không cho ai đặt chân lên. Chị cúi xuống nhìn ngang mặt gỗ.', g: ['hoagiam'] },
@@ -66,7 +66,7 @@ const scenes = [
     { x: 78, y: 66, l: 'Cái giường', t: 'Tấm nệm hơi cộm lên ở một góc.', needs: 'trochau', g: ['sohang'] },
     { x: 40, y: 30, l: 'Chồng báo cũ', t: 'Ông Định giữ mọi bài mình từng viết, xếp theo năm.', needs: 'ch4', g: ['baocu'] } ] },
 
-{ id: 'kho', n: 'Phòng kho', ch: 3, needs: 'ch3', shut: 'Chị Ngân đang tìm chìa khóa phòng kho trong đống đồ mới kéo lên.', x: 30, y: 24, lab: 't', sub: 'giangiua',
+{ id: 'kho', n: 'Phòng kho', ch: 3, needs: 'ch3', shut: 'Đồ mới kéo lên chất kín lối vào. Chị Ngân đang dọn cho có chỗ đi.', x: 30, y: 24, lab: 't', sub: 'giangiua',
   intro: 'Đồ đạc kéo từ tầng trệt lên chất kín phòng. Chiều hôm qua cửa phòng để mở cho mọi người ra vào.',
   spots: [
     { x: 62, y: 68, l: 'Thùng đèn lồng', t: 'Bạn nhấc từng cái đèn ra khỏi thùng.', g: ['thungden'] },
@@ -96,7 +96,7 @@ const questions = [
   wrongs: { 21: 'Lúc 21 giờ ông còn sống, đúng. Nhưng sau đó vẫn còn dấu vết khác của ông.', 2154: 'Sau cuộc gọi đó, ông Thạnh còn làm thêm một việc nữa.', 2305: 'Đèn dầu tự cháy được, không cần ai ngồi cạnh. Lúc đó chị Ngân kêu mà không ai thưa.' },
   g: ['s1'], done: 'Ông Thạnh chết sau 22 giờ 05 và trước 23 giờ.' },
 
-{ id: 'q2', ch: 1, needs: ['sankho', 'napthang'], n: 'Người vào phòng ông Thạnh trong đêm đã vào bằng cách nào?', p: 'Đêm đó dưới đất ngập sâu hơn hai mét. Hãy xem người đó để lại dấu gì, và không để lại dấu gì.',
+{ id: 'q2', ch: 1, after: 'q1', needs: ['sankho', 'napthang'], n: 'Người vào phòng ông Thạnh trong đêm đã vào bằng cách nào?', p: 'Đêm đó dưới đất ngập sâu hơn hai mét. Hãy xem người đó để lại dấu gì, và không để lại dấu gì.',
   ans: { opts: [['boi', 'Bơi qua sân rồi leo lên hiên, người còn ướt'], ['thang', 'Đi cầu thang nhà sau, đẩy nắp mà lên'], ['tron', 'Trốn sẵn trong phòng từ trước khi nước lên'], ['kho', 'Vào bằng cửa hiên, người khô ráo']], ok: ['kho'] },
   need: [['sankho'], ['napthang']], extra: ['canhhoa', 'chotcua', 'maingoi', 'xodot'],
   miss: ['Cần một vật chứng cho biết người đó ướt hay khô.', 'Phòng này có hai lối vào. Cần loại được một lối.'],
@@ -110,7 +110,7 @@ const questions = [
   wrongs: { day: 'Hễ chìm dưới nước lụt là phải dính bùn. Hãy nhìn lại mặt bục.', khieng: 'Sáu người mới nhấc nổi một bên bục. Mà 5 giờ sáng chị Ngân là người đầu tiên bước xuống sân.' },
   g: ['s3'], done: 'Đêm qua cái bục nổi trên mặt nước. Nước lên tới đâu, bục lên tới đó.' },
 
-{ id: 'q4', ch: 2, after: 'q3', n: 'Hung thủ qua sân bằng cách nào mà không ướt?', p: 'Lấy độ cao của sàn hiên trừ đi độ sâu của nước lúc 22 giờ. Rồi so chiều dài của từng món trong nhà với khoảng trống giữa hai hiên.',
+{ id: 'q4', ch: 2, after: 'q3', needs: ['gheco', 'thang'], n: 'Hung thủ qua sân bằng cách nào mà không ướt?', p: 'Lấy độ cao của sàn hiên trừ đi độ sâu của nước lúc 22 giờ. Rồi so chiều dài của từng món trong nhà với khoảng trống giữa hai hiên.',
   ans: { opts: [['ghe', 'Chèo chiếc ghe cũ'], ['thang', 'Bắc cái thang hoặc tấm ván'], ['mai', 'Đi trên mái ngói và đầu tường'], ['day', 'Đu theo sợi dây treo đèn'], ['buc', 'Đi bộ trên cái bục đang nổi']], ok: ['buc'] },
   need: [['haihien'], ['vachphan'], ['hoagiam', 'chotcua']], extra: ['s3', 'bucgo', 'khucgo', 'canhhoa', 'concadong', 'denlong', 'gheco', 'thang', 'maingoi', 'daydenlong', 'daybuc'],
   miss: ['Cần biết hai cái hiên cách nhau bao xa.', 'Cần biết lúc đó nước cao tới đâu.', 'Cần một dấu vết cho thấy có người thật sự đã đi qua.'],
@@ -128,7 +128,7 @@ const questions = [
   ans: { opts: [['lay', 'Ông Định lén sang lấy lúc nửa đêm'], ['cho', 'Ông Thạnh đưa cho ông Định hồi chiều'], ['bo', 'Có người khác lén bỏ vào túi của ông Định']], ok: ['bo'] },
   need: [['dinh3'], ['huong4'], ['anh2346']], extra: ['trochau', 'anh1420', 'banviet'],
   miss: ['Cần nghe chính ông Định nói thật về cuốn sổ.', 'Cần người chứng kiến cho biết ông Định có ra hiên đêm đó hay không.', 'Cần một vật chứng cho thấy lúc nào người khác chạm được vào túi của ông.'],
-  wrongs: { lay: 'Phòng ông Định chỉ có một cửa, mở ra gian giữa. Muốn ra hiên thì phải đi ngang mặt hai người.', cho: 'Nếu được cho đàng hoàng thì ông Định đâu cần giấu dưới nệm.' },
+  wrongs: { lay: 'Phòng ông Định chỉ có một cửa, mở ra gian giữa. Hãy tìm xem đêm đó ở gian giữa có ai.', cho: 'Nếu được cho đàng hoàng thì ông Định đâu cần giấu dưới nệm.' },
   g: ['s6'], done: 'Có người lén bỏ cuốn sổ hàng vào túi máy ảnh của ông Định, trong lúc mọi người đứng xem bản vẽ.' },
 
 { id: 'q7', ch: 3, needs: 'thungden', n: 'Bốn sợi dây buộc bục bị đổi vào lúc nào?', p: 'Tìm lúc muộn nhất mà dây ngắn còn ở chỗ cũ. Rồi tìm lúc sớm nhất mà không ai gỡ dây được nữa.',
@@ -182,7 +182,7 @@ const alibis = [
   miss: ['Cần lời khai thật của ông.', 'Phòng 2 chỉ có cửa mở ra gian giữa. Cần người ngồi ở đó cho biết ông có ra hiên hay không.'],
   wrong: 'Ông Định chỉ ra khỏi phòng một lần để xin nước nóng, và có hai người thấy. Phòng ông không có cửa ra hiên.', done: 'Ông Định chỉ ra gian giữa năm phút, trước mặt hai người, rồi vào lại phòng.' },
 { who: 'quyen', ok: false, claim: 'Ngồi vẽ trong phòng 3, không ra ngoài.', seg: [['22:06', '23:40']], need: [['huong5'], ['banve', 'anh2346', 's8']], extra: ['quyen1', 'quyen3', 'ngan5', 'dungnhin', 'vettay', 'vetban', 'sodo'],
-  miss: ['Cần lời của người đã tới trước cửa phòng 3 trong khoảng giờ đó.', 'Không nghe gõ cửa thì có thể vì đeo tai nghe. Cần thêm một vật chứng cho thấy cô đã ở chỗ khác.'],
+  miss: ['Cần lời của người đã tới trước cửa phòng 3 trong khoảng giờ đó.', 'Không ai thưa thì chưa chắc là phòng trống. Cần thêm một vật chứng cho thấy cô đã ở chỗ khác.'],
   wrong: 'Có người đã tới gõ cửa phòng 3 trong khoảng giờ đó. Cũng nên xem lại việc cô nói mình đã làm lúc ấy.', done: 'Lúc 22 giờ 15 trong phòng 3 không ai thưa. Còn bản vẽ thì có một món đồ mà người ngồi trong phòng 3 không thể biết.' },
 ];
 

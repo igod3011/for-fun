@@ -80,9 +80,9 @@ const cards = [
   f: [{ t: 'aliveBell', at: M('22:00'), q: '<li><b>22 giờ</b><span>Gõ chuông' }, { t: 'silent', at: M('23:00'), q: 'Sau dòng 22 giờ là giấy trắng' }] },
 
 { id: 'dienthoai', ch: 1, pl: 'phongong', k: 'vat', n: 'Điện thoại của ông Thạnh', src: 'Phòng ông Thạnh, trong túi áo khoác',
-  h: `<p>Cuộc gọi cuối cùng: chị Ngân gọi tới lúc 21 giờ 48, nói sáu phút.</p>
-<p>Sau đó còn hai cuộc gọi nhỡ, lúc 23 giờ 06 và 23 giờ 08, cũng của chị Ngân.</p>`,
-  y: 'Lúc 21 giờ 54 ông Thạnh vừa nói chuyện xong với con gái. Từ 23 giờ 06 ông không bắt máy nữa.',
+  h: `<p>Cuộc gọi cuối cùng ông bắt máy: chị Ngân gọi tới lúc 21 giờ 48, nói sáu phút.</p>
+<p>Từ đó tới 23 giờ, máy không gọi đi, cũng không có ai gọi tới. Sau đó là hai cuộc gọi nhỡ của chị Ngân, lúc 23 giờ 06 và 23 giờ 08.</p>`,
+  y: 'Lúc 21 giờ 54 ông Thạnh vừa nói chuyện xong với con gái. Sau đó ông không nói chuyện điện thoại với ai nữa. Vậy tiếng nói bà Hường nghe thấy là ông đang nói với người đứng trong phòng.', key: 1,
   f: [{ t: 'call', a: M('21:48'), b: M('21:54'), q: 'lúc 21 giờ 48, nói sáu phút' }, { t: 'missed', at: [M('23:06'), M('23:08')], q: 'lúc 23 giờ 06 và 23 giờ 08' }] },
 
 { id: 'canhhoa', ch: 1, pl: 'phongong', k: 'vat', n: 'Hai cánh hoa giấy', i: 'v-canhhoa', src: 'Phòng ông Thạnh, cách cửa hiên ba bước',
