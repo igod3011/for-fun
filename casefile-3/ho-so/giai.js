@@ -101,7 +101,7 @@ const plan = { ngan1: [], ngan2: [], huy1: [], dau1: [], huong1: [], huong2: [],
 const has = (S, n) => list(n).every(x => x.startsWith('!') ? true : /^ch\d$/.test(x) ? S.ch >= +x[2] : /^q\d+$/.test(x) ? S.q.has(x) : x.startsWith('x:') ? S.x.has(x.slice(2)) : x === 'alibi' ? W.alibis.every(a => S.al.has(a.who)) : S.c.has(x));
 const match = (S, groups, used = new Set(), i = 0) => i === groups.length || groups[i].some(c => S.c.has(c) && !used.has(c) && match(S, groups, new Set([...used, c]), i + 1));
 const events = [];                                                                                                                    // {id, ready(S), run(S)}
-const give = (S, g) => { for (const x of list(g)) if (!S.ban.has(x)) S.c.add(x); };
+const gone = new Set(), give = (S, g) => { for (const x of list(g)) { if (!C[x]) { if (!gone.has(x)) { gone.add(x); fail(`có chỗ đưa thẻ không tồn tại: ${x}`); } } else if (!S.ban.has(x)) S.c.add(x); } };
 for (const c of W.chapters) events.push({ id: 'ch' + c.n, ready: S => S.ch >= c.n, run: S => give(S, c.g) });
 for (const s of W.scenes) for (const [i, sp] of s.spots.entries()) { const open = S => S.ch >= s.ch && has(S, s.needs) && has(S, sp.needs);
   events.push({ id: `${s.id}.${i}`, ready: open, run: S => give(S, sp.g), text: [sp.l, sp.t], where: s.id }); for (const [j, m] of (sp.more || []).entries()) events.push({ id: `${s.id}.${i}.${j}`, ready: S => open(S) && has(S, m.needs), run: S => give(S, m.g), text: [m.l, m.t], where: s.id }); }
