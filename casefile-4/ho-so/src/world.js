@@ -29,7 +29,7 @@ const scenes = [
     { x: 28, y: 84, l: 'Rương gỗ gầm giường', t: 'Bạn kéo cái rương ra chỗ sáng.', g: ['ruong'], more: [{ l: 'Soi khe đáy rương', g: ['maubao'] }] },
     { x: 82, y: 32, l: 'Tủ sách', t: 'Sách bọc giấy báo cẩn thận, gáy nào cũng ghi tên. Trong cuốn từ điển kẹp một lá thư gấp tư.', g: ['thumoi'], more: [{ l: 'Xem bàn cờ trên nóc tủ', g: ['ghico'] }] },
     { x: 60, y: 74, l: 'Ngăn kéo bàn', t: 'Kim chỉ, thuốc ho, tem thư và một cuốn sổ mỏng.', g: ['chuthuong'] },
-    { x: 94, y: 60, l: 'Tường đầu hồi', t: 'Trong tường có ống khói bếp cũ, chạy thẳng xuống tầng một. Áp tai vào thì nghe được cả tiếng nói dưới tiệm vàng.\n\nAnh Dũng bảo gần tháng nay tối nào cũng có tiếng đục, nghe như đục ngay trong tường nhà mình.' },
+    { x: 94, y: 60, l: 'Tường đầu hồi', t: 'Trong tường có ống khói bếp cũ, chạy thẳng xuống tầng một. Áp tai vào thì nghe được cả tiếng nói dưới tiệm vàng.\n\nAnh Dũng bảo nửa tháng nay tối nào cũng có tiếng đục, nghe như đục ngay trong tường nhà mình.' },
     { x: 44, y: 36, l: 'Quyển lịch trên kệ con cạnh cửa sổ', needs: 'ch2', t: 'Lịch để bàn, mỗi ngày một trang. Hôm nay bạn mới để ý: tối nào thầy cũng ghi một dòng ngắn.', g: ['lichban'], more: [{ l: 'Xem mẩu giấy kẹp ở ngày 22/1', g: ['biennhan'] }] },
     { x: 10, y: 40, l: 'Tờ giấy ghim cạnh cửa', needs: 'ch2', t: 'Tờ giấy ghi đồ mua Tết. Giấy trắng dày, khác hẳn giấy vở trong phòng.', g: ['giayhong'], more: [{ l: 'Soi đèn pin nghiêng', g: ['vethan'] }] } ] },
 
@@ -79,7 +79,7 @@ const scenes = [
   spots: [
     { x: 48, y: 54, l: 'Trong phòng', type: 'quan-sat', qs: 'phongloc', needs: 'phieunhap', t: 'Một căn phòng ngăn nắp.' },
     { x: 14, y: 72, l: 'Xô xỉ ngoài hành lang', t: 'Mỗi nhà một cái xô, sơn số phòng. Sáng nay xô nào cũng còn đầy.', g: ['xoxi'], more: [{ l: 'Đổ xỉ ra tờ báo, bới kỹ', needs: 'xoxi', g: ['chiatay'] }] },
-    { x: 82, y: 30, l: 'Tấm ảnh trên tường', t: 'Ảnh chụp năm 1969. Hai người đàn ông trẻ đứng cạnh nhau trước một ô cửa sổ, một người đeo kính tròn. Mặt sau ghi: “Tôi và Nhã, phòng chung, mùa hè đầu tiên”.' } ] },
+    { x: 82, y: 30, l: 'Tấm ảnh trên tường', t: 'Ảnh chụp năm 1969. Hai người đàn ông trẻ đứng cạnh nhau trước một ô cửa sổ, một người đeo kính tròn. Mặt sau ghi: “Tôi và Nhã, 1969. Mùa đông hai người chung một cái chăn”.' } ] },
 ];
 
 const chapters = [

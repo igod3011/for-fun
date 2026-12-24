@@ -139,7 +139,7 @@ const cards = [
 // ================= chương 2
 { id: 'lichban', k: 'giay', ch: 2, pl: 'p401', n: 'Lịch bàn của thầy Nhã', src: 'Kệ con cạnh cửa sổ', key: 1,
   h: `<p>Mỗi tối đi chép về, thầy ghi một dòng bằng mực tím.</p>
-<div class="doc hand"><table><tr><th>Thứ Hai 11/1 tới thứ Tư 20/1</th><td>chín tối, trang 1 tới 45. Tối thứ ba, 13/1: “Hóa ra là vậy. Vui quá. Mà thôi, coi như không biết.”</td></tr>
+<div class="doc hand"><table><tr><th>Thứ Hai 11/1 tới thứ Tư 20/1</th><td>chín tối, trang 1 tới 45. Tối thứ ba, 13/1: “Trang 14 có chuyện cái chăn. Hóa ra là vậy. Vui quá. Mà thôi, coi như không biết.”</td></tr>
 <tr><th>Thứ Năm 21/1</th><td><b>trang 46 tới 49, thêm một tờ rời, hỏng một tờ</b></td></tr>
 <tr><th>Thứ Sáu 22/1 tới thứ Tư 27/1</th><td>năm tối, trang 50 tới 74</td></tr>
 <tr><th>Chủ nhật 24/1</th><td>Xem rương. Còn đủ hai gói, niêm phong nguyên.</td></tr>
