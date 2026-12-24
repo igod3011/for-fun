@@ -57,7 +57,7 @@ ${canSave ? '' : '<p class="warn">Trình duyệt không cho lưu. Bạn vẫn ch
 
 const V = {
   cover: () => `<div class="cover">${img('bia', 'Miệng lò gốm đang cháy trong đêm, một người đứng quay lưng nhìn vào lửa')}<div class="ember" aria-hidden="true"></div><main class="in" id="main" tabindex="-1"><p class="kick">Bến Chùa, tháng 7 năm 2007</p><h1>${TITLE}</h1><p>Một lò gốm đốt củi ba ngày đêm. Đêm thứ ba, ông thợ cả chết dưới giàn phơi. Cả xưởng đều thức, và ai cũng có chỗ của mình.</p>
-<div class="row">${S.on ? `<button class="btn go" data-act="resume">Chơi tiếp</button><button class="btn" data-act="ask-reset">Chơi lại từ đầu</button>` : '<button class="btn go" data-act="start">Lên bờ</button>'}</div>${canSave ? '' : '<p style="margin:1rem 0 0">Trình duyệt đang chặn lưu trữ, ván chơi sẽ không được giữ lại.</p>'}</main></div>`,
+<div class="row">${S.on ? `<button class="btn go" data-act="resume">Chơi tiếp</button><button class="btn" data-act="ask-reset">Chơi lại từ đầu</button>` : '<button class="btn go" data-act="start">Vào xưởng</button>'}</div>${canSave ? '' : '<p style="margin:1rem 0 0">Trình duyệt đang chặn lưu trữ, ván chơi sẽ không được giữ lại.</p>'}</main></div>`,
 
   chapter: () => { const c = D.chapters[S.ch - 1]; return `<main class="page" id="main" tabindex="-1"><div><p class="no">Chương ${c.n}</p><h1>${c.t}</h1><div class="read">${paras(c.x)}</div>${(c.g || []).length ? `<h2 style="margin-top:1.6rem">Giấy tờ mới trong Sổ tay</h2>${c.g.map(gotCard).join('')}` : ''}${S.ch === 1 ? '<p class="read" style="margin-top:1.4rem">Bạn tự đi, tự lục soát, tự hỏi. Mọi thứ tìm được đều nằm trong Sổ tay, và bạn ghép chúng lại ở mục Suy luận. Bí thì hỏi chú Mẫn.</p>' : ''}<button class="btn" data-go="map">${S.ch === 1 ? 'Bước vào xưởng' : 'Tiếp tục'}</button></div></main>`; },
 
@@ -330,7 +330,7 @@ app.addEventListener('click', e => {
   if (d.fpick) return pickCards({ title: D.accuse.cards[d.fpick].l, max: 1, chosen: S.form[d.fpick] ? [S.form[d.fpick]] : [], cta: 'Chọn', done: s => { S.form[d.fpick] = s[0]; ui.fb = null; save(); draw(`[data-fpick="${d.fpick}"]`); } });
   if (d.rep) { ui.i = (ui.i || 0) + +d.rep; return draw('#panel'); }
   const act = {
-    start() { S = blank(); S.on = 1; S.ch = 1; save(); go('chapter'); },
+    start() { S = blank(); S.on = 1; S.ch = 1; give(D.chapters[0].g); save(); go('chapter'); },
     resume() { S.end >= 0 ? go('ending') : S.fin >= 0 ? go('final') : go(S.ch ? 'map' : 'chapter'); },
     'ask-reset'() { popup('Chơi lại từ đầu?', '<p class="read">Mọi thứ đã tìm được trong ván này sẽ mất.</p>', 'Xóa và chơi lại', v => { if (v === 'ok') act.start(); }); },
     cover() { go('cover'); },

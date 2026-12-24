@@ -190,4 +190,28 @@ const words = D.cards.map(c => plain(c.h)).concat(
   D.questions.map(q => q.p + ' ' + q.done), D.accuse.final.steps.map(s => s.say + ' ' + s.win),
   [D.ending.confess, D.ending.epi, D.ending.source.x], D.truth.steps.map(s => s[1])).join(' ').split(/\s+/).length;
 console.log(`7. Khoảng ${words} chữ phải đọc, tức ${Math.round(words / 220)} phút đọc ở tốc độ 220 chữ/phút`);
+
+// ---- 8. every picture must be well-formed XML: the browser draws them with <img src="data:image/svg+xml,...">
+{
+  let nTag = 0, badPic = 0;
+  for (const [name, svg] of Object.entries(D.art)) {
+    const stack = []; let problem = '';
+    const re = /<(\/?)([A-Za-z][\w:-]*)((?:\s+[\w:-]+\s*=\s*"[^"]*")*)\s*(\/?)>/g;
+    let m, seen = 0;
+    while ((m = re.exec(svg))) {
+      seen += m[0].length; nTag++;
+      const [, close, tag, attrs, self] = m;
+      const names = (attrs.match(/[\w:-]+(?=\s*=\s*")/g) || []);
+      const dup = names.find((a, i) => names.indexOf(a) !== i);
+      if (dup && !problem) problem = `thẻ <${tag}> có thuộc tính trùng: ${dup}`;
+      if (close) { if (stack.pop() !== tag && !problem) problem = `thẻ đóng </${tag}> không khớp`; }
+      else if (!self) stack.push(tag);
+    }
+    const marks = (svg.match(/</g) || []).length;
+    if (marks !== (svg.match(/<[A-Za-z\/]/g) || []).length && !problem) problem = 'có dấu < lạc trong nội dung';
+    if (stack.length && !problem) problem = `còn ${stack.length} thẻ chưa đóng: ${stack.join(', ')}`;
+    if (problem) { fail(`ảnh ${name}: ${problem}`); badPic++; }
+  }
+  console.log(`8. ${Object.keys(D.art).length} ảnh, ${nTag} thẻ SVG: ${badPic ? badPic + ' ảnh hỏng' : 'ảnh nào cũng đúng cú pháp XML'}`);
+}
 console.log(bad ? `\nKHÔNG ĐẠT: ${bad} lỗi` : '\nĐẠT'); process.exit(bad ? 1 : 0);

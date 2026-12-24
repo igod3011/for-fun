@@ -19,11 +19,11 @@ const clip = (d, inner) => { const id = 'k' + (++clipN); return `<clipPath id="$
 
 // --- the signature texture of this set: stipple grain and short brush hatching
 const grain = (x, y, w, h, n, c, { r = 2.1, o = .55 } = {}) => { let s = ''; for (let i = 0; i < n; i++) s += `<circle cx="${f1(R(x, x + w))}" cy="${f1(R(y, y + h))}" r="${f1(R(r * .35, r))}"/>`; return `<g fill="${c}" opacity="${o}">${s}</g>`; };
-const hatch = (x, y, w, h, n, c, { len = 34, ang = .5, t = 1.8, o = .6 } = {}) => { let d = ''; for (let i = 0; i < n; i++) { const L = R(len * .45, len), px = R(x, x + w), py = R(y, y + h), ex = px + L, ey = py + L * ang; d += `M${f1(px)} ${f1(py)}Q${f1((px + ex) / 2)} ${f1((py + ey) / 2 - R(t))} ${f1(ex)} ${f1(ey)}`; } return line(d, c, t, `opacity="${o}" stroke-linecap="round"`); };
+const hatch = (x, y, w, h, n, c, { len = 34, ang = .5, t = 1.8, o = .6 } = {}) => { let d = ''; for (let i = 0; i < n; i++) { const L = R(len * .45, len), px = R(x, x + w), py = R(y, y + h), ex = px + L, ey = py + L * ang; d += `M${f1(px)} ${f1(py)}Q${f1((px + ex) / 2)} ${f1((py + ey) / 2 - R(t))} ${f1(ex)} ${f1(ey)}`; } return line(d, c, t, `opacity="${o}"`); };
 const wrap = (w, h, body, rough = 2.4) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><defs><filter id="w" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".021" numOctaves="3" seed="9"/><feDisplacementMap in="SourceGraphic" scale="${rough}"/></filter></defs><g filter="url(#w)">${body}</g></svg>`;
 
 // --- reusable pieces of this world
-const smoke = (x, y, s, c = '#BDBBA8', o = .5) => { let d = `M${x} ${y}`; let cx = x, cy = y; for (let i = 0; i < 7; i++) { cx += R(-26, 26) * s; cy -= R(26, 44) * s; d += `Q${f1(cx + 18 * s)} ${f1(cy + 16 * s)} ${f1(cx)} ${f1(cy)}`; } return line(d, c, 16 * s, `opacity="${o}" stroke-linecap="round"`); };
+const smoke = (x, y, s, c = '#BDBBA8', o = .5) => { let d = `M${x} ${y}`; let cx = x, cy = y; for (let i = 0; i < 7; i++) { cx += R(-26, 26) * s; cy -= R(26, 44) * s; d += `Q${f1(cx + 18 * s)} ${f1(cy + 16 * s)} ${f1(cx)} ${f1(cy)}`; } return line(d, c, 16 * s, `opacity="${o}"`); };
 const tinRoof = (x, y, w, h, c = C.tin, sh = '#5F686C') => { let s = path(`M${x} ${y + h}L${x + w * .08} ${y}L${x + w} ${y}L${x + w * .92} ${y + h}Z`, c); let g = ''; for (let i = 0; i <= w; i += 26) g += `M${f1(x + w * .08 + i * .92)} ${f1(y)}L${f1(x + i)} ${f1(y + h)}`; return s + line(g, sh, 2, 'opacity=".8"'); };
 const brickWall = (x, y, w, h, c = C.brick) => rect(x, y, w, h, c) + clip(`M${x} ${y}h${w}v${h}h${-w}Z`, (() => { let g = ''; for (let r = 0, yy = y; yy < y + h; yy += 19, r++) { g += `M${x} ${f1(yy)}h${w}`; for (let xx = x + (r % 2) * 22; xx < x + w; xx += 44) g += `M${f1(xx)} ${f1(yy)}v19`; } return line(g, '#6B3626', 1.6, 'opacity=".7"'); })());
 // a tall stoneware jar
@@ -37,29 +37,44 @@ const A = {};
 
 // ---------------- COVER 1200x800: the kiln at night, mouth open
 seed = 11;
-A['bia'] = wrap(1200, 800,
-  rect(-5, -5, 1210, 810, '#15110D') + grain(0, 0, 1200, 500, 120, '#2B2217', { r: 3, o: .5 })
-  + path('M-5 420Q200 380 420 404Q700 430 1205 392L1205 805L-5 805Z', '#1C1812')
-  + [...Array(26)].map(() => circ(R(1200), R(260), R(.8, 2), '#E8DCBC')).join('')
-  + smoke(430, 360, 1.5, '#4A4338', .45) + smoke(520, 380, 1.1, '#3E382E', .4)
-  // kiln body: three chambers climbing to the right
-  + [[300, 560, 170], [520, 520, 190], [760, 470, 210]].map(([x, y, r]) => path(`M${x - r} ${y + 60}Q${x - r} ${y - r * .78} ${x} ${y - r * .8}Q${x + r} ${y - r * .78} ${x + r} ${y + 60}Z`, '#3B2A20')
-    + clip(`M${x - r} ${y + 60}Q${x - r} ${y - r * .78} ${x} ${y - r * .8}Q${x + r} ${y - r * .78} ${x + r} ${y + 60}Z`, grain(x - r, y - r, r * 2, r * 1.8, 90, '#5A4030', { r: 3, o: .45 }) + hatch(x - r, y - r * .8, r * 2, r * 1.6, 26, '#1A120D', { len: 50, ang: .9, t: 2, o: .5 }))
-    + line(`M${x - r} ${y + 60}Q${x - r} ${y - r * .78} ${x} ${y - r * .8}Q${x + r} ${y - r * .78} ${x + r} ${y + 60}`, C.soot, 4)).join('')
-  + rect(140, 600, 1000, 210, '#241B14') + grain(140, 600, 1000, 200, 150, '#3A2C20', { r: 3, o: .5 })
-  // the fire mouth
-  + path('M232 620L232 540Q300 486 368 540L368 620Z', C.soot)
-  + path('M250 620L250 552Q300 508 350 552L350 620Z', C.ember)
-  + path('M262 620L262 566Q300 530 338 566L338 620Z', C.glow)
-  + clip('M250 620L250 552Q300 508 350 552L350 620Z', grain(250, 520, 100, 100, 50, '#FFF1C4', { r: 4, o: .7 }))
-  + path('M196 620L404 620L426 660L174 660Z', '#2E231A')
-  // light thrown on the ground and on a stack of firewood
-  + path('M404 640L760 760L120 790L160 650Z', C.ember, 'opacity=".2"')
-  + [...Array(9)].map((_, i) => rect(470 + (i % 3) * 56, 668 + Math.floor(i / 3) * 26, 52, 22, i % 2 ? '#6B4F32' : '#53391F') + line(`M${470 + (i % 3) * 56} ${679 + Math.floor(i / 3) * 26}h52`, C.soot, 2)).join('')
-  + line('M520 668L520 746M576 668L576 746', C.soot, 2)
-  // a lone figure at the mouth, seen from behind
-  + path('M636 760Q628 660 668 648Q662 614 690 612Q716 614 712 648Q752 660 744 760Z', '#120D0A')
-  + line('M668 648q22 -12 44 0', '#2B2117', 3));
+A['bia'] = wrap(1200, 800, (() => {
+  const dome = (x, y, r) => `M${x - r} ${y}Q${x - r} ${y - r * .95} ${x} ${y - r * .95}Q${x + r} ${y - r * .95} ${x + r} ${y}Z`;
+  const kiln = [[700, 640, 210], [930, 610, 240], [1160, 580, 260]];
+  return rect(-5, -5, 1210, 810, '#15110D') + grain(0, 0, 1200, 560, 130, '#2B2217', { r: 3, o: .45 })
+    + [...Array(30)].map(() => circ(R(1200), R(300), R(.8, 2.2), '#E8DCBC')).join('')
+    + smoke(905, 390, 1.7, '#4A4338', .4) + smoke(1030, 370, 1.2, '#3E382E', .35)
+    // the glow in the air above the mouth
+    + smoke(640, 470, 1.1, C.ember, .07)
+    + path('M-5 560Q240 536 560 556Q860 574 1205 540L1205 805L-5 805Z', '#1E1812')
+    // the kiln: three chambers climbing away to the right
+    + kiln.map(([x, y, r]) => path(dome(x, y, r), '#3B2A20')
+      + clip(dome(x, y, r), grain(x - r, y - r, r * 2, r, 90, '#60452F', { r: 3, o: .4 })
+        + hatch(x - r, y - r, r * 2, r, 22, '#140E0A', { len: 56, ang: .9, t: 2, o: .45 })
+        + path(`M${x - r} ${y}Q${x - r} ${y - r * .95} ${x} ${y - r * .95}L${x} ${y}Z`, C.ember, 'opacity=".12"'))
+      + line(dome(x, y, r), C.soot, 5)).join('')
+    + rect(-5, 640, 1210, 170, '#241B14') + grain(0, 640, 1200, 165, 160, '#3A2C20', { r: 3, o: .45 })
+    // the mouth of the first chamber, wide open
+    + path('M560 648L560 520Q640 440 720 520L720 648Z', C.soot)
+    + path('M576 648L576 530Q640 462 704 530L704 648Z', '#A8361A')
+    + path('M588 648L588 542Q640 486 692 542L692 648Z', C.ember)
+    + path('M604 648L604 560Q640 516 676 560L676 648Z', C.glow)
+    + clip('M576 648L576 530Q640 462 704 530L704 648Z',
+      path('M600 648q6 -60 22 -84q-4 44 14 56q12 -24 6 -52q22 34 18 80Z', '#FFF3CE')
+      + grain(576, 470, 130, 180, 60, '#FFF6DC', { r: 4, o: .6 }))
+    + line('M560 648L560 520Q640 440 720 520L720 648', '#0E0A07', 6)
+    + path('M528 648L752 648L784 700L496 700Z', '#2E231A')
+    // light thrown forward on the yard
+    + path('M496 690L980 790L60 800L140 700Z', C.ember, 'opacity=".16"')
+    // sparks
+    + [...Array(22)].map(() => circ(R(540, 760), R(320, 620), R(1, 3), C.glow, `opacity="${f1(R(.35, .9))}"`)).join('')
+    // firewood stacked where the light reaches
+    + [...Array(12)].map((_, i) => { const x = 170 + (i % 4) * 60, y = 660 + Math.floor(i / 4) * 28;
+      return rect(x, y, 56, 24, i % 2 ? '#5A422A' : '#44301C') + line(`M${x} ${y + 12}h56`, C.soot, 2) + ell(x + 56, y + 12, 7, 12, '#6E5234'); }).join('')
+    // the man at the mouth, his back to us, his edge caught by the fire
+    + path('M372 800Q362 672 414 656Q406 612 442 610Q478 612 470 656Q522 672 512 800Z', '#0D0906')
+    + line('M470 652q30 14 34 60M442 612q20 2 26 20', C.ember, 5, 'opacity=".55"')
+    + line('M414 656q28 -14 56 0', '#2B2117', 3);
+})());
 
 // ---------------- MAP 800x560: the compound from above
 seed = 17;
@@ -130,11 +145,17 @@ A['c-nhatren'] = wrap(800, 560,
   // the guest room door and a pair of shoes on the step
   + rect(600, 200, 120, 200, '#3A2E24') + line('M660 200v200', '#241A13', 3) + circ(648, 306, 5, C.glow)
   + rect(-5, 442, 810, 40, '#B3A88D') + line('M-5 442h810', C.ink, 3)
-  + [[250, 466], [292, 470], [336, 464], [380, 470]].map(([x, y], i) => path(`M${x} ${y}l30 -3l3 11l-30 4Z`, i ? '#6E6450' : '#3A2E24')).join('')
+  + [[214, 468], [252, 464], [290, 470], [328, 464], [366, 470], [404, 466], [442, 470]].map(([x, y], i) => path(`M${x} ${y}q16 -6 30 -2q4 1 3 6q-1 5 -5 6q-16 3 -28 -1Z`, i === 0 ? '#3A2E24' : ['#6E6450', '#8A7A5E', '#5A4A36'][i % 3]) + line(`M${x + 6} ${y + 2}q8 -6 18 -3`, '#2A211A', 2)).join('')
   + rect(-5, 482, 810, 90, '#9C8A66') + grain(0, 486, 800, 84, 120, '#7E6C4C', { r: 2.4, o: .5 })
-  // the dog behind the kitchen, on a rope
-  + path('M690 448q20 -26 44 -10q10 -22 22 0l6 24l-72 6Z', '#4A3322') + circ(742, 436, 9, '#4A3322') + line('M714 452l-30 -18', '#6B5B3F', 2.5)
-  + ell(660, 470, 26, 9, '#6E6450'));
+  // the lane running from the yard out to the road
+  + path('M452 482L566 482L742 560L286 560Z', '#B5A484') + grain(300, 490, 430, 70, 90, '#C7B897', { r: 2.6, o: .5 })
+  + line('M478 486L358 558M540 486L676 558', '#9A8A68', 3)
+  // the dog on its rope behind the kitchen, and the rain jar
+  + path('M676 506q26 -34 56 -14q14 -28 30 -2l8 32l-94 8Z', '#4A3322')
+  + circ(770 - 12, 492, 14, '#4A3322') + path('M752 480l-8 -16l16 6Z', '#4A3322') + circ(764, 490, 3, C.paper)
+  + line('M700 512l-44 -26', '#8A7A5E', 3) + line('M688 520q-18 22 -40 24', '#4A3322', 4)
+  + path('M604 512L598 456Q636 444 674 456L668 512Z', '#6E6450') + ell(636, 456, 37, 11, '#8A8070') + ell(636, 458, 28, 7, '#3E4A4C')
+  + line('M598 456Q636 444 674 456', C.ink, 2.5));
 
 seed = 41;
 A['c-lo'] = wrap(800, 560,
@@ -179,17 +200,21 @@ A['c-buongkhuon'] = wrap(800, 560,
   + path('M250 560L330 404L470 404L560 560Z', '#7E7868') + [...Array(11)].map((_, i) => line(`M${338 + i * 12 - i * .4} ${410 + i * 14}L${462 + i * 8.6} ${410 + i * 14}`, '#4A4A42', 7)).join('')
   + line('M250 560L330 404M470 404L560 560', C.ink, 3)
   // plaster bucket on the pouring bench
-  + rect(560, 330, 190, 20, C.wood) + line('M576 350v80M734 350v80', C.dark, 9)
-  + path('M596 330L584 236L684 236L672 330Z', '#3E6B7A') + ell(634, 236, 50, 13, '#5A8A99') + ell(634, 240, 42, 9, C.plaster)
-  + line('M596 330L584 236M684 236L672 330', C.ink, 2.5)
+  + rect(672, 330, 128, 20, C.wood) + line('M690 350v80M784 350v80', C.dark, 9)
+  + path('M706 330L694 236L794 236L782 330Z', '#3E6B7A') + ell(744, 236, 50, 13, '#5A8A99') + ell(744, 240, 42, 9, C.plaster)
+  + line('M706 330L694 236M794 236L782 330', C.ink, 2.5)
   // sacks of plaster in the corner
-  + path('M700 400L690 300Q740 288 790 300L784 400Z', C.bone) + line('M690 300Q740 288 790 300', C.ink, 2.5) + path('M706 302q34 -10 68 0l-6 -16l-56 0Z', '#C9BC9E')
-  + path('M620 400L614 334Q652 324 692 334L688 400Z', '#C7B68E') + line('M614 334Q652 324 692 334', C.ink, 2.5)
-  + grain(614, 330, 80, 70, 40, '#A8966E', { r: 2.2, o: .5 })
+  + path('M152 524L140 414Q192 398 246 414L238 524Z', C.bone) + line('M140 414Q192 398 246 414', C.ink, 2.5) + path('M158 414q36 -11 72 0l-7 -18l-59 0Z', '#C9BC9E')
+  + grain(142, 418, 100, 104, 50, '#C2B69A', { r: 2.4, o: .45 })
+  + path('M62 524L54 448Q96 436 138 448L132 524Z', '#C7B68E') + line('M54 448Q96 436 138 448', C.ink, 2.5)
+  + grain(56, 450, 82, 72, 40, '#A8966E', { r: 2.2, o: .5 })
   // the mold cabinet at the back right
   + rect(452, 96, 210, 300, '#6B4F32') + rect(464, 108, 186, 276, '#4A3322')
-  + [0, 1, 2, 3].map(r => [0, 1, 2].map(c2 => rect(470 + c2 * 62, 114 + r * 68, 56, 62, '#8A7A5E') + ell(498 + c2 * 62, 145 + r * 68, 20, 14, C.plaster) + txt(474 + c2 * 62, 128 + r * 68, r * 3 + c2 + 1, 13, C.paper)).join('').concat('')).join('')
-  + line('M557 96v300', C.soot, 4) + circ(548, 250, 7, C.steel) + rect(540, 244, 26, 14, 'none', `stroke="${C.steel}" stroke-width="4"`)
+  + [0, 1, 2, 3].map(r => [0, 1, 2].map(c2 => { const k = r * 3 + c2 + 1;
+    return rect(470 + c2 * 62, 114 + r * 68, 56, 62, k === 9 ? '#3E3226' : '#8A7A5E')
+      + (k === 9 ? '' : ell(498 + c2 * 62, 145 + r * 68, 20, 14, C.plaster) + ell(498 + c2 * 62, 148 + r * 68, 13, 8, '#D8CDB4'))
+      + txt(474 + c2 * 62, 128 + r * 68, k, 13, C.paper); }).join('')).join('')
+  + circ(466, 250, 7, C.steel) + rect(458, 244, 22, 14, 'none', `stroke="${C.steel}" stroke-width="4"`)
   // hose coiled on a hook, water tap
   + circ(92, 150, 34, 'none', `stroke="#4A6B4A" stroke-width="12"`) + circ(92, 150, 20, 'none', `stroke="#4A6B4A" stroke-width="12"`)
   + line('M92 184l6 60', '#4A6B4A', 10) + rect(80, 244, 28, 18, C.steel)
@@ -232,20 +257,26 @@ A['c-phongbay'] = wrap(800, 560,
   + rect(-5, -5, 810, 26, C.dark)
   // window, left
   + rect(40, 70, 130, 130, C.dark) + rect(52, 82, 106, 106, C.dawn) + line('M105 82v106M52 135h106', C.dark, 5)
-  // the bamboo bed
+  // the bamboo bed: headboard, mat, pillow, and the dark space underneath
+  + rect(140, 296, 290, 104, '#3A2E24', 'opacity=".22"')
+  + rect(110, 206, 18, 56, '#8A6B42') + [0, 1, 2].map(i => line(`M${119 + i * 9} 212v44`, '#A8865A', 4)).join('')
   + rect(120, 250, 330, 24, '#C2A87C') + clip('M120 250h330v24h-330Z', hatch(120, 250, 330, 24, 20, '#9A8056', { len: 26, ang: 0, t: 2, o: .6 }))
-  + line('M136 274v126M430 274v126', '#8A6B42', 10) + line('M120 250h330', C.ink, 3)
-  + path('M150 250L148 212L260 206L266 250Z', C.paper) + line('M148 212L260 206', C.ink, 2.5) + grain(150, 208, 112, 42, 30, '#D6CCB2', { r: 2, o: .5 })
+  + rect(124, 240, 322, 11, '#D8C89A') + clip('M124 240h322v11h-322Z', hatch(124, 240, 322, 11, 24, '#B09A68', { len: 14, ang: 0, t: 1.6, o: .7 }))
+  + line('M136 274v126M430 274v126', '#8A6B42', 10) + line('M120 250h330', C.ink, 3) + line('M124 240h322', C.ink, 2)
+  + path('M152 240L150 214Q150 204 164 203L256 198Q268 198 268 208L270 240Z', C.paper)
+  + line('M150 214Q150 204 164 203L256 198Q268 198 268 208', C.ink, 2.5) + line('M160 236q54 -14 102 -6', '#C2B89C', 2.5)
+  + grain(152, 204, 116, 36, 26, '#D6CCB2', { r: 2, o: .5 })
+  + path('M300 240L298 218L404 214L408 240Z', '#8A9A86') + line('M298 218L404 214', C.ink, 2) + line('M302 228L406 224', '#6E7E6A', 2.5)
   // things under the bed
   + path('M300 400L296 350L372 346L378 400Z', '#C9BC9E', 'transform="rotate(-4 338 374)"') + line('M296 350L372 346', '#8A7A5E', 2.5)
   + [[200, 380], [240, 386]].map(([x, y]) => ell(x, y, 22, 12, '#6E6450') + line(`M${x - 22} ${y}q22 14 44 0`, C.dark, 2)).join('')
-  // the trunk
-  + rect(520, 252, 220, 150, '#6B4F32') + rect(532, 264, 196, 126, '#4A3322') + rect(520, 300, 220, 16, C.steel) + rect(612, 316, 36, 26, C.steel) + line('M520 252h220', C.ink, 3)
-  // the tool table
-  + rect(470, 160, 300, 18, C.wood) + line('M490 178v84M750 178v84', C.dark, 8)
-  + [500, 530, 560].map((x, i) => line(`M${x} 160l0 -${40 + i * 8}`, C.steel, 4) + path(`M${x - 5} ${120 - i * 8}l10 0l-5 -16Z`, C.steel)).join('')
-  + ell(660, 150, 46, 14, '#8A7A5E') + ell(660, 144, 46, 12, '#A8966E') + line('M614 150q46 18 92 0', C.dark, 2)
-  + rect(700, 130, 54, 30, C.bone) + [0, 1, 2].map(i => rect(706 + i * 16, 136, 10, 18, [C.clay, C.moss, C.glow][i])).join(''));
+  // the tool table, standing against the wall
+  + rect(452, 226, 268, 18, C.wood) + line('M472 244v158M700 244v158', C.dark, 8) + line('M452 226h268', C.ink, 2.5)
+  + [492, 520, 548].map((x, i) => line(`M${x} 226l0 -${38 + i * 8}`, C.steel, 4) + path(`M${x - 5} ${188 - i * 8}l10 0l-5 -16Z`, C.steel)).join('')
+  + ell(624, 216, 44, 13, '#8A7A5E') + ell(624, 210, 44, 11, '#A8966E') + line('M580 216q44 17 88 0', C.dark, 2)
+  + rect(452, 192, 54, 30, C.bone) + [0, 1, 2].map(i => rect(458 + i * 16, 198, 10, 18, [C.clay, C.moss, C.glow][i])).join('')
+  // the trunk, in front of the table
+  + rect(584, 272, 216, 134, '#6B4F32') + rect(596, 284, 192, 110, '#4A3322') + rect(584, 316, 216, 16, C.steel) + rect(674, 332, 36, 26, C.steel) + line('M584 272h216', C.ink, 3));
 
 seed = 83;
 A['c-phonggiay'] = wrap(800, 560,
@@ -272,27 +303,40 @@ A['c-phonggiay'] = wrap(800, 560,
 
 seed = 97;
 A['c-hotro'] = wrap(800, 560,
-  dawnSky(180) + path('M-5 140Q160 112 330 142Q520 176 805 130L805 220L-5 220Z', C.pine)
-  + hatch(0, 124, 800, 94, 36, '#445A45', { len: 46, ang: .3, t: 2.4, o: .6 })
-  + rect(-5, 200, 810, 150, '#7E7466') + grain(0, 206, 800, 144, 180, '#948972', { r: 2.6, o: .5 })
+  dawnSky(150)
+  // the far bank, across the river
+  + path('M-5 118Q180 96 360 126Q540 156 805 112L805 196L-5 196Z', C.pine)
+  + hatch(0, 104, 800, 88, 34, '#445A45', { len: 44, ang: .3, t: 2.4, o: .55 })
+  // the river, a band across the middle
+  + rect(-5, 186, 810, 152, C.river)
+  + hatch(0, 192, 800, 142, 40, '#8FB0A6', { len: 72, ang: .04, t: 2.2, o: .45 })
+  + line('M-5 190h810', C.deep, 3)
+  // the near bank, wet where the water has risen
+  + path('M-5 560L-5 330Q220 346 430 330Q620 316 805 332L805 560Z', '#7E7466')
+  + clip('M-5 560L-5 330Q220 346 430 330Q620 316 805 332L805 560Z', grain(0, 326, 800, 240, 300, '#948972', { r: 2.6, o: .5 }))
+  + path('M-5 356L-5 330Q220 346 430 330Q620 316 805 332L805 356Q600 340 420 354Q220 370 -5 356Z', '#5E5848')
+  + line('M-5 330Q220 346 430 330Q620 316 805 332', C.ink, 3)
   // the ash pit, foreground
-  + path('M-5 560L-5 330Q200 300 420 338Q560 364 540 452Q500 540 300 560Z', '#6E6A5E')
-  + clip('M-5 560L-5 330Q200 300 420 338Q560 364 540 452Q500 540 300 560Z', grain(0, 300, 560, 260, 360, '#8A8778', { r: 3, o: .5 }) + hatch(0, 330, 540, 200, 30, '#4A4A42', { len: 50, ang: .4, t: 2.2, o: .4 }))
-  + line('M-5 330Q200 300 420 338Q560 364 540 452Q500 540 300 560', C.ink, 3)
-  + grain(120, 360, 180, 90, 90, '#B5AF9C', { r: 3.2, o: .6 })
-  // the river and the landing
-  + path('M560 300Q700 270 805 286L805 560L520 560Q580 440 560 300Z', C.river)
-  + clip('M560 300Q700 270 805 286L805 560L520 560Q580 440 560 300Z', hatch(520, 290, 290, 270, 44, '#8FB0A6', { len: 54, ang: .12, t: 2.2, o: .5 }))
-  + line('M560 300Q700 270 805 286', C.deep, 3)
-  + path('M520 430L760 406L770 440L530 466Z', C.wood)
-  + [0, 1, 2, 3, 4].map(i => line(`M${538 + i * 48} ${428 - i * 5}v34`, '#6B5134', 3)).join('')
-  + [560, 680].map((x, i) => line(`M${x} ${452 - i * 10}v76`, C.dark, 10)).join('')
-  // a boat at the landing
-  + path('M600 500Q700 476 790 496Q770 540 700 548Q630 544 600 500Z', '#3E5A4A') + line('M600 500Q700 476 790 496', C.plaster, 4)
-  + path('M660 480l0 -40l50 10l-50 14Z', C.bone)
-  // the kiln's back wall at the left edge
-  + path('M-5 330L-5 150L120 150Q160 240 140 330Z', '#5A3B28') + clip('M-5 330L-5 150L120 150Q160 240 140 330Z', grain(0, 150, 150, 180, 50, '#7A5236', { r: 2.8, o: .45 }))
-  + line('M120 150Q160 240 140 330', C.soot, 4) + smoke(80, 140, 1, '#9A9684', .45));
+  + ell(270, 462, 232, 104, '#6E6A5E')
+  + clip('M38 462a232 104 0 1 0 464 0a232 104 0 1 0 -464 0', grain(40, 360, 460, 206, 260, '#8A8778', { r: 3, o: .5 }) + hatch(40, 380, 460, 180, 26, '#4A4A42', { len: 46, ang: .35, t: 2, o: .35 }))
+  + ell(270, 462, 232, 104, 'none', `stroke="${C.ink}" stroke-width="3"`)
+  + ell(270, 450, 206, 88, 'none', `stroke="#5A5648" stroke-width="2.5" stroke-dasharray="14 10"`)
+  // ash raked loose near the rim, on the kiln side
+  + grain(120, 372, 170, 72, 110, '#C2BCA6', { r: 3.4, o: .7 })
+  + grain(150, 384, 110, 48, 50, '#8E8878', { r: 2.6, o: .6 })
+  // the landing: planks out over the water, two boats tied up
+  + path('M604 344L688 268L712 272L636 348Z', C.wood)
+  + [0, 1, 2, 3, 4].map(i => line(`M${614 + i * 18} ${336 - i * 16}l22 4`, '#6B5134', 3)).join('')
+  + line('M612 338v34M690 272v26', C.dark, 7)
+  + path('M700 252Q752 236 792 254Q764 284 724 284Q702 272 700 252Z', '#3E5A4A') + line('M700 252Q752 236 792 254', C.plaster, 3.5)
+  + path('M736 246l2 -26l34 12l-34 10Z', C.bone)
+  + path('M560 282Q616 266 658 284Q630 312 590 312Q564 300 560 282Z', '#4A4238') + line('M560 282Q616 266 658 284', C.plaster, 3.5)
+  // the kiln's back wall at the left edge, and the path trodden down to the pit
+  + path('M-5 348L-5 164L124 164Q164 256 142 348Z', '#5A3B28')
+  + clip('M-5 348L-5 164L124 164Q164 256 142 348Z', grain(0, 164, 150, 184, 50, '#7A5236', { r: 2.8, o: .45 }))
+  + line('M124 164Q164 256 142 348', C.soot, 4) + smoke(76, 154, 1, '#9A9684', .4)
+  + path('M132 352Q180 384 206 420L160 420Q130 384 108 352Z', '#9A9078')
+  + grain(110, 352, 100, 70, 40, '#B0A68C', { r: 2.4, o: .5 }));
 
 // ---------------- PORTRAITS 360x440, four expressions each
 const MOODS = ['binh', 'canh', 'dong', 'vo'];
