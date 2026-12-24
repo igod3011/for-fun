@@ -25,11 +25,11 @@ const cards = [
       { t: 'bledSupine', q: 'Máu chỉ thấm vào tóc sau gáy và cổ áo phía sau' }] },
 
 { id: 'aobay', k: 'vat', n: 'Áo ông Bảy', i: 'v-aobay', src: 'Trên thi thể',
-  h: `<p>Áo bà ba nâu. Vai trái và cả mảng lưng dính thạch cao, chảy xuống tới gấu áo bên phải. Thạch cao đã đông cứng, bẻ ra kêu rốp.</p>
+  h: `<p>Áo bà ba nâu. Vai trái và cả mảng lưng dính thạch cao, loang tới gấu áo bên phải. Thạch cao đã đông cứng, bẻ ra kêu rốp.</p>
 <p>Thạch cao này <b>trắng tinh</b>.</p>
 <p>Ở bả vai trái, mảng thạch cao in rõ một hàng vạch song song, <b>vạch cách vạch 2 cm</b>, hằn sâu như in bằng khuôn.</p>
-<p>Bác sĩ Đoan lật áo lên soi. “Thạch cao còn ướt đổ lên người ông, rồi cứng lại ngay tại chỗ. Lúc nó cứng thì ông ấy đang nằm ngửa, lưng đè lên cái gì có vạch.”</p>`,
-  y: 'Thạch cao ướt đổ lên lưng ông rồi cứng lại ngay trên người, in luôn hàng vạch của cái nắp rãnh ông đang nằm đè lên. Cả xưởng chỉ có một chỗ có vạch như vậy.', key: 1,
+<p>Bác sĩ Đoan lật áo lên soi. “Ông nằm ngửa ngay trên vũng thạch cao còn ướt, rồi nó cứng lại dưới lưng ông. Chỗ ông nằm phải có cái gì có vạch.”</p>`,
+  y: 'Ông nằm ngửa trên vũng thạch cao ướt cho tới khi nó cứng, nên mảng thạch cao in luôn hàng vạch của cái nắp rãnh dưới lưng ông. Cả xưởng chỉ có một chỗ có vạch như vậy.', key: 1,
   f: [{ t: 'plasterNew', on: 'thi thể', q: 'trắng tinh' },
       { t: 'gratePrint', gap: 2, q: 'vạch cách vạch 2 cm' }] },
 
@@ -53,10 +53,10 @@ const cards = [
 
 { id: 'chiabay', k: 'vat', n: 'Chìa khóa trong túi quần ông Bảy', i: 'v-chiabay', src: 'Túi quần bên phải',
   h: `<p>Một chìa khóa sắt dẹp, buộc mẩu dây chuối. Trong túi còn một mẩu bút chì và ba tờ hai nghìn đồng.</p>
-<p>Thạch cao từ lưng chảy xuống đã <b>bịt kín miệng túi rồi đông cứng</b>. Mặt thạch cao phẳng, không có dấu tay ai thọc qua. Bác sĩ Đoan phải bẻ lớp đó ra mới thò tay vào được.</p>
+<p>Thạch cao loang từ dưới lưng ra đã <b>bịt kín miệng túi rồi đông cứng</b>. Mặt thạch cao phẳng, không có dấu tay ai thọc qua. Bác sĩ Đoan phải bẻ lớp đó ra mới thò tay vào được.</p>
 <p>Trong túi khô ráo. <b>Cái chìa sạch trơn</b>, không dính chút thạch cao nào.</p>
 <p>Chú Mẫn nhìn là biết ngay: “Chìa tủ khuôn. Hồi nào tới giờ chú Bảy đeo nó trong người.”</p>`,
-  y: 'Từ lúc thạch cao đổ lên người ông, không ai đụng tới cái chìa này nữa. Nếu có người lấy ra dùng thì thạch cao phải có dấu tay, và chìa phải dính thạch cao.', key: 1,
+  y: 'Từ lúc thạch cao tràn ra dưới lưng ông, không ai đụng tới cái chìa này nữa. Nếu có người lấy ra dùng thì thạch cao phải có dấu tay, và chìa phải dính thạch cao.', key: 1,
   f: [{ t: 'keyInPocket', who: 'bay', q: 'Chìa tủ khuôn' },
       { t: 'pocketSealed', q: 'bịt kín miệng túi rồi đông cứng' },
       { t: 'keyClean', q: 'Cái chìa sạch trơn' }] },
@@ -421,7 +421,7 @@ const cards = [
 
 { id: 'bienlai', k: 'giay', n: 'Ba tờ biên lai trả nợ', src: 'Kẹp cùng giấy vay',
   h: `<div class="doc"><h4>Biên lai nhận tiền</h4><ol class="log">
-<li><b>20/2</b><span>15.000.000đ tiền mặt. Người nộp: Trần Hữu Chương</span></li>
+<li><b>5/2</b><span>15.000.000đ tiền mặt. Người nộp: Trần Hữu Chương</span></li>
 <li><b>18/5</b><span>15.000.000đ tiền mặt. Người nộp: Trần Hữu Chương</span></li>
 <li><b>14/7</b><span>15.000.000đ tiền mặt. Người nộp: Trần Hữu Chương</span></li>
 </ol></div>

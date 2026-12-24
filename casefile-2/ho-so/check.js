@@ -4,6 +4,7 @@
 // 6 motive chain  7 reading time  8 well-formed pictures  9 duty roster  10 one time per event
 // 11 replies that name something not found yet  12 wrong answers that give the right one away
 // 13 pictures that show a locked thing open  14 real contradictions the game would deny  15 labels in pictures  16 wording
+// 17 the confrontation run on every pair  18 sentences the proof hangs on  19 pictures counted against the text
 const fs = require('fs'), path = require('path');
 global.window = {}; eval(fs.readFileSync(path.join(__dirname, '../js/data.js'), 'utf8'));
 const buf = Buffer.from(window.HO_SO, 'base64'), key = 'ben-chua-2007'; for (let i = 0; i < buf.length; i++) buf[i] ^= key.charCodeAt(i % key.length) ^ (i * 31 & 255);
@@ -361,4 +362,31 @@ console.log(`7. Khoảng ${words} chữ phải đọc, tức ${Math.round(words 
   for (const re of BANNED) { const m = txt.match(re); if (m) fail(`từ nên tránh "${m[0]}": …${txt.slice(Math.max(0, m.index - 50), m.index + 50)}…`); }
   console.log(`16. Không còn ${BANNED.length} kiểu chữ từng làm người đọc thử vấp`);
 }
+// ---- 17. the confrontation itself, run on every statement and every card: the common answer must be one and the same
+{ const src = fs.readFileSync(path.join(__dirname, '../js/app.js'), 'utf8'), body = (src.match(/function confront\(\) \{[\s\S]*?\n\}/) || [''])[0];
+  const play = new Function('person', 'card', 'arg', 'st', 'ev', 'S', 'noI', `let said, turn = 0; const pickCards = o => o.done([turn++ ? ev : st]), speak = o => { said = o; }, give = () => {}, save = () => {}; ${body}\nconfront(); return said;`);
+  const person = Object.fromEntries(D.people.map(p => [p.id, p])); let n = 0, common = 0, lies = 0;
+  for (const p of D.people) { const seen = new Set(); for (const c of D.cards.filter(x => x.who === p.id)) { const b = p.breaks.find(x => x.on === c.id), own = new Set([...(b ? [...b.with, ...Object.keys(b.near || {})] : []), ...((p.holds || {})[c.id] || [])]); if (b) lies++;
+      for (const e of D.cards.filter(x => x.who !== p.id)) { n++; const r = play(person, card, p.id, c.id, e.id, { broke: {}, tries: 0 }, 0); if (!r) { fail(`đối chất ${c.id} với ${e.id}: không có lời đáp`); continue; }
+        if (own.has(e.id)) continue; common++; seen.add(r.a + '|' + r.m + '|' + r.q.replace(card[e.id].n, '').replace(card[c.id].n, '')); } }
+    if (seen.size > 1) fail(`${p.id}: vật không bẻ được lời khai mà có ${seen.size} kiểu đáp, người chơi đoán ra câu nào là dối`); }
+  console.log(`17. Đối chất thử ${n} cặp lời khai và đầu mối (${lies} lời bẻ được): ${common} cặp không liên quan đều nghe cùng một câu`);
+}
+
+// ---- 18. sentences the proof hangs on, word for word; and things nobody may ever say
+{ const has = (id, ...t) => t.forEach(x => { if (!plain(card[id].h).includes(x)) fail(`thẻ ${id} mất câu then chốt: "${x}"`); });
+  has('chiabay', 'bịt kín miệng túi rồi đông cứng', 'không có dấu tay ai thọc qua', 'Trong túi khô ráo'); has('aobay', 'nằm ngửa ngay trên vũng thạch cao còn ướt'); has('sau4', 'Nó chạy chân đất', 'Đôi dép của nó nằm ngay thềm'); has('nghia4', 'Ảnh có một đôi đó thôi', 'chân mang đôi đó');
+  has('dauchanho', 'hai bàn chân bị kéo lê đi'); has('depkhac', 'không ai dính thạch cao trắng', 'giặt rồi'); has('sokhuon', 'Khuôn 11, 14 và 16'); has('sotaybay', 'mấy cái khuôn nó hay mượn'); has('giayno', 'đã gồm cả tiền lời'); has('benso', 'không có chiếc nào khác cặp vô'); has('sau2', 'Lần nào cúp điện nó cũng vậy'); has('sau3', 'Sáng nay nó vẫn đeo'); has('tham4', 'hai giờ kém mười');
+  const txt = plain(JSON.stringify({ ...D, art: 0 })); for (const re of [/đổ lên người ông/i, /đổ (lên|xuống) lưng/i, /túi (quần )?(bị |có )?(rách|thủng)/i, /mượn đôi dép/i, /lãi 3%/i, /bàn nước buồng khách/i, /quay lại (buồng khuôn )?đổ cho xong/i]) { const m = txt.match(re); if (m) fail(`câu trái với dòng thời gian: "${m[0]}"`); }
+  console.log('18. Các câu then chốt còn nguyên văn, không có câu nào trái với dòng thời gian');
+}
+
+// ---- 19. pictures against the text: 24 pigeon-holes in 4 rows of 6, 48 bundles, sandals on the step
+{ const { A } = require('./src/art'), left = D.cards.flatMap(c => c.f || []).find(f => f.t === 'woodCount').left;
+  const grid = (svg, what) => { const at = [...svg.matchAll(/<text x="([\d.]+)" y="([\d.]+)"[^>]*>(\d{1,2})<\/text>/g)].map(m => [+m[3], +m[1], +m[2]]), rows = {}; for (const [n, , y] of at) { const k = Object.keys(rows).find(r => Math.abs(r - y) < 6) || y; (rows[k] = rows[k] || new Set()).add(n); } const full = [0, 1, 2, 3].filter(k => Object.values(rows).some(r => [1, 2, 3, 4, 5, 6].every(i => r.has(k * 6 + i)))); if (full.length !== 4) fail(`${what}: tủ khuôn phải có 4 hàng, mỗi hàng 6 ngăn (thấy ${full.length} hàng đủ số)`); };
+  grid(A['v-tukhuon'], 'tranh vật chứng'); grid(A['c-buongkhuon-mo'], 'tranh cảnh');
+  const seen = [A['v-demcui'].split('href="#bo"').length - 1, A['c-lo'].split('stroke="#8FA05A" stroke-width="3"').length - 1]; seen.forEach((n, i) => { if (n !== left) fail(`${i ? 'tranh lò' : 'tranh đống củi'} vẽ ${n} bó, thẻ ghi ${left}`); });
+  console.log(`19. Tủ khuôn 6 x 4 ở cả hai tranh; đống củi vẽ đúng ${left} bó ở cả hai tranh`);
+}
+
 console.log(bad ? `\nKHÔNG ĐẠT: ${bad} lỗi` : '\nĐẠT'); process.exit(bad ? 1 : 0);

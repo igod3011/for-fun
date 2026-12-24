@@ -317,7 +317,7 @@ function confront() {
   const p = person[arg];
   pickCards({ title: 'Đối chất: câu nào?', note: `Chọn câu ${p.n} đã khai mà bạn không tin.`, max: 1, filter: c => c.who === p.id, cta: 'Tiếp', done: ([st]) => pickCards({ title: 'Bằng gì?', note: `“${card[st].n}”. Chọn đầu mối cho thấy câu này sai.`, max: 1, filter: c => c.who !== p.id, cta: 'Đặt lên bàn', done: ([ev]) => {
     const b = p.breaks.find(x => x.on === st), q = `Bạn đặt “${card[ev].n}” cạnh câu “${card[st].n}”`, done = b && S.broke[p.id + st];
-    if (done) return speak({ q, m: p.m, a: `Câu này ${p.x} đã đổi lời rồi. Muốn bắt bẻ thì phải nhắm vào lời khai mới.` });
+    if (done) return speak({ q, m: p.m, a: `Chuyện này ${p.x} đã nói thêm rồi. Muốn bắt bẻ thì phải nhắm vào lời khai mới.` });
     if (b && b.with.includes(ev)) { S.broke[p.id + st] = 1; give(b.gives); return speak({ q, a: b.as && b.as[ev] || b.a, m: b.m, got: b.gives }); }
     S.tries++; save();
     if (b && b.near && b.near[ev]) return speak({ q, a: b.near[ev], m: 'canh' });

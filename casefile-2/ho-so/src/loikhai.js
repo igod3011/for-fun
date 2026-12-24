@@ -245,7 +245,7 @@ const cards = [
 { id: 'ky4', k: 'loi', n: 'Ông Kỳ nói thật', who: 'ky',
   h: `<p>“Tôi biết. Từ món thứ hai tôi đã biết nó là đồ mới. Người trong nghề cầm lên tay là biết.”</p>
 <p>“Nhưng cán bộ nghe cho rõ: tôi không đặt anh ta làm giả. Anh ta đem tới, tôi mua. Tôi bán lại cho người sưu tầm, họ thích thì họ mua.”</p>
-<p>Ông ngừng. “Cuốn sách ảnh in tên tôi. Cái tô trang 44 là món tôi đắc ý nhất. Tôi trả anh ta hai mươi triệu. Sau tết tôi lấy thêm một món nữa.”</p>`,
+<p>Ông ngừng. “Cuốn sách ảnh in tên tôi. Cái tô trang 44 là món tôi đắc ý nhất. Tôi trả anh ta hai mươi triệu. Trước tết tôi lấy thêm một món nữa.”</p>`,
   y: 'Ông Kỳ biết mình đang bán đồ mới, và ông đã in một món vào sách ảnh như hiện vật quý.',
   f: [] },
 

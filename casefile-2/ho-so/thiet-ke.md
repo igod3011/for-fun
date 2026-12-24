@@ -60,7 +60,7 @@ Lúc 5 giờ 35 Chương, bà Sáu, Thắm đều hết ca. Chương ngủ ở n
 | 01:07 | Ông Bảy vào buồng khuôn, mở tủ bằng chìa của mình, xếp khuôn 9, 11, 14, 16 vào thùng gỗ (5 phút). |
 | 01:10 | Chương thấy chú đi về phía buồng khuôn, nơi cái tô đúc dở còn trên bàn. Anh biểu Nghĩa đi ngủ để qua đó. Lúc đó anh mang đôi dép rọ của mình. |
 | 01:12 | Mất điện cả xóm. Chương ghi vào sổ rồi đi theo hiên sang buồng khuôn, thấy ánh đèn pin. |
-| **01:15** | Hai chú cháu giằng cái thùng gỗ. Khuôn số 9 rơi vỡ, đèn pin rơi vỡ kính. Ông Bảy ngã ngửa, gáy đập mép bể. Xô thạch cao đổ xuống lưng ông, chảy bịt miệng túi quần phải. |
+| **01:15** | Hai chú cháu giằng cái thùng gỗ. Khuôn số 9 rơi vỡ, đèn pin rơi vỡ kính. Ông Bảy ngã ngửa, gáy đập mép bể. Xô thạch cao trên bàn đổ theo, tràn ra dưới lưng ông, bịt miệng túi quần phải. |
 | 01:20 | Ông Bảy tắt thở. Chương ngồi cạnh, không kêu ai. |
 | 01:20–01:35 | Tám ngồi với bà Mười ngoài đầu ngõ. |
 | 01:22 | Trong bóng tối, Chương xếp ba cái khuôn còn lại vào tủ, **nhầm ngăn**, tay còn dính thạch cao, rồi khóa bằng chìa của mình. |
@@ -106,6 +106,7 @@ Bao cũ ngả vàng, bao mới trắng tinh. Vệt trắng ở đâu cũng là s
 - **Chú Tám**: 1 giờ 20 tới 1 giờ 35 ở nhà bà Mười. Ngón út cụt, đế dép khâu kẽm.
 - **Chị Thắm**: tay 17 cm, dép cỡ 36.
 - **Út Nghĩa**: khoảng khô trên võng ướt mưa, tay 17,5 cm, dép cỡ 39.
+- **Quần áo**: chỉ bộ của Chương giặt ngay trong đêm, không ai khác dính thạch cao trắng.
 - **Người lạ**: con chó chỉ sủa mấy tiếng; bà Mười ngồi ngay lối vào duy nhất; anh Thiện ngủ trên ghe, không ghe nào cặp bến; người lạ không có chìa.
 - **Tai nạn**: máu chỉ ở sau gáy, cát dưới đầu sạch, ván không dính máu, tấm bạt bị gấp lại.
 
@@ -115,7 +116,7 @@ Mặt khuôn có vết nứt đã trám, chỗ trám hơi lõm, nên trong lòng
 Đúc lại từ cái tô thì khuôn nhỏ đi vì đất co, không ra đúng cái tô ấy nữa.
 
 ## Tiền
-Vay 180 triệu ngày 30/8/2006, hạn 30/8/2007. Đã trả 45 triệu (20/2, 18/5, 14/7). Biên nhận 12/5: ông Kỳ nhận sáu món, đưa trước 40 triệu,
+Vay 180 triệu ngày 30/8/2006, hạn 30/8/2007. Đã trả 45 triệu (5/2, 18/5, 14/7; Tết Đinh Hợi là 17/2/2007 nên lần đầu trả trước tết). Biên nhận 12/5: ông Kỳ nhận sáu món, đưa trước 40 triệu,
 còn 140 triệu trả trước ngày 20/8. Món 180 triệu đã gồm cả tiền lời một năm, nên 180 − 45 = 135, tiền còn lại đủ trả hết. Vì vậy Chương chỉ xin chú chờ tới tháng tám.
 
 ## Động cơ, từng mắt một

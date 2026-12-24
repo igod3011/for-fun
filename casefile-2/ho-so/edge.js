@@ -77,6 +77,13 @@ let bad = 0; const t = (n, ok) => { console.log(ok ? 'đạt ' : 'HỎNG', n); i
       if (!w.no.some(x => said.includes(x.replace(/\s+/g, ' ') + ' Thứ này không làm câu ấy sai.'))) odd.push(c.id + ': ' + said.slice(0, 160)); }
     t(`đối chất bằng vật không liên quan: ${n} lời khai, thật hay dối đều một kiểu đáp ${odd.slice(0, 3).join(' | ')}`, n > 20 && !odd.length); await p.close(); }
 
+  // 5c. chapter 4 just opened: the accusation stays shut until the questions are answered, then until the seven statements are judged
+  { const p = await b.newPage(); await p.goto(url); await p.click('[data-act=start]'); await p.click('[data-go=map]');
+    const save = await p.evaluate(() => JSON.parse(localStorage.getItem('benchua.v2'))), seen = [];
+    for (const q of [{}, { q8: 1, q9: 1, q10: 1 }]) { save.ch = 4; save.q = q; await p.evaluate(s => localStorage.setItem('benchua.v2', JSON.stringify(s)), save); await p.reload(); await p.click('[data-act=resume]'); if (!await p.locator('.nav').count()) await p.click('[data-go=map]');
+      await p.click('.nav [data-go=think]'); await p.click('.tabs [data-t=ac]'); seen.push(await p.locator('[data-act=accuse]').count() + '|' + await p.locator('main, #app').first().innerText()); }
+    t('buộc tội khóa cho tới khi trả lời hết câu hỏi và xét xong Bảng giờ', /^0\|[^]*trả lời hết các câu hỏi/.test(seen[0]) && /^0\|[^]*xét xong lời khai/.test(seen[1])); await p.close(); }
+
   // 6. reduced motion stops the embers
   { const p = await b.newPage({ reducedMotion: 'reduce' }); await p.goto(url);
     t('giảm chuyển động: than không thở', await p.locator('.ember').evaluate(e => getComputedStyle(e).animationName) === 'none'); }

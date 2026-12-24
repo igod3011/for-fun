@@ -124,3 +124,46 @@ Từ góp ý 63 tới 108, phần 16 của `check.js` canh những từ hay lặ
 ## Lỗi tìm thêm được trong lúc sửa
 Một người đọc riêng để soi lô-gic tìm ra thêm 36 chỗ, đã sửa hết. Những chỗ nặng nhất: phiếu Buộc tội mở quá sớm; tiền lời làm sai phép cộng món nợ;
 anh lái ghe không ai xét; giàn đổ cái rầm mà không ai hỏi chị Lụa; quần áo mặc đêm qua không ai xem; dấu dép in cùng lúc với vệt kéo xác.
+
+
+## Bản kiểm lô-gic N1 tới N39 (đủ bốn đợt)
+Không góp ý nào bị bác hẳn. N19 có một mục (dòng bút chì dưới đáy cái tô) đã được chính người kiểm rút lại.
+
+- **N1, N20** Buộc tội khóa tới khi xong q8, q9, q10 và cả bảy người trong Bảng giờ. Lời đáp khi chọn sai người chỉ nhắc điều chắc chắn đã biết: bỏ giày bột vàng, khoanh nhang, con chó. Tự kiểm: `edge.js` 5c, phần 11.
+- **N2, N9** Câu đã bẻ rồi thì đáp "đã nói thêm rồi". Câu chung là "Thứ này không làm câu ấy sai", giống nhau cho lời thật lẫn lời dối. Tự kiểm: phần 14, phần 17 chạy chính hàm đối chất với mọi cặp lời khai và đầu mối.
+- **N3, N8** Màn cuối nhận thêm bằng chứng đúng ý, vật sát ý có lời đáp riêng.
+- **N4, N11, N21** Lời đáp sai không nói ngược bảng ca, không lộ bằng chứng chưa thấy.
+- **N5** Miệng túi bị bịt, trong túi khô ráo, cái chìa sạch trơn.
+- **N6** Hỏi được chị Lụa về cái rầm. Con chó không sủa vì là người nhà.
+- **N7** Ông Kỳ và bà Sáu chỉ được gỡ ở chương 3 (thẻ hai cái cửa buồng).
+- **N10** Anh Chương chỉ nhắc cái xô khi người chơi đã thấy nó.
+- **N12** Con số trong dữ kiện phải đọc được trong câu trích (phần 1b). Các câu then chốt phải còn nguyên văn, câu trái dòng thời gian thì bị cấm (phần 18).
+- **N13** Anh Thiện: không ghe nào cặp bến, chừng hai giờ nghe tiếng múc nước.
+- **N14** Đồng hồ trong lán chỉ hai giờ kém mười; thạch cao đổ ra ít nhất hai chục phút mới cứng.
+- **N15, N35** Món 180 triệu đã gồm tiền lời. Món trước tết là nguồn của lần trả đầu. Sửa thêm: lần trả đầu dời từ 20/2 về 5/2/2007, vì 20/2 là mùng 4 tết.
+- **N16** Có gợi ý riêng để lấy được sách ảnh và biên nhận.
+- **N17** Chú Tám mang dép dưới chân, xem ở miệng lò.
+- **N18** Sổ khuôn chỉ xem được từ chương 3; lời bà Sáu về chân đất không còn in đậm.
+- **N19, N36** Các chỗ lệch nhỏ đã sửa hết.
+
+### Đợt 4
+- **N22** Dấu dép và vệt kéo lê nằm trong cùng lớp thạch cao ướt: có ở bước 3 và ở kết luận về dấu dép.
+- **N23** Nghĩa nhìn thấy đôi dép dưới ánh lửa, không còn nghe tiếng dép giữa cơn mưa.
+- **N24** Anh Chương thấy chú đi về phía buồng khuôn nên mới biểu Nghĩa đi ngủ rồi đi theo.
+- **N25** Quần áo đêm qua của cả nhà đã xem; đưa thẻ ấy cho anh Chương thì có lời đáp riêng.
+- **N26** Tranh cái áo: thạch cao chảy tới gấu áo bên phải.
+- **N27** Khuôn 11, 14, 16 cũng do một người mượn.
+- **N28** Bàn nước ở gian giữa, hai buồng ngủ mở cửa ra đó.
+- **N29** Chùm chìa sáng nay vẫn đeo bên hông.
+- **N30** Rãnh cách chân bể chưa tới một bước, kẽ nắp còn vụn thạch cao, xi măng quanh thanh sắt đã mủn.
+- **N31** Bác sĩ coi vết thương xong là cho gọi huyện, biên bản viết sau.
+- **N32** Ba lớp trên đế dép được buộc vào đúng đêm đó.
+- **N33** Có lý do cho áo mưa, và vì sao không quăng mảnh khuôn xuống sông.
+- **N34** Nghĩa nói ai kêu đổi ca; lời thú tội nói vì sao gần một giờ mới trộn thạch cao.
+- **N37** Bỏ chuyện "quay lại đổ cho xong". Tô mới rót được một nửa thì chú Tám kêu giao ca.
+- **N38** Ông Bảy nằm trên vũng thạch cao, không phải bị đổ lên người. Sửa ở thẻ áo, thẻ chìa, bước 1 và bản dựng lại. Tự kiểm: phần 18.
+- **N39** Tranh lò vẽ đúng 48 bó; thềm nhà còn năm đôi dép. Tự kiểm: phần 19.
+- Tủ khuôn 24 ngăn là 6 x 4 ở cả hai tranh (phần 19). Hai điểm bấm phải dời đã dời.
+
+### Các đầu dây còn hở
+Con chó sủa, chiếc ghe thứ hai, anh Thiện, đổi ca, khuôn 11, 14 và 16, khoản tiền đầu năm, vì sao một giờ sáng ông Bảy mới xuống buồng khuôn, quần áo đêm qua: đều đã có chỗ buộc lại.

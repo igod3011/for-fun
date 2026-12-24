@@ -111,6 +111,7 @@ const people = [
     chiabay: 'Anh nhìn cái chìa lấy từ túi quần chú ruột mình. Anh không nói gì.',
     sokhuon: '“Sổ này để ai mượn khuôn thì ghi. Cán bộ muốn hỏi khuôn nào?”',
     dauchanho: 'Anh đứng ở cửa buồng khuôn, nhìn xuống nền. “Dấu dép đó cán bộ tính sao?”',
+    depkhac: '“Bộ đồ hả? Tui giặt hồi hết ca. Ngồi miệng lò hai tiếng, ai mà mặc đi ngủ cho được.”',
     depchuong: '“Dép tui đó. Cán bộ coi xong thì cho tui xin lại, sáng giờ tui đi chân đất.”',
     cobantay: '“Tay tui với tay chú Tám bằng nhau. Tay thợ lò mà.”',
     ketgo: '“Thùng này xưởng tui có mấy cái.” Anh ngó cây đèn pin một cái rồi thôi.',

@@ -287,7 +287,7 @@ out['c-nhatren'] = (() => {
     + path('M-5 464H805V516H-5Z', '#CDB88C') + path('M-5 464H805V474H-5Z', C.ink, 'opacity=".22"')
     // the step: where everybody leaves their sandals
     + ink('M-5 446H805V464H-5Z', '#A99C80', 2.6) + ink('M60 464H600L626 500H34Z', '#CFC4A8', 2.6) + ink('M34 500H626V514H34Z', '#9C8F73', 2.6) + grain(50, 466, 540, 34, 60, '#A39678', { r: 2, o: .7 }) + line('M120 470l30 14l-8 12M420 468l-20 12l12 14', '#9A8D70', 1.8)
-    + pair(96, 484, '#4F6E8A', -8) + pair(142, 480, '#3A3630', 5) + pair(186, 486, '#8A5A3C', -4) + pair(284, 482, '#3A3630', 8) + pair(330, 486, '#7E8A5A', -10) + pair(374, 481, '#A65A48', 4)
+    + pair(96, 484, '#4F6E8A', -8) + pair(164, 484, '#8A5A3C', -4) + pair(284, 482, '#3A3630', 8) + pair(330, 486, '#7E8A5A', -10) + pair(374, 481, '#A65A48', 4)
     + bamboo(26, 430, 522, 7) + bamboo(424, 434, 524, 7) + cord([26, 442], [424, 446], 7)
     // yard, lane
     + path('M-5 514H805V565H-5Z', '#D9C69C') + path('M34 514H626L640 522H20Z', C.ink, 'opacity=".2"') + path('M452 512H574Q640 536 690 565H356Q420 540 452 512Z', '#EBDCB6') + line('M452 514Q420 540 356 565M574 514Q640 536 690 565', '#A78D5E', 2.6) + line('M492 520Q470 542 440 565M538 520Q572 542 606 565', '#C4AB78', 4) + grain(0, 518, 800, 44, 90, '#AD9361', { r: 2, o: .7 })
@@ -318,7 +318,7 @@ out['c-lo'] = (() => {
     // the ground climbs to the right
     + path('M-5 268Q180 270 420 250Q640 232 805 226V565H-5Z', '#8A6B4C') + path('M-5 420Q200 420 400 400Q640 380 805 360V565H-5Z', '#6E5139') + path('M-5 486Q300 476 805 470V565H-5Z', '#5C4230') + grain(0, 270, 800, 290, 170, '#A98763', { r: 2.2, o: .5 }) + hatch(10, 420, 740, 130, 26, '#3E2B1E', { len: 50, ang: .04, t: 2, o: .5 })
     // stacks of ten along the back
-    + path('M0 304H252V318H0Z', C.ink, 'opacity=".25"') + [[4, 5], [88, 5], [172, 3]].map(([x, n]) => range(n).map(r => bundle(x, 276 - r * 26, 39, 25) + bundle(x + 40, 276 - r * 26, 39, 25)).join('')).join('')
+    + path('M0 304H252V318H0Z', C.ink, 'opacity=".25"') + `<g transform="translate(12 301) scale(.6)">${range(5).map(k => range(k < 4 ? 5 : 4).map(r => bundle(k * 85, -26 - r * 26, 39, 25) + bundle(k * 85 + 40, -26 - r * 26, 39, 25)).join('')).join('')}</g>`
     // three chambers, the far one highest
     + path('M60 478L480 460L790 418L805 440L520 492L60 500Z', C.ink, 'opacity=".28"')
     + chamber(446, 768, 424, 196, .26) + chamber(256, 506, 448, 254, .24) + chamber(48, 310, 474, 296, .2)
