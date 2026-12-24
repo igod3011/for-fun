@@ -260,7 +260,7 @@ const ending = {
     '“Tối qua chú Bảy kêu tui ra sau bếp. Chú nói: mày lấy cái tô của ông nội mày đúc khuôn làm đồ giả, mày đem cái tên của lò này đi bán. Sáng mai tao đem lên huyện.”',
     '“Tui quỳ xuống, cán bộ. Tui nói: chú chờ con tới tháng tám, trả xong nợ rồi chú muốn làm gì con thì làm. Chú nói: tao chờ mày cả tháng nay rồi.”',
     '“Khuya đó tui đắp bờ đất, quét xà bông cho cái tô, tới gần một giờ mới trộn được thạch cao, tính đúc lén một cái khuôn khác. Mà tui làm nghề, tui biết: đất nung rồi thì co lại, lấy tô mà đúc ngược ra khuôn thì khuôn nhỏ đi. Không ra đúng cái tô đó nữa đâu.”',
-    '“Mới rót được nửa cái tô thì chú Tám kêu giao ca, tui bỏ đó chạy ra. Một giờ năm, chú ra miệng lò ngó lửa rồi đi về phía buồng khuôn. Cái tô đúc dở tui còn để trên bàn. Tui biểu thằng Nghĩa đi ngủ, rồi tui đi theo hiên qua đó. Cúp điện, tối thui, chỉ thấy ánh đèn pin.”',
+    '“Mới rót được nửa cái tô thì tới giờ giao ca, tui bỏ đó chạy ra. Một giờ năm, chú ra miệng lò ngó lửa rồi đi về phía buồng khuôn. Cái tô đúc dở tui còn để trên bàn. Tui biểu thằng Nghĩa đi ngủ, rồi tui đi theo hiên qua đó. Cúp điện, tối thui, chỉ thấy ánh đèn pin.”',
     '“Chú đang ôm cái thùng. Khuôn số 9 nằm trên cùng. Tui nói chú đặt xuống. Chú nói: mày tránh ra.”',
     'Anh ngừng rất lâu.',
     '“Lúc tui giằng cái thùng, tui không nghĩ tới nợ, không nghĩ tới má tui, cũng không nghĩ tới công an. Tui chỉ nghĩ tới cái khuôn. Tui giằng là để giữ nó. Rồi chính tay tui làm nó rớt. Nó bể trước, rồi tui mới nghe tiếng chú ngã.”',

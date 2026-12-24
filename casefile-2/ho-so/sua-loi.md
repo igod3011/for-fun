@@ -160,7 +160,7 @@ Không góp ý nào bị bác hẳn. N19 có một mục (dòng bút chì dướ
 - **N32** Ba lớp trên đế dép được buộc vào đúng đêm đó.
 - **N33** Có lý do cho áo mưa, và vì sao không quăng mảnh khuôn xuống sông.
 - **N34** Nghĩa nói ai kêu đổi ca; lời thú tội nói vì sao gần một giờ mới trộn thạch cao.
-- **N37** Bỏ chuyện "quay lại đổ cho xong". Tô mới rót được một nửa thì chú Tám kêu giao ca.
+- **N37** Bỏ chuyện "quay lại đổ cho xong". Tô mới rót được một nửa thì tới giờ giao ca. Không theo câu mẫu "chú Tám kêu": nếu chú kêu thì chú đã biết anh ở trong buồng khuôn.
 - **N38** Ông Bảy nằm trên vũng thạch cao, không phải bị đổ lên người. Sửa ở thẻ áo, thẻ chìa, bước 1 và bản dựng lại. Tự kiểm: phần 18.
 - **N39** Tranh lò vẽ đúng 48 bó; thềm nhà còn năm đôi dép. Tự kiểm: phần 19.
 - Tủ khuôn 24 ngăn là 6 x 4 ở cả hai tranh (phần 19). Hai điểm bấm phải dời đã dời.
