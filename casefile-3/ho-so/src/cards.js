@@ -62,7 +62,7 @@ const cards = [
   y: 'Không ai vào phòng bằng cầu thang nhà sau. Chỉ còn đường qua hiên.', key: 1, ex: 'Loại đường cầu thang nhà sau.',
   f: [{ t: 'hatch', q: 'Cái nắp không nhúc nhích' }] },
 
-{ id: 'xodot', ch: 1, pl: 'phongong', k: 'vat', n: 'Cái xô hứng nước dột', i: 'v-xodot', src: 'Phòng ông Thạnh',
+{ id: 'xodot', ch: 1, pl: 'phongong', k: 'vat', n: 'Cái xô hứng nước dột', src: 'Phòng ông Thạnh',
   h: `<p>Cái xô nhựa đặt sát cửa sổ nhìn ra sân. Trong xô có nước mưa, trong veo, sâu 6 cm. Ngay phía trên có một viên ngói bị xô lệch.</p>
 <p>Sàn quanh cái xô còn đọng nước mưa, chưa ai lau.</p>`,
   y: 'Đêm đó mái nhà dột ngay cạnh cửa sổ, đúng chỗ ông Thạnh vẫn kê bàn viết.',
@@ -79,7 +79,7 @@ const cards = [
   y: '22 giờ ông Thạnh còn sống. 23 giờ thì không còn ai gõ chuông nữa.', key: 1,
   f: [{ t: 'aliveBell', at: M('22:00'), q: '<li><b>22 giờ</b><span>Gõ chuông' }, { t: 'silent', at: M('23:00'), q: 'Sau dòng 22 giờ là giấy trắng' }, { t: 'level', at: M('22:00'), below: .60, q: 'Nước còn cách sàn hiên sáu tấc' }] },
 
-{ id: 'dienthoai', ch: 1, pl: 'phongong', k: 'vat', n: 'Điện thoại của ông Thạnh', i: 'v-dienthoai', src: 'Phòng ông Thạnh, trong túi áo khoác',
+{ id: 'dienthoai', ch: 1, pl: 'phongong', k: 'vat', n: 'Điện thoại của ông Thạnh', src: 'Phòng ông Thạnh, trong túi áo khoác',
   h: `<p>Cuộc gọi cuối cùng: chị Ngân gọi tới lúc 21 giờ 48, nói sáu phút.</p>
 <p>Sau đó không có cuộc nào nữa. Không có tin nhắn.</p>`,
   y: 'Lúc 21 giờ 54 ông Thạnh vừa nói chuyện xong với con gái.',
@@ -92,7 +92,7 @@ const cards = [
   y: 'Hung thủ mang hai cánh hoa sạch từ mặt bục vào phòng.',
   f: [{ t: 'cleanPetals', q: 'không dính chút bùn nào' }] },
 
-{ id: 'phongbi', ch: 1, pl: 'phongong', k: 'giay', n: 'Phong bì rỗng', i: 'v-phongbi', src: 'Phòng ông Thạnh, trong sọt giấy',
+{ id: 'phongbi', ch: 1, pl: 'phongong', k: 'giay', n: 'Phong bì rỗng', src: 'Phòng ông Thạnh, trong sọt giấy',
   h: `<div class="doc"><p>Gửi: ông Lương Văn Thạnh, số 19 phố Bến.</p><p>Không ghi tên người gửi. Dấu bưu điện Đà Nẵng, ngày 2/10/2009.</p></div>
 <p>Trong phong bì không còn lá thư nào.</p>`,
   y: 'Có người gửi thư không ký tên cho ông Thạnh. Chị Ngân đã cất lá thư đi.',
@@ -104,7 +104,7 @@ const cards = [
   y: 'Lúc ông Thạnh gõ chuông, cả sáu người đều ngồi ở gian giữa. Vậy đúng là ông gõ, và trước 22 giờ 05 không ai qua phòng ông được.', key: 1,
   f: [{ t: 'gathered', a: M('22:00'), b: M('22:05'), q: 'Cả sáu người ngồi quanh cái radio này' }] },
 
-{ id: 'vachphan', ch: 1, pl: 'giangiua', k: 'giay', n: 'Vạch phấn đo nước', i: 'v-vachphan', src: 'Vách cầu thang nhà trước. Chú Đấu vạch, chị Hạ đo lại',
+{ id: 'vachphan', ch: 1, pl: 'giangiua', k: 'giay', n: 'Vạch phấn đo nước', src: 'Vách cầu thang nhà trước. Chú Đấu vạch, chị Hạ đo lại',
   h: `<div class="doc"><h4>Nước sâu bao nhiêu, tính từ nền sân</h4><ol class="log">
 <li><b>18 giờ</b><span>0,20 m</span></li><li><b>19 giờ</b><span>0,65 m</span></li><li><b>20 giờ</b><span>1,15 m</span></li><li><b>21 giờ</b><span>1,70 m</span></li>
 <li><b>22 giờ</b><span>2,10 m</span></li><li><b>22 giờ 30</b><span>2,15 m, cao nhất</span></li><li><b>23 giờ</b><span>2,10 m</span></li><li><b>24 giờ</b><span>1,85 m</span></li>
@@ -160,13 +160,13 @@ const cards = [
   y: 'Trong đêm có người mở cả hai cánh cửa lan can.', key: 1,
   f: [{ t: 'gates', q: 'Chốt bên đó cũng có vết xước mới' }] },
 
-{ id: 'maingoi', ch: 1, pl: 'hien', k: 'vat', n: 'Mái ngói và đầu tường', i: 'v-maingoi', src: 'Anh Tín leo thang xem khắp',
+{ id: 'maingoi', ch: 1, pl: 'hien', k: 'vat', n: 'Mái ngói và đầu tường', src: 'Anh Tín leo thang xem khắp',
   h: `<p>Muốn đi trên cao từ nhà trước ra nhà sau thì phải leo lên mái ngói, rồi đi dọc theo đầu tường.</p>
 <p>Ngói cũ, giẫm lên là bể. Anh Tín không thấy viên nào bể. Rêu trên đầu tường còn nguyên, không có chỗ nào bị trầy.</p>`,
   y: 'Không ai đi trên mái.', ex: 'Loại đường mái ngói, và loại người lạ từ nhà hàng xóm leo sang.',
   f: [{ t: 'roof', q: 'Rêu trên đầu tường còn nguyên' }] },
 
-{ id: 'daydenlong', ch: 1, pl: 'hien', k: 'vat', n: 'Dây treo đèn lồng', i: 'v-daydenlong', src: 'Hiên nhà trước',
+{ id: 'daydenlong', ch: 1, pl: 'hien', k: 'vat', n: 'Dây treo đèn lồng', src: 'Hiên nhà trước',
   h: `<p>Một sợi dây kẽm căng từ hiên này sang hiên kia, có mười hai cái móc. Trên dây không còn cái đèn nào.</p>
 <p>Sợi dây chỉ to bằng cây tăm. Treo đèn thì được, người đu lên là đứt.</p>`,
   y: 'Không ai đu dây qua sân. Mười hai cái móc là mười hai cái đèn.',
@@ -227,7 +227,7 @@ const cards = [
   y: 'Chiếc ghe này không chở ai qua sân được. Nhưng cái nút trên dây ghe giống hệt nút trên dây buộc bục.', key: 1, ex: 'Loại cách dùng ghe.',
   f: [{ t: 'boat', w: 1.20, door: .90, q: 'Đáy ghe thủng một lỗ bằng miệng tô' }, { t: 'knotOn', obj: 'ghe năm 1996', q: 'một cái nút có hai vòng nhỏ chĩa ra hai bên' }] },
 
-{ id: 'vachlut', ch: 2, pl: 'tangtret', k: 'vat', n: 'Vạch lụt trên tường', i: 'v-vachlut', src: 'Tầng trệt nhà trước',
+{ id: 'vachlut', ch: 2, pl: 'tangtret', k: 'vat', n: 'Vạch lụt trên tường', src: 'Tầng trệt nhà trước',
   h: `<p>Sau mỗi trận lụt lớn, nhà này sơn một vạch lên tường để nhớ.</p>
 <div class="doc"><ol class="log"><li><b>1978</b><span>1,60 m</span></li><li><b>1996</b><span>2,20 m</span></li><li><b>2007</b><span>1,30 m</span></li></ol></div>
 <p>Vạch bùn đêm qua còn ướt, cao 2,15 m.</p>
@@ -235,7 +235,7 @@ const cards = [
   y: 'Người sắp đặt chuyện này biết trước đêm đó nước sẽ lên gần tới sàn hiên.',
   f: [{ t: 'mark96', h: 2.20, q: '<li><b>1996</b><span>2,20 m</span></li>' }] },
 
-{ id: 'thang', ch: 2, pl: 'tangtret', k: 'vat', n: 'Cái thang và mấy tấm ván', i: 'v-thang', src: 'Tầng trệt nhà trước',
+{ id: 'thang', ch: 2, pl: 'tangtret', k: 'vat', n: 'Cái thang và mấy tấm ván', src: 'Tầng trệt nhà trước',
   h: `<p>Cả nhà chỉ có một cái thang, dài 3,20 m. Tấm ván dài nhất là 2,50 m.</p>
 <p>Anh Tín gác thử cái thang từ hiên này sang hiên kia. Thang hụt hơn một mét.</p>`,
   y: 'Không có thang hay ván nào bắc được qua sân.', ex: 'Loại cách bắc thang, bắc ván.',
@@ -302,7 +302,7 @@ const cards = [
   y: 'Bốn sợi dây ngắn của chú Đấu được gỡ bằng tay, tức là gỡ trước khi nước nhấc bục lên lúc 18 giờ. Người gỡ dây chính là người cất đèn lồng.', key: 1,
   f: [{ t: 'shortRopesUncut', len: .6, q: 'không có vết cắt mới' }, { t: 'lanternBox', n: 11, q: 'Mười một cái đèn lồng đỏ' }] },
 
-{ id: 'tusu', ch: 3, pl: 'kho', k: 'vat', n: 'Đồ sứ có dán số', i: 'v-tusu', src: 'Phòng kho, đồ mới kéo từ tầng trệt lên',
+{ id: 'tusu', ch: 3, pl: 'kho', k: 'vat', n: 'Đồ sứ có dán số', src: 'Phòng kho, đồ mới kéo từ tầng trệt lên',
   h: `<p>Tô, dĩa, bình sứ cổ xếp đầy phòng kho. Dưới đáy mỗi món có dán một mẩu giấy nhỏ, ghi C1, C2, C3 hoặc C4, và ngày 15/11/96.</p>
 <p>“Ba dán từ hồi đó,” chị Ngân nói. “Ba không nói để làm gì.”</p>`,
   y: 'C1 tới C4 là bốn chuyến ghe chở đồ sứ trong đêm lụt 1996.',
@@ -374,7 +374,7 @@ const cards = [
   y: 'Con gái ông Lành đeo đúng chiếc ghe gỗ nhỏ đó. Còn cái tên “xóm Chùa” thì chỉ người ở đây lâu năm mới biết.', key: 1,
   f: [{ t: 'charm', who: 'con gái ông Lành', q: 'Trên cổ cô gái đeo một chiếc ghe gỗ nhỏ bằng ngón tay cái' }, { t: 'oldName', q: 'Xóm Chùa mất tên từ năm 1997 rồi' }] },
 
-{ id: 'baocu', ch: 4, pl: 'phongdinh', k: 'giay', n: 'Bài báo tháng 11 năm 1996', i: 'v-baocu', src: 'Ông Định viết, báo tỉnh',
+{ id: 'baocu', ch: 4, pl: 'phongdinh', k: 'giay', n: 'Bài báo tháng 11 năm 1996', src: 'Ông Định viết, báo tỉnh',
   h: `<div class="doc typed"><h4>Người hùng phố Bến</h4>
 <p>Suốt từ 22 giờ tới 3 giờ sáng, một mình ông Lương Văn Thạnh chèo ghe, cứu được năm người ở xóm Chùa.</p>
 <p>Cũng trong đêm đó, một kẻ trong xóm là Đỗ Văn Lành, thợ đóng ghe, đã lợi dụng nước lụt lấy trộm một thùng đồ sứ nhà ông Thạnh. Kẻ này sau đó chết đuối.</p></div>`,
