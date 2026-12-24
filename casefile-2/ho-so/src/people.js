@@ -3,7 +3,7 @@
 // m = which drawn expression to show: binh (calm), canh (guarded), dong (shaken), vo (broken).
 const people = [
 
-{ id: 'sau', n: 'Bà Sáu Chiêu', full: 'Nguyễn Thị Chiêu, 58 tuổi', role: 'Chủ lò gốm Hữu Thành', bio: 'Góa chồng sáu năm. Cầm tiền, cầm sổ, cầm cả cái lò.', claim: 'Ngồi uống trà với ông Kỳ và chị Lụa lúc cúp điện.',
+{ id: 'sau', n: 'Bà Sáu Chiêu', full: 'Nguyễn Thị Chiêu, 63 tuổi', role: 'Chủ lò gốm Hữu Thành', bio: 'Góa chồng sáu năm. Cầm tiền, cầm sổ, cầm cả cái lò.', claim: 'Ngồi uống trà với ông Kỳ và chị Lụa lúc cúp điện.',
   hello: 'Bà ngồi ở bậc cửa nhà trên, nhìn ra sân phơi. Tóc chưa búi. Thấy bạn, bà đứng dậy, phủi tay vào vạt áo rồi mới chào.', m: 'canh',
   topics: [
     { id: 't1', q: 'Đêm qua bà ở đâu, làm gì?', a: '“Tui kể từ đầu nghen cán bộ.”', gives: ['sau1'], m: 'binh' },
@@ -20,7 +20,7 @@ const people = [
   ],
   show: {
     aobay: '“Thạch cao…” Bà sờ vào mảng cứng trên vai áo. “Cái vằn này tui coi quen mà tui không nhớ ra.”',
-    khamnghiem: 'Bà không đọc hết. Bà đọc tới dòng “vết tụ máu ở lưng” thì đặt tờ giấy xuống và ngồi im rất lâu.',
+    khamnghiem: 'Bà không đọc hết. Bà đọc tới dòng nói về máu trên trán chú mình thì đặt tờ giấy xuống và ngồi im rất lâu.',
     giayno: '“Giấy đó tui ký. Cán bộ muốn hỏi gì thì hỏi, nhưng đừng hỏi trước mặt thợ.”',
     xerua: '“Xe rùa mới rửa hả? Lạ thiệt. Cái xe đó quanh năm đóng đất, tui chưa thấy ai rửa nó bao giờ.”',
     sachanh: 'Bà lật trang 44, nhìn cái tô rất lâu. “Tô này… tô này giống đồ nhà mình.” Rồi bà ngừng, và không nói thêm câu nào.',
@@ -96,14 +96,14 @@ const people = [
   ],
   show: {
     baothachcao: '“Bao mới tối qua còn nguyên, tui thề. Tui bước qua nó, tui nhớ.”',
-    thungho: '“Trộn hồ mà để qua đêm là bỏ.” Chị nói chắc nịch. “Hai mươi phút là cứng. Ai nói trộn hồi chiều thì người đó không trộn bao giờ.”',
+    thungho: '“Trộn hồ mà để từ chiều tới sáng là bỏ.” Chị nói chắc nịch. “Hai chục phút là nó đặc, rót không được nữa. Ai nói thùng này trộn hồi chiều thì người đó chưa trộn hồ bao giờ.”',
     aobay: 'Chị nhìn mảng thạch cao, rồi nhìn đi chỗ khác. “Trắng. Bao mới.”',
     vetbanh: 'Chị nhìn nó, rồi nhìn bạn, rồi lại nhìn nó.',
     gianphoi: '“Giàn đó yếu thiệt. Mà nó yếu ở chân sau, nó phải sụm xuống. Sao nó lại ngã ra phía lối đi?”',
   },
   no: ['“Cái này tui không biết.” Chị cầm cây bút lên, xoay tiếp.', 'Chị lắc đầu, không nói.'] },
 
-{ id: 'nghia', n: 'Út Nghĩa', full: 'Lê Trọng Nghĩa, 19 tuổi', role: 'Thợ học việc, vào xưởng được bảy tháng', bio: 'Con bà Mười ngoài ngõ. Gầy, tay chai, nói nhỏ.', claim: 'Ngồi cạnh anh Chương ở miệng lò suốt ca.',
+{ id: 'nghia', n: 'Út Nghĩa', full: 'Lê Trọng Nghĩa, 19 tuổi', role: 'Thợ học việc, vào xưởng được bảy tháng', bio: 'Cháu ngoại bà Mười đầu ngõ. Gầy, tay chai, nói nhỏ.', claim: 'Ngồi cạnh anh Chương ở miệng lò suốt ca.',
   hello: 'Cậu đứng dựa cột kho củi, hai tay giấu sau lưng. Bạn chưa hỏi gì cậu đã nói: “Dạ con không biết gì hết.”', m: 'canh',
   topics: [
     { id: 't1', q: 'Ca một giờ tới ba giờ em trực với ai?', a: '“Dạ với anh Hai.”', gives: ['nghia1'], m: 'canh' },

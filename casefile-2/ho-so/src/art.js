@@ -298,9 +298,9 @@ A['c-hotro'] = wrap(800, 560,
 const MOODS = ['binh', 'canh', 'dong', 'vo'];
 const MO = {
   binh: { lid: 0, py: 0, bi: 0, bo: 0, bw: 0, tilt: 0, sweat: 0 },
-  canh: { lid: 4, py: 0, bi: -5, bo: -2, bw: 1, tilt: 0, sweat: 0 },
-  dong: { lid: -2, py: -1, bi: -9, bo: 4, bw: 1.5, tilt: -2, sweat: 1 },
-  vo: { lid: 8, py: 4, bi: 7, bo: -3, bw: -.5, tilt: 3, sweat: 0 },
+  canh: { lid: 5, py: 0, bi: -6, bo: -2, bw: 1, tilt: -1, sweat: 0 },
+  dong: { lid: -3, py: -1, bi: -10, bo: 5, bw: 1.5, tilt: -3, sweat: 1 },
+  vo: { lid: 9, py: 4, bi: 8, bo: -3, bw: -.5, tilt: 4, sweat: 0 },
 };
 const mouths = {
   binh: (x, y, c) => line(`M${x - 26} ${y}Q${x} ${y + 7} ${x + 26} ${y - 1}`, c, 5),
@@ -309,81 +309,101 @@ const mouths = {
   vo: (x, y, c) => path(`M${x - 17} ${y + 2}Q${x} ${y - 2} ${x + 17} ${y + 1}Q${x} ${y + 16} ${x - 17} ${y + 2}Z`, '#4A1A14') + line(`M${x - 22} ${y - 2}q6 6 12 5M${x + 22} ${y - 3}q-6 6 -12 5`, c, 3, 'opacity=".8"'),
 };
 
-// o: skin, sh (shade), bg, bg2, hair, jaw, cheek, chin, crown, body, hairBack, hairFront, over, lines, look
+// o: skin, sh (shade), hi (light), bg, bg2, hair, jaw, cheek, chin, crown, body, hairBack, hairFront, over, lines, look, age
+// Light falls from the upper left, so the modelling is the same on every face of the set.
 const person = (o, mood) => {
   seed = o.s + MOODS.indexOf(mood) * 13;
-  const m = MO[mood], { skin = C.skin, sh = C.skin2, bg = C.ash, bg2 = C.bone, hair = C.soot } = o;
+  const m = MO[mood], { skin = C.skin, sh = C.skin2, hi = '#F2D7B2', bg = C.ash, bg2 = C.bone, hair = C.soot } = o;
   const jaw = o.jaw || 66, cheek = o.cheek || 84, chin = o.chin || 304, crown = o.crown || 92;
-  const ey = (o.ey || 194) + m.py, ex = o.ex || 36, look = (o.look || 0) + (mood === 'vo' ? 0 : 0);
+  const ey = (o.ey || 194) + m.py, ex = o.ex || 36, look = o.look || 0, age = o.age || 0;
   const cx = 180;
   const head = `M${cx - cheek} 168Q${cx - cheek - 3} ${crown} ${cx} ${crown - 10}Q${cx + cheek + 3} ${crown} ${cx + cheek} 168Q${cx + cheek + 2} 232 ${cx + jaw} 262Q${cx + 30} ${chin + 8} ${cx} ${chin + 8}Q${cx - 30} ${chin + 8} ${cx - jaw} 262Q${cx - cheek - 2} 232 ${cx - cheek} 168Z`;
-  const eye = (x) => {
-    const top = `M${x - 21} ${ey + 1}Q${x} ${ey - 16 + m.lid} ${x + 21} ${ey}`;
-    const white = path(`M${x - 20} ${ey}Q${x} ${ey - 15 + m.lid} ${x + 20} ${ey}Q${x} ${ey + 11 - m.lid * .3} ${x - 20} ${ey}Z`, '#F4EFE2');
-    const irisY = ey - 1 + (mood === 'vo' ? 3 : 0);
-    return white + clip(`M${x - 20} ${ey}Q${x} ${ey - 15 + m.lid} ${x + 20} ${ey}Q${x} ${ey + 11 - m.lid * .3} ${x - 20} ${ey}Z`, circ(x + look, irisY, 8.4, '#2A1C12') + circ(x + look, irisY, 3.6, C.soot) + circ(x + look - 2.6, irisY - 3, 1.8, C.paper))
-      + line(top, C.soot, 4.4) + line(`M${x - 17} ${ey + 11}Q${x} ${ey + 15} ${x + 17} ${ey + 10}`, sh, 2.4)
-      + (mood === 'vo' ? line(`M${x - 16} ${ey + 16}Q${x} ${ey + 21} ${x + 16} ${ey + 15}`, sh, 2.2, 'opacity=".8"') : '');
+  // lit plane on the left, form shadow down the right cheek and under the jaw
+  const lit = `M${cx - cheek - 10} 146Q${cx - cheek * .5} ${crown - 10} ${cx - 6} ${crown + 18}Q${cx - 16} ${ey + 8} ${cx - 42} ${ey + 44}Q${cx - 64} ${ey + 30} ${cx - cheek - 10} ${ey - 26}Z`;
+  const shade = `M${cx + 6} ${crown - 16}Q${cx + cheek * .62} ${crown + 32} ${cx + cheek * .5} 198Q${cx + cheek * .34} 238 ${cx + jaw * .72} 272Q${cx + 22} ${chin + 2} ${cx - 8} ${chin + 10}L${cx + cheek + 12} ${chin + 10}L${cx + cheek + 12} ${crown - 34}Z`;
+  const core = `M${cx + cheek * .72} ${crown + 24}Q${cx + cheek * .99} 178 ${cx + cheek * .82} 234Q${cx + cheek * .7} 266 ${cx + jaw * .9} 286L${cx + cheek + 12} 286L${cx + cheek + 12} ${crown + 10}Z`;
+  const eye = x => {
+    const op = 15 - m.lid, lidTop = `M${x - 21} ${ey + 1}Q${x} ${ey - op - 1} ${x + 21} ${ey}`;
+    const ball = `M${x - 20} ${ey}Q${x} ${ey - op} ${x + 20} ${ey}Q${x} ${ey + 11 - m.lid * .3} ${x - 20} ${ey}Z`;
+    const iy = ey - 1 + (mood === 'vo' ? 4 : mood === 'dong' ? -1 : 0);
+    return path(ball, '#F2EBDC')
+      + clip(ball, ell(x, ey - op - 4, 24, 12, sh, 'opacity=".3"')
+        + circ(x + look, iy, 8.6, '#33200F') + circ(x + look, iy, 3.6, C.soot) + circ(x + look - 2.8, iy - 3.2, 1.9, C.paper)
+        + circ(x + look, iy, 8.6, 'none', `stroke="${C.soot}" stroke-width="1.6" opacity=".6"`))
+      + line(lidTop, C.soot, 4.6) + line(`M${x + 12} ${ey - op * .52}q8 2 10 5`, C.soot, 3.4)
+      + line(`M${x - 17} ${ey + 11}Q${x} ${ey + 15} ${x + 17} ${ey + 10}`, '#9A6A48', 2.4)
+      + line(`M${x - 19} ${ey - op - 5}Q${x} ${ey - op - 12} ${x + 19} ${ey - op - 6}`, '#9A6A48', 2, 'opacity=".55"')
+      + (mood === 'vo' || age >= .5 ? line(`M${x - 16} ${ey + 17}Q${x} ${ey + 22} ${x + 16} ${ey + 16}`, '#9A6A48', 2.2, 'opacity=".7"') : '')
+      + (age >= .5 ? line(`M${x + (x > cx ? 24 : -24)} ${ey + 2}l${x > cx ? 9 : -9} -6M${x + (x > cx ? 24 : -24)} ${ey + 8}l${x > cx ? 10 : -10} 1`, '#9A6A48', 1.8, 'opacity=".5"') : '');
   };
-  const brow = (x, d) => line(`M${x - 23 * d} ${ey - 26 + m.bi * d * 0 + (d > 0 ? m.bo : m.bi)}Q${x} ${ey - 37 + (m.bi + m.bo) / 2} ${x + 23 * d} ${ey - 27 + (d > 0 ? m.bi : m.bo)}`, o.browc || hair, (o.bw || 7) + m.bw);
-  const nose = line(`M${cx + 3} ${ey + 4}Q${cx + 9} ${ey + 30} ${cx + 13} ${ey + 42}Q${cx + 3} ${ey + 51} ${cx - 10} ${ey + 44}`, '#8A5B3C', 3.8)
+  const brow = (x, d) => line(`M${x - 23 * d} ${ey - 26 + (d > 0 ? m.bo : m.bi)}Q${x} ${ey - 37 + (m.bi + m.bo) / 2} ${x + 23 * d} ${ey - 27 + (d > 0 ? m.bi : m.bo)}`, o.browc || hair, (o.bw || 7) + m.bw);
+  const nose = path(`M${cx + 2} ${ey + 8}Q${cx + 11} ${ey + 30} ${cx + 16} ${ey + 43}Q${cx + 6} ${ey + 51} ${cx - 7} ${ey + 46}Q${cx + 7} ${ey + 40} ${cx + 6} ${ey + 22}Z`, sh, 'opacity=".22"')
+    + line(`M${cx + 3} ${ey + 4}Q${cx + 9} ${ey + 30} ${cx + 13} ${ey + 42}Q${cx + 3} ${ey + 51} ${cx - 10} ${ey + 44}`, '#8A5B3C', 3.8)
     + (mood === 'dong' ? line(`M${cx + 14} ${ey + 44}q6 -4 7 -10M${cx - 11} ${ey + 46}q-6 -4 -7 -10`, '#8A5B3C', 2.6) : '');
   const my = ey + 74;
   const tense = mood === 'canh' || mood === 'dong' ? line(`M${cx - 40} ${my - 12}q-8 14 -4 26M${cx + 40} ${my - 13}q8 14 4 26`, '#8A5B3C', 2.6, 'opacity=".75"') : '';
-  const sweat = m.sweat ? [[cx - cheek + 14, 150], [cx + cheek - 20, 176], [cx + cheek - 10, 134]].map(([x, y]) => path(`M${x} ${y}q7 10 0 18q-7 -8 0 -18Z`, '#CFE2E6', 'opacity=".9"')).join('') : '';
+  const old = (age ? line(`M${cx - 34} ${my - 20}q-10 16 -6 32M${cx + 34} ${my - 21}q10 16 6 32`, '#9A6A48', 2.6, `opacity="${(.16 + age * .46).toFixed(2)}"`) : '')
+    + (age >= .5 ? line(`M${cx - 38} ${crown + 64}q38 -11 76 -1M${cx - 34} ${crown + 78}q34 -9 68 0`, '#9A6A48', 2.2, `opacity="${(.1 + age * .3).toFixed(2)}"`) : '');
+  const sweat = m.sweat ? [[cx - cheek + 16, 150], [cx + cheek - 22, 176], [cx + cheek - 12, 134]].map(([x, y]) => path(`M${x} ${y}q7 10 0 18q-7 -8 0 -18Z`, '#CFE2E6', 'opacity=".9"')).join('') : '';
   const face = path(head, skin)
-    + clip(head, path(`M${cx + 16} ${crown - 24}Q${cx + 40} 158 ${cx + 26} 196L${cx + 46} 226Q${cx + 16} 262 ${cx + 30} 330L370 330L370 60Z`, sh, 'opacity=".85"')
-      + hatch(cx + 20, 230, 70, 80, 10, '#8A5B3C', { len: 22, ang: 1.3, t: 1.6, o: .35 }) + (o.faceIn || ''))
-    + eye(cx - ex) + eye(cx + ex) + brow(cx - ex, -1) + brow(cx + ex, 1) + nose + mouths[mood](cx, my, C.blood) + tense + (o.lines || '') + sweat
+    + clip(head, path(lit, hi, 'opacity=".42"') + path(shade, sh, 'opacity=".26"') + path(core, sh, 'opacity=".14"')
+      + ell(cx - ex, ey - 7, 25, 13, sh, 'opacity=".12"') + ell(cx + ex, ey - 7, 25, 13, sh, 'opacity=".16"')
+      + ell(cx, my + 15, 15, 6, sh, 'opacity=".16"') + (o.faceIn || ''))
+    + eye(cx - ex) + eye(cx + ex) + brow(cx - ex, -1) + brow(cx + ex, 1) + nose + mouths[mood](cx, my, C.blood) + tense + old + (o.lines || '') + sweat
     + line(head, C.soot, 3.4);
+  const ear = d => ell(cx + d * (cheek + 2), 206, 12, 22, d < 0 ? skin : sh) + line(`M${cx + d * (cheek + 2)} 196q${d * 5} 8 0 16`, '#9A6A48', 2, 'opacity=".6"');
   return wrap(360, 440,
-    rect(-5, -5, 370, 450, bg) + grain(0, 0, 360, 440, 150, bg2, { r: 3, o: .5 }) + hatch(0, 0, 360, 440, 18, bg2, { len: 120, ang: .9, t: 3, o: .3 }) + (o.back || '')
+    rect(-5, -5, 370, 450, bg) + ell(180, 250, 168, 196, bg2, 'opacity=".34"') + grain(0, 0, 360, 440, 130, bg2, { r: 3, o: .45 }) + grain(0, 300, 360, 140, 50, C.soot, { r: 2.6, o: .12 }) + (o.back || '')
     + `<g transform="rotate(${m.tilt} 180 330)">`
-    + path(`M${cx - 38} 262L${cx - 40} 344L${cx + 40} 344L${cx + 38} 262Z`, sh)
-    + (o.body || '') + (o.hairBack || '')
-    + ell(cx - cheek - 2, 206, 12, 22, skin) + ell(cx + cheek + 2, 206, 12, 22, sh)
+    + (o.hairBack || '')
+    + path(`M${cx - 38} 262L${cx - 40} 344L${cx + 40} 344L${cx + 38} 262Z`, skin)
+    + path(`M${cx - 38} 268Q${cx} ${chin + 30} ${cx + 38} 268L${cx + 40} 344L${cx - 40} 344Z`, sh, 'opacity=".55"')
+    + (o.body || '')
+    + ear(-1) + ear(1)
     + face + (o.hairFront || '') + (o.over || '')
     + '</g>', 2.2);
 };
 const shoulders = (c, sh2) => path('M16 452Q22 356 104 336L140 322Q180 368 220 322L256 336Q338 356 344 452Z', c)
-  + clip('M16 452Q22 356 104 336L140 322Q180 368 220 322L256 336Q338 356 344 452Z', hatch(16, 322, 330, 120, 30, sh2 || C.soot, { len: 60, ang: .6, t: 2.4, o: .45 }));
+  + clip('M16 452Q22 356 104 336L140 322Q180 368 220 322L256 336Q338 356 344 452Z',
+    path('M180 330Q240 336 268 452L344 452Q338 356 256 336L220 322Q200 352 180 330Z', C.soot, 'opacity=".22"')
+    + hatch(16, 330, 330, 120, 16, sh2 || C.soot, { len: 46, ang: .7, t: 2.2, o: .3 }));
 
 const FOLK = {
-  'p-sau': { s: 5, skin: '#D9B188', sh: '#A2714A', bg: '#8A8F74', bg2: '#B2B596', jaw: 58, cheek: 78, chin: 300, browc: '#4A4038', bw: 6, look: -1,
-    body: shoulders('#3A3A44', '#5A5A66') + path('M140 322Q180 372 220 322L232 332Q180 394 128 332Z', '#D6CDBA') + [...Array(8)].map((_, i) => circ(138 + i * 11, 340 + Math.sin(i / 7 * 3.14) * 26, 5, C.bone)).join(''),
+  'p-sau': { s: 5, age: 1, skin: '#D9B188', sh: '#A2714A', bg: '#8A8F74', bg2: '#B2B596', jaw: 58, cheek: 78, chin: 300, browc: '#4A4038', bw: 6, look: -1,
+    body: shoulders('#3A3A44', '#5A5A66') + path('M140 322Q180 372 220 322L232 332Q180 394 128 332Z', '#D6CDBA') + line('M136 330Q180 380 224 330', '#9A9284', 2.6),
     hairBack: path('M92 214Q68 78 180 72Q292 78 268 214Q280 280 248 294Q260 226 252 182L108 182Q100 226 112 294Q80 280 92 214Z', '#2A2622'),
-    hairFront: path('M104 190Q100 112 168 104Q134 142 106 198ZM256 190Q262 108 168 104Q228 136 254 200Z', '#2A2622') + hatch(110, 84, 140, 40, 14, '#6E655A', { len: 54, ang: .12, t: 2, o: .55 }),
+    hairFront: (d => path(d, '#2A2622') + clip(d, hatch(104, 86, 152, 46, 16, '#6E655A', { len: 54, ang: .12, t: 2, o: .5 })) + line('M180 104v44', '#8A8276', 2, 'opacity=".5"'))('M102 198Q98 104 180 98Q262 104 258 198Q246 142 212 134Q180 152 148 134Q114 142 102 198Z'),
     lines: line('M128 212Q144 220 160 212M200 212Q216 220 232 212', '#A8714A', 2.6, 'opacity=".55"') },
-  'p-chuong': { s: 12, skin: '#DDB289', sh: '#A2714A', bg: '#6E7F86', bg2: '#9AADB2', jaw: 70, cheek: 86, chin: 310, bw: 8,
+  'p-chuong': { s: 12, age: 0.2, skin: '#DDB289', sh: '#A2714A', bg: '#6E7F86', bg2: '#9AADB2', jaw: 70, cheek: 86, chin: 310, bw: 8,
     body: shoulders('#3E4A52', '#232C32') + path('M140 322L180 372L138 400L108 338Z', '#E6E0CE') + path('M220 322L180 372L222 400L252 338Z', '#C6C0AE') + rect(262, 382, 8, 54, C.glow) + rect(276, 376, 8, 58, '#3E6B55'),
-    hairFront: path('M98 186Q86 86 190 80Q278 86 266 186Q258 140 244 128Q192 134 142 106Q116 132 98 186Z', '#1C1812') + hatch(120, 88, 128, 36, 12, '#5A5047', { len: 70, ang: .18, t: 2, o: .5 }),
+    hairFront: path('M98 186Q86 86 190 80Q278 86 266 186Q258 140 244 128Q192 134 142 106Q116 132 98 186Z', '#1C1812') + clip('M98 186Q86 86 190 80Q278 86 266 186Q258 140 244 128Q192 134 142 106Q116 132 98 186Z', hatch(120, 88, 128, 36, 12, '#5A5047', { len: 70, ang: .18, t: 2, o: .5 })),
     lines: line('M132 232q8 8 20 8M208 240q12 0 20 -8', '#8A5B3C', 2.4, 'opacity=".6"') },
-  'p-tam': { s: 8, skin: '#C08354', sh: '#8A5631', bg: '#8A6B4A', bg2: '#B59070', jaw: 72, cheek: 88, chin: 306, browc: '#2A2218', bw: 9, look: 1,
+  'p-tam': { s: 8, age: 0.6, skin: '#C08354', sh: '#8A5631', bg: '#8A6B4A', bg2: '#B59070', jaw: 72, cheek: 88, chin: 306, browc: '#2A2218', bw: 9, look: 1,
     body: shoulders('#4A5A42', '#2A3A28') + path('M140 322Q180 366 220 322L228 330Q180 386 132 330Z', '#9A4A34'),
-    hairFront: path('M96 180Q84 92 180 84Q276 92 264 180Q250 120 180 116Q110 120 96 180Z', '#2A2218') + hatch(110, 92, 140, 34, 16, '#8A8072', { len: 48, ang: -.2, t: 2.2, o: .6 }),
+    hairFront: path('M96 180Q84 92 180 84Q276 92 264 180Q250 120 180 116Q110 120 96 180Z', '#2A2218') + clip('M96 180Q84 92 180 84Q276 92 264 180Q250 120 180 116Q110 120 96 180Z', hatch(110, 92, 140, 34, 16, '#8A8072', { len: 48, ang: -.2, t: 2.2, o: .6 })),
     lines: line('M104 222q14 6 26 -2M230 220q-14 6 -26 -2M124 250Q116 268 124 284M236 250Q244 268 236 284M118 140Q180 128 242 140', '#7A4A28', 3, 'opacity=".7"') },
-  'p-tham': { s: 9, skin: '#E0B98F', sh: '#AB7B52', bg: '#7E8A6E', bg2: '#AAB592', jaw: 58, cheek: 78, chin: 296, bw: 6,
+  'p-tham': { s: 9, age: 0.15, skin: '#E0B98F', sh: '#AB7B52', bg: '#7E8A6E', bg2: '#AAB592', jaw: 58, cheek: 78, chin: 296, bw: 6,
     body: shoulders('#6B4F6B', '#3E2E3E') + path('M140 322L180 366L142 392L112 334Z', '#E6D9BC') + path('M220 322L180 366L218 392L248 334Z', '#CFC3A8'),
-    hairBack: path('M94 212Q78 80 180 76Q282 80 266 212L254 244L106 244Z', '#241E18') + path('M106 236q74 92 148 0l14 24q-80 112 -176 0Z', '#241E18'),
-    hairFront: path('M100 196Q96 104 180 98Q264 104 260 196Q246 140 212 126Q146 118 118 146Q106 166 100 196Z', '#241E18') + hatch(114, 90, 132, 30, 12, '#6B5F52', { len: 60, ang: .1, t: 2, o: .5 }) },
+    hairBack: path('M94 212Q78 80 180 76Q282 80 266 212L254 244L106 244Z', '#241E18') + ell(180, 302, 54, 30, '#241E18') + line('M134 296q46 26 92 0', '#4A4038', 2.4, 'opacity=".7"'),
+    hairFront: path('M100 196Q96 104 180 98Q264 104 260 196Q246 140 212 126Q146 118 118 146Q106 166 100 196Z', '#241E18') + clip('M100 196Q96 104 180 98Q264 104 260 196Q246 140 212 126Q146 118 118 146Q106 166 100 196Z', hatch(114, 90, 132, 30, 12, '#6B5F52', { len: 60, ang: .1, t: 2, o: .5 })) },
   'p-nghia': { s: 14, skin: '#DFB184', sh: '#A2714A', bg: '#A89670', bg2: '#C9BA94', jaw: 54, cheek: 76, chin: 294, bw: 6, look: 2,
     body: shoulders('#5A6B7A', '#36414A') + path('M140 322Q180 368 220 322L212 436L148 436Z', '#E6E0CE'),
-    hairFront: path('M98 192Q78 80 172 74Q200 54 230 78Q286 92 264 194Q256 150 234 132Q216 156 184 132Q172 160 142 138Q124 162 98 192Z', '#15120E') + hatch(120, 84, 124, 44, 14, '#4A433A', { len: 46, ang: -.35, t: 2.2, o: .5 }) },
-  'p-ky': { s: 10, skin: '#D9B894', sh: '#A2795A', bg: '#6B6B7A', bg2: '#9A9AAA', jaw: 64, cheek: 82, chin: 302, bw: 6,
+    hairFront: path('M98 192Q78 80 172 74Q200 54 230 78Q286 92 264 194Q256 150 234 132Q216 156 184 132Q172 160 142 138Q124 162 98 192Z', '#15120E') + clip('M98 192Q78 80 172 74Q200 54 230 78Q286 92 264 194Q256 150 234 132Q216 156 184 132Q172 160 142 138Q124 162 98 192Z', hatch(120, 84, 124, 44, 14, '#4A433A', { len: 46, ang: -.35, t: 2.2, o: .5 })) },
+  'p-ky': { s: 10, age: 0.5, skin: '#D9B894', sh: '#A2795A', bg: '#6B6B7A', bg2: '#9A9AAA', jaw: 64, cheek: 82, chin: 302, bw: 6,
     body: shoulders('#D6D0C2', '#9A947F') + path('M140 322L180 366L146 402L112 336Z', '#F4EFE2') + path('M220 322L180 366L214 402L248 336Z', '#DCD6C6') + line('M126 336Q118 396 152 424M234 336Q242 396 208 424', C.soot, 5) + path('M164 368l32 0l-4 40l-24 0Z', '#6B2A28'),
-    hairFront: path('M100 180Q92 94 180 88Q268 94 260 180Q244 128 180 122Q116 128 100 180Z', '#4A4440') + hatch(112, 92, 136, 32, 18, '#C2BDB2', { len: 50, ang: .1, t: 2.2, o: .65 }),
+    hairFront: path('M100 180Q92 94 180 88Q268 94 260 180Q244 128 180 122Q116 128 100 180Z', '#4A4440') + clip('M100 180Q92 94 180 88Q268 94 260 180Q244 128 180 122Q116 128 100 180Z', hatch(112, 92, 136, 32, 18, '#C2BDB2', { len: 50, ang: .1, t: 2.2, o: .65 })),
     over: `<g fill="none" stroke="${C.soot}" stroke-width="5"><rect x="118" y="174" width="52" height="40" rx="13"/><rect x="190" y="174" width="52" height="40" rx="13"/><path d="M170 186q10 -6 20 0M118 186l-22 -5M242 186l22 -5"/></g><g fill="#F7C551" opacity=".5"><rect x="120" y="176" width="48" height="12"/><rect x="192" y="176" width="48" height="12"/></g>` },
-  'p-lua': { s: 11, skin: '#E2BC94', sh: '#AB7F58', bg: '#8A7A86', bg2: '#B2A4AE', jaw: 56, cheek: 77, chin: 294, bw: 5,
+  'p-lua': { s: 11, age: 0.2, skin: '#E2BC94', sh: '#AB7F58', bg: '#8A7A86', bg2: '#B2A4AE', jaw: 56, cheek: 77, chin: 294, bw: 5,
     body: shoulders('#2E3A3E', '#4A5A5E') + path('M140 322Q180 366 220 322L230 330Q180 392 130 330Z', '#E6E0CE'),
     hairBack: path('M92 216Q74 74 180 70Q286 74 268 216L256 300L104 300Z', '#1C1813'),
     hairFront: path('M102 198Q98 100 180 94Q262 100 258 198Q240 136 196 124Q140 120 116 150Q106 170 102 198Z', '#1C1813') + path('M250 230q18 56 2 96l-16 -12q12 -40 0 -78Z', '#1C1813') },
-  'p-man': { s: 15, skin: '#D9A775', sh: '#A2714A', bg: '#6B7A5A', bg2: '#9AAA86', jaw: 68, cheek: 84, chin: 302, bw: 7,
+  'p-man': { s: 15, age: 0.6, skin: '#D9A775', sh: '#A2714A', bg: '#6B7A5A', bg2: '#9AAA86', jaw: 68, cheek: 84, chin: 302, bw: 7,
     body: shoulders('#3E5236', '#243220') + path('M140 322L180 366L144 396L110 334Z', '#4A6B3E') + path('M220 322L180 366L216 396L250 334Z', '#36512C') + rect(104, 356, 30, 12, C.clay) + rect(226, 356, 30, 12, C.clay),
     hairFront: path('M94 178Q86 86 180 80Q274 86 266 178Q180 136 94 178Z', '#3E5236') + path('M86 180Q180 134 274 180L262 196Q180 158 98 196Z', C.soot) + circ(180, 112, 13, C.clay) + path('M180 102l4 8l8 0l-6 6l2 8l-8 -5l-8 5l2 -8l-6 -6l8 0Z', C.glow),
     lines: line('M110 228q16 6 28 -2M222 226q-16 6 -28 -2', '#8A5B3C', 2.4, 'opacity=".55"') },
-  'p-bay': { s: 6, skin: '#C9966A', sh: '#8E5F3C', bg: '#7A7A6B', bg2: '#A8A896', jaw: 66, cheek: 82, chin: 306, browc: '#D6D0C2', bw: 8, look: 0,
+  'p-bay': { s: 6, age: 1, skin: '#C9966A', sh: '#8E5F3C', bg: '#7A7A6B', bg2: '#A8A896', jaw: 66, cheek: 82, chin: 306, browc: '#D6D0C2', bw: 8, look: 0,
     body: shoulders('#5A4A3A', '#362C22') + path('M140 322Q180 366 220 322L228 330Q180 386 132 330Z', '#8A7A5E'),
-    hairFront: path('M96 182Q88 94 180 88Q272 94 264 182Q248 128 180 124Q112 128 96 182Z', '#D6D0C2') + hatch(110, 96, 140, 34, 18, '#8A8478', { len: 50, ang: .1, t: 2, o: .6 }),
+    hairFront: path('M96 182Q88 94 180 88Q272 94 264 182Q248 128 180 124Q112 128 96 182Z', '#D6D0C2') + clip('M96 182Q88 94 180 88Q272 94 264 182Q248 128 180 124Q112 128 96 182Z', hatch(110, 96, 140, 34, 18, '#8A8478', { len: 50, ang: .1, t: 2, o: .6 })),
     lines: line('M104 224q14 6 26 -2M230 222q-14 6 -26 -2M122 248Q114 268 122 286M238 248Q246 268 238 286M116 146Q180 134 244 146M122 164Q180 152 238 164', '#8A5B3C', 2.8, 'opacity=".7"') },
 };
 for (const k in FOLK) for (const m of MOODS) A[k + '-' + m] = person(FOLK[k], m);
