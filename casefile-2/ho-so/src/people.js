@@ -14,7 +14,7 @@ const people = [
     { id: 't4', q: 'Sáng nay lúc nghe chị Thắm la, bà thấy gì?', a: 'Bà nhìn ra sân phơi rồi mới trả lời.', gives: ['sau4'], m: 'binh' },
     { id: 't5', q: 'Ông Bảy với nhà bà là thế nào?', a: '“Chú Bảy là em chồng tui. Chồng tui mất, chú ở lại giữ lò, lãnh lương như thợ, không đòi hơn đồng nào.”\n\n“Chú với tui không hạp. Chú lo giữ cái tiếng cho lò, tui lo cơm áo cho thợ. Hai chị em cãi hoài.”\n\n“Mà chú thương thằng Chương như con. Hồi nhỏ nó theo chú suốt.”', m: 'binh' },
     { id: 't7', q: 'Bà nghĩ ai làm chuyện này?', a: '“Tui nghĩ không ai làm hết. Giàn phơi cũ quá thì đổ.”\n\nBà im một lát rồi nói thêm, nhỏ hơn: “Còn nếu có ai, thì trong nhà này đêm qua chỉ có ông Kỳ là người ngoài. Hồi tối ổng với chú Bảy nói gì ngoài hiên mà mặt ai cũng hầm hầm.”', m: 'canh' },
-    { id: 't3', q: 'Tủ khuôn có mấy cái chìa, ai giữ?', needs: 'tukhuon', a: 'Bà nhìn chùm chìa trên bàn thờ rồi lắc đầu.', gives: ['sau3'], m: 'canh' },
+    { id: 't3', q: 'Tủ khuôn có mấy cái chìa, ai giữ?', needs: 'tukhuon', a: 'Bà nhìn về phía buồng khuôn rồi lắc đầu.', gives: ['sau3'], m: 'canh' },
     { id: 't6', q: 'Xưởng đang nợ tiền phải không?', needs: 'giayno', a: '“Cán bộ coi giấy rồi hả.” Bà ngồi xuống bậc cửa, chậm rãi, rồi mới nói tiếp.', gives: ['sau5'], m: 'vo' },
   ],
   breaks: [
@@ -94,7 +94,7 @@ const people = [
   show: {
     aobay: 'Anh nhìn mảng thạch cao trên vai áo. “Chú Bảy đổ khuôn cả ngày hôm qua mà.”',
     khamnghiem: 'Anh đọc hết tờ biên bản, chậm rãi, từ đầu tới cuối. “Nằm ngửa rồi mới sấp,” anh lặp lại. “Vậy à.”',
-    gianphoi: '“Giàn này tui đóng ba năm trước. Đáng lẽ phải thay chân rồi.”',
+    gianphoi: '“Giàn này tui đóng mười mấy năm rồi. Đáng lẽ phải thay chân rồi.”',
     vetbanh: '“Xe rùa chạy ngang sân thì ngày nào chẳng có, cán bộ.”',
     bangca: '“Bảng này tui chia. Thằng Nghĩa xin đổi ca nên nó làm luôn hai ca.”',
     solo: '“Sổ lò thì ca ai nấy ghi. Ca của tui, tui ghi đủ hết.”',
@@ -166,7 +166,7 @@ const people = [
   topics: [
     { id: 't1', q: 'Sáng nay chị thấy gì?', a: 'Chị hít một hơi rồi kể.', gives: ['tham1'], m: 'dong' },
     { id: 't2', q: 'Đêm qua chị ngủ ở đâu?', a: 'Chị kéo cái giỏ dưới chõng vào sát chân mình.', gives: ['tham5'], m: 'canh' },
-    { id: 't3', q: 'Tối qua chị có nghe thấy gì lạ không?', needs: 'ch2', a: 'Chị đặt cây bút xuống. “Có một chuyện. Tui không có rình đâu nghen, tui đi ngang thôi.”', gives: ['tham2'], m: 'binh' },
+    { id: 't3', q: 'Tối qua chị có nghe thấy gì lạ không?', needs: 'ch2', a: 'Chị đặt cây bút xuống. “Có một chuyện. Tui không có rình đâu nghen, tui vô bếp châm bình trà thôi.”', gives: ['tham2'], m: 'binh' },
     { id: 't4', q: 'Tối qua chị có vào buồng khuôn không?', needs: 'baothachcao', a: 'Chị gật đầu.', gives: ['tham3'], m: 'binh' },
     { id: 't5', q: 'Giày ông Kỳ dính thạch cao. Chị có biết vì sao không?', needs: 'depky', a: 'Chị suýt cười.', gives: ['tham6'], m: 'binh' },
   ],
@@ -208,6 +208,7 @@ const people = [
   ],
   holds: { nghia1: ['demcui', 'con7', 'tam2', 'tam5', 'netchu', 's7'] },
   show: {
+    bangca: '“Dạ, anh Hai kêu con đổi. Ảnh nói ảnh mắc công chuyện tới một giờ.”',
     vongnghia: '“Dạ… võng đó con hay nằm.” Cậu nói nhỏ dần. “Con hay nằm ban ngày.”',
     demcui: '“Con xếp đủ 120 bó. Con đếm ba lần.”',
     solo: '“Dạ con chỉ ghi dòng hai mươi ba giờ bốn mươi thôi.”',

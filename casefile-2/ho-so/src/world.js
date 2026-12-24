@@ -14,10 +14,10 @@ const scenes = [
   { x: 8, y: 46, l: 'Lán thợ ở rìa sân', t: 'Lán lợp lá, ba bên không vách, kê hai cái chõng tre. Chị Năm Thắm ngủ lại đây mỗi khi xưởng đốt lò.\n\nTừ chõng nhìn ra thấy được cả sân phơi. Dưới chõng có một cái giỏ đan phủ khăn.' }] },
 
 { id: 'nhatren', n: 'Nhà trên', ch: 1, x: 19, y: 60, lab: 'b',
-  intro: 'Nhà ba gian, cột gỗ, nền gạch tàu. Gian giữa là bàn thờ. Gian bên là buồng khách, đêm qua ông Kỳ ngủ ở đó. Cuối hiên có một lối đi lợp mái, chạy sang buồng khuôn rồi ra tới miệng lò. Người trong nhà ngồi rải rác ngoài hiên, không ai nói với ai.',
+  intro: 'Nhà ba gian, cột gỗ, nền gạch tàu. Gian giữa có bàn thờ và cái bàn nước. Hai gian bên là buồng ngủ, cửa đều mở ra gian giữa. Đêm qua ông Kỳ ngủ ở gian bên phải. Cuối hiên có một lối đi lợp mái, chạy sang buồng khuôn rồi ra tới miệng lò. Người trong nhà ngồi rải rác ngoài hiên, không ai nói với ai.',
   spots: [
   { x: 24, y: 30, l: 'Tờ giấy dán trên cột', t: 'Trên cột gỗ dán một tờ giấy kẻ ô, ghi ai đốt lò giờ nào.', g: ['bangca'] },
-  { x: 50, y: 74, l: 'Bàn nước buồng khách', t: 'Ba cái tách, một bình thủy, một cây đèn dầu và một khoanh nhang muỗi cháy dở.', g: ['bantra'] },
+  { x: 50, y: 74, l: 'Bàn nước gian giữa', t: 'Ba cái tách, một bình thủy, một cây đèn dầu và một khoanh nhang muỗi cháy dở.', g: ['bantra'] },
   { x: 74, y: 40, l: 'Buồng ngủ của ông Kỳ', t: 'Một cái giường, một cái vali nhỏ đã đóng, một đôi giày để ngay ngắn dưới chân giường.', g: ['depky'] },
   { x: 30, y: 86, l: 'Thềm nhà trên', t: 'Thềm xi măng, chỗ cả nhà để dép. Chú Mẫn đã giăng dây ngang thềm.\n\n“Sáu giờ mười tui tới, tui giăng dây liền,” chú nói. “Từ lúc đó không ai đụng vô mấy đôi dép này.”',
     more: [{ l: 'Coi giày dép chú Mẫn đã gom lại', needs: 'dauchanho', g: ['depkhac'] }, { l: 'Lật đế đôi dép của anh Chương', needs: 'depkhac', g: ['depchuong'] }] },
@@ -26,7 +26,7 @@ const scenes = [
   { x: 66, y: 92, l: 'Lối ra ngõ', t: 'Ngõ đất chạy từ sân nhà trên ra đường cái, dài chừng hai trăm mét. Nhà bà Mười ở ngay đầu ngõ, nhà chú Tám cách đó ba căn.\n\nĐi bộ vào xưởng thì chỉ có lối này. Phía sông thì có bến đò.',
     more: [{ l: 'Nhờ chú Mẫn hỏi bà Mười', needs: 'ch3', g: ['bamuoi'] }] }] },
 
-{ id: 'lo', n: 'Lò bầu', ch: 1, x: 71, y: 50, lab: 'r',
+{ id: 'lo', n: 'Lò bầu', ch: 1, x: 71, y: 50, lab: 'b',
   intro: 'Lò bầu nằm dọc triền đất, gồm ba bầu nối nhau như ba cái mu rùa úp. Lửa vẫn đang cháy, đứng xa chục bước còn thấy nóng. Trưa nay đóng lò.',
   spots: [
   { x: 28, y: 64, l: 'Miệng lò và cuốn sổ lò', t: 'Cuốn sổ treo trên cái đinh cạnh miệng lò, bìa cháy sém một góc. Chú Tám giở tới trang đêm qua rồi đưa bạn.', g: ['solo'],
@@ -45,13 +45,13 @@ const scenes = [
   { x: 20, y: 56, l: 'Bể lọc đất', t: 'Bể xây sát vách, nước đất sánh như sữa đặc. Chú Mẫn cúi xuống, rọi đèn dọc theo mép bể.', g: ['beloc'] },
   { x: 50, y: 86, l: 'Rãnh thoát nước', t: 'Rãnh chạy giữa nền, đậy nắp gang. Bạn ngồi xuống nhìn cho gần.', g: ['ranh'],
     more: [{ l: 'Xem cái vòi nước ở góc', g: ['voinuoc'] }, { l: 'Soi nền nhà chung quanh rãnh', needs: 'ch3', g: ['dauchanho'] }] },
-  { x: 92, y: 46, l: 'Xô thạch cao', t: 'Xô nhựa xanh để cạnh bàn đổ khuôn.', g: ['thungho'],
+  { x: 92, y: 60, l: 'Xô thạch cao', t: 'Xô nhựa xanh để cạnh bàn đổ khuôn.', g: ['thungho'],
     more: [{ l: 'Nhờ chú Mẫn đo bàn tay cả nhà', needs: ['ch3', 'thungho'], g: ['cobantay'] }] },
-  { x: 78, y: 40, l: 'Bàn đổ khuôn', t: 'Bàn gỗ dày, mặt bàn loang lổ thạch cao. Trên bàn có một cái tô.', g: ['tododang'] },
+  { x: 77, y: 60, l: 'Bàn đổ khuôn', t: 'Bàn gỗ dày, mặt bàn loang lổ thạch cao. Trên bàn có một cái tô.', g: ['tododang'] },
   { x: 18, y: 80, l: 'Góc để bao thạch cao', t: 'Hai cái bao dựa vách, một cao một thấp. Cạnh cửa có một đống bột thạch cao đổ từ lâu, giẫm lên kêu lạo xạo.', g: ['baothachcao'] },
   { x: 62, y: 22, l: 'Tủ khuôn', t: 'Tủ gỗ hai cánh cao tới trần. Chú Mẫn kéo thử: khóa. Ổ khóa còn nguyên, không có vết cạy.\n\n“Phải có chìa, cán bộ. Phá ra thì uổng cái tủ.”',
     more: [{ l: 'Mở bằng cái chìa trong túi quần ông Bảy', needs: 'chiabay', g: ['tukhuon'] }, { l: 'Lật cuốn sổ khuôn treo trong tủ', needs: ['tukhuon', 'ch3'], g: ['sokhuon'] }] },
-  { x: 94, y: 88, l: 'Góc khuất sau buồng khuôn', needs: 'ch3', t: 'Lối sau buồng khuôn hẹp, cỏ mọc cao, không ai có việc gì phải ra đây. Vậy mà cỏ lại bị giẫm thành lối.', g: ['hungam'] }] },
+  { x: 43, y: 42, l: 'Góc khuất sau buồng khuôn', needs: 'ch3', t: 'Lối sau buồng khuôn hẹp, cỏ mọc cao, không ai có việc gì phải ra đây. Vậy mà cỏ lại bị giẫm thành lối.', g: ['hungam'] }] },
 
 { id: 'khocui', n: 'Nhà kho củi', ch: 2, shut: 'Nhà kho củi ở cuối sân, chất củi và đồ nghề. Để lát nữa.', x: 85, y: 72, lab: 'b',
   intro: 'Nhà kho lợp tôn, ba bên vách ván, chất củi dự trữ và đồ nghề của xưởng. Cửa kho nhìn thẳng ra miệng lò, cách chừng ba chục bước.',
@@ -59,7 +59,7 @@ const scenes = [
   { x: 30, y: 40, l: 'Cái võng mắc ngay cửa', t: 'Võng dù xanh, mắc giữa hai cột. Bạn sờ thử lòng võng.', g: ['vongnghia'] },
   { x: 11, y: 44, l: 'Sau cánh cửa kho', t: 'Mấy cái móc đóng vào ván, treo nón lá, bao tay và một cái áo mưa.', g: ['aomua'] },
   { x: 70, y: 80, l: 'Xe rùa dựng sau kho', t: 'Xe rùa dựng nghiêng vào vách. Cả xưởng chỉ có một chiếc này.', g: ['xerua'] },
-  { x: 28, y: 70, l: 'Đống đất sét', t: 'Đất sét ủ thành đống cao quá đầu, phủ bao tải cho khỏi khô. Phía sau đống đất tối om, vừa đủ một người lách vào.', g: ['ketgo'] },
+  { x: 88, y: 50, l: 'Đống đất sét', t: 'Đất sét ủ thành đống cao quá đầu, phủ bao tải cho khỏi khô. Phía sau đống đất tối om, vừa đủ một người lách vào.', g: ['ketgo'] },
   { x: 46, y: 46, l: 'Chồng củi dự trữ', t: 'Củi dự trữ xếp thành dãy, còn chừng tám chục bó. Chú Tám nói mẻ này đốt hết bốn trăm mấy chục bó.' }] },
 
 { id: 'phongbay', n: 'Buồng ông Bảy', ch: 3, sub: 1, x: 19, y: 60, lab: 'l',
@@ -82,15 +82,15 @@ const scenes = [
   intro: 'Sau lò, tro đổ xuống một cái hố cạn trên bờ, lâu lâu người ta xúc đi bón ruộng. Tro còn ướt vì mưa đêm qua. Bờ sông cách đó mười bước, nước đang lên.',
   spots: [
   { x: 26, y: 80, l: 'Hố tro', t: 'Tro ướt nhão, đi lên lún tới mắt cá. Mặt tro phẳng, trừ một chỗ gần mép hố: chỗ đó tro tơi ra, như mới bị xới lên.\n\nChú Mẫn xắn quần lội xuống, thọc tay vào.', g: ['manhkhuon'] },
-  { x: 84, y: 52, l: 'Bến đò', t: 'Bến lát ván, cọc tre, có hai chiếc ghe buộc ở đây.', g: ['benso'] },
-  { x: 50, y: 60, l: 'Bờ sông', t: 'Chú Mẫn nhìn mực nước rồi nhìn đồng hồ.\n\n“Chiều nay nước tràn vô hố tro, cán bộ. Để tới mai thì trôi hết.”' }] },
+  { x: 84, y: 52, l: 'Bến đò', t: 'Bến lát ván, cọc tre, có hai chiếc ghe buộc ở đây: một chiếc của ông Kỳ, một chiếc của xưởng để chở đất sét.', g: ['benso'] },
+  { x: 50, y: 60, l: 'Bờ sông', t: 'Chú Mẫn nhìn mực nước rồi nhìn đồng hồ.\n\n“Hồi khuya nước ròng, mé sông lòi ra cả dải bùn,” chú nói. “Quăng cái gì xuống đó là sáng ra ai cũng thấy. Còn chiều nay thì nước tràn vô hố tro. Để tới mai là trôi hết.”' }] },
 ];
 
 const chapters = [
 { n: 1, t: 'Cái giàn phơi', x: [
   'Đò cập bến Bến Chùa lúc 7 giờ 20 sáng thứ Bảy, 21 tháng 7 năm 2007. Trời còn mát. Trên bờ, khói lò bốc thẳng lên.',
   'Đêm qua, tại xưởng gốm Hữu Thành, ông Trần Hữu Lạc chết dưới một giàn phơi đổ. Ông 64 tuổi, là thợ cả của lò, người trong ấp gọi là ông Bảy. Một người thợ tìm thấy ông lúc 5 giờ 35 sáng.',
-  '“Trông như tai nạn, cán bộ,” chú Mẫn, công an viên xã, nói nhỏ trong lúc dẫn bạn lên bờ. “Giàn phơi đó lung lay cả tháng nay, ai cũng biết. Mà bác sĩ Đoan khám xong thì biểu tui gọi cán bộ huyện xuống liền.”',
+  '“Trông như tai nạn, cán bộ,” chú Mẫn, công an viên xã, nói nhỏ trong lúc dẫn bạn lên bờ. “Giàn phơi đó lung lay cả tháng nay, ai cũng biết. Mà bác sĩ Đoan mới coi vết thương một cái là biểu tui gọi cán bộ huyện xuống liền.”',
   'Trưa nay xưởng đóng lò. Chiều nay đò của viện kiểm sát tới chở thi thể đi, và nước sông sẽ tràn lên bờ. Bạn có một ngày.',
 ], g: ['duongdi'] },
 { n: 2, t: 'Màu của thạch cao', x: [

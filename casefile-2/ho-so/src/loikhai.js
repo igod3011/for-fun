@@ -14,14 +14,14 @@ const cards = [
 
 { id: 'sau2', k: 'loi', n: 'Bà Sáu: tiếng chó', who: 'sau',
   h: `<p>“Con vện buộc sau bếp. Khách lạ vô là nó sủa tới sáng.”</p>
-<p>“Đêm qua hồi cúp điện nó sủa mấy tiếng rồi nín. Tui còn nói với ông Kỳ: chắc con mèo.”</p>
+<p>“Đêm qua hồi cúp điện nó sủa mấy tiếng rồi nín. Lần nào cúp điện nó cũng vậy.”</p>
 <p>“Người nhà đi ngang thì nó ngóc đầu lên rồi nằm xuống.”</p>`,
   y: 'Con chó chỉ sủa mấy tiếng rồi nín. Đêm đó không có người lạ đi qua sân.',
   f: [{ t: 'noStranger', q: 'Khách lạ vô là nó sủa tới sáng' }] },
 
 { id: 'sau3', k: 'loi', n: 'Bà Sáu: hai cái chìa tủ khuôn', who: 'sau',
   h: `<p>“Tủ khuôn có hai chìa thôi, cán bộ. Chồng tui hồi còn sống đặt thợ làm đúng hai cái.”</p>
-<p>“Một cái chú Bảy giữ, vì chú là thợ cả. Một cái thằng Chương giữ, vì nó coi kho. Nó móc chung chùm chìa kho, đeo bên hông suốt ngày, ngủ cũng để dưới gối.”</p>
+<p>“Một cái chú Bảy giữ, vì chú là thợ cả. Một cái thằng Chương giữ, vì nó coi kho. Nó móc chung chùm chìa kho, đeo bên hông suốt ngày, ngủ cũng để dưới gối. Sáng nay nó vẫn đeo.”</p>
 <p>“Tui là chủ mà tui cũng không có chìa.”</p>`,
   y: 'Cả xưởng chỉ có hai chìa mở tủ khuôn: một của ông Bảy, một của anh Chương.', key: 1,
   f: [{ t: 'keys', who: ['bay', 'chuong'], q: 'Tủ khuôn có hai chìa thôi' }] },
@@ -217,9 +217,9 @@ const cards = [
 
 { id: 'nghia4', k: 'loi', n: 'Nghĩa: đôi dép lúc một giờ mười', who: 'nghia',
   h: `<p>“Dạ, dép rọ. Ảnh có một đôi đó thôi, đi tới đâu là nghe lẹp xẹp tới đó.”</p>
-<p>“Con nằm xuống võng còn nghe tiếng dép ảnh đi qua đi lại ngoài miệng lò.”</p>`,
+<p>“Lúc chui vô võng, con nhìn ra còn thấy ảnh đứng ở miệng lò, <b>chân mang đôi đó</b>. Lửa sáng mà, thấy rõ lắm.”</p>`,
   y: 'Lúc 1 giờ 10 chính anh Chương đang mang đôi dép rọ ấy. Vậy không phải người khác lấy đôi dép ấy mà mang.', key: 1,
-  f: [{ t: 'woreSandals', who: 'chuong', at: M('01:10'), ref: { at: ['asleep', 'nghia2', 'a'] }, q: 'Ảnh có một đôi đó thôi' }] },
+  f: [{ t: 'woreSandals', who: 'chuong', at: M('01:10'), ref: { at: ['asleep', 'nghia2', 'a'] }, q: 'chân mang đôi đó' }] },
 
 // ---------------- ông Kỳ
 { id: 'ky1', k: 'loi', n: 'Ông Kỳ: xuống đây làm gì', who: 'ky',
@@ -245,7 +245,7 @@ const cards = [
 { id: 'ky4', k: 'loi', n: 'Ông Kỳ nói thật', who: 'ky',
   h: `<p>“Tôi biết. Từ món thứ hai tôi đã biết nó là đồ mới. Người trong nghề cầm lên tay là biết.”</p>
 <p>“Nhưng cán bộ nghe cho rõ: tôi không đặt anh ta làm giả. Anh ta đem tới, tôi mua. Tôi bán lại cho người sưu tầm, họ thích thì họ mua.”</p>
-<p>Ông ngừng. “Cuốn sách ảnh in tên tôi. Cái tô trang 44 là món tôi đắc ý nhất.”</p>`,
+<p>Ông ngừng. “Cuốn sách ảnh in tên tôi. Cái tô trang 44 là món tôi đắc ý nhất. Tôi trả anh ta hai mươi triệu. Sau tết tôi lấy thêm một món nữa.”</p>`,
   y: 'Ông Kỳ biết mình đang bán đồ mới, và ông đã in một món vào sách ảnh như hiện vật quý.',
   f: [] },
 
@@ -286,7 +286,7 @@ const cards = [
 { id: 's5', k: 'suy', n: 'Ông Bảy vào buồng khuôn để lấy khuôn ra', h: `<p>Ngăn số 9 trống. Ba cái khuôn khác xếp nhầm ngăn, đặt lệch khỏi vệt bụi cũ.</p><p>Trong kho củi có một thùng gỗ giấu sau đống đất, lót rơm, còn vụn khuôn, và có cây đèn pin khắc tên ông Bảy. Nẹp đáy thùng rộng 3 cm, đúng bằng vệt bầm trên hai cẳng tay ông.</p>`, y: 'Ông Bảy đang ôm thùng khuôn bằng cả hai tay nên ngã mà không chống tay được.', key: 1 },
 { id: 's6', k: 'suy', n: 'Người khóa tủ khuôn là người giữ chìa thứ hai', h: `<p>Ba cái khuôn xếp nhầm đều dính thạch cao mới, nên lúc xô thạch cao đổ thì tủ còn đang mở. Sau đó có người khóa tủ lại.</p><p>Chìa của ông Bảy nằm trong túi quần, miệng túi bị thạch cao bịt cứng. Ba cái khuôn thì dính thạch cao từ tay người xếp, còn cái chìa sạch trơn: người ấy không hề đụng tới nó.</p><p>Cả xưởng chỉ có hai chìa. Chìa còn lại do anh Hai Chương giữ.</p>`, y: 'Sau khi ông Bảy ngã, có người khóa tủ khuôn bằng chìa thứ hai.', key: 1 },
 { id: 's7', k: 'suy', n: 'Lò lỡ ba đợt củi trong ca của anh Chương', h: `<p>Sổ ghi đốt 76 bó, đếm lại dư 4 bó. Côn số 7 ở bầu sau tới ba giờ sáng còn đứng.</p><p>Ba dòng 01:20, 01:40 và 02:00 đều do anh Chương ký, đều nằm trong ca của anh. Ba đợt ấy là sáu bó. Chỉ dư bốn, vì lúc quay lại anh đốt dồn hai bó.</p><p>Đêm đầu cũng cúp điện mà lửa không tụt. Lửa tụt là vì không ai bỏ củi.</p>`, y: 'Sau đợt củi một giờ, lò bị bỏ tới khoảng hai giờ. Người trực lúc đó là anh Chương.', key: 1 },
-{ id: 's8', k: 'suy', n: 'Dấu dép trong buồng khuôn là dép anh Chương', h: `<p>Dấu in trên nền là dép rọ cao su cỡ 42, đế trái có miếng vá vuông.</p><p>Trong nhà có đúng hai đôi cỡ 42. Đế dép chú Tám khâu bằng dây kẽm. Đế dép anh Chương vá bằng miếng ruột xe cắt vuông.</p><p>Dấu chỉ in được lúc lớp thạch cao còn ướt, tức là ngay sau khi nền bị xối nước trong đêm.</p>`, y: 'Anh Chương đứng trong buồng khuôn ngay sau khi nền vừa bị xối nước.', key: 1 },
+{ id: 's8', k: 'suy', n: 'Dấu dép trong buồng khuôn là dép anh Chương', h: `<p>Dấu in trên nền là dép rọ cao su cỡ 42, đế trái có miếng vá vuông.</p><p>Trong nhà có đúng hai đôi cỡ 42. Đế dép chú Tám khâu bằng dây kẽm. Đế dép anh Chương vá bằng miếng ruột xe cắt vuông.</p><p>Dấu chỉ in được lúc lớp thạch cao còn ướt, tức là ngay sau khi nền bị xối nước trong đêm. Cùng lớp ấy còn in vệt dép ông Bảy bị kéo lê, nên người mang đôi dép vá vuông có mặt đúng lúc dời xác.</p>`, y: 'Anh Chương đứng trong buồng khuôn ngay sau khi nền vừa bị xối nước.', key: 1 },
 { id: 's9', k: 'suy', n: 'Cái tô “thế kỷ XVII” ra từ khuôn số 9', h: `<p>Mặt khuôn số 9 có vết nứt đã trám, chỗ trám lõm xuống, nên tô nào làm từ khuôn này trong lòng cũng nổi một đường gân.</p><p>Cái tô ở trang 44 cuốn sách ảnh, ghi là đồ thế kỷ XVII, có đúng đường gân ấy. Mấy cái tô mới tìm được trong xưởng cũng vậy.</p>`, y: 'Món đồ cổ quý trong sách ảnh thật ra làm ở Bến Chùa, từ cái khuôn bị vỡ đêm đó.', key: 1 },
 { id: 's10', k: 'suy', n: 'Người làm đồ giả là anh Chương', h: `<p>Khuôn số 9 được mượn mười một lần trong hai năm, lần nào cũng ký H.C.</p><p>Ông Kỳ viết biên nhận: nhận sáu món gốm của anh T.H.C, đưa trước bốn mươi triệu. Từ đầu năm tới nay, Trần Hữu Chương ba lần đem tiền mặt đi trả nợ, mà không phải tiền của xưởng.</p>`, y: 'Sổ khuôn, biên nhận và biên lai trả nợ đều chỉ về một người.', key: 1 },
 ];

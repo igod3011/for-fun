@@ -61,6 +61,8 @@ Thiếu file nào thì trò chơi dùng tranh vẽ sẵn của file đó, nên b
 ## Cảnh
 
 ${list(P.scenes, (k, v) => `**\`${k}\`**\n> ${v}.\n`)}
+Lời nhắc cho \`${name['c-buongkhuon-mo']}\` nằm trong \`ho-so/loi-nhac-vat-chung.md\`, đọc sau khi đã chơi xong.
+
 ## Chân dung
 
 Mỗi người có sáu vẻ mặt. Giữ nguyên khuôn mặt, quần áo và ánh sáng giữa sáu tấm, chỉ đổi vẻ mặt:
@@ -76,7 +78,7 @@ Lời nhắc cho tranh vật chứng nằm trong \`ho-so/loi-nhac-vat-chung.md\`
 // the spoiler half
 fs.writeFileSync(path.join(__dirname, 'loi-nhac-vat-chung.md'), `# Lời nhắc vẽ tranh vật chứng (LỘ ĐẦU MỐI)
 
-Dán đoạn mô tả phong cách trong \`../HUONG-DAN-ANH.md\` trước, rồi thêm một trong các mô tả dưới đây. Khổ 480 × 320.
+Dán đoạn mô tả phong cách trong \`../HUONG-DAN-ANH.md\` trước, rồi thêm một trong các mô tả dưới đây. Khổ 480 × 320, riêng tranh cảnh là 800 × 560.
 
 ${list(P.latePrompts, (k, v) => `**\`${k}\`**\n> ${v}.\n`)}`);
 fs.writeFileSync(path.join(__dirname, 'ten-anh.json'), JSON.stringify(name, null, 1));

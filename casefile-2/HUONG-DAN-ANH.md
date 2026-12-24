@@ -38,16 +38,13 @@ Thiếu file nào thì trò chơi dùng tranh vẽ sẵn của file đó, nên b
 ## Cảnh
 
 **`canh-01`**
-> Bên trong buồng đổ khuôn thạch cao của một xưởng gốm: tường gạch trần, mái tôn, nền xi măng có rãnh thoát nước đậy nắp gang chạy giữa nhà, bên trái là bể lọc đất xây xi măng, bên phải là bàn gỗ có cái tô và cái xô nhựa xanh, hai bao thạch cao dựng ở góc gần, tủ gỗ hai cánh cao tới trần áp vào vách trong, cánh tủ đóng kín, có ổ khóa.
-
-**`canh-02`**
-> Vẫn căn phòng của tranh trước, cùng góc nhìn, cùng ánh sáng, nhưng tủ gỗ đã mở hai cánh, thấy 24 ngăn nhỏ đựng khuôn thạch cao, một ngăn để trống.
+> Bên trong buồng đổ khuôn thạch cao của một xưởng gốm: tường gạch trần, mái tôn, nền xi măng có rãnh thoát nước đậy nắp gang chạy giữa nhà, bên trái là bể lọc đất xây xi măng, bên phải là bàn gỗ có cái tô và cái xô nhựa xanh, hai bao thạch cao dựng ở góc gần, tủ gỗ hai cánh cao tới trần áp vào vách trong, cánh tủ đóng kín, có ổ khóa, bên trái tủ là cửa sau mở ra đám cỏ cao.
 
 **`canh-03`**
 > Phía sau lò gốm: một hố tro cạn trên bờ, đầy tro ướt; bờ sông nước đang lên; bến đò lát ván với cọc tre và hai chiếc ghe buộc dây; lau sậy; trời sáng sớm.
 
 **`canh-04`**
-> Bên trong nhà kho củi của xưởng gốm: vách ván, mái tôn, củi chất tới nóc, một cái võng dù mắc ngay cửa, áo mưa và nón lá treo sau cánh cửa, một xe rùa một bánh dựng nghiêng, đống đất sét phủ bao tải, nắng sớm hắt vào từ cửa bên phải.
+> Bên trong nhà kho củi của xưởng gốm: vách ván, mái tôn, củi chất tới nóc, một cái võng dù mắc ngay cửa, áo mưa và nón lá treo sau cánh cửa, một xe rùa một bánh dựng nghiêng, đống đất sét phủ bao tải, nắng sớm hắt vào từ cửa bên trái.
 
 **`canh-05`**
 > Lò bầu đốt củi gồm ba bầu nối nhau trên triền đất, nhìn từ bên hông: miệng lò đỏ rực, củi tràm bó dây chuối xếp thành chồng, một cuốn sổ treo trên đinh cạnh miệng lò, quạt điện thổi gió đặt dưới gầm, mái tôn thấp, trời gần sáng.
@@ -63,6 +60,8 @@ Thiếu file nào thì trò chơi dùng tranh vẽ sẵn của file đó, nên b
 
 **`canh-09`**
 > Sân phơi gốm của một xưởng nhỏ lúc trời vừa sáng. Mặt sân phủ cát dày. Bốn giàn gỗ bốn tầng xếp hàng, ba giàn phủ bạt, một giàn đổ nghiêng, tô đất chưa nung rơi dưới cát. Bên trái có cái lán lợp lá kê chõng tre. Phía xa là mái lò và một dải khói đứng thẳng.
+
+Lời nhắc cho `canh-02` nằm trong `ho-so/loi-nhac-vat-chung.md`, đọc sau khi đã chơi xong.
 
 ## Chân dung
 

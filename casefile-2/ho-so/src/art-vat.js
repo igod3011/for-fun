@@ -51,7 +51,7 @@ IT('aobay', 121, '#98A07F', () => twoViews(206, '#8A9374',
     + [48, 86, 124, 162, 200].map(y => circ(0, y, 6, '#E3D3B0') + circ(0, y, 6, 'none', `stroke="${INK}" stroke-width="2"`) + line(`M-1.6 ${y}h.1M2 ${y}h.1`, INK, 2)).join('')
     + [-60, 16].map(x => path(`M${x} 142h44v46q-22 9 -44 0Z`, '#86603E') + line(`M${x} 142h44v46q-22 9 -44 0ZM${x} 151h44`, INK, 2.4)).join('')),
   g('translate(344 26) scale(1.16)', blouse(false, (() => {
-    const P = 'M-30 -4L-74 12L-76 88Q-66 96 -62 124Q-64 158 -44 176Q-30 190 -14 178Q4 198 24 180Q46 176 50 146Q60 116 50 86Q54 56 36 40Q30 14 2 16Q-14 14 -30 -4Z';
+    const P = 'M-30 -4L-74 12L-76 88Q-66 96 -62 124Q-64 158 -44 176Q-30 190 -14 178Q4 198 22 181Q33 180 34 202L36 234L58 232Q60 186 50 146Q60 116 50 86Q54 56 36 40Q30 14 2 16Q-14 14 -30 -4Z';
     return path(P, '#3A2715', 'transform="translate(4 6)" opacity=".6"') + path(P, WHITE) + clip(P, path('M30 40Q50 90 40 180H80V20Z', PSH, 'opacity=".7"')
       // the row of straight parallel marks pressed into it, on the left shoulder blade
       + [...Array(9)].map((_, i) => { const x = -58 + i * 10; return line(`M${x} 38L${x - 5} 118`, '#8D8570', 4.4) + line(`M${x + 3.4} 38L${x - 1.6} 118`, '#FFFDF6', 2); }).join('')

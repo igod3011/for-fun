@@ -322,7 +322,8 @@ function confront() {
     S.tries++; save();
     if (b && b.near && b.near[ev]) return speak({ q, a: b.near[ev], m: 'canh' });
     if (p.holds && (p.holds[st] || []).includes(ev)) return speak({ q: `Bạn định đặt “${card[ev].n}” cạnh câu “${card[st].n}”`, m: p.m, a: `Hai thứ này đúng là không khớp nhau. Nhưng nói ra lúc này thì ${p.x} kịp nghĩ cách chối. Bạn giữ lại đã.` });
-    speak({ q, m: p.m, a: b ? `${p.n} nhìn thứ bạn đưa ra, rồi nhìn bạn. Câu khai ấy nghe chưa ổn, nhưng đầu mối này chưa đủ để bắt bẻ.` : p.no[noI++ % p.no.length] + '\n\nThứ này không làm câu ấy sai.' });
+    // one answer for every statement, true or false: a random card must never tell which ones are lies
+    speak({ q, m: p.m, a: p.no[noI++ % p.no.length] + '\n\nThứ này không làm câu ấy sai.' });
   } }) });
 }
 

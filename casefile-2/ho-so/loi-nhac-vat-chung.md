@@ -1,6 +1,9 @@
 # Lời nhắc vẽ tranh vật chứng (LỘ ĐẦU MỐI)
 
-Dán đoạn mô tả phong cách trong `../HUONG-DAN-ANH.md` trước, rồi thêm một trong các mô tả dưới đây. Khổ 480 × 320.
+Dán đoạn mô tả phong cách trong `../HUONG-DAN-ANH.md` trước, rồi thêm một trong các mô tả dưới đây. Khổ 480 × 320, riêng tranh cảnh là 800 × 560.
+
+**`canh-02`**
+> Vẫn căn phòng của tranh trước, cùng góc nhìn, cùng ánh sáng, nhưng tủ gỗ đã mở hai cánh, thấy 24 ngăn nhỏ đựng khuôn thạch cao, một ngăn để trống.
 
 **`vat-01`**
 > Một chiếc áo bà ba nâu có hàng nút trước ngực và hai túi, trải trên bàn, vai và lưng áo dính một mảng thạch cao trắng đã đông cứng, trên mảng thạch cao in rõ một hàng vạch song song.

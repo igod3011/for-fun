@@ -58,7 +58,7 @@ Lúc 5 giờ 35 Chương, bà Sáu, Thắm đều hết ca. Chương ngủ ở n
 | 01:00 | Giao ca. Chương tiếp 2 bó (đợt thật cuối cùng). |
 | 01:05 | Mưa rào. Ông Bảy theo hiên ra miệng lò ngó lửa, cầm đèn pin, rồi quay lại phía buồng khuôn. Nghĩa thấy. |
 | 01:07 | Ông Bảy vào buồng khuôn, mở tủ bằng chìa của mình, xếp khuôn 9, 11, 14, 16 vào thùng gỗ (5 phút). |
-| 01:10 | Chương biểu Nghĩa đi ngủ, để quay lại đổ cho xong cái tô trước khi thạch cao đặc. Lúc đó anh mang đôi dép rọ của mình. |
+| 01:10 | Chương thấy chú đi về phía buồng khuôn, nơi cái tô đúc dở còn trên bàn. Anh biểu Nghĩa đi ngủ để qua đó. Lúc đó anh mang đôi dép rọ của mình. |
 | 01:12 | Mất điện cả xóm. Chương ghi vào sổ rồi đi theo hiên sang buồng khuôn, thấy ánh đèn pin. |
 | **01:15** | Hai chú cháu giằng cái thùng gỗ. Khuôn số 9 rơi vỡ, đèn pin rơi vỡ kính. Ông Bảy ngã ngửa, gáy đập mép bể. Xô thạch cao đổ xuống lưng ông, chảy bịt miệng túi quần phải. |
 | 01:20 | Ông Bảy tắt thở. Chương ngồi cạnh, không kêu ai. |
@@ -66,7 +66,7 @@ Lúc 5 giờ 35 Chương, bà Sáu, Thắm đều hết ca. Chương ngủ ở n
 | 01:22 | Trong bóng tối, Chương xếp ba cái khuôn còn lại vào tủ, **nhầm ngăn**, tay còn dính thạch cao, rồi khóa bằng chìa của mình. |
 | 01:25 | Có điện. Dựng xô dậy (**dấu bàn tay phải**), hốt mảnh khuôn vào bao, xối nước nền, lau mép bể. Dép in xuống lớp thạch cao mỏng còn ướt. |
 | 01:35 | Tạnh mưa. |
-| 01:36 | Ôm thùng gỗ và cây đèn pin vỡ sang kho củi giấu sau đống đất, lấy áo mưa và xe rùa. Nghĩa nghe tiếng bánh xe lọc cọc. |
+| 01:35–01:38 | Ôm thùng gỗ và cây đèn pin vỡ sang kho củi giấu sau đống đất, lấy áo mưa và xe rùa. Nghĩa nghe tiếng bánh xe lọc cọc. |
 | 01:45 | Đưa xác lên xe, đi cửa sau, vòng lối sau lò. |
 | 01:50 | Thắm thấy người mặc áo mưa đẩy xe rùa qua sân. Đồng hồ trong lán chỉ 2 giờ kém 10. |
 | 01:52 | Lật tấm bạt, kéo đổ giàn thứ ba lên người ông. Thắm nghe tiếng rầm, trốn trong lán. Lụa ở bàn nước và ông Kỳ trong buồng cũng nghe, tưởng gió xô tấm tôn. Chó không sủa vì là người nhà. |
@@ -74,6 +74,7 @@ Lúc 5 giờ 35 Chương, bà Sáu, Thắm đều hết ca. Chương ngủ ở n
 | 02:03 | Trả xe và áo mưa về kho củi. |
 | 02:05 | Về miệng lò. Đốt dồn 2 bó. Ghi bù ba dòng 01:20, 01:40, 02:00. |
 | 02:30 | Nghĩa dậy. |
+| 03:05 | Chương về nhà trên, giặt bộ đồ đang mặc, để đôi dép ngoài thềm. |
 | 03:00 | Tám và bà Sáu lên ca. Trời tối, không ai nhìn ra sân. Tám ghi lửa yếu, côn 7 chưa ngã. |
 | 05:35 | Thắm ra trở hàng, thấy ông Bảy. Chương từ nhà trên chạy ra **chân đất**, dép còn ở thềm. |
 | 06:10 | Chú Mẫn tới, giăng dây, giữ nguyên giày dép cả nhà. |

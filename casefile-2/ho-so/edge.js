@@ -64,6 +64,19 @@ let bad = 0; const t = (n, ok) => { console.log(ok ? 'đạt ' : 'HỎNG', n); i
     for (const s of ['sanphoi', 'nhatren', 'lo']) { await p.tap(`.list [data-scene=${s}]`); await lit(); await p.tap('[data-spot="0"]'); await lit(); await p.tap('.head [data-go=map]'); await lit(); }
     t('chạm trên điện thoại không để lại nút sáng ở màn hình sau', !n); await c.close(); }
 
+  // 5b. a card that has nothing to do with a statement gets the same kind of answer whether the statement is a lie or not
+  { const { people } = require('./src/people'), { cards } = require('./src/cards'), p = await b.newPage(); await p.goto(url); await p.click('[data-act=start]'); await p.click('[data-go=map]');
+    const save = await p.evaluate(() => JSON.parse(localStorage.getItem('benchua.v2'))); save.cards = cards.filter(c => c.who).map(c => c.id).concat('duongdi'); save.fresh = []; save.ch = 4;
+    let odd = [], n = 0;
+    for (const w of people) for (const c of cards.filter(c => c.who === w.id)) { const br = w.breaks.find(x => x.on === c.id); if (br && (br.with.includes('duongdi') || (br.near || {}).duongdi) || ((w.holds || {})[c.id] || []).includes('duongdi')) continue; n++;
+      await p.evaluate(s => localStorage.setItem('benchua.v2', JSON.stringify(s)), save); await p.reload(); await p.click('[data-act=resume]'); if (!await p.locator('.nav').count()) await p.click('[data-go=map]');
+      await p.click('.nav [data-go=folk]'); await p.click(`[data-talk=${w.id}]`); await p.click('[data-act=break]');
+      const choose = async id => { const d = p.locator('dialog[open]').last(), it = d.locator(`[data-sel="${id}"]`); if (!await it.count()) await d.locator('[type=search]').fill(cards.find(x => x.id === id).n); await it.click(); await d.locator('[data-ok]').click(); };
+      await choose(c.id); await choose('duongdi'); await p.waitForTimeout(40);
+      const said = (await p.locator('.say').first().innerText()).replace(/\s+/g, ' ');
+      if (!w.no.some(x => said.includes(x.replace(/\s+/g, ' ') + ' Thứ này không làm câu ấy sai.'))) odd.push(c.id + ': ' + said.slice(0, 160)); }
+    t(`đối chất bằng vật không liên quan: ${n} lời khai, thật hay dối đều một kiểu đáp ${odd.slice(0, 3).join(' | ')}`, n > 20 && !odd.length); await p.close(); }
+
   // 6. reduced motion stops the embers
   { const p = await b.newPage({ reducedMotion: 'reduce' }); await p.goto(url);
     t('giảm chuyển động: than không thở', await p.locator('.ember').evaluate(e => getComputedStyle(e).animationName) === 'none'); }
