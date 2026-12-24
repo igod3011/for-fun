@@ -21,8 +21,8 @@ Nói thật: cách gây án thuộc họ "không thể tới gần mà không đ
 | | Vụ 1 | Vụ 2 | Vụ 3 |
 |---|---|---|---|
 | Điều bị giấu | giờ giấc | nơi chết | đường đi |
-| Người bị nghi oan | | | người bị ướt |
-| Bằng chứng quyết định | | | món đồ trong bản vẽ |
+
+Riêng vụ 3: người bị nghi oan là người bị ướt, và bằng chứng quyết định là một món đồ trong bản vẽ.
 
 Vụ 1 cũng nhắc tới năm 1996, nhưng hai câu chuyện không dính gì nhau.
 
@@ -60,7 +60,7 @@ Giả định: gỗ khô bình thường, 480 kg mỗi mét khối. Mỗi sợi 
 | Bốn sợi dây dài, nút hai tai | Quyên cắt từ cuộn dây của chú Đấu tối 11/11. Nút của cha cô, tay cô tự thắt | ba sợi ở bục, một sợi dưới chiếu chú Đấu | daybuc, daygiau |
 | Bốn sợi dây ngắn, không bị cắt | Quyên gỡ lúc 17:34–17:50, giấu dưới đáy thùng đèn | phòng kho | thungden |
 | Bốn vết chân bàn, hai đường xước | Bàn kê mấy chục năm, bị kéo lúc 21:30. Sáng ra chỗ này còn ướt nước dột nên chưa ai thấy | phòng ông Thạnh | vetban |
-| Bàn viết mất cuốn vở và con cá | Quyên lấy | | banviet |
+| Bàn viết mất cuốn vở và con cá | Quyên lấy | xem dòng con cá đồng và cuốn sổ hàng | banviet |
 | Cuốn sổ hàng trong phòng ông Định | Quyên bỏ vào túi máy ảnh lúc 23:46–0:05. Ông Định giấu dưới nệm | nệm phòng 2 | sohang |
 | Tro giấy | Ông Định đốt ghi chép cũ lúc 1 giờ sáng | chậu phòng 2 | trochau |
 | Vệt bùn, bộ đồ ướt, cái cặp | Huy lội dưới tầng trệt 22:08–22:50 | cầu thang, phòng 4 | vetbun, aouot, capda |
@@ -89,7 +89,7 @@ Bỏ hẳn bất kỳ mạch nào, ba mạch còn lại vẫn chỉ ra đúng m�
 | Chú Đấu | ngồi cúng, có người thứ ba nghe tiếng (`huy3`); kéo đồ; không thắt được nút (`dau3`) | nhận tiền im lặng mười ba năm, giấu sợi dây |
 | Bà Hường | ngồi cúng, có người thứ ba nghe tiếng (`huy3`); kéo đồ | cúng người mà chủ nhà cấm nhắc tên |
 | Ông Định | phòng 2 không có cửa ra hiên; hai người thấy ông ra vào; đứng chụp ảnh lúc kéo đồ | bỏ qua lời chứng năm 1996, đốt giấy, giấu cuốn sổ |
-| Người lạ | sân kín (`baocao`), rêu và ngói còn nguyên (`maingoi`), gian giữa có người | |
+| Người lạ | sân kín (`baocao`), rêu và ngói còn nguyên (`maingoi`), gian giữa có người | không có |
 
 ## 9. Câu hỏi
 
@@ -130,7 +130,49 @@ Mỗi loại lỗi mà người chơi thử đã tìm thấy ở vụ 2 được
 | Cách làm được chia nhỏ | Người khác chạy ra đổi từng sợi dây? | Một sợi đã mất 5 phút, mà không ai ngưng tay được một phút. Trước đây chỉ dựa vào khoảng cách giữa các tấm ảnh, đã sửa. |
 | Tài liệu đầu truyện nói hết | Chương 1 có lộ gì không? | Bản vẽ thiếu cái bục, và đặt cái bàn sai chỗ cũ. Cả hai có mặt từ đầu, nhưng không ai chỉ ra trước chương 4. Bảng chia việc có nhắc cái bục và người ra sân. |
 | Người dẫn truyện nháy mắt | Có câu nào ngầm nói ai có tội? | Không. Quyên được tả như mọi người khác. Lời đáp khi buộc tội sai không nhắc tên hung thủ (máy kiểm). |
-| Hung thủ cãi cụt | | Mười hai lý lẽ khác nhau, lý lẽ nào cũng nghe được. |
+| Hung thủ cãi cụt | Lý lẽ nào của cô cũng đáng nghe không? | Mười hai lý lẽ khác nhau, lý lẽ nào cũng nghe được. |
+
+## 14b. Mọi chuyện mở ra và chỗ khép lại
+
+Bất cứ câu hỏi, món đồ, bí mật, lời hứa nào truyện nêu ra đều có một dòng ở đây. f1–f12 là các bước đối mặt.
+
+| Truyện mở ra | Ở đâu | Khép lại | Ở đâu |
+|---|---|---|---|
+| Ai cũng nói không ra khỏi phòng, vậy ai qua sân? | chương 1 | Quyên | q4, bảng giờ, f1–f12 |
+| Qua hai mét nước mà không ướt | sankho, q2 | cái bục nổi | q3, q4, f1, f2 |
+| Cái bục lệch 40 cm, “đêm qua ai khiêng?” | denlong | nước nhấc lên rồi hạ xuống | khucgo, f2 |
+| Hai khoảng sạch trên mặt bàn | banviet | con cá đồng, cuốn sổ hàng | concadong, sohang |
+| Vết xước trên chốt cửa, tiếng “két” | chotcua, huong4 | Quyên mở cửa lan can | f12 |
+| Tiếng ông Thạnh nói chuyện | huong4 | nói với Quyên, vì điện thoại không có cuộc nào | dienthoai, f12, lời thú nhận |
+| Tiếng rơi nhẹ, tiếng “tõm” | huong4 | cái đèn lồng, con cá đồng | f12, lời thú nhận |
+| Tiếng lộc cộc | huong3 | bục đụng chân cột | f2 |
+| Cái đèn thứ mười hai | daydenlong, thungden | nằm bẹp dưới mép bục | denlong, lời thú nhận |
+| Hoa ở giữa sân nằm yên, cái bục lắc | ngan3 | hoa nằm trên mặt bục đang nổi | f2, bản dựng lại lúc 23:05 |
+| Vệt bùn, bộ đồ ướt, Huy khai ba lần | vetbun, aouot, huy1–huy3 | tìm cái cặp da | q5, f6 |
+| 200 triệu tiền cọc, chữ ký giả | capda | trả lại tiền, án treo | đoạn kết |
+| Viên ngói Huy hứa sửa | xodot | Huy lợp lại | đoạn kết |
+| Ngân che cho anh | ngan1 | nhận, xin lỗi | ngan4 |
+| Phong bì rỗng, ai viết ba lá thư? | phongbi, bathu | Quyên viết, Ngân cất | f11, f12 |
+| Bát nhang dưới gầm, cúng ai? | nhangden | cúng ông Lành | huong4, lời thú nhận |
+| Chén chè, ba lần gõ cửa phòng 3 | huong5 | trong phòng không có ai | bảng giờ, lời thú nhận |
+| Dây ngắn thành dây dài, thiếu 12 m dây | daybuc, dau4 | Quyên cắt tối 11/11, đổi chiều 12/11 | q7, f3, f4, lời thú nhận |
+| Sợi dây dưới chiếu | daygiau | chú Đấu sợ, nên giấu | dau3 |
+| Cái nút hai tai trên bục và trên ghe | daybuc, gheco | ông Lành dạy con gái | f5, f10, lời thú nhận |
+| Tiền đưa thêm cho chú Đấu | sochi | tiền im lặng; chú đem hết ra cho bà Sen, bà không nhận | dau5, đoạn kết |
+| Tro giấy, “bà cụ nói…” | trochau | ghi chép năm 1996; bà cụ đã mất, ông Định tới xin lỗi người con | dinh4, đoạn kết |
+| Cuốn sổ hàng dưới nệm phòng 2 | sohang | Quyên bỏ vào túi ông Định | q6, f11, lời thú nhận |
+| Dấu tay trên cuốn sổ, một tuần nữa mới có | sohang | có dấu tay Quyên | đoạn kết |
+| C1 tới C4 dưới đáy đồ sứ | tusu | bốn chuyến ghe chở hàng | sohang, q9 |
+| Tấm bằng khen, chiếc ghe trưng cho khách | bangkhen, gheco | người cứu là ông Lành; Ngân tháo tấm bằng, treo cuốn sổ hàng | q9, đoạn kết |
+| Ông Lành bị gọi là kẻ trộm | baocu | phường trả lại tên, khắc bia | đoạn kết |
+| Vợ con ông Lành đi đâu? | anhxom | bà Sen ở Đà Nẵng, con gái là Quyên | lylich, f10, đoạn kết |
+| Cái tên “xóm Chùa” | quyen2 | tên bỏ từ năm 1997, người lạ không biết | anhxom, f10 |
+| Bản vẽ thiếu cái bục | banve | Quyên tẩy | vettay, f9, lời thú nhận |
+| Cái bàn ở góc trong, ông Thạnh kéo cái rương | banviet, huong2 | bản vẽ đặt cả hai đúng chỗ mới | q8, f7–f9 |
+| Con số 0,50 khoanh hai lần | sodo | tính trước khoảng cách từ nước lên hiên | lời thú nhận |
+| Cuốn sách của ông Định | dinh1 | bỏ, viết bài xin lỗi | đoạn kết |
+| Mấy chiếc thuyền giấy của chị Hạ | chương 1 | chép lại tờ giấy, thả xuống sân mùa lụt sau | lời thú nhận, đoạn kết |
+| Ba tiếng chuông | trangcuoi | Huy gõ, Ngân nghe rồi mới ngủ | câu cuối truyện |
 
 ## 15. Kết quả chạy máy
 
