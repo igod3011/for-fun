@@ -1,0 +1,90 @@
+/* Case 4: a workers' block in a dry northern winter, a man who copies pages for money. Squared exercise paper, violet school ink,
+   blue enamel number plates, balcony railings, and at the chapter pages the block at night with its lit windows. */
+@font-face{font-family:Charm;font-weight:400;font-style:normal;src:url(../fonts/charm-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Charm;font-weight:400;font-style:normal;src:url(../fonts/charm-vietnamese-400-normal.woff2);font-display:swap;unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Charm;font-weight:700;font-style:normal;src:url(../fonts/charm-latin-700-normal.woff2);font-display:swap}
+@font-face{font-family:Charm;font-weight:700;font-style:normal;src:url(../fonts/charm-vietnamese-700-normal.woff2);font-display:swap;unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Spectral;font-weight:400;font-style:normal;src:url(../fonts/spectral-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Spectral;font-weight:400;font-style:normal;src:url(../fonts/spectral-vietnamese-400-normal.woff2);font-display:swap;unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Spectral;font-weight:400;font-style:italic;src:url(../fonts/spectral-latin-400-italic.woff2);font-display:swap}
+@font-face{font-family:Spectral;font-weight:400;font-style:italic;src:url(../fonts/spectral-vietnamese-400-italic.woff2);font-display:swap;unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Spectral;font-weight:700;font-style:normal;src:url(../fonts/spectral-latin-700-normal.woff2);font-display:swap}
+@font-face{font-family:Spectral;font-weight:700;font-style:normal;src:url(../fonts/spectral-vietnamese-700-normal.woff2);font-display:swap;unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Barlow;font-weight:500;font-style:normal;src:url(../fonts/barlow-semi-condensed-latin-500-normal.woff2);font-display:swap}
+@font-face{font-family:Barlow;font-weight:500;font-style:normal;src:url(../fonts/barlow-semi-condensed-vietnamese-500-normal.woff2);font-display:swap;unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Barlow;font-weight:700;font-style:normal;src:url(../fonts/barlow-semi-condensed-latin-700-normal.woff2);font-display:swap}
+@font-face{font-family:Barlow;font-weight:700;font-style:normal;src:url(../fonts/barlow-semi-condensed-vietnamese-700-normal.woff2);font-display:swap;unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Cousine;font-weight:400;font-style:normal;src:url(../fonts/cousine-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Cousine;font-weight:400;font-style:normal;src:url(../fonts/cousine-vietnamese-400-normal.woff2);font-display:swap;unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
+
+:root{
+--wall:#E6EAF3;--ink:#1B2140;--ink2:#4A5272;--panel:#FBFCFE;--panel2:#E1E6F3;--line:#B4BDD7;
+--frame:#1B2140;--frame-ink:#EEF1F7;--main:#5A3D91;--main-ink:#FFFFFF;--main2:#452B75;--glow:#F0C76B;
+--new:#B0243B;--ok:#23664F;--bad:#A5402B;--badbg:#F8E4DF;--focus:#B0243B;--seg:#7C89AE;--badge:#B0243B;--plate:#1F4C96;
+--display:Spectral,Georgia,serif;--dw:700;--read:Spectral,Georgia,serif;--ui:Barlow,"Segoe UI",sans-serif;--hand:Charm,cursive;--mono:Cousine,"Courier New",monospace;--r:3px;
+--qs-muc:var(--ink);--qs-muc2:var(--ink2);--qs-giay:var(--panel);--qs-nen:var(--panel2);--qs-vien:var(--line);--qs-nhan:var(--main);--qs-chutrennhan:#fff;--qs-chi:#B0243B;--qs-tot:var(--ok);--qs-sang:var(--glow);
+--qs-can1:#5A3D91;--qs-can2:#1B2140;--qs-dong1:#F4F6FB;--qs-dong2:#98A3BE;--qs-dong3:#4A5272;--qs-toi:rgba(18,22,46,.72);--qs-chu:var(--ui);--qs-doc:var(--read);--qs-tuade:var(--read);--qs-dam:700;--qs-khung:0 0 0 1.5px var(--ink);--qs-bo:3px;--qs-nutbo:3px;--qs-nutvien:1.5px solid var(--ink);--qs-dinh:10px;--qs-che:11rem}
+@media(min-width:960px){:root{--qs-dinh:104px;--qs-che:14rem}}
+
+/* squared paper with the red margin of an exercise book */
+html{background:var(--wall)}
+body{background:linear-gradient(#C6CFE4 1px,transparent 1px) 0 0/100% 36px,linear-gradient(90deg,#C6CFE4 1px,transparent 1px) 0 0/36px 100%,linear-gradient(#DBE1EF 1px,transparent 1px) 0 0/100% 9px,linear-gradient(90deg,#DBE1EF 1px,transparent 1px) 0 0/9px 100%,var(--wall);font-size:1.125rem}
+@media(min-width:1500px){.shell::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 772px);width:2px;background:#D98590}}
+.read{font-size:1.1875rem;line-height:1.58}
+h1{font-family:Charm,cursive;font-size:clamp(2.15rem,1.8rem + 1.6vw,3rem);line-height:1.22}
+.head h1,.shell main>h1{text-shadow:0 0 5px var(--wall),0 0 5px var(--wall),0 0 3px var(--wall)}
+.lead,.folk+.end,.end .link{background:linear-gradient(var(--wall),var(--wall)) 0/100% 100% no-repeat;width:fit-content;padding:.1rem .4rem;margin-left:-.4rem}
+.panel .link{background:none;padding:0;margin:0}
+
+/* the balcony railing under the bar */
+.top::after{content:"";position:absolute;left:0;top:100%;width:100%;height:12px;pointer-events:none;background:linear-gradient(var(--frame),var(--frame)) 0 100%/100% 3px no-repeat,repeating-linear-gradient(90deg,var(--frame) 0 3px,transparent 3px 15px)}
+.shell main{padding-top:1.9rem}
+@media(min-width:960px){.top::after{width:100vw}.shell main{padding-top:2.4rem}.top b{font:700 1.7rem/1.1 Charm,cursive}}
+.nav button{font-size:1.0625rem;letter-spacing:0}
+.nav [aria-current]::after{content:"";position:absolute;left:50%;top:0;width:46px;height:5px;transform:translateX(-50%);background:var(--glow)}
+
+/* things to press stand a little off the paper */
+.btn{border-radius:4px;box-shadow:0 3px 0 var(--ink)}.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.go{border-color:var(--ink)}
+.btn[disabled]{border-color:var(--ink2);box-shadow:none}
+.link{color:var(--main2)}.pick .rd,.addpin{color:var(--main2)}
+.cards button,.folk button,.gotcard{box-shadow:3px 3px 0 rgba(27,33,64,.16)}
+
+/* numbers: the blue enamel plates beside every door of the block */
+.spot i{width:36px;height:29px;border-radius:4px;background:var(--plate);font:700 1.0625rem/1 var(--ui);box-shadow:inset 0 0 0 2px var(--plate),inset 0 0 0 3px #fff,0 0 0 1.5px #fff,0 2px 5px 1px rgba(10,14,34,.55)}
+.spot.done i{background:#59617F;box-shadow:inset 0 0 0 2px #59617F,inset 0 0 0 3px #C9CFDF,0 0 0 1.5px #fff,0 2px 5px 1px rgba(10,14,34,.45)}
+.spot[aria-pressed=true] i,.spot:hover i{background:var(--glow);color:var(--ink);box-shadow:inset 0 0 0 2px var(--glow),inset 0 0 0 3px var(--ink),0 0 0 1.5px #fff,0 2px 5px 1px rgba(10,14,34,.55)}
+.num{border-radius:4px;background:var(--plate);color:#fff}
+.place i{border-color:#fff}.place b,.pname{--h:#F6EFD8;text-shadow:0 0 3px var(--h),0 0 3px var(--h),0 0 4px var(--h),0 0 4px var(--h),0 0 5px var(--h),1px 1px 0 var(--h),-1px -1px 0 var(--h),1px -1px 0 var(--h),-1px 1px 0 var(--h)}
+.chart{padding:0;overflow:hidden}.chart .mnote{margin:.7rem 1rem .8rem}
+
+/* chapter pages: the block at night. One more window is lit in every chapter */
+.page{--win:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='560'%3E%3Cg fill='%23262E57'%3E%3Cpath d='M0 0h480v560H0z' fill='%231F264A'/%3E%3Cpath d='M0 118h480v10H0zM0 258h480v10H0zM0 398h480v10H0zM0 538h480v10H0z' fill='%23131835'/%3E%3Cpath id='a' d='M22 34h56v64H22zM142 34h56v64h-56zM262 34h56v64h-56zM382 34h56v64h-56zM22 174h56v64H22zM142 174h56v64h-56zM262 174h56v64h-56zM382 174h56v64h-56zM22 314h56v64H22zM142 314h56v64h-56zM262 314h56v64h-56zM382 314h56v64h-56zM22 454h56v64H22zM142 454h56v64h-56zM262 454h56v64h-56zM382 454h56v64h-56z' stroke='%23131835' stroke-width='4'/%3E%3C/g%3E%3C/svg%3E");
+ --l1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='560'%3E%3Cpath d='M382 34h56v64h-56z' fill='%23F0C76B' stroke='%23131835' stroke-width='4'/%3E%3Cpath d='M410 34v64M382 60h56' stroke='%23131835' stroke-width='3'/%3E%3C/svg%3E");
+ --l2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='560'%3E%3Cpath d='M22 174h56v64H22z' fill='%23DDAE58' stroke='%23131835' stroke-width='4'/%3E%3Cpath d='M50 174v64M22 200h56' stroke='%23131835' stroke-width='3'/%3E%3C/svg%3E");
+ --l3:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='560'%3E%3Cpath d='M262 454h56v64h-56z' fill='%23F0C76B' stroke='%23131835' stroke-width='4'/%3E%3Cpath d='M290 454v64M262 480h56' stroke='%23131835' stroke-width='3'/%3E%3C/svg%3E");
+ --l4:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='560'%3E%3Cpath d='M22 314h56v64H22zM382 454h56v64h-56z' fill='%23E6BA60' stroke='%23131835' stroke-width='4'/%3E%3Cpath d='M50 314v64M22 340h56M410 454v64M382 480h56' stroke='%23131835' stroke-width='3'/%3E%3C/svg%3E");
+ background:var(--l1) 50% 0/480px 560px,var(--win) 50% 0/480px 560px,#1F264A}
+.page[style*="--ch:2"]{background:var(--l1) 50% 0/480px 560px,var(--l2) 50% 0/480px 560px,var(--win) 50% 0/480px 560px,#1F264A}
+.page[style*="--ch:3"]{background:var(--l1) 50% 0/480px 560px,var(--l2) 50% 0/480px 560px,var(--l3) 50% 0/480px 560px,var(--win) 50% 0/480px 560px,#1F264A}
+.page[style*="--ch:4"]{background:var(--l1) 50% 0/480px 560px,var(--l2) 50% 0/480px 560px,var(--l3) 50% 0/480px 560px,var(--l4) 50% 0/480px 560px,var(--win) 50% 0/480px 560px,#1F264A}
+.sheet{box-shadow:0 18px 44px -14px rgba(4,6,20,.8)}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:.75rem;width:1.5px;background:#D98590;opacity:.8}
+.sheet{padding-left:1.7rem}
+@media(min-width:700px){.sheet{padding-left:4.4rem}.sheet::before{left:3rem}}
+.sheet h1{font-size:clamp(2.4rem,2rem + 2.4vw,3.6rem)}
+
+/* papers: what is written by hand is in a steel nib, on plain paper unless the card says otherwise */
+.doc{font-size:1.125rem;background:#FFFEFA}
+.doc.hand,.doc.letter{font:400 1.42rem/1.5 var(--hand);color:#1F3049;background:#FFFEFA}.doc.hand h4,.doc.letter h4{font:700 1.5rem/1.3 var(--hand)}
+.doc.typed{font-size:1.02rem}textarea{font:400 1.4rem/1.5 var(--hand)}
+
+/* cover */
+.cover{--cover-x:60%;background:#12172E}
+.cover .kick{color:var(--glow);font-size:1.15rem}
+.cover h1{font-size:clamp(3.3rem,2.2rem + 5.4vw,6rem);line-height:1.1}
+.cover .btn{box-shadow:0 3px 0 #05081A}
+.cover>img{-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+@media(min-width:900px),(orientation:landscape){.cover>img{-webkit-mask-image:none;mask-image:none}.cover::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(20deg,#12172EF2 14%,#12172EB0 40%,#12172E00 68%)}.cover .in{z-index:2}}
+.bar .w,.legend .w{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(90,61,145,.45) 7px 9px)}
+.gh{text-shadow:0 0 4px var(--wall),0 0 4px var(--wall)}
