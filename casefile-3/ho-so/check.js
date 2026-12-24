@@ -1,11 +1,11 @@
 // SPOILERS in the output. Works on the PACKED data, that is on what the player really gets.
 // node ho-so/check.js [folder]    Lists for one case (names of things, forbidden words) are in src/soat.js.
 const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process'), { read, covers, list, Game, root } = require('./lib');
-const dir = process.argv[2] ? path.resolve(process.argv[2]) : root, D = read(dir), own = dir === root;
+const arg = process.argv.slice(2).find(a => !a.startsWith('--')), dir = arg ? path.resolve(arg) : root, D = read(dir), own = dir === root;
 const card = Object.fromEntries(D.cards.map(c => [c.id, c])), plain = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 let bad = 0, warn = 0; const fail = m => { bad++; console.log('  LỖI', m); }, hint = m => { warn++; console.log('  xem lại', m); };
 let R = {}; const rs = path.join(__dirname, 'src/soat.js'); if (own && fs.existsSync(rs)) R = require(rs);
-const srcCards = own && fs.existsSync(path.join(__dirname, 'src/cards.js')) ? (() => { const m = new Map(); for (const f of ['cards', 'loikhai']) for (const c of require('./src/' + f).cards) m.set(c.id, c); return [...m.values()]; }) : null;
+const srcCards = own && fs.existsSync(path.join(__dirname, 'src/cards.js')) ? (() => { const m = new Map(); for (const f of ['cards', 'loikhai']) for (const c of require('./src/' + f).cards) m.set(c.id, c); return [...m.values()]; })() : null;
 
 // ---- 1 ids and references
 { const n0 = bad, dup = (a, w) => { const s = new Set(); for (const x of a) { if (s.has(x)) fail(`${w} trùng: ${x}`); s.add(x); } };
@@ -50,7 +50,7 @@ const said = [];
     for (const b of p.breaks) { for (const w of b.with) put(`${p.id}:${b.on}+${w}`, (b.as || {})[w] || b.a, [b.on, w], b.gives); for (const w in b.near || {}) put(`${p.id}:${b.on}~${w}`, b.near[w].a || b.near[w], [b.on, w]); }
     for (const k in p.near || {}) for (const w in p.near[k]) put(`${p.id}:${k}~${w}`, p.near[k][w].a || p.near[k][w], [k, w]); (p.them || []).forEach((x, i) => put(`${p.id}.them${i}`, x.t, x.needs));
     for (const w in p.show || {}) put(`${p.id} xem ${w}`, p.show[w].a || p.show[w], [w]); }
-  for (const c of D.cards) put('thẻ ' + c.id, c.n + ' ' + c.h, [], [c.id]);
+  for (const c of D.cards) { const o = (srcCards || []).find(x => x.id === c.id) || {}; put('thẻ ' + c.id, c.n + ' ' + c.h, o.ch ? ['ch' + o.ch] : [], [c.id]); }
   for (const s of D.scenes) { put(s.id, s.n + ' ' + s.intro, ['ch' + s.ch, ...list(s.needs)]); put(s.id + ' khóa', s.shut || '', []); s.spots.forEach((x, i) => { put(`${s.id}.${i}`, x.l + ' ' + x.t, ['ch' + s.ch, ...list(s.needs), ...list(x.needs)], x.g); (x.more || []).forEach((m, j) => put(`${s.id}.${i}.${j}`, m.l + ' ' + (m.t || ''), ['ch' + s.ch, ...list(s.needs), ...list(x.needs), ...list(m.needs)], [...list(x.g), ...list(m.g)])); }); }
   D.questions.forEach(q => { const n = ['ch' + q.ch, ...list(q.after), ...list(q.needs)]; put(q.id, q.n + ' ' + q.p + ' ' + (Array.isArray(q.ans.opts) ? q.ans.opts.map(o => o[1]).join('. ') : ''), n); put(q.id + ' sai', [q.wrongAns, q.early, q.late, ...Object.values(q.wrongs || {})].filter(Boolean).join(' '), n); q.miss.forEach((t, i) => put(`${q.id} thiếu ${i}`, t, n)); put(q.id + ' xong', q.done, [...n, '=' + q.id]); });
   const seenH = []; D.hints.forEach(h => { h.h.forEach((t, i) => put(`gợi ý ${h.until}.${i + 1}`, t, [...seenH])); if (h.until !== 'alibi' && h.until !== 'end') seenH.push(h.until); });

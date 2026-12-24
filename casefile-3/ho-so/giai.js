@@ -104,7 +104,7 @@ const events = [];                                                              
 const gone = new Set(), give = (S, g) => { for (const x of list(g)) { if (!C[x]) { if (!gone.has(x)) { gone.add(x); fail(`có chỗ đưa thẻ không tồn tại: ${x}`); } } else if (!S.ban.has(x)) S.c.add(x); } };
 for (const c of W.chapters) events.push({ id: 'ch' + c.n, ready: S => S.ch >= c.n, run: S => give(S, c.g) });
 for (const s of W.scenes) for (const [i, sp] of s.spots.entries()) { const open = S => S.ch >= s.ch && has(S, s.needs) && has(S, sp.needs);
-  events.push({ id: `${s.id}.${i}`, ready: open, run: S => give(S, sp.g), text: [sp.l, sp.t], where: s.id }); for (const [j, m] of (sp.more || []).entries()) events.push({ id: `${s.id}.${i}.${j}`, ready: S => open(S) && has(S, m.needs), run: S => give(S, m.g), text: [m.l, m.t], where: s.id }); }
+  events.push({ id: `${s.id}.${i}`, ready: open, out: list(sp.g), run: S => give(S, sp.g), text: [sp.l, sp.t], where: s.id }); for (const [j, m] of (sp.more || []).entries()) events.push({ id: `${s.id}.${i}.${j}`, ready: S => open(S) && has(S, m.needs), out: list(m.g), run: S => give(S, m.g), text: [m.l, m.t], where: s.id }); }
 for (const s of W.scenes) events.push({ id: s.id, ready: S => S.ch >= s.ch && has(S, s.needs), run() {}, text: [s.intro] });
 if (P) for (const p of P.people) { const here = S => has(S, p.needs) && S.ch >= (p.ch || 1);
   for (const [i, h] of (p.hi || []).entries()) events.push({ id: `${p.id}.hi${i}`, ready: S => here(S) && has(S, h.needs), run() {}, text: [h.a], who: p.id });
@@ -121,8 +121,8 @@ for (const q of W.questions) events.push({ id: q.id, ready: S => S.ch >= q.ch &&
 for (const a of W.alibis) events.push({ id: 'giờ.' + a.who, ready: S => has(S, W.board.needs) && has(S, a.first) && match(S, a.need), run: S => S.al.add(a.who) });
 events.push({ id: 'BUỘC TỘI', ready: S => S.ch >= W.accuse.ch && has(S, W.accuse.needs), run: S => { S.end = 1; } });
 const fresh = (ban = []) => ({ c: new Set(), q: new Set(), x: new Set(), al: new Set(), ch: 1, ban: new Set(ban), done: new Set() });
-const play = (ban0, until) => { const ban = [...ban0], S = fresh(ban), shut = W.questions.filter(q => ban.some(b => list(q.g).includes(b))).map(q => q.id);     // no conclusion card without its question
-  let go = 1; while (go) { go = 0; for (const e of events) if (!S.done.has(e.id) && !shut.includes(e.id) && !(until && until(e)) && e.ready(S)) { S.done.add(e.id); e.run(S); go = 1; } } return S; };
+const play = (ban0, until) => { const ban = [...ban0], S = fresh(ban), shut = W.questions.filter(q => ban.some(b => list(q.g).includes(b))).map(q => q.id);     // no conclusion card without its question, no spot searched by halves
+  let go = 1; while (go) { go = 0; for (const e of events) if (!S.done.has(e.id) && !shut.includes(e.id) && !(e.out && e.out.some(x => S.ban.has(x))) && !(until && until(e)) && e.ready(S)) { S.done.add(e.id); e.run(S); go = 1; } } return S; };
 
 head('4. Mọi thẻ đều tìm được trước khi buộc tội');
 const full = play([], e => e.id === 'BUỘC TỘI');
@@ -195,7 +195,7 @@ const words = [
   [/con cá đồng|chặn giấy/i, ['concadong', 'anh1420', 'banviet']], [/dây ngắn/i, ['dau2', 'anh1708', 'thungden', 'dau3']], [/dây dài/i, ['daybuc']], [/hai tai/i, ['dau3', 'daybuc', 'gheco', 'onggiay']], [/ông Lành|thằng Lành|Đỗ Văn Lành/i, ['sohang', 'baocu', 'lylich']],
   [/con Sẻ|tên Sẻ/i, ['anhxom']], [/cuốn sổ hàng|sổ hàng/i, ['sohang']], [/sổ đo/i, ['sodo']], [/ghe gỗ nhỏ/i, ['onggiay', 'anhxom']], [/cặp da/i, ['capda']], [/giấy nhận cọc|tiền cọc|200 triệu/i, ['capda']], [/lối hoa/i, ['hoagiam']], [/chiếc ghe cũ/i, ['gheco']],
   [/bát nhang|cây nến|hai cây nến/i, ['nhangden', 'huong4']], [/tro giấy|chậu tro/i, ['trochau']], [/ba lá thư/i, ['bathu']], [/tẩy/i, ['vettay']], [/tiếng tõm|cái tõm|“tõm”/i, ['huong4']], [/tai nghe/i, ['quyen3']], [/thùng đèn/i, ['thungden', 'viecchieu']], [/khúc gỗ/i, ['khucgo']],
-  [/tấm ảnh cũ|ảnh cũ/i, ['anhxom']], [/14 thùng|mười bốn thùng/i, ['sohang']], [/lý lịch/i, ['lylich']], [/bục (đang )?nổi|bục nổi/i, ['s3', 'dau2']], [/đèn lồng bẹp|đèn bị đè/i, ['denlong']], [/đổi dây|dây bị đổi/i, ['dau3', 'thungden', 'anh1708', 's7', 'daybuc']], [/kéo (cái )?bàn/i, ['ngan5', 'vetban']],
+  [/chưa tới phố này/i, ['quyen2']], [/kêu chỗ kia là xóm Chùa/, ['quyen2']], [/tấm ảnh cũ|ảnh cũ/i, ['anhxom']], [/14 thùng|mười bốn thùng/i, ['sohang']], [/lý lịch/i, ['lylich']], [/bục (đang )?nổi|bục nổi/i, ['s3', 'dau2']], [/đèn lồng bẹp|đèn bị đè/i, ['denlong']], [/đổi dây|dây bị đổi/i, ['dau3', 'thungden', 'anh1708', 's7', 'daybuc']], [/kéo (cái )?bàn/i, ['ngan5', 'vetban']],
 ];
 { let n = 0; const memo = {}; const reach = (ev, ban) => { const k = ev.id + '|' + ban; if (!(k in memo)) memo[k] = play(ban, e => e.id === ev.id && false).done.has(ev.id); return memo[k]; };
   const test = (ev, texts, skip = []) => { for (const t of list(texts)) { if (!t) continue; for (const [re, ids] of words) { const m = re.exec(plain(t)); if (!m) continue; n++; const from = list(ev.gives); if (ids.some(i => from.includes(i) || skip.includes(i))) continue; if (reach(ev, ids)) fail(`${ev.id}: nói “${m[0]}” khi người chơi có thể chưa có ${ids.join(' / ')}`); } } };
@@ -206,6 +206,7 @@ const words = [
   const end = events.find(e => e.id === 'BUỘC TỘI'), nosOf = (o, pre) => { for (const k in o.nos || {}) test({ ...end, id: end.id }, [o.nos[k]], [k]); if (o.no) test(end, [o.no]); };
   for (const k in W.accuse.cards) nosOf(W.accuse.cards[k]); if (G && G.sai) { const f = o => typeof o === 'string' ? test(end, [o]) : Object.values(o).forEach(f); f(G.sai); }
   if (D && D.final) for (const s of D.final.steps) { test(end, [s.say, s.ask, s.win, s.done, s.half].filter(Boolean), list(s.ok).length === 1 ? s.ok : []); nosOf(s); for (const k in s.opens || {}) test(end, [s.opens[k]], [k]); }
+  if (D) test(end, [D.final.intro, D.final.last, D.ending.confess, D.ending.epi].flat());
   if (G) for (const [i, h] of G.hints.entries()) { const prev = G.hints.slice(0, i).map(x => x.until), u = h.until, ev = { id: 'gợi ý ' + (i + 1), ready: S => prev.every(p => p === 'end' || has(S, p)), run() {} }; events.push(ev); test(ev, h.h, [u]); if (u !== 'end' && u !== 'alibi' && !/^(q\d+|x:)/.test(u) && !C[u]) fail(`gợi ý ${i + 1}: không có ${u}`); }
   ok(`${n} chỗ nhắc manh mối đã xét`); }
 

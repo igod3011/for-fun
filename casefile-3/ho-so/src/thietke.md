@@ -55,7 +55,7 @@ Giả định: gỗ khô bình thường, 480 kg mỗi mét khối. Mỗi sợi 
 | Lối hoa dập, không có cánh nào rơi đè | Quyên đi qua hai lần sau khi tạnh mưa | mặt bục | hoagiam |
 | Hai cánh hoa sạch trong phòng | Dính vào chân trần của Quyên | phòng ông Thạnh | canhhoa |
 | Vết xước trên hai chốt cửa | Quyên mở rồi cài lại | hai cửa lan can | chotcua |
-| Đèn lồng bẹp | Cái thứ mười hai, kẹt trên dây. Quyên đưa tay vịn dây, đèn rớt xuống bục, cô gạt xuống nước. Bục trôi lệch 40 cm rồi hạ xuống đè lên | mép phải của bục | denlong |
+| Đèn lồng bẹp | Cái thứ mười hai, kẹt trên dây. Quyên bước xuống bục, giơ tay giữ thăng bằng, đụng trúng cái đèn. Đèn rớt xuống bục, cô gạt xuống nước. Bục trôi lệch 40 cm rồi hạ xuống đè lên | mép phải của bục | denlong |
 | Con cá đồng | Quyên ra tới giữa bục mới thấy tay còn cầm con cá, nên thả xuống. Bục hạ xuống đè lên | gầm bục | concadong |
 | Bốn sợi dây dài, nút hai tai | Quyên cắt từ cuộn dây của chú Đấu tối 11/11. Nút của cha cô, tay cô tự thắt | ba sợi ở bục, một sợi dưới chiếu chú Đấu | daybuc, daygiau |
 | Bốn sợi dây ngắn, không bị cắt | Quyên gỡ lúc 17:34–17:50, giấu dưới đáy thùng đèn | phòng kho | thungden |
@@ -147,4 +147,4 @@ Mỗi loại lỗi mà người chơi thử đã tìm thấy ở vụ 2 được
 7. **"Ba người đứng xem bản vẽ sao không ai nói cái bàn sai chỗ?"** Chị Ngân có thấy. Nhưng cha chị vừa nói với chị là đã kéo bàn, nên chị không thấy lạ. Bà Hường và chú Đấu không biết xem bản vẽ. Hai người còn lại không quen căn phòng.
 8. **"Lúc cô qua thì ông đã chết rồi."** Từ 22:05 không ai khác qua được. Bà Hường nghe ông Thạnh nói chuyện sau lúc Huy xuống, trong khi máy điện thoại cho thấy ông không gọi ai. Vậy lúc có người trong phòng thì ông còn sống.
 9. **"Sao không giết xong rồi đẩy cái bục cho lật, hay cắt dây cho trôi đi?"** Sân kín, bục không trôi đi đâu được. Một người không lật nổi. Cô định sáng sớm buộc lại dây ngắn, nhưng Ngân xuống sân trước cô.
-10. **"Sao phải chờ đêm lụt, ngày thường gõ cửa cũng gặp được."** Cô đã thử hỏi một lần, ngày 10/11. Ông kêu con gái đưa cô ra. Chị Ngân kể hễ ai hỏi chuyện năm 1996 là ông đuổi khách (`bathu`). Đêm lụt thì không ai vào đưa cô ra được. Cô chuẩn bị đường đi, không chuẩn bị giết người. Nhưng cô đã giết người, và truyện không nói khác đi.
+10. **"Sao phải chờ đêm lụt, ngày thường gõ cửa cũng gặp được."** Cô đã thử hỏi một lần, ngày 10/11. Ông nói chuyện cũ rồi, đứng dậy mở cửa chờ cô ra. Chị Ngân kể trừ ông Định, hễ ai hỏi chuyện năm 1996 là ông đuổi khách (`bathu`). Đêm lụt thì ông không đuổi ai ra được. Cô chuẩn bị đường đi, không chuẩn bị giết người. Nhưng cô đã giết người, và truyện không nói khác đi.

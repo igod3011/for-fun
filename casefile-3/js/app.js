@@ -112,7 +112,7 @@ const V = {
     const left = (s, k) => s.spots.filter((p, i) => k ? pend(s, i) === k : pend(s, i)).length;
     const tell = s => !openS(s) ? U.words.closed : [left(s, 'all') && `còn ${left(s, 'all')} chỗ chưa xem`, left(s, 'new') && '<b class="new">có thứ mới</b>'].filter(Boolean).join(', ') || 'đã xem hết';
     const mark = s => { const l = D.scenes.filter(x => x.x === s.x && x.y === s.y && openS(x)), done = openS(s) && l.every(x => !left(x)), fresh = l.some(x => left(x, 'new')); return `<button class="place ${s.lab || 'b'} ${done ? 'done' : ''} ${fresh ? 'fresh' : ''} ${openS(s) ? '' : 'shut'}" style="--x:${s.x};--y:${s.y}" data-scene="${s.id}" aria-label="${esc(s.n)}${openS(s) ? fresh ? ', có thứ mới' : '' : ', ' + U.words.closed}"><i></i><b aria-hidden="true">${s.short || s.n}</b></button>`; };
-    return shell(`${duelNote()}<div class="split"><div class="chart ${turn()}"><div>${mapPic()}${D.scenes.filter(s => !s.sub).map(mark).join('')}</div>${mapNote()}</div>
+    return shell(`${duelNote()}<div class="split"><div class="chart ${turn()}"><div>${mapPic()}${(U.mapNames || []).map(([x, y, n]) => `<b class="pname" aria-hidden="true" style="--x:${x};--y:${y}">${n}</b>`).join('')}${D.scenes.filter(s => !s.sub).map(mark).join('')}</div>${mapNote()}</div>
 <section class="panel"><h1>${U.words.where}</h1><ul class="list">${D.scenes.filter(s => openS(s) || !s.sub).map(s => `<li><button class="${s.sub ? 'sub' : ''}" data-scene="${s.id}"><b>${s.n}</b><small>${tell(s)}</small></button></li>`).join('')}</ul></section></div>`);
   },
 
@@ -260,7 +260,7 @@ const fopts = f => f.type === 'people' ? [...folkOpts(), ...(f.more || [])] : f.
 function thinkAc() {
   const f = S.form, A = D.accuse, sel = k => f[k] && card[f[k]] ? `<div class="pins"><span class="pin"><button data-card="${f[k]}">${card[f[k]].n}</button></span><button class="btn" data-fpick="${k}">Đổi</button></div>` : `<div class="pins"><button class="btn" data-fpick="${k}">Chọn từ Sổ tay</button></div>`;
   if (S.fin >= 0) return `${duelNote()}<p class="end"><button class="btn" data-act="withdraw">Rút lời buộc tội</button></p>`;
-  if (!met(A.needs)) return `<div class="panel"><p class="read">${A.lock}</p></div><p class="end"><button class="btn go" data-t="q">Về các câu hỏi</button></p>`;
+  if (!met(A.needs)) return `<div class="panel"><p class="read">${((A.locks || []).find(l => met(A.needs.filter(n => !A.locks.some(k => k[0] === n))) && !cond(l[0])) || [0, A.lock])[1]}</p></div><p class="end"><button class="btn go" data-t="q">Về các câu hỏi</button></p>`;
   return `<div class="panel"><p class="read">${A.t}</p>
 ${A.fields.map(x => `<div class="field"><h3>${x.l}</h3>${x.type === 'time' ? timeBox('acc-' + x.id, x, f[x.id] || x.min) : radios('acc-' + x.id, fopts(x), f[x.id])}</div>`).join('')}
 ${Object.entries(A.cards).map(([k, c]) => `<div class="field"><h3>${c.l}</h3>${sel(k)}</div>`).join('')}

@@ -16,7 +16,12 @@ function load(dir) {
 }
 const mau = process.argv.includes('--mau');
 let src = load(path.join(__dirname, mau ? 'mau' : 'src')), sample = mau;
-if (!mau && (bad.length || FILES.some(f => !src[f] && f !== 'goiy'))) {
+const need = ['cards', 'people', 'world', 'loikhai', 'giaodien'];
+if (!mau && !src.doichat && src.world) { // the showdown is written last; a stand-in lets everything else be tried
+  const w = src.world.scenes[0].id, some = src.cards.cards[0].id;
+  src.doichat = { final: { intro: ['(Màn đối mặt chưa viết.)'], last: '(chưa viết)', steps: [{ id: 'f1', say: '(chưa viết)', ask: '(chưa viết)', ok: [some], win: '(chưa viết)', done: '(chưa viết)', no: '(chưa viết)' }] }, truth: { at: { [src.people.people[0].id]: [['22:00', w]] }, steps: [['22:00', '(chưa viết)']] }, ending: { t: '(chưa viết)', confess: ['(chưa viết)'], epi: ['(chưa viết)'], source: { t: '(chưa viết)', x: ['(chưa viết)'] } } };
+}
+if (!mau && (bad.length || need.some(f => !src[f]))) {
   console.log('CHƯA ĐỦ NỘI DUNG, dùng vụ mẫu:', [...note, ...bad].join('; ')); src = load(path.join(__dirname, 'mau')); sample = true;
 }
 const { ui } = src.giaodien, W = src.world, C = src.doichat, G = src.goiy || {}, day = ui.day === undefined ? 12 : ui.day;
@@ -72,7 +77,7 @@ function accusation() {
   }
   fields = fields.map(f => { const n = sai[f.id] || {}; return f.type === 'time' ? { ...f, min: mins(f.min), max: mins(f.max), ok: f.ok.map(mins), early: n.early || f.early, late: n.late || f.late, nos: (n.nos || f.nos || []).map(z => ({ ...z, to: mins(z.to) })) } : { ...f, no: { ...(typeof f.no === 'string' ? { '*': f.no } : f.no), ...(typeof n === 'string' ? { '*': n } : n) } }; });
   const cs = {}; for (const k in A.cards) cs[k] = { ...A.cards[k], ...(sai.cards && sai.cards[k] || {}) };
-  return { ch: A.ch || W.chapters.length, needs: A.needs, lock: A.lock, t: A.t || 'Biết tên thôi thì chưa đủ. Bạn phải trả lời hết các câu dưới đây và đưa ra bằng chứng. Sau đó người bị buộc tội sẽ cãi lại từng câu, và bạn trả lời bằng vật chứng.', fields, order: order || fields.map(f => f.id), cards: cs, again: sai.again || A.again };
+  return { ch: A.ch || W.chapters.length, needs: A.needs, lock: A.lock, locks: A.locks, t: A.t || 'Biết tên thôi thì chưa đủ. Bạn phải trả lời hết các câu dưới đây và đưa ra bằng chứng. Sau đó người bị buộc tội sẽ cãi lại từng câu, và bạn trả lời bằng vật chứng.', fields, order: order || fields.map(f => f.id), cards: cs, again: sai.again || A.again };
 }
 
 // ---------- everything the page needs

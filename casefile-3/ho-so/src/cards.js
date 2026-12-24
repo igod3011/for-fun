@@ -341,7 +341,7 @@ const cards = [
   h: `<div class="doc typed"><p><b>Tháng 8:</b> Ông Thạnh, người chèo ghe cứu người đêm 14/11/1996 không phải là ông. Xin ông nói lại cho đúng.</p>
 <p><b>Tháng 9:</b> Tôi không cần tiền. Tôi chỉ cần ông nói lại một câu cho đúng.</p>
 <p><b>Tháng 10:</b> Ông không trả lời. Vậy tôi sẽ tới gặp ông.</p></div>
-<p>“Em đọc trước ba,” chị Ngân nói. “Ba biểu em đốt. Em không dám đốt. Hễ ai hỏi chuyện năm 1996 là ba kêu em tiễn khách.”</p>`,
+<p>“Em đọc trước ba,” chị Ngân nói. “Ba biểu em đốt. Em không dám đốt. Trừ bác Định, hễ ai hỏi chuyện năm 1996 là ba kêu em tiễn khách.”</p>`,
   y: 'Người viết thư biết ông Thạnh không phải là người cứu người, và báo trước là sẽ tới.', key: 1,
   f: [{ t: 'letters', q: 'người chèo ghe cứu người đêm 14/11/1996 không phải là ông' }, { t: 'willCome', q: 'Vậy tôi sẽ tới gặp ông' }] },
 

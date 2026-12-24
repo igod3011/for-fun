@@ -94,6 +94,7 @@ main{padding:1.2rem 1rem 2rem}
 .plan .tall,.mnote.tall{display:none}.mnote{margin:.6rem .3rem .2rem;color:var(--ink2)}
 .place,.pname,.dot{left:calc(var(--x)*1% + var(--dx,0)*1px);top:calc(var(--y)*1% + var(--dy,0)*1px)}
 @media(max-width:719px){.turn .plan .tall,.turn .mnote.tall{display:block}.turn .plan .wide,.turn .mnote.wide{display:none}
+ .turn .place.r b{left:50%;top:37px;transform:translateX(-50%);max-width:4.4em;text-align:center}
  .turn .place,.turn .pname,.turn .dot{left:calc(100% - var(--y)*1% + var(--dx,0)*1px);top:calc(var(--x)*1% + var(--dy,0)*1px)}}
 .place{position:absolute;transform:translate(-50%,-50%);width:48px;height:48px;display:grid;place-items:center}
 .place i{width:20px;height:20px;border-radius:50%;border:3px solid var(--panel);background:var(--main);box-shadow:0 0 0 2px var(--ink)}

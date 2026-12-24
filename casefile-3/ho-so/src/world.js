@@ -186,7 +186,14 @@ const alibis = [
   wrong: 'Có người đã tới gõ cửa phòng 3 trong khoảng giờ đó. Cũng nên xem lại việc cô nói mình đã làm lúc ấy.', done: 'Lúc 22 giờ 15 trong phòng 3 không ai thưa. Còn bản vẽ thì có một món đồ mà người ngồi trong phòng 3 không thể biết.' },
 ];
 
-const accuse = { ch: 4, needs: ['q8', 'q9', 'q10', 'alibi'],
+const accuse = { ch: 4, needs: ['q8', 'q9', 'q10', 'alibi', 'quyen2', 'daybuc', 'concadong', 'bathu', 'sodo', 'vettay'],
+  // everything above is answered, but the showdown will talk about this clue: chị Hạ says where it is
+  locks: [['quyen2', '“Khoan đã,” chị Hạ nói. “Mình chưa hỏi kỹ từng người. Cô Quyên tới đây làm việc gì, mình phải nghe chính cô ấy nói.”'],
+    ['daybuc', '“Khoan đã,” chị Hạ nói. “Thế nào người ta cũng cãi chuyện dây nhợ. Mình phải xem tận mắt sợi dây ở góc bục, dưới sân.”'],
+    ['concadong', '“Khoan đã,” chị Hạ nói. “Trên bàn ông Thạnh mất một món nặng, mà mình chưa tìm ra. Xuống sân xem lại từng khe hở đi.”'],
+    ['bathu', '“Khoan đã,” chị Hạ nói. “Có người gửi thư cho ông Thạnh, mà mình chưa đọc được chữ nào. Xem cái phong bì trong sọt giấy phòng ông, rồi hỏi chị Ngân.”'],
+    ['sodo', '“Khoan đã,” chị Hạ nói. “Phòng 3 còn một chỗ mình chưa xem. Xem cái bàn vẽ đi.”'],
+    ['vettay', '“Khoan đã,” chị Hạ nói. “Bản vẽ này vẽ bằng bút chì. Đem ra cửa kính phòng 3, chỗ có nắng, mà soi thử.”']],
   lock: 'Buộc tội thì phải nói được ai, bằng cách nào, lúc nào và vì sao. Hãy trả lời hết các câu hỏi và xét đủ sáu người trên bảng giờ.',
   t: '“Bạn nói trước đi,” chị Hạ nói. “Nói sao cho người ta không cãi lại được.”',
   fields: [

@@ -32,7 +32,7 @@ const people = [
     { id: 't9', q: 'Chị có biết anh Huy nhận tiền cọc bán nhà không?', needs: 'capda', a: '“Dạ không.” Chị đọc tờ giấy hai lần.\n\n“Hai trăm triệu. Mà tuần trước ảnh còn mượn em ba trăm ngàn đổ xăng.” Chị đặt tờ giấy xuống, lấy tay vuốt cho phẳng. “Phải chi ảnh nói với em một tiếng.”', m: 'vo' },
     { id: 't12', q: 'Lúc kéo đồ lên lầu, có ai bỏ đi đâu không?', needs: 'anhkeodo', a: 'Chị lắc đầu liền.', gives: ['ngan6'], m: 'binh' },
     { id: 't10', q: 'Khoản đưa thêm cho chú Đấu là tiền gì?', needs: 'sochi', a: '“Em có hỏi ba một lần. Ba nói: con cứ ghi, đừng hỏi.”\n\n“Em qua hỏi chú Đấu thì chú bỏ đi quét sân. Mà bữa đó chú mới quét xong.”', m: 'canh' },
-    { id: 't11', q: 'Đêm lụt năm 1996 chị ở đâu?', needs: ['ch4', 'dau5', 'bangkhen'], a: '“Hồi đó em đi học xa, đường ngập, mấy ngày sau em mới về được. Về tới thì cả phố đã gọi ba em là người hùng.”\n\nChị nhìn tấm bằng khen trên vách. “Em là người treo tấm này lên. Tuần nào em cũng lau.”', m: 'vo' },
+    { id: 't11', q: 'Đêm lụt năm 1996 chị ở đâu?', needs: ['ch4', 'dau5', 'bangkhen'], a: '“Hồi đó em đi làm ngoài Đà Nẵng, đường ngập, mấy ngày sau em mới về được. Về tới thì cả phố đã gọi ba em là người hùng.”\n\nChị nhìn tấm bằng khen trên vách. “Em là người treo tấm này lên. Tuần nào em cũng lau.”', m: 'vo' },
     { id: 't13', q: 'Đêm qua xem bản vẽ, chị có thấy cái bàn viết không?', needs: 'q8', a: '“Dạ có. Em thấy cái bàn vẽ ở trong góc. Mà ba vừa nói với em là kéo bàn, nên em không thấy lạ. Lúc đó em buồn ngủ quá, coi qua rồi quên luôn.”\n\nChị ngẩng lên. “Em tưởng cổ hỏi ba rồi. Mà… cổ hỏi lúc nào được, phải không chị?”', m: 'canh' },
   ],
   breaks: [
@@ -54,7 +54,7 @@ const people = [
     banve: '“Dạ, cô Quyên vẽ đó. Đêm qua mấy người đứng coi dưới ánh nến, ai cũng khen đẹp.”',
     khamnghiem: '“Gần như ngay lập tức,” chị đọc lại. “Vậy là ba không đau, phải không chị?” Chị Hạ gật đầu.',
     banviet: '“Con cá đó nằm trên bàn ba từ hồi em còn nhỏ.” Chị nhìn quanh. “Sao em không thấy đâu hết vậy chị?”',
-    trangcuoi: 'Chị sờ nhẹ lên cái chuông mà không cầm. “23 giờ không nghe chuông là em biết có chuyện. Vậy mà em đợi thêm năm phút mới ra hiên.”',
+    trangcuoi: 'Chị sờ nhẹ lên cái chuông mà không cầm. “23 giờ không nghe chuông là em lo rồi. Vậy mà em đợi thêm năm phút mới ra hiên.”',
     dienthoai: '“Sáu phút. Bình thường ba với em nói chưa tới hai phút đâu.” Chị nhìn dòng chữ trên màn hình. “Cuộc cuối cùng mà em toàn hỏi chuyện mái dột. Hai cuộc sau thì ba không nghe nữa.”',
     phongbi: 'Chị nhìn phong bì rồi nhìn xuống sàn. “Dạ… chắc ba vứt thư rồi.” Nói xong chị đứng dậy đi rót nước.',
     xodot: '“Cái xô này em mua. Em biểu kêu thợ lên lợp lại, ba nói dột có chút xíu, tốn tiền.”',
@@ -195,7 +195,7 @@ const people = [
         nhangden: '“Nhà này lúc nào chẳng có nhang.”\n\n“Nằm dưới gầm bàn thờ hả chú?” chị Hạ hỏi. Chú lấy khăn lau cổ. “Ừ thì tui có thức. Thức làm gì thì… cô cho tui khỏi nói.”' } },
     { on: 'dau1', with: ['huong4', 'huy3', 'dinh3'], gives: [], m: 'canh',
       a: 'Chú gật đầu.',
-      as: { huong4: '“Bả khai rồi hả.” Chú thở ra, vai chùng xuống. “Ừ, tui ngồi cúng với bả. Ông chủ cấm nên tui không dám nói.”',
+      as: { huong4: '“Bả khai rồi hả.” Chú thở ra, vai chùng xuống. “Ừ, tui ngồi cúng với bả. Ông chủ cấm nên tui không dám nói. Tiếng két, tiếng tõm tui cũng nghe hết. Tui tưởng người chết sông về.”',
         huy3: '“Cậu Huy nghe tui ho hả?” Chú gượng cười. “Tui ho hai chục năm nay, giấu ai được. Ừ, tui có thức.”',
         dinh3: '“Ông nhà báo thấy hả? Xin có ca nước nóng mà nhìn kỹ quá ha.” Chú chép miệng. “Ừ, tui có thức.”' } },
     { on: 'dau2', with: ['daygiau', 'anh1708', 'thungden'], gives: ['dau3'], m: 'vo',
@@ -377,7 +377,7 @@ const people = [
   holds: { dinh1: ['sohang', 'anh2346'] },
   show: {
     banve: '“Đẹp chứ? Tôi xin cô Quyên một bản để in vào sách rồi.”',
-    khamnghiem: 'Ông đọc hai lượt rồi đưa tay sờ gáy mình. “Tôi làm báo ba chục năm, chưa quen được mấy tờ này.”',
+    khamnghiem: 'Ông đọc hai lượt rồi đưa tay sờ gáy mình. “Tôi làm báo gần hai chục năm, chưa quen được mấy tờ này.”',
     bantin: '“Bà Hường chép không sai chữ nào. Tòa soạn mà có bà thì tôi đỡ khổ.”',
     bangkhen: '“Hôm trao tấm này tôi có chụp ảnh. Ai cũng cười, có ông Thạnh là không cười.”',
     phongbi: '“Không ghi người gửi. Nghề tôi gặp hoài. Mười lá thì chín lá nói xấu hàng xóm.”',
@@ -439,6 +439,7 @@ const people = [
   ],
   near: {
     quyen2: {
+      bucgo: '“Đèn lồng là phần tôi, cái bục là phần chú Đấu. Hôm qua chị Ngân chia việc như vậy.”',
       dau4: '“Đúng rồi, gỡ lâu lắm. Trời tối, lại mưa, tôi phải lấy sào móc từng cái, sợ rách đèn.”',
       thungden: '“Thùng này tôi cất vào phòng kho lúc hơn 18 giờ. Từ đó tôi không mở ra nữa.”' },
     quyen3: {

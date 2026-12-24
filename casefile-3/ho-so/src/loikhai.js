@@ -9,7 +9,7 @@ L('ngan1', 1, 'ngan', 'Chị Ngân: đêm qua', `
 “21 giờ em ra hiên vẫy ba, ba ngồi bên đó vẫy lại. 21 giờ 48 em gọi điện hỏi thăm. Ba nói mái bên đó bị dột, ba lấy xô hứng rồi.”
 “22 giờ cả nhà ngồi nghe radio, có nghe ba gõ chuông. Xong em về phòng gọi cho chồng em ở Đà Nẵng. Máy em còn ghi: từ 22 giờ 07 tới 22 giờ 39.”
 “23 giờ em không nghe chuông. 23 giờ 05 em ra hiên kêu. Bên đó còn sáng đèn mà ba không thưa. Em gọi điện hai lần, 23 giờ 06 với 23 giờ 08, ba không bắt máy. Em tưởng ba ngủ quên, vì ba hay để điện thoại trong túi áo khoác. Lúc quay vô, em thấy cô Quyên đang ngồi vẽ trong phòng 3.”
-“Phải chi lúc đó em kêu thêm mấy tiếng nữa.”`,
+“Nước sâu hơn hai mét, em có muốn qua cũng không được. Phải chi lúc đó em kêu thêm mấy tiếng nữa.”`,
   'Chị Ngân kể đúng giờ giấc. Chị chỉ giấu chuyện của anh Huy và ba lá thư.',
   { true: 2, f: [{ t: 'phone', who: 'ngan', a: M('22:07'), b: M('22:39'), q: 'từ 22 giờ 07 tới 22 giờ 39' }, { t: 'silent', at: M('23:00'), q: '23 giờ em không nghe chuông' }] }),
 
