@@ -71,3 +71,23 @@ Xem `memebot/pelluca/deploy/VPS.md`.
 - `pelluca.com/rugs`: mỗi lần /check (bot và web) ghi một dòng vào `pelluca_seen.jsonl`; tiến trình web đọc pool SOL
   mỗi phút (`track.py`) và đánh dấu "sập" khi pool mất 90% SOL so với đỉnh hoặc còn dưới 5 SOL. Kết luận hiển thị là
   kết luận của lần check ĐẦU TIÊN (trước khi sập). Chỉ gồm token người dùng đã check, không phải toàn thị trường.
+- 14/12/2026: bảng trống vì ít người check (`/api/rugs` trả `tracked: 0`). Thêm `track.Scanner` chạy trong tiến trình web:
+  mỗi 10 phút đọc 3 danh sách token đang được quảng bá trên DexScreener (token-boosts latest/top, token-profiles),
+  check tối đa 12 token Solana mới bằng đúng `check.gather` rồi ghi vào inbox với `src: "scan"`; trang ghi rõ
+  "found by Pelluca's scan". Token không có pool PumpSwap còn sống được thử lại sau 6 giờ. Log: `rug scan: added N`.
+
+## Pelluca Markets M1 (29/11/2026): kiểm tra thị trường Polymarket
+- Bot: `/market <link polymarket.com>`; web: `pelluca.com/markets`. Tính chung giới hạn lượt check.
+- Đọc API công khai của Polymarket (không cần key): luật + nguồn phân xử + trạng thái UMA (gamma-api), sổ lệnh để tính
+  giá trung bình khi mua 100/1.000 USD (clob), top holder và số thị trường mỗi ví từng chơi (data-api) để gắn cờ ví mới.
+- Phần luật là lọc từ khóa (announce, confirm, credible reporting, clarification, hạn chót + công bố...), không phải đọc
+  luật pháp lý, không bao giờ nói bên nào thắng. Thử trên VPS: `python3 -m memebot.pelluca.markets <link> --debug`.
+
+## Pelluca Markets M2-M3 (14/12/2026): /watch thị trường, làm rõ luật, Kalshi, so giá chéo sàn
+- `/market` giờ nhận cả link kalshi.com (kalshi.py, API dữ liệu công khai, không key). Với Polymarket: liệt kê các
+  "clarification" Polymarket đã đăng (gamma `/market-clarifications`, cờ đỏ) và tìm câu hỏi tương tự trên Kalshi
+  (chỉ mục sự kiện Kalshi đang mở, làm mới mỗi giờ trong nền; giá Kalshi đọc lại trực tiếp). Lệch giá >= 5 cent = cờ vàng.
+- `/watch <link thị trường>` (market_watch.py, tối đa 3 thị trường/chat, file `pelluca_market_watch.json`): mỗi 2 phút
+  đọc lại thị trường, báo khi có clarification mới, luật/nguồn/ngày kết thúc bị sửa, UMA đề xuất/tranh chấp/phân xử,
+  giá Yes đổi >= 15 cent, ví mới vượt 20% cổ phần top holder (kiểm 30 phút/lần), thị trường đóng (tự bỏ theo dõi).
+- Thử trên VPS: `python3 -m memebot.pelluca.markets <link> --kalshi-index` (dựng chỉ mục Kalshi rồi so giá).

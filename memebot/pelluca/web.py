@@ -6,9 +6,18 @@
 Routes
   /                  web/index.html
   /studio            web/studio.html
+  /markets          web/markets.html: Polymarket pre-bet check (data from /api/market)
   /rugs              web/rugs.html: recent rugs among tokens Pelluca checked (data from /api/rugs)
   /terms             legal/TERMS.md rendered to HTML on each request (one source of truth for the bot and site)
   /api/check?ca=...  the same facts and flags as the bot's /check, as JSON
+  /api/market?q=...  markets.report_json for a Polymarket link or slug (same limits as /api/check)
+  /api/studio?idea=&tone=&style=&seed=  Meme Studio (studio.generate; free, own limit STUDIO_PER_HOUR/DAY)
+  /launch            web/launch.html: create a pump.fun token, signed by the user's own wallet (launch.py)
+  POST /api/launch/meta  multipart: name, symbol, description, links, image, mint -> {"uri"}
+  POST /api/launch/tx    JSON: owner, mint, name, symbol, uri, amount -> {"tx": base64 unsigned transaction}
+  POST /api/launch/done  JSON: mint, sig, symbol (logged for the recent-launches list)
+  /api/launch/recent     newest launches made through Pelluca
+  /m/<mint>.json|png...  token metadata published by /api/launch/meta when Pinata is not configured
   /api/rugs          track.Tracker.board(): rugs of the last 48 h and the verdict Pelluca gave before them
   /static/<file>     files in web/ (no subfolders, no dotfiles)
 
@@ -24,15 +33,17 @@ from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-from . import chain, check, track
+from . import chain, check, launch, markets, studio, track
 from .limits import RateLimit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.join(HERE, "web")
 TERMS_MD = os.path.join(HERE, "legal", "TERMS.md")
-PAGES = {"/": "index.html", "/studio": "studio.html", "/rugs": "rugs.html"}
+PAGES = {"/": "index.html", "/studio": "studio.html", "/launch": "launch.html", "/rugs": "rugs.html", "/markets": "markets.html"}
 TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",
          ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".txt": "text/plain; charset=utf-8"}
+STUDIO_PER_HOUR, STUDIO_PER_DAY = 40, 200   # Meme Studio costs no API calls; the limit only stops scripted abuse
+LAUNCH_PER_HOUR, LAUNCH_PER_DAY = 10, 30    # metadata uploads and transaction builds per IP
 BUSY_SLOTS = 4            # API checks running at once; more get 503 instead of piling up on the RPC
 CSP = ("default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
        "font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; "
@@ -131,9 +142,13 @@ def static_path(name):
 class App:
     """Request logic without sockets, so it can be tested directly."""
 
-    def __init__(self, gather=check.cached_gather, limit=None, tracker=None, record=None):
-        self.gather = gather
+    def __init__(self, gather=check.cached_gather, limit=None, tracker=None, record=None,
+                 market_gather=markets.cached_gather):
+        self.gather, self.market_gather = gather, market_gather
         self.limit = limit or RateLimit()
+        self.studio_limit = RateLimit(STUDIO_PER_HOUR, STUDIO_PER_DAY)
+        self.launch_limit = RateLimit(LAUNCH_PER_HOUR, LAUNCH_PER_DAY)
+        self.launch_dir, self.launch_log, self.launch_post = None, None, None
         self.tracker = tracker
         self.record = record or (lambda f: None)
         self.slots = threading.BoundedSemaphore(BUSY_SLOTS)
@@ -159,6 +174,72 @@ class App:
             self.slots.release()
 
 
+    def api_market(self, q, client):
+        q = (q or "").strip()
+        if not markets.any_ref(q):
+            return 400, {"error": "Paste a polymarket.com or kalshi.com market link."}
+        hit = self.limit.take(client)
+        if hit:
+            return 429, {"error": "Free limit reached. Try again later or use the Telegram bot."}
+        if not self.slots.acquire(blocking=False):
+            return 503, {"error": "Busy right now. Try again in a few seconds."}
+        try:
+            return 200, markets.report_json(self.market_gather(q))
+        except Exception:
+            return 502, {"error": "The market could not be read right now. Try again in a minute."}
+        finally:
+            self.slots.release()
+
+    def api_studio(self, qs, client):
+        def one(k, default=""):
+            return (qs.get(k) or [default])[0]
+        idea = one("idea").strip()
+        why = studio.screen(idea)
+        if why:
+            return 400, {"error": why}
+        if self.studio_limit.take(client):
+            return 429, {"error": "Meme Studio limit reached for now. Try again later."}
+        try:
+            seed = max(0, min(int(one("seed", "0")), 999))
+        except ValueError:
+            seed = 0
+        return 200, studio.generate(idea, one("tone", "wholesome"), one("style", "sticker"), seed)
+
+    def api_launch(self, kind, ctype, body, client):
+        """POST /api/launch/<kind>. Returns (status, dict). Never touches keys: see launch.py."""
+        import base64
+        try:
+            if kind == "meta":
+                if self.launch_limit.take(client):
+                    return 429, {"error": "Launch limit reached for now. Try again later."}
+                fields, image = launch.parse_multipart(ctype, body)
+                meta = launch.clean_meta(fields)
+                uri = launch.publish_meta((fields.get("mint") or "").strip(), meta, image,
+                                          directory=self.launch_dir, post=self.launch_post)
+                return 200, {"uri": uri, "name": meta["name"], "symbol": meta["symbol"]}
+            try:
+                d = json.loads(body or b"{}")
+            except ValueError:
+                return 400, {"error": "Bad request."}
+            if not isinstance(d, dict):
+                return 400, {"error": "Bad request."}
+            if kind == "tx":
+                if self.launch_limit.take(client):
+                    return 429, {"error": "Launch limit reached for now. Try again later."}
+                meta = launch.clean_meta(d)
+                req = launch.tx_request(str(d.get("owner", "")), str(d.get("mint", "")), meta, str(d.get("uri", "")),
+                                        d.get("amount", 0))
+                raw = launch.build_tx(req, post=self.launch_post)
+                return 200, {"tx": base64.b64encode(raw).decode()}
+            if kind == "done":
+                launch.record(str(d.get("mint", "")), str(d.get("sig", "")), str(d.get("symbol", "")), log=self.launch_log)
+                return 200, {"ok": True}
+        except launch.LaunchError as e:
+            return 400, {"error": str(e)}
+        except Exception:
+            return 502, {"error": "Something went wrong. Nothing was sent to your wallet. Try again."}
+        return 404, {"error": "Not found."}
+
     def api_rugs(self):
         if not self.tracker:
             return 503, {"error": "Not available."}
@@ -179,7 +260,7 @@ def make_handler(app):
         server_version = "pelluca"
         sys_version = ""
 
-        def _send(self, status, body, ctype, cache="no-store"):
+        def _send(self, status, body, ctype, cache="no-store", cors=False):
             data = body.encode("utf-8") if isinstance(body, str) else body
             self.send_response(status)
             self.send_header("Content-Type", ctype)
@@ -188,9 +269,26 @@ def make_handler(app):
             self.send_header("Content-Security-Policy", CSP)
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Referrer-Policy", "no-referrer")
+            if cors:                                  # token metadata is read by wallets and explorers
+                self.send_header("Access-Control-Allow-Origin", "*")
             self.end_headers()
             if self.command != "HEAD":
                 self.wfile.write(data)
+
+        def do_POST(self):
+            path = urlparse(self.path).path.rstrip("/")
+            if not path.startswith("/api/launch/"):
+                return self._send(404, "Not found", TYPES[".txt"])
+            try:
+                n = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                n = -1
+            if n < 0 or n > launch.MAX_BODY:
+                return self._send(413, json.dumps({"error": "Too large. Images must be under 1 MB."}), "application/json")
+            body = self.rfile.read(n)
+            status, obj = app.api_launch(path.rsplit("/", 1)[1], self.headers.get("Content-Type") or "", body,
+                                         client_ip(self.client_address[0], self.headers))
+            return self._send(status, json.dumps(obj), "application/json")
 
         def do_HEAD(self):
             self.do_GET()
@@ -203,6 +301,24 @@ def make_handler(app):
                     ca = parse_qs(u.query).get("ca", [""])[0]
                     status, obj = app.api_check(ca, client_ip(self.client_address[0], self.headers))
                     return self._send(status, json.dumps(obj), "application/json")
+                if path == "/api/market":
+                    q = parse_qs(u.query).get("q", [""])[0]
+                    status, obj = app.api_market(q, client_ip(self.client_address[0], self.headers))
+                    return self._send(status, json.dumps(obj), "application/json")
+                if path == "/api/studio":
+                    status, obj = app.api_studio(parse_qs(u.query), client_ip(self.client_address[0], self.headers))
+                    return self._send(status, json.dumps(obj), "application/json")
+                if path == "/api/launch/recent":
+                    return self._send(200, json.dumps({"launches": launch.recent(log=app.launch_log)}),
+                                      "application/json")
+                if path.startswith("/m/"):
+                    p = launch.static_file(path[3:], app.launch_dir)
+                    if p:
+                        ext = os.path.splitext(p)[1]
+                        ctype = "application/json" if ext == ".json" else {".jpg": "image/jpeg", ".webp": "image/webp",
+                                                                            ".gif": "image/gif"}.get(ext, "image/png")
+                        with open(p, "rb") as fh:
+                            return self._send(200, fh.read(), ctype, "public, max-age=31536000, immutable", cors=True)
                 if path == "/api/rugs":
                     status, obj = app.api_rugs()
                     return self._send(status, json.dumps(obj), "application/json", "public, max-age=30")
@@ -230,8 +346,11 @@ def make_handler(app):
 
 def main():
     port = int(os.environ.get("PELLUCA_WEB_PORT", "8080"))
+    from . import kalshi
+    kalshi.INDEX.auto = True                            # background Kalshi index for the cross-venue price check
     tracker = track.Tracker()
     threading.Thread(target=tracker.run_forever, daemon=True).start()
+    threading.Thread(target=track.Scanner(tracker).run_forever, daemon=True).start()
     srv = ThreadingHTTPServer(("127.0.0.1", port), make_handler(App(tracker=tracker, record=track.record)))
     srv.daemon_threads = True
     print(f"Pelluca web on http://127.0.0.1:{port}", flush=True)

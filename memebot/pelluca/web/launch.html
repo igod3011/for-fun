@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch a token · Pelluca</title>
+<meta name="description" content="Create a pump.fun token from Pelluca. Your own wallet signs; Pelluca never holds keys or funds.">
+<meta property="og:title" content="Pelluca: check the pool before you buy the coin">
+<meta property="og:description" content="Read-only Solana token risk checks from on-chain data.">
+<meta property="og:image" content="https://pelluca.com/static/pelly-640.png">
+<meta name="theme-color" content="#0A0C12">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="/"><svg class="pelly" viewBox="0 0 64 64" fill="none" aria-hidden="true"><g class="bell"><path d="M8 32C8 17 19 7 32 7s24 10 24 25c-3.6 4.4-8.4 4.4-12 0-3.6 4.4-8.4 4.4-12 0-3.6 4.4-8.4 4.4-12 0-3.6 4.4-8.4 4.4-12 0Z" fill="#C4B5FD" fill-opacity=".18" stroke="#C4B5FD" stroke-width="4.5" stroke-linejoin="round"/><circle class="eye" cx="25.5" cy="25" r="3.6" fill="#E9ECF1"/><circle class="eye" cx="38.5" cy="25" r="3.6" fill="#E9ECF1"/></g><g class="legs" stroke="#C4B5FD" stroke-width="4.5" stroke-linecap="round"><path class="l1" d="M21 37c-3 5 3 8 0 13s3 7 0 10"/><path class="l2" d="M32 37c3 5-3 8 0 13s-3 6 0 9"/><path class="l3" d="M43 37c-3 5 3 8 0 13s3 7 0 10"/></g></svg><span>pelluca</span></a>
+<nav class="main" aria-label="Main">
+<a href="/#checks">Checks</a><a href="/#report">Daily report</a><a href="/markets">Markets</a><a href="/rugs">Recent rugs</a><a href="/studio">Meme Studio</a><a href="/launch">Launch</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a>
+</nav>
+<a class="btn ghost small" href="https://t.me/PellucaCheckBot" rel="noopener">Telegram bot ↗</a>
+</div></header>
+<main>
+<div class="wrap studio launch">
+<form id="lform" autocomplete="off" novalidate>
+<div style="display:flex;flex-direction:column;gap:6px">
+<span class="badge">BETA · ON PUMP.FUN</span>
+<h1 style="font-size:28px;letter-spacing:-.03em">Launch a token</h1>
+<p class="sub" style="font-size:14px">Your token is created on pump.fun's bonding curve. Your own wallet signs. Pelluca never sees your keys and never holds funds.</p>
+</div>
+<div class="lrow">
+<label class="pic-in" id="pic-label"><input type="file" id="image" accept="image/png,image/jpeg,image/gif,image/webp" hidden><img id="pic" alt="" hidden><span id="pic-hint">Image<br><small>PNG, JPG, GIF or WebP · under 1 MB</small></span></label>
+<div class="lcol">
+<label>Name<input id="name" maxlength="32" placeholder="Ramen Frog" required></label>
+<label>Ticker<input id="symbol" maxlength="10" placeholder="RAMENFROG" required></label>
+</div>
+</div>
+<label>Description<textarea id="description" rows="3" maxlength="500" placeholder="Who the character is and why people should care."></textarea></label>
+<details class="links"><summary>Links (optional)</summary>
+<label>X<input id="twitter" placeholder="https://x.com/..."></label>
+<label>Telegram<input id="telegram" placeholder="https://t.me/..."></label>
+<label>Website<input id="website" placeholder="https://..."></label>
+</details>
+<label>Dev buy (SOL)<input id="amount" type="number" min="0" max="10" step="0.01" value="0"><small class="fine mono">Optional first buy by you, in the same transaction. PumpPortal adds 0.5% on this amount.</small></label>
+<label class="tick"><input type="checkbox" id="ok1"> <span>I am 18 or older and accept the <a href="/terms#7-pelluca-launch" class="accent">Terms §7 (Pelluca Launch)</a>.</span></label>
+<label class="tick"><input type="checkbox" id="ok2"> <span>I understand a launch cannot be undone, Pelluca does not check, endorse or promote my token, and I am responsible for it.</span></label>
+<button class="btn ghost" type="button" id="connect">Connect wallet</button>
+<button class="btn primary" type="submit" id="go" disabled>Launch on pump.fun</button>
+<p class="st-msg" id="lmsg" role="status" hidden></p>
+<p class="fine mono" style="line-height:1.6">Costs: Solana network + priority fee (about 0.0005 SOL) and pump.fun's own fees. Pelluca charges nothing.</p>
+</form>
+<section class="out" aria-live="polite">
+<div class="box" id="result" hidden></div>
+<div class="box"><p>HOW IT WORKS</p>
+<ol class="steps">
+<li>Your browser makes a new token address. Its secret key stays in this tab and is discarded after the launch.</li>
+<li>Pelluca publishes the name, ticker, description and image as the token's metadata.</li>
+<li>PumpPortal builds the pump.fun create transaction. Pelluca checks that your wallet pays and that it calls pump.fun.</li>
+<li>Your wallet shows the transaction. Nothing happens until you approve it there.</li>
+</ol></div>
+<div class="note"><span class="mono tag">NOTE</span><span>Blocked: real people, brands, existing coins and Pelluca's own name. Pelluca reports on every token the same way, including ones launched here: a launch from Pelluca gets no special treatment in a check.</span></div>
+<div class="box"><p>RECENT LAUNCHES FROM PELLUCA</p><ul class="names" id="recent"><li class="fine mono">None yet.</li></ul></div>
+</section>
+</div>
+</main>
+<footer><div class="wrap">
+<div class="about"><span class="wordmark">pelluca</span><span>Clear enough to see through.</span><span class="mono" style="font-size:12px">© 2026 Pelluca · Not financial advice · 18+</span></div>
+<div class="col"><span class="mono" style="font-size:12px;color:var(--dim)">PRODUCT</span><a href="/#checks">Checks</a><a href="/#report">Daily report</a><a href="/markets">Markets</a><a href="/rugs">Recent rugs</a><a href="/studio">Meme Studio</a><a href="/launch">Launch a token</a><a href="https://t.me/PellucaCheckBot" rel="noopener">Telegram bot</a></div>
+<div class="col"><span class="mono" style="font-size:12px;color:var(--dim)">LEGAL</span><a href="/terms">Terms of Service</a><a href="/#faq">FAQ</a><a href="mailto:support@pelluca.com">support@pelluca.com</a></div>
+</div></footer>
+<script src="/static/motion.js" defer></script>
+<script src="/static/solana-web3-1.99.0.min.js" defer></script>
+<script src="/static/launch.js" defer></script>
+</body>
+</html>

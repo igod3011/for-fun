@@ -83,3 +83,15 @@ cp /home/pelluca/app/memebot/pelluca/deploy/Caddyfile /etc/caddy/Caddyfile && sy
 ufw allow 80 && ufw allow 443
 ```
 Kiểm tra: mở https://pelluca.com trên trình duyệt, dán một CA và bấm Check.
+
+## 9. Pelluca Launch (pelluca.com/launch)
+
+Không cần cài thêm gì. Trang tạo token gọi PumpPortal từ VPS (không cần khóa API) và tự lưu metadata (tên, ticker,
+ảnh) trong thư mục `pelluca_launch/` cạnh code, phục vụ qua `https://pelluca.com/m/<mint>.json`. Danh sách token đã
+tạo nằm trong `pelluca_launches.jsonl`. Hai thứ này là dữ liệu thật của người dùng: không xóa.
+
+Tùy chọn: lưu metadata lên IPFS (bền hơn nếu pelluca.com ngừng chạy). Tạo tài khoản miễn phí ở pinata.cloud, tạo
+API key (JWT), rồi thêm một dòng `PINATA_JWT=...` vào `/home/pelluca/pelluca.env` (không dán vào chat) và chạy
+`systemctl restart pelluca-web`.
+
+Kiểm tra sau khi cập nhật: `curl -s https://pelluca.com/api/launch/recent` phải trả `{"launches": []}`.

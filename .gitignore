@@ -26,3 +26,5 @@ pelluca_seen.jsonl
 pelluca_seen.jsonl.old
 pelluca_track.json
 pelluca_track.json.tmp
+pelluca_launch/
+pelluca_launches.jsonl

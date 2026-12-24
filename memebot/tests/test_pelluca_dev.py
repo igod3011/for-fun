@@ -120,6 +120,11 @@ class DevGatherTest(unittest.TestCase):
         self.assertIn("LEO 0.4 SOL (drained)", text)
         self.assertIn("first transaction 2 h ago", text)
 
+    def test_plain_text_not_escaped(self):
+        text = dev.render(dev_facts(launches=1), html=False)
+        self.assertIn("wallet's only pump.fun launch", text)
+        self.assertIn("wallet&#x27;s", dev.render(dev_facts(launches=1), html=True))
+
 
 def check_facts(**kw):
     f = {"mint": MINT, "checked_at": 1000.0, "pool": "P", "sol_acc": "S1", "pool_sol": 80.0, "pool_tok": 2e8,
@@ -172,6 +177,34 @@ class TrackTest(unittest.TestCase):
             self.assertEqual(list(again.data), [MINT])
             again.prune(1600.0 + 8 * 24 * 3600)
             self.assertEqual(again.data, {})
+
+    def test_solana_mints(self):
+        lists = [[{"chainId": "solana", "tokenAddress": MINT}, {"chainId": "base", "tokenAddress": "0xabc"},
+                  {"chainId": "solana", "tokenAddress": "not an address"}],
+                 None, {"error": 1},
+                 [{"chainId": "solana", "tokenAddress": OTHER}, {"chainId": "solana", "tokenAddress": MINT}]]
+        self.assertEqual(track.solana_mints(lists), [MINT, OTHER])
+
+    def test_scanner(self):
+        with tempfile.TemporaryDirectory() as d:
+            inbox, state = os.path.join(d, "seen.jsonl"), os.path.join(d, "track.json")
+            tr = track.Tracker(state, inbox, balances=lambda accs: {"S1": 80.0}, clock=lambda: 1000.0)
+            facts = {MINT: check_facts(), OTHER: check_facts(mint=OTHER, pool=None)}   # OTHER: no live pool
+            gathered = []
+
+            def gather(m):
+                gathered.append(m)
+                return facts[m]
+            sc = track.Scanner(tr, gather=gather, get=lambda url: [{"chainId": "solana", "tokenAddress": MINT},
+                                                                   {"chainId": "solana", "tokenAddress": OTHER}],
+                               record=lambda f, src: track.record(f, path=inbox, src=src),
+                               clock=lambda: 1000.0, sleep=lambda s: None)
+            self.assertEqual(sc.scan_once(), 1)
+            tr.pass_once()
+            self.assertEqual(tr.data[MINT]["src"], "scan")
+            self.assertEqual(tr.board(now=1000.0)["stats"]["tracked"], 1)
+            self.assertEqual(sc.scan_once(), 0)                 # MINT tracked, OTHER retried only after 6 h
+            self.assertEqual(gathered, [MINT, OTHER])
 
 
 class BotDevTest(unittest.TestCase):

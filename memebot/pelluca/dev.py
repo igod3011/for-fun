@@ -166,26 +166,27 @@ def _age(d):
 
 def render(d, html=True):
     flags, verdict = assess(d)
+    esc = escape if html else (lambda s: s)              # plain text (CLI) must not show &#x27; and friends
     b = (lambda s: f"<b>{s}</b>") if html else (lambda s: s)
     c = (lambda s: f"<code>{s}</code>") if html else (lambda s: s)
     icon = {"HIGH RISK CREATOR": "🔴", "CAUTION": "🟠", "NO RED FLAGS ON THIS CREATOR": "🟢"}.get(verdict, "⚪")
-    lines = [f"{icon} {b('Creator check: ' + verdict)}", f"Token: {c(escape(d['mint']))}"]
+    lines = [f"{icon} {b('Creator check: ' + verdict)}", f"Token: {c(esc(d['mint']))}"]
     if d.get("creator"):
-        lines.append(f"Creator wallet: {c(escape(d['creator']))}")
+        lines.append(f"Creator wallet: {c(esc(d['creator']))}")
         facts = [x for x in (_age(d), f"{d['sol']:.2f} SOL" if d.get("sol") is not None else None,
                              f"holds {d['hold_pct']:.1%} of this token" if d.get("hold_pct") is not None else None) if x]
         if facts:
             lines.append("Wallet: " + ", ".join(facts))
     lines.append("")
     for lvl, txt in flags:
-        lines.append({"red": "⛔", "amber": "⚠️", "info": "ℹ️"}[lvl] + " " + escape(txt))
+        lines.append({"red": "⛔", "amber": "⚠️", "info": "ℹ️"}[lvl] + " " + esc(txt))
     others = [r for r in d.get("others") or [] if r.get("sol") is not None]
     if others:
         lines += ["", "Other graduated launches (SOL left in the pool now):"]
         for r in others[:SHOW]:
             state = "drained" if r["sol"] < check.DEAD_SOL else "live"
-            lines.append(f"• {escape(str(r.get('name') or r['mint'][:6] + '…'))} {r['sol']:.1f} SOL ({state}) "
-                         f"{c(escape(r['mint']))}")
+            lines.append(f"• {esc(str(r.get('name') or r['mint'][:6] + '…'))} {r['sol']:.1f} SOL ({state}) "
+                         f"{c(esc(r['mint']))}")
         if len(others) > SHOW:
             lines.append(f"… and {len(others) - SHOW} more")
     lines += ["", "Data: Solana RPC, DexScreener. A creator's past does not decide this token's future. "

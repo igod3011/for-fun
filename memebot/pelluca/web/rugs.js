@@ -38,6 +38,7 @@
       var tr = el("tr");
       var t = el("td"); t.appendChild(el("b", null, r.name || short(r.mint)));
       var a = el("a", "addr", short(r.mint)); a.href = "/?ca=" + encodeURIComponent(r.mint); t.appendChild(a);
+      if (r.source === "scan") t.appendChild(el("span", "why", "found by Pelluca's scan"));
       var v = el("td"); v.appendChild(el("span", "verdict " + (VCLS[r.verdict_at_check] || "v-grey"), r.verdict_at_check));
       if (r.reasons && r.reasons.length) v.appendChild(el("span", "why", r.reasons[0]));
       var w = el("td", "mono", ago(r.checked_at) + " → " + dur(r.minutes_to_rug) + " later");
