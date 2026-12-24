@@ -388,7 +388,7 @@ const cards = [
   h: `<p>Một bao xi măng cũ, nhét dưới lớp tro ướt, mới quăng xuống nên tro bên trên còn rời.</p>
 <p>Trong bao là mảnh của một bộ khuôn thạch cao vỡ. Ghép lại được gần hết. Mặt ngoài còn số sơn đỏ: <b>9</b>.</p>
 <p>Lòng khuôn có một vết nứt cũ chạy dài, đã được vá bằng thạch cao. Chỗ vá <b>lõm xuống</b> so với mặt khuôn, nên món đồ đúc ra sẽ <b>nổi lên</b> một đường gân, dài cỡ cái móng tay.</p>
-<p>Bột thạch cao của mảnh vỡ ngả vàng — khuôn này đúc đã mấy năm.</p>`,
+<p>Bột thạch cao của mảnh vỡ ngả vàng, tức là khuôn này đúc đã mấy năm.</p>`,
   y: 'Khuôn số 9 bị đập vỡ và giấu đi ngay đêm ông Bảy chết. Khuôn này in dấu riêng lên mọi món đồ ra từ nó.', key: 1,
   f: [{ t: 'moldScar', n: 9, q: 'nổi lên</b> một đường gân' }] },
 
@@ -443,7 +443,7 @@ const cards = [
 { id: 'thubaotang', k: 'giay', n: 'Lá thư chưa viết xong', src: 'Phong bì chị Lụa giữ',
   h: `<div class="doc"><h4>Kính gửi Bảo tàng tỉnh</h4>
 <p>Tôi tên Trần Hữu Lạc, thợ cả lò gốm Hữu Thành, ấp Bến Chùa.</p>
-<p>Tôi xin báo một việc. Mấy món gốm mà ông Vũ Đình Kỳ đang giới thiệu là đồ cổ vớt tàu đắm, trong đó có cái tô in ở trang 44 cuốn sách ảnh của ông, là đồ mới. Nó ra từ khuôn số 9 của xưởng chúng tôi. Tôi biết chắc vì cái khuôn đó do chính tôi</p>
+<p>Tôi xin báo một việc. Mấy món gốm ông Vũ Đình Kỳ đang giới thiệu là đồ cổ vớt tàu đắm thật ra là đồ mới. Trong số đó có cái tô in ở trang 44 cuốn sách ảnh của ông. Nó ra từ khuôn số 9 của xưởng chúng tôi. Tôi biết chắc vì cái khuôn đó do chính tôi</p>
 <p>(Dừng ở đây. Mực còn mới. Ngày đề góc trên: 20/7/2007.)</p></div>`,
   y: 'Ông Bảy viết lá thư này ngay trong ngày cuối cùng của đời ông, và chưa kịp viết hết.', key: 1,
   f: [{ t: 'victimWriting', at: M('20:00'), q: 'Ngày đề góc trên: 20/7/2007' }] },

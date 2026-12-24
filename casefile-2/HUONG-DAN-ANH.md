@@ -38,7 +38,7 @@ Thiếu file nào thì trò chơi tự dùng lại tranh vẽ sẵn của file �
 ## Cảnh
 
 **`canh-01`**
-> Bên trong một buồng đổ khuôn thạch cao của xưởng gốm: tường gạch trần, mái tôn, nền xi măng có rãnh thoát nước đậy nắp gang chạy giữa nhà, một bể lọc đất xây xi măng, thùng nhựa đựng hồ thạch cao trên bàn, hai bao thạch cao dựng ở góc, tủ gỗ nhiều ngăn đựng khuôn áp vào vách trong.
+> Bên trong một buồng đổ khuôn thạch cao của xưởng gốm: tường gạch trần, mái tôn, nền xi măng có rãnh thoát nước đậy nắp gang chạy giữa nhà, một bể lọc đất xây xi măng, thùng nhựa đựng hồ thạch cao trên bàn, hai bao thạch cao để dưới nền ở góc gần, tủ gỗ nhiều ngăn đựng khuôn áp vào vách trong.
 
 **`canh-02`**
 > Phía sau lò gốm: hố tro cạn đầy tro ướt, bờ sông nước đang lên, bến đò lát ván với cọc tre và một chiếc ghe buộc dây, lau sậy, trời sáng sớm.

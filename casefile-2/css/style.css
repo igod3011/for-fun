@@ -70,10 +70,10 @@ main{padding:1.1rem 1rem 2rem}
 }
 
 /* ---- cover: the kiln mouth burning under the title */
-.cover{position:relative;min-height:100dvh;background:#140F0B;color:#F6EEDB;overflow:hidden;display:flex;align-items:flex-end}
-.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:57% 66%}
-.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(10deg,#140F0Bee 18%,#140F0B55 52%,#140F0B22 72%)}
-.ember{position:absolute;width:62vmax;height:62vmax;left:12%;top:58%;transform:translate(-50%,-50%);pointer-events:none;background:radial-gradient(circle,rgba(243,195,83,.42),rgba(226,124,40,.16) 38%,transparent 66%);animation:breathe 7s ease-in-out infinite}
+.cover{position:relative;min-height:100dvh;background:#140F0B;color:#F6EEDB;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.cover img{width:100%;height:clamp(190px,42vh,520px);object-fit:cover;object-position:57% 50%;display:block}
+.cover::after{content:"";position:absolute;left:0;right:0;top:0;height:clamp(190px,42vh,520px);background:linear-gradient(#140F0B00 48%,#140F0B55 72%,#140F0Bdd 92%,#140F0B 100%)}
+.ember{position:absolute;width:48vmax;height:48vmax;left:50%;top:24%;transform:translate(-50%,-50%);pointer-events:none;background:radial-gradient(circle,rgba(243,195,83,.42),rgba(226,124,40,.16) 38%,transparent 66%);animation:breathe 7s ease-in-out infinite}
 @keyframes breathe{0%,100%{opacity:.72;transform:translate(-50%,-50%) scale(.97)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}}
 .cover .in{position:relative;z-index:2;padding:2rem 1.3rem calc(2.3rem + env(safe-area-inset-bottom));max-width:38rem}
 .cover h1{font-size:clamp(2.7rem,1.8rem + 5.4vw,5rem);line-height:.96;margin-bottom:.9rem;text-shadow:0 2px 18px #140F0B}
@@ -81,7 +81,12 @@ main{padding:1.1rem 1rem 2rem}
 .cover p{font:400 1.18rem/1.55 var(--read);margin-bottom:1.3rem;text-shadow:0 1px 10px #140F0B}
 .cover .btn{border-color:#F6EEDB;background:#241A13;color:#F6EEDB;box-shadow:3px 3px 0 #F6EEDB}
 .cover .btn.go{background:var(--glow);border-color:#F6EEDB;color:#241A13}
-@media(min-width:960px){.cover .in{padding:0 0 7vh 5vw}}
+@media(min-width:900px){
+ .cover{flex-direction:row;align-items:flex-end;justify-content:flex-start}
+ .cover .ember{left:53%;top:70%;width:62vmax;height:62vmax}
+ .cover img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+ .cover::after{inset:0;height:auto;background:linear-gradient(10deg,#140F0Bee 18%,#140F0B55 52%,#140F0B22 72%)}
+ .cover .in{padding:0 0 7vh 5vw}}
 
 /* ---- chapter page */
 .page,.shell~.page{max-width:none;margin:0}

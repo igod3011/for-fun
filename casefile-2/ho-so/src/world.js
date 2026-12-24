@@ -85,7 +85,7 @@ const scenes = [
 const chapters = [
 { n: 1, t: 'Cái giàn phơi', x: [
   'Đò cập bến Bến Chùa lúc 7 giờ 20 sáng thứ Bảy, 21 tháng 7 năm 2007. Trời còn mát. Trên bờ, khói lò bốc thẳng lên không một ngọn gió.',
-  'Đêm qua, tại xưởng gốm Hữu Thành, ông Trần Hữu Lạc — thợ cả, 64 tuổi, người ta gọi là ông Bảy — chết dưới một giàn phơi đổ ở sân phơi. Người nhà tìm thấy ông lúc 5 giờ 35 sáng.',
+  'Đêm qua, tại xưởng gốm Hữu Thành, ông Trần Hữu Lạc chết dưới một giàn phơi đổ ở sân phơi. Ông 64 tuổi, thợ cả của lò, người trong ấp gọi là ông Bảy. Người nhà tìm thấy ông lúc 5 giờ 35 sáng.',
   '“Trông như tai nạn, cán bộ,” chú Mẫn, công an viên xã, nói nhỏ trong lúc dẫn bạn lên bờ. “Giàn phơi đó lung lay cả tháng nay, ai cũng biết.” Chú ngập ngừng. “Mà bác sĩ Đoan khám xong thì bác sĩ kêu tui gọi cán bộ huyện xuống liền.”',
   'Trưa nay xưởng đóng lò. Chiều nay đò của viện kiểm sát tới chở thi thể đi. Nước sông đang lên. Bạn có một ngày.',
 ], g: ['duongdi'] },

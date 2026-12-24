@@ -32,7 +32,7 @@ và đêm đó ông Lạc đang khiêng mấy cái khuôn đi tiêu hủy, sáng
 | Chú Mẫn (Đỗ Văn Mẫn) | 55 | Công an viên xã, người đi cùng người chơi, người cho gợi ý | — |
 | Bác sĩ Đoan | 45 | Bác sĩ huyện, khám nghiệm | — |
 
-Người chơi là điều tra viên công an huyện, tới đảo... tới làng bằng đò lúc 7 giờ 20 sáng. Ai cũng gọi là "cán bộ".
+Người chơi là điều tra viên công an huyện, tới làng bằng đò lúc 7 giờ 20 sáng. Ai cũng gọi là "cán bộ".
 
 ## Dòng thời gian thật
 Mẻ lò nhóm từ 6 giờ sáng thứ Năm 19/7. Đêm 20 rạng 21/7 là đêm thứ ba. Ca lò hai người, hai tiếng một ca,
@@ -51,7 +51,7 @@ cứ 20 phút tiếp một đợt củi và ghi sổ lò.
 | 23:40–23:55 | Tám Riềng về nhà uống rượu. Nghĩa trực một mình. Cả hai đều giấu. |
 | 00:40 | Chương **rạch bao thạch cao mới**, trộn một thùng hồ trong buồng khuôn để đổ khuôn mới. Để đó, ra lò. |
 | 01:00–03:00 | Ca lò: Hai Chương + Út Nghĩa. |
-| 01:05 | Mưa rào. |
+| 01:05 | Mưa rào. Út Nghĩa còn thức, thấy ông Bảy cầm đèn pin đi ngang miệng lò về phía buồng khuôn (lời khai mở ra sau khi phá được lời Nghĩa). |
 | 01:08 | Ông Bảy xuống buồng khuôn, mở tủ khuôn bằng chìa riêng của thợ cả, lấy khuôn số 9, 11, 14, 16 bỏ vào két gỗ. |
 | 01:10 | Nghĩa chui vào võng nhà kho củi ngủ. |
 | 01:12–01:25 | Cúp điện cả xóm (cây đổ vào đường dây). Quạt thổi lò tắt. |
@@ -86,7 +86,7 @@ Nên: bất cứ ai, bất cứ vật gì dính **thạch cao trắng tinh** th�
 ### 2. Cái lò là nhân chứng
 Sổ lò ghi 20 phút một đợt củi. Từ 1 giờ tới 2 giờ, sổ ghi ba đợt, mỗi đợt 2 bó, tổng 6 bó.
 Thực tế trong khoảng đó chỉ có 2 bó vào lò.
-- **Đếm củi sáng ra**: thiếu khớp 4 bó (sổ bảo còn 19, đếm được 23).
+- **Đếm củi sáng ra**: thừa 4 bó. Tối qua xếp 120 bó, sổ ghi đêm qua đốt 76 bó nên phải còn 44, sáng đếm ba lần được 48.
 - **Côn báo nhiệt số 7 ở bầu sau chưa ngã** — Tám Riềng nói lò bị bỏ chừng 40 phút thì mới vậy.
 - Chương cãi: "cúp điện, quạt tắt nên lửa tụt". Phản bác: **trang sổ lò đêm đầu** cũng có một lần cúp điện
   22 phút mà nhiệt không tụt, vì vẫn có người tiếp củi. Củi mới nuôi lửa, không phải quạt.
@@ -96,7 +96,7 @@ Thực tế trong khoảng đó chỉ có 2 bó vào lò.
    Ông Bảy khoanh bút chì quanh một **đường gân nổi hình móng tay trong lòng tô** và ghi bên lề: "coi cái gân này".
    (Chị Lụa đưa phong bì khi người chơi đưa đủ bằng chứng.)
 2. **Mảnh khuôn số 9** vớt dưới hố tro: lòng khuôn có một **vết nứt đã vá bằng thạch cao**, vá lồi lên.
-   Khuôn lồi thì sản phẩm lõm... nên chú ý: vết vá **lõm xuống trong lòng khuôn**, nên sản phẩm **nổi gân lên**.
+   Vết vá **lõm xuống so với mặt lòng khuôn**, nên món đồ đúc ra **nổi một đường gân lên**.
    Gân trùng khít với gân trong ảnh.
 3. **Hũ ngâm** sau buồng khuôn: bùn sông + nước muối + nước trà + tro, trong đó ngâm một cái tô cùng kiểu,
    miệng tô có đúng cái gân ấy. Tức là xưởng này đang làm ra những cái tô như trong sách.
@@ -122,8 +122,8 @@ Dời ra sân phơi thì thành tai nạn nghề nghiệp, và không ai hỏi c
   1 giờ 30 còn sang nhà bà Mười xin thuốc, bà Mười thức vì cúp điện.
 - **Chị Năm Thắm**: dép nhựa cỡ 36; 1 giờ 50 đang ở cửa lán, thấy người đẩy xe rùa.
 - **Út Nghĩa**: dép tổ ong cỡ 39; ngủ trong võng nhà kho củi, mưa tạt ướt chân võng, lưng áo dính mạt vỏ cây.
-- **Người lạ**: chó nhà sủa cả đêm thì không ai nghe thấy — chó bị buộc sau bếp, có sủa lúc 1 giờ 15 một chặp
-  (bà Sáu nghe) rồi thôi, tức là người quen.
+- **Người lạ**: con chó vện buộc sau bếp, nhìn ra được cả lối từ nhà trên ra sân phơi. Đêm qua nó chỉ sủa một chặp
+  lúc 1 giờ 15 rồi nín (bà Sáu nghe), tức là người nó quen. Bà Mười ở đầu ngõ thức vì cúp điện, không thấy ai ra vào.
 - **Tai nạn thật**: bị loại bằng vết tụ máu ở lưng trong khi xác nằm sấp, bằng mép ván giàn phơi không có máu
   và bằng vằn nắp rãnh in trên áo.
 
@@ -148,15 +148,25 @@ Dời ra sân phơi thì thành tai nạn nghề nghiệp, và không ai hỏi c
 ## Phiếu buộc tội
 - Ai: Trần Hữu Chương.
 - Ở đâu: buồng khuôn.
-- Lúc mấy giờ: nhận 01:08–01:30 (đúng: 01:15).
+- Lúc mấy giờ: nhận 01:12–01:30 (đúng: 01:15).
 - Vật gây ra vết thương: mép bể lọc đất.
 - Bằng chứng về nơi: áo dính thạch cao in vằn nắp rãnh (hoặc dép ông Bảy, hoặc vết tụ máu).
 - Bằng chứng về động cơ: sách ảnh trang 44, mảnh khuôn số 9, biên nhận, hoặc thư gửi bảo tàng.
 
-## Đối chất (13 chặng, mỗi chặng một lý lẽ)
-Xem `src/world.js`, mục `accuse.final.steps`. Thứ tự: nơi chết → thạch cao niên đại → dấu dép → "sáng nay tôi
-mới giẫm" → Nghĩa ngủ → củi thiếu → "tại cúp điện" → xe rùa → tủ khuôn và chìa → "tôi không có lý do" →
-sách ảnh → mảnh khuôn → biên nhận → thư gửi bảo tàng → "ổng tự ngã".
+## Đối chất (12 chặng, mỗi chặng một lý lẽ của Chương)
+Xem `src/world.js`, mục `accuse.final.steps`. Thứ tự:
+1 "chú tui chết ngoài sân" → áo in vằn nắp rãnh ·
+2 "thạch cao dính từ chiều" → hai nắm bột, bao mới rạch sau 0 giờ 40 ·
+3 "ai cũng vô buồng khuôn được" → dấu dép rọ vá ruột xe ·
+4 "sáng nay tui mới giẫm" → bà Sáu: sáng nay nó chạy chân đất ·
+5 "tui ngồi miệng lò suốt ca" → đếm củi thừa bốn bó, ba dòng sổ cùng nét mực ·
+6 "tại cúp điện nên lửa tụt" → trang sổ đêm đầu, cúp 22 phút mà lửa không tụt ·
+7 "rời lò không phải là giết người" → xe rùa: thạch cao trong khe, sợi tóc bạc, vệt lốp sứt ·
+8 "tui chỉ dời xác vì sợ" → tủ khuôn xếp nhầm ngăn, khóa lại, chìa ·
+9 "tui không có lý do" → sách ảnh trang 44 ·
+10 "tô hoa dây thì lò nào chẳng làm" → mảnh khuôn số 9 ghép lại ·
+11 "chú biết từ tháng sáu mà chú im" → lá thư gửi bảo tàng viết dở ·
+12 "chú tự ngã" → bàn tay sạch, hai vệt bầm cẳng tay bằng tay nắm két.
 Mỗi chặng có lời đáp riêng cho từng vật chứng sai, không lộ đáp án.
 
 ## Kiểm tra
