@@ -589,12 +589,21 @@ IT('ketgo', 36, '#4A3322', () => path('M80 100L400 90L410 250L90 266Z', C.wood)
   + [70, 416].map((x, i) => path(`M${x} ${130 + i * -6}q-20 24 0 48l16 -4q-14 -20 0 -40Z`, C.steel)).join('')
   + tag(24, 292, 'hai tay nắm cách nhau một gang rưỡi', 300).replace('font-size="21"', 'font-size="15"'));
 
-const sandal = (patch) => path('M-130 -50Q-50 -68 50 -60Q130 -54 130 -4Q130 42 42 50Q-54 58 -130 40Q-150 -4 -130 -50Z', '#3A3A34')
-  + clip('M-130 -50Q-50 -68 50 -60Q130 -54 130 -4Q130 42 42 50Q-54 58 -130 40Q-150 -4 -130 -50Z', hatch(-130, -60, 260, 120, 30, '#5A5A50', { len: 26, ang: .9, t: 2.4, o: .6 }))
-  + line('M-130 -50Q-50 -68 50 -60Q130 -54 130 -4Q130 42 42 50Q-54 58 -130 40Q-150 -4 -130 -50Z', C.soot, 3.4)
-  + line('M-60 -58L-60 44M10 -58L10 50M80 -56L80 48', '#23231E', 5)
-  + (patch === 'vuong' ? rect(-96, -30, 40, 40, '#1C1C18') + line('M-96 -30h40v40h-40Z', '#6E6E60', 2.6)
-    : line('M-100 -24q14 -8 24 6q10 14 24 4q14 -10 22 6', '#8E9499', 6));
+// a rubber cage sandal seen from above: wide round toe at the left, waist, heel at the right
+const SOLE = 'M-138 -2Q-140 -44 -92 -56Q-40 -66 6 -56Q52 -46 66 -30Q80 -14 104 -8Q132 0 132 20Q132 42 104 48Q66 54 24 50Q-24 46 -70 46Q-124 46 -134 22Q-140 10 -138 -2Z';
+const sandal = (patch) => path(SOLE, '#201F1B', 'transform="translate(0 12)"')
+  + path(SOLE, '#44443C')
+  + clip(SOLE, hatch(-140, -66, 280, 120, 26, '#5E5E52', { len: 24, ang: .9, t: 2.2, o: .55 })
+    + path('M-138 -2Q-140 -44 -92 -56Q-40 -66 6 -56Q52 -46 66 -30L20 -18Q-60 -14 -138 -2Z', '#5A5A4E', 'opacity=".7"'))
+  + line(SOLE, C.soot, 3.4)
+  // the cage: a toe band, two cross straps and a heel strap
+  + line('M-112 -38Q-92 -58 -56 -56Q-24 -54 -14 -34', '#23231E', 9)
+  + line('M-66 -52Q-48 -16 -74 38', '#23231E', 8)
+  + line('M-6 -48Q6 -8 -16 46', '#23231E', 8)
+  + line('M58 -28Q74 8 48 48', '#23231E', 8)
+  + line('M104 -6Q126 14 106 44', '#23231E', 7)
+  + (patch === 'vuong' ? rect(-92 - 20, -14, 38, 38, '#15150F') + line('M-112 -14h38v38h-38Z', '#7E7E6E', 2.6)
+    : line('M-114 -8q14 -10 24 4q10 14 24 4q14 -10 22 6', '#9AA0A6', 6));
 
 IT('depchuong', 37, '#8A8F74', () => `<g transform="translate(240 160) rotate(-4)">${sandal('vuong')}</g>`
   + grain(140, 200, 200, 40, 70, C.plaster, { r: 2.6, o: .55 })
