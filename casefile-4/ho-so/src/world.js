@@ -30,7 +30,7 @@ const scenes = [
     { x: 82, y: 32, l: 'Tủ sách', t: 'Sách bọc giấy báo cẩn thận, gáy nào cũng ghi tên. Trong cuốn từ điển kẹp một lá thư gấp tư.', g: ['thumoi'], more: [{ l: 'Xem bàn cờ trên nóc tủ', g: ['ghico'] }] },
     { x: 60, y: 74, l: 'Ngăn kéo bàn', t: 'Kim chỉ, thuốc ho, tem thư và một cuốn sổ mỏng.', g: ['chuthuong'] },
     { x: 94, y: 60, l: 'Tường đầu hồi', t: 'Trong tường có ống khói bếp cũ, chạy thẳng xuống tầng một. Áp tai vào thì nghe được cả tiếng nói dưới tiệm vàng.\n\nAnh Dũng bảo gần tháng nay tối nào cũng có tiếng đục, nghe như đục ngay trong tường nhà mình.' },
-    { x: 44, y: 36, l: 'Lịch treo cạnh bàn', needs: 'ch2', t: 'Hôm nay bạn mới để ý: ngày nào thầy cũng ghi một dòng ngắn.', g: ['lichban'], more: [{ l: 'Xem mẩu giấy kẹp ở ngày 22/1', g: ['biennhan'] }] },
+    { x: 44, y: 36, l: 'Quyển lịch trên kệ con cạnh cửa sổ', needs: 'ch2', t: 'Lịch để bàn, mỗi ngày một trang. Hôm nay bạn mới để ý: tối nào thầy cũng ghi một dòng ngắn.', g: ['lichban'], more: [{ l: 'Xem mẩu giấy kẹp ở ngày 22/1', g: ['biennhan'] }] },
     { x: 10, y: 40, l: 'Tờ giấy ghim cạnh cửa', needs: 'ch2', t: 'Tờ giấy ghi đồ mua Tết. Giấy trắng dày, khác hẳn giấy vở trong phòng.', g: ['giayhong'], more: [{ l: 'Soi đèn pin nghiêng', g: ['vethan'] }] } ] },
 
 { id: 'cong', n: 'Cổng và phòng bảo vệ', ch: 2, shut: 'Chú Sửu đang bận với công an phường ở cổng. Xem xong trên này rồi hãy xuống.', x: 84, y: 68, lab: 'b',
@@ -101,7 +101,7 @@ const questions = [
   need: [['lathu'], ['muctim', 's13']], extra: ['khamnghiem', 'chuthuong', 'thumoi'],
   miss: ['Cần có chính lá thư.', 'Cần biết ở nhà thầy có loại giấy và mực nào.'],
   wrongs: { toiqua: 'Ở nhà thầy không có loại mực và loại giấy của lá thư.', nha: 'Hôm trước cũng vậy, ở nhà không có giấy và mực của lá thư.' },
-  g: [], open: 2, openNeeds: ['q1'], done: 'Lá thư viết bằng giấy và mực của một nơi khác. Trên tay thầy cũng có vết mực ấy.' },
+  g: [], open: 2, openNeeds: ['q1'], done: 'Lá thư viết bằng giấy và mực của một nơi khác.' },
 
 { id: 'q3', ch: 2, n: 'Lá thư được viết ngày nào?', p: 'Thầy đi chép sách mười sáu tối. Hãy tìm dấu vết của lá thư trên một tờ giấy khác, rồi so với lịch của thầy.',
   ans: { opts: [['d11', 'Thứ Hai 11/1, tối chép đầu tiên'], ['d21', 'Thứ Năm 21/1'], ['d24', 'Chủ nhật 24/1'], ['d28', 'Thứ Năm 28/1, đêm thầy mất']], ok: ['d21'] },

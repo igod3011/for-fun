@@ -137,7 +137,7 @@ const cards = [
   f: [{ t: 'formsChess', a: 4409, b: 4416, q: '004409 tới 004416' }] },
 
 // ================= chương 2
-{ id: 'lichban', k: 'giay', ch: 2, pl: 'p401', n: 'Lịch bàn của thầy Nhã', src: 'Bàn viết', key: 1,
+{ id: 'lichban', k: 'giay', ch: 2, pl: 'p401', n: 'Lịch bàn của thầy Nhã', src: 'Kệ con cạnh cửa sổ', key: 1,
   h: `<p>Mỗi tối đi chép về, thầy ghi một dòng bằng mực tím.</p>
 <div class="doc hand"><table><tr><th>Thứ Hai 11/1 tới thứ Tư 20/1</th><td>chín tối, trang 1 tới 45. Tối thứ ba, 13/1: “Hóa ra là vậy. Vui quá. Mà thôi, coi như không biết.”</td></tr>
 <tr><th>Thứ Năm 21/1</th><td><b>trang 46 tới 49, thêm một tờ rời, hỏng một tờ</b></td></tr>
@@ -229,7 +229,7 @@ const cards = [
 
 // ================= chương 3
 { id: 'cuataysoi', k: 'suy', ch: 3, pl: 'santhuong', n: 'Cửa Tây vừa được mở bằng chìa', src: 'Bạn nhìn ra', key: 1,
-  h: `<p>Quanh lỗ khóa có dầu mới. Mạng nhện giăng từ cửa sang tường bị rách. Trên khóa và trên then không có vết cạy.</p>
+  h: `<p>Quanh lỗ khóa có dầu mới, mùi dầu máy khâu. Mạng nhện giăng từ cửa sang tường bị rách. Trên khóa và trên then không có vết cạy.</p>
 <p>Mấy hôm nay đã có người mở cửa này, bằng đúng chìa của nó, rồi khóa lại.</p>`,
   y: 'Người ra khỏi sân thượng đêm đó đi lối này.', f: [{ t: 'westUsed', q: 'bằng đúng chìa của nó' }] },
 
@@ -323,7 +323,7 @@ const cards = [
 
 { id: 'gangtay', k: 'vat', ch: 4, pl: 'p208', n: 'Đôi găng tay len', i: 'v-gangtay', src: 'Phơi trên thành bếp, phòng 208', key: 1,
   h: `<p>Găng len xám. Ngón cái và ngón trỏ bên phải có vệt <b>dầu lẫn gỉ sắt nâu</b>, sờ còn nhờn.</p>
-<p>Chị Khuê đặt cạnh miếng giấy đã lau khóa cửa Tây. Hai vệt cùng màu, cùng mùi dầu máy khâu.</p>`,
+<p>Chị Khuê đặt cạnh miếng giấy đã lau khóa cửa Tây. Hai vệt cùng màu, cùng mùi dầu máy khâu. “Loại này hàng xén nào cũng bán,” chị nói, “nhưng gỉ nâu lẫn trong dầu thì chỉ có ở cái khóa ấy.”</p>`,
   y: 'Người đeo đôi găng này vừa cầm cái khóa cửa Tây.', f: [{ t: 'gloveOil', who: 'loc', q: 'Hai vệt cùng màu, cùng mùi dầu máy khâu' }] },
 
 { id: 'xoxi', k: 'vat', ch: 4, pl: 'p208', n: 'Xô xỉ than phòng 208', i: 'v-xoxi', src: 'Hành lang tầng hai', key: 1,

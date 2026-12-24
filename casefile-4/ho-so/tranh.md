@@ -58,14 +58,14 @@ Flat cement roof, low parapet (70 cm, knee high). In the middle a square cement 
 - (13, 58) Mặt ngoài cửa Tây · chỉ bấm được sau `ch3`, vật vẫn có trong tranh
 
 ### `c-p401` · chương 1
-One-room flat of a poor teacher. Bed against the wall with a wooden chest half under it (front left), writing desk by the window (centre right), page-a-day calendar on the wall beside the desk, desk drawer, tall bookcase with a chess board on top (right), old brick chimney breast at the far right edge, a sheet of paper pinned next to the door (far left), small altar with the photo of a woman.
+One-room flat of a poor teacher. Bed against the wall with a wooden chest half under it (front left), writing desk by the window (centre right), small shelf beside the window with a page-a-day desk calendar on it, desk drawer, tall bookcase with a chess board on top (right), old brick chimney breast at the far right edge, a sheet of paper pinned next to the door (far left), small altar with the photo of a woman.
 
 - (58, 50) Bàn viết
 - (28, 84) Rương gỗ gầm giường
 - (82, 32) Tủ sách
 - (60, 74) Ngăn kéo bàn
 - (94, 60) Tường đầu hồi
-- (44, 36) Lịch treo cạnh bàn · chỉ bấm được sau `ch2`, vật vẫn có trong tranh
+- (44, 36) Quyển lịch trên kệ con cạnh cửa sổ · chỉ bấm được sau `ch2`, vật vẫn có trong tranh
 - (10, 40) Tờ giấy ghim cạnh cửa · chỉ bấm được sau `ch2`, vật vẫn có trong tranh
 
 ### `c-cong` · chương 2
