@@ -188,4 +188,4 @@ Tidy room of an old bachelor, stove rail at the left, table with a chess board i
 - `v-gangtay` grey wool gloves, brown oily stain on thumb and forefinger of the right one. Thẻ `gangtay` “Đôi găng tay len”, chỉ hiện khi tìm thấy thẻ này (chương 4).
 - `v-xoxi` metal bucket full of honeycomb coal slag, between it layers of burnt paper with straight edges. Thẻ `xoxi` “Xô xỉ than phòng 208”, chỉ hiện khi tìm thấy thẻ này (chương 4).
 - `v-chiatay` one iron key blackened by fire on a newspaper. Thẻ `chiatay` “Cái chìa trong xô xỉ”, chỉ hiện khi tìm thấy thẻ này (chương 4).
-- `v-bancuoi` cloth-bound book cover in dark red with a gold frame (no letters), half unwrapped, on a long table, a folded note beside it. Chỉ hiện ở cuối màn đối chất.
+- `v-bancuoi` cloth-bound book cover in dark blue with a gold frame (no letters), half unwrapped, on a long table, a folded note beside it. Chỉ hiện ở cuối màn đối chất.
