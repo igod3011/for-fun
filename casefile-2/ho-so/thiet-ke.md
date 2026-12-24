@@ -22,7 +22,7 @@ và đêm đó ông Lạc đang khiêng mấy cái khuôn đi tiêu hủy, sáng
 | Tên | Tuổi | Vai | Nói dối chuyện gì, vì sao |
 |---|---|---|---|
 | Ông Bảy Lạc (Trần Hữu Lạc) | 64 | Nạn nhân, thợ cả, chú ruột Chương | — |
-| Bà Sáu Chiêu (Nguyễn Thị Chiêu) | 58 | Chủ lò, mẹ Chương | Giấu món nợ 180 triệu và giấu việc bà đã thấy tờ biên nhận trong ngăn kéo con trai. Vì lò và vì con. |
+| Bà Sáu Chiêu (Nguyễn Thị Chiêu) | 63 | Chủ lò, mẹ Chương | Giấu món nợ 180 triệu và giấu việc bà đã thấy tờ biên nhận trong ngăn kéo con trai. Vì lò và vì con. |
 | **Anh Hai Chương (Trần Hữu Chương)** | 41 | Quản lý xưởng — **thủ phạm** | Giấu tất cả. |
 | Chú Tám Riềng (Nguyễn Văn Riềng) | 49 | Thợ đốt lò | Khai "ngủ suốt từ 1 giờ". Thật ra 1 giờ 30 còn sang nhà bà Mười xin thuốc, và đêm đó có uống rượu, bỏ lò 15 phút hồi 23 giờ 40. Sợ mất việc. |
 | Chị Năm Thắm (Phạm Thị Thắm) | 37 | Thợ chuốt, thợ vẽ men | Khai ngủ trong lán. Thật ra 1 giờ 50 đang giấu hai cái tô "hàng dạt" vào giỏ, và có thấy một người đẩy xe rùa qua sân. Sợ bị gọi là ăn cắp. |
