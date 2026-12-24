@@ -22,7 +22,7 @@ const people = [
     { id: 't1', q: 'Tối qua ông ở đâu?', a: 'Ông Lộc đặt cái phích xuống rồi mới trả lời.', gives: ['loc1'], m: 'binh' },
     { id: 't2', q: 'Dạo này thầy Nhã thế nào?', a: 'Ông nghĩ một lúc, tay lần theo cái dây đeo kính.', gives: ['loc2'], m: 'canh' },
     { id: 't3', q: 'Ông có hay lên sân thượng không?', a: 'Ông vỗ vỗ vào đầu gối phải.', gives: ['loc3'], m: 'binh' },
-    { id: 't4', q: 'Ông với thầy quen nhau lâu chưa?', a: '“Ba mươi năm. Năm 1969 tôi với ông ấy ở chung một phòng, hai cái giường một cái đèn. Ông ấy chấm bài, tôi cộng sổ, ai xong trước thì đi đun nước.”\n\n“Đánh cờ thì tôi thua nhiều hơn thắng. Thua hơn bao nhiêu ván thì tôi biết, dân kế toán mà. Nhưng tôi không nói đâu.” Ông cười, rồi thôi cười.', m: 'binh' },
+    { id: 't4', q: 'Ông với thầy quen nhau lâu chưa?', a: '“Ba mươi năm. Năm 1969 tôi với ông ấy ở chung một phòng, hai người một cái đèn. Ông ấy chấm bài, tôi cộng sổ, ai xong trước thì đi đun nước.”\n\n“Đánh cờ thì tôi thua nhiều hơn thắng. Thua hơn bao nhiêu ván thì tôi biết, dân kế toán mà. Nhưng tôi không nói đâu.” Ông cười, rồi thôi cười.', m: 'binh' },
     { id: 't5', q: 'Ông có tin là thầy tiêu tiền của bà con không?', a: '“Tôi không muốn tin.” Ông tháo kính, để nó rơi xuống ngực theo sợi dây. “Đêm qua mở rương ra, tôi đứng ngay đấy. Trống không. Tôi còn thò tay vào sờ, như người mất trí.”\n\n“Đồng chí tìm ra được ai khác thì cả khu này mang ơn đồng chí.”', m: 'canh' },
     { id: 't6', q: 'Sáng nào ông cũng đi bộ à?', needs: 'ch2', a: '“Bác sĩ Lại bảo tôi đi. Đường bằng thì gối đỡ cứng, chỉ leo bậc mới đau. 5 giờ tôi đi, về nhà thì vừa kịp nghe bản tin 6 giờ.”\n\n“Sáng nay cổng khóa, thành ra tôi đi quanh sân. Cứ tới chỗ vòng phấn thì tôi quay lại.”', m: 'binh' },
     { id: 't7', q: 'Hai gói tiền tới tay thầy Nhã thế nào?', needs: 'soquy', a: 'Ông Lộc gật đầu ngay, như đã đợi câu này từ sáng.', gives: ['loc4'], m: 'binh' },
@@ -34,6 +34,7 @@ const people = [
       a: 'Ông Lộc đọc lời em Mận hai lượt. Ông lấy tay che miệng, rồi bật cười một tiếng, ngượng nghịu.',
       near: {
         duongdi: '“Từ phòng tôi xuống sân sau hai phút. Đúng đấy, tôi đi mất chừng ấy.”',
+        loc5: '“Thì tôi vẫn ở nhà. Ngủ hay thức thì cũng là ở nhà, đồng chí.”',
         soquy: '“Sổ quỹ thì ghi tiền, có ghi giờ giấc của tôi đâu, đồng chí.” Ông nói nhẹ nhàng.',
         khachao: '“Phòng cô Thoa ở tầng bốn, phòng tôi ở tầng hai. Trên ấy nghe được gì thì dưới này tôi không nghe được.”',
         thoa4: '“Cô ấy nghe thấy thế à?” Ông im một lúc. “Phòng tôi cách hai tầng. Đài lại đang kêu.”',
@@ -42,6 +43,8 @@ const people = [
       a: 'Ông Lộc cầm tờ nội san, đưa ra xa rồi lại đưa vào gần. “Trời đất, còn giữ được cơ à?”',
       as: { s8: 'Ông Lộc nghe bạn nói hết. “Tiến Vũ,” ông nhắc lại. “Hai mươi năm rồi mới có người gọi tôi như thế.”' },
       near: {
+        loc6: '“Truyện hồi trẻ là của tôi. Cuốn ông Nhã chép thì tôi không biết. Tôi nói hai chuyện khác nhau.”',
+        phieunhap: '“Chữ in hoa.” Ông Lộc lật qua lật lại. “Viết kiểu này thì chịu, không biết là ai.”',
         lichban: '“Ông ấy ghi là vui à?” Ông đọc lại dòng chữ mực tím. “Trước mặt tôi thì ông ấy than. Có lẽ ông ấy than với bạn, còn vui thì để dành về nhà.”',
         goiqua: '“Đặt cả quà Tết cơ à?” Ông Lộc sờ lên tờ biên nhận. “Ông ấy hay thế lắm. Lo thì cứ lo, quà thì vẫn mua cho đủ mọi người.”',
         chuthuong: '“Đấy, đồng chí xem, thuốc ho.” Ông chỉ dòng ngày 26/1. “Còn 50.000 cho thằng Dũng nữa. Lương thì có chừng ấy.”',
@@ -49,7 +52,7 @@ const people = [
         suu5: '“Ông ấy biết à?” Ông Lộc quay ra nhìn cửa sổ. “Thế mà ông ấy không nói với tôi. Ông Nhã là thế, thích giữ một chuyện vui trong bụng.”',
         trangcuoi: '“Chữ đẹp quá.” Ông nhìn dòng bút chì bên lề rất lâu. “Ông ấy hóm thì vẫn hóm. Người buồn cũng đùa được mà, đồng chí.”',
         muctim: '“Mực tím thì ông ấy dùng từ hồi đi dạy. Tôi bảo đổi, ông ấy không đổi.”',
-        biennhan: '“Người quen làm sổ sách.” Ông gật gù. “Thị xã này nhà máy đóng cửa, thợ kế toán đi làm thuê khắp nơi. Tôi quen cũng phải chục người.”',
+        biennhan: '“‘Đúng tính người ấy.’” Ông đọc lại dòng bút chì. “Vậy là ông ấy đoán ra ai đấy. Ông Nhã đi dạy ba mươi năm, học trò với bạn bè đầy cả thị xã, đồng chí ạ.”',
         thumoi: '“Cái thư này ông ấy có đưa tôi xem. Tôi bảo: có người quý chữ ông thì ông cứ chép.”' } },
   ],
   near: {
@@ -116,6 +119,9 @@ const people = [
     gangtay: { a: 'Chị Khuê cầm đôi găng lên trước khi bạn kịp đưa ra. “Để tôi mượn thêm một lúc,” chị nói với ông Lộc. Ông gật đầu.', m: 'canh' },
     soho: 'Chị Khuê gập cuốn sổ lại. “Tờ này chưa phải lúc,” chị nói nhỏ với bạn.',
     phuong4: 'Chị Khuê khẽ lắc đầu. “Đừng nói bà ấy đã khai. Để lát nữa.”',
+    noisan: '“Giấy hồi ấy xấu quá, nhòe cả chữ.” Ông Lộc vuốt lại góc trang bị quăn.',
+    s8: '“Tiến Vũ,” ông Lộc nhắc lại. “Lâu lắm rồi tôi mới nghe ai gọi cái tên ấy.”',
+    gapman: '“Con bé ngoan. Đưa tận tay không được thì mang về, thế là phải.”',
     sochia: 'Chị Khuê giữ tờ sổ lại. “Để ông ấy nói về cái cửa trước đã,” chị thì thầm.',
     chiatay: 'Chị Khuê bỏ cái chìa vào túi áo mình. “Chìa này lát nữa hãy đưa.”',
     s7: 'Chị Khuê hắng giọng. “Biết thì cứ biết. Đợi đủ mặt mọi người rồi hãy nói.”',
@@ -160,6 +166,7 @@ const people = [
     { on: 'dung1', with: ['bienbanbac'], gives: ['dung3'], m: 'vo',
       a: 'Anh Dũng đọc tới tên mình thì đập tay xuống sàn. Rồi anh ngồi im, hai tay ôm đầu.',
       near: {
+        dung3: '“Em nhận rồi còn gì. Đừng bắt em nói lại lần nữa.”',
         chuthuong: '“Chú dặn thế đấy. Dặn thì dặn, em vẫn phải đi kiếm tiền chứ.” Anh gạt cuốn sổ ra, mặt đỏ lên.',
         duongdi: '“Phố Ga thì em đỗ xe ở đấy suốt. Mười phút, đúng rồi. Thì sao?”',
         suu1: '“Đấy, chú Sửu thấy em đi rồi còn gì. 19 giờ 20.”',
@@ -167,6 +174,7 @@ const people = [
     { on: 'dung3', with: ['maubao'], gives: ['dung4'], m: 'vo',
       a: 'Anh Dũng nhìn mẩu giấy báo. Hai tai anh đỏ lên. Anh ngồi xuống mép giường, mãi mới mở miệng.',
       near: {
+        dung4: '“Lúc đầu em nói dối. Giờ thì hết rồi.”',
         ruong: '“Chìa sau tấm ảnh thím thì em biết từ bé. Biết thì là em lấy à?” Anh nói cứng, nhưng mắt nhìn xuống sàn.',
         lichban: '“Hôm 24 chú xem thì còn đủ.” Anh đọc lại dòng ấy. “Còn đủ… chú ghi thế à?” Anh định nói thêm gì đó rồi thôi.',
         soquy: '“Em biết chú giữ tiền của bà con. Cả khu ai chẳng biết.”',
@@ -178,7 +186,7 @@ const people = [
       nhasach: '“Không có thật à?” Anh Dũng đọc lại hai lần. “Thế là em giục chú đi làm cho ma.” Anh đấm vào thành giường.',
       s3: '“Vậy là em đẩy chú vào đấy.” Chị Khuê lắc đầu: “Người viết cái thư mời đẩy. Anh thì không.”',
       suu5: '“Hóa ra chú tủm tỉm vì thế.” Anh cười, mà nước mắt chảy ra. “Chú giấu dở lắm. Em mà hỏi thêm câu nữa là chú nói rồi.”',
-      lichban: '“13/1, đúng hôm chú về tủm tỉm đấy. Chú còn hát. Chú em hát dở kinh khủng.”' },
+      lichban: '“Cái chăn nào nhỉ? Mà 13/1 thì đúng hôm chú về tủm tỉm đấy. Chú còn hát. Chú em hát dở kinh khủng.”' },
     dung4: {
       lichban: '“Chú chỉ xem bên ngoài thôi. Dấu với chữ ký còn nguyên thì chú tin.” Anh tính nhẩm. “Hai hôm sau em mới xé.”',
       loc4: '“Bác Lộc nói thế thì em biết thế. Lúc em xé ra, bên trong là giấy báo. Còn nó thành giấy báo từ lúc nào thì em chịu.”',
@@ -208,6 +216,7 @@ const people = [
     s2: '“Vậy là chú không định chết.” Anh nói rất khẽ. Rồi anh nói lại lần nữa, to hơn.',
     cuataysoi: '“Cửa ấy em tưởng hàn chết rồi. Hồi bé em đá bóng vào suốt.”',
     chenbe: '“Bộ chén của thím đấy.” Anh lấy vạt áo lau cái chén, dù nó đã sạch.',
+    bienbanbac: { a: 'Anh Dũng thấy tên mình trong tờ giấy thì quay mặt đi. “Cất đi hộ em.”', m: 'canh' },
     hoctuong: '“À, chuột to đây.” Anh Dũng cười khẩy. “Chú mà biết thì chú cười cả tuần.”',
     soquy: '“Chú ký ‘nguyên niêm phong’. Chú tin người lắm.”',
     soho: { a: '“Một trăm bảy mươi tư triệu.” Anh Dũng tính xong thì đứng phắt dậy. Chị Khuê giữ vai anh lại. “Ngồi xuống. Chiều nay anh được nghe hết.”', m: 'cai' },
@@ -256,11 +265,13 @@ const people = [
       a: 'Bà Phượng khoanh tay lại. Cái vòng cẩm thạch thôi kêu.',
       as: { thocuu: '“Ông Cửu nói rồi à? Đã trả thêm tiền cho ông ấy im mồm.” Bà Phượng khoanh tay lại.' },
       near: {
+        phuong3: '“Thì chị xin lỗi rồi đấy. Đàn bà có của, phải biết giữ mồm.”',
         duongdi: '“Từ tiệm ra cổng một phút, đúng rồi. Mà tối qua chị có ra cổng đâu.”',
         ruong: '“Rương của thầy trên tầng bốn, chị ở tầng một. Chị béo thế này, em bảo chị leo à?”' } },
     { on: 'phuong2', with: ['soho', 's7'], gives: ['phuong4'], m: 'vo',
       a: 'Bà Phượng nhìn cuốn sổ của chính mình. Bà với tay tìm cái ghế, ngồi xuống mà không nhìn. “Đóng hộ tôi cái cửa,” bà nói.',
       near: {
+        phuong4: '“Câu trước là câu ông ấy dặn. Câu sau mới là câu của tôi.”',
         dung4: '“Giấy báo?” Bà Phượng chớp mắt mấy cái. “Lúc chị gói thì là tiền. Ra khỏi tiệm rồi ai làm gì thì sao chị biết được.”',
         s4: '“Em nói thế là em bảo chị gói giấy báo à?” Bà cười, mà không nhìn bạn. “Tiệm này mở mười hai năm rồi. Chị thiếu của ai một phân bao giờ chưa?”',
         maubao: '“Báo thì ở đâu chẳng có. Tiệm chị gói hàng bằng giấy có dấu, không dùng báo.”',
@@ -272,6 +283,7 @@ const people = [
   ],
   near: {
     phuong3: {
+      phuong4: '“Giấu trộm cũng có, giấu chủ nợ cũng có.” Bà Phượng không nhìn bạn. “Chủ nợ nhiều hơn.”',
       soho: 'Bà Phượng nhìn cuốn sổ rồi nhìn cái hốc. “Bà giấu trộm,” chị Khuê hỏi, “hay giấu chủ nợ?” Bà không trả lời. Bà với tay kéo tấm lịch che lại, dù chẳng còn gì để che.',
       hoctuong: '“Thì chị vừa nói đấy. Có hai mươi phân thôi, làm sao mà chui sang đâu được.”',
       khachao: '“Tầng bốn nghe được gì thì chị không biết. Ông Cửu đục ầm ầm bên tai chị.”' },
@@ -299,6 +311,8 @@ const people = [
     vethan: '“Mắt chị kém, chị chẳng thấy gì. À… có thấy. Khiếp thật.”',
     cuataysoi: '“Cầu thang Tây thì chị không đi. Chị ở đầu bên này.”',
     chenbe: '“Rơi xuống bể à? Từ sáng chị uống nước máy đấy.” Bà đặt cốc nước xuống.',
+    thocuu: '“Ông Cửu thì thật thà.” Bà Phượng thở dài. “Thật thà quá.”',
+    s6: '“Thế đã rõ chưa? Tường của chị, vàng của chị.”',
     bienbanbac: '“Thằng Dũng thì chị biết. Tháng trước nó đem cái nhẫn của bà thím ra bán, rồi lại chạy tới chuộc.”',
     hangngo: '“Ngô bà Ngọ thì ngon thật. Chỉ tội cháy.”',
     hoctuong: { a: 'Bà Phượng kéo tấm lịch cho ngay lại. “Em đứng xa ra, kẻo vữa rơi vào áo.”', m: 'canh' },
@@ -348,6 +362,8 @@ const people = [
       a: 'Chú Sửu nhìn hai cái phong bì. Chú kéo ghế ra, nhưng rồi vẫn đứng.',
       as: { hangngo: 'Chú Sửu nghe tới hai bắp ngô thì đưa tay lên bỏ mũ xuống. “Bà Ngọ nhớ giờ tài thật,” chú nói.' },
       near: {
+        suu3: '“Vâng, câu đầu tôi nói dối. Câu sau là thật.”',
+        suu4: '“Vâng, lúc 21 giờ 12 tôi còn ngồi đấy. Sáu phút sau thì không.”',
         thumoi: '“Phòng đọc cũ à?” Chú sờ chùm chìa khóa. “Chìa phòng ấy thì… nhà máy còn nhiều phòng lắm, các đồng chí ạ.”',
         othu: '“Ô ấy bỏ không.” Chú nhìn cái ô thư, rồi nhìn đi chỗ khác. “Tôi lau tuốt cả dãy. Chắc thế.”',
         giaytrang: '“Phòng ấy có người vào à?” Chú hỏi mà không có vẻ ngạc nhiên.',
@@ -357,6 +373,8 @@ const people = [
   ],
   near: {
     suu2: {
+      suu3: '“Vâng, tối qua tôi đi lấy tiền, có lên được đâu. Tôi bảo ngại lạnh là nói tránh đi.”',
+      suu4: '“Không phải vì lạnh. Thầy giáo dặn thì tôi không lên.” Chú cúi đầu. “Tôi nói tránh đi, tôi xin lỗi.”',
       khaychen: '“Tôi uống chè bằng bộ chén này suốt.” Chú nhìn cái khay. “Nhưng tối qua thì không phải tôi.”',
       phich: '“Tối thứ Năm nào thầy giáo cũng mang cái phích này.” Chú định sờ vào, rồi rụt tay lại. “Tôi không lên. Tôi nói thật.”',
       s1: '“Tôi biết các đồng chí nghĩ gì. Người hay ngồi với thầy là tôi.” Chú thở dài. “Tối qua không phải tôi.”',
@@ -400,6 +418,7 @@ const people = [
     cuataysoi: '“Có dầu à?” Chú khom người ngửi. “Dầu máy khâu. Tôi thì tôi dùng mỡ bò.”',
     chenbe: '“Khổ. Bể này sáng nay tôi mới tháo nước.” Chú lau cái chén vào vạt áo. “Rơi từ trên xuống mà không mẻ, thế là rơi xuống nước.”',
     bongden: '“Bóng này đầu tháng tôi mới thay. Tôi vặn chặt lắm.”',
+    hangngo: '“Ngô bà Ngọ thì chắc bắp.” Chú Sửu nói nhỏ, tay xoay cái mũ.',
     bienbanbac: '“Thằng Dũng nó không ác đâu. Nó hỏng ở hai bàn tay thôi.”',
     hoctuong: '“Thế ra không phải chuột. Bà ấy bảo tôi đánh bả mất hai gói.”',
     soquy: '“Tôi nộp rồi, có dấu đây. Bán cả con xe đạp đấy, các đồng chí ạ.”',
@@ -454,12 +473,15 @@ const people = [
         trangcuoi: 'Cô Thoa nhìn mấy chữ g cụt đuôi. Cô không chối nữa. Cô kéo tấm khăn trên bàn ra, bên dưới là cái máy chữ.',
         quydinh: 'Cô Thoa nhìn mấy chữ g cụt đuôi. Cô không chối nữa. Cô kéo tấm khăn trên bàn ra, bên dưới là cái máy chữ.' },
       near: {
+        thoa2: '“Dạ, em nói dối. Em xin lỗi. Em không chỉ may thôi.”',
+        thoa3: '“Dạ, em có biết. Em biết từ đêm qua.”',
         thumoi: '“Thư mời của thầy ạ?” Cô Thoa cầm tờ giấy rồi trả lại ngay. “Em… em không biết. Em xin lỗi, để em nhặt mấy cái kim đã, kẻo anh chị giẫm phải.”',
         lathu: 'Cô Thoa nhìn lá thư, mặt trắng ra. “Dạ, đêm qua em nghe đọc rồi. Anh chị cất đi hộ em.”',
         othu: '“Ô thư 304 ạ?” Cô nói đúng số trước khi bạn kịp chỉ. Rồi cô cúi xuống tìm cái kéo.' } },
     { on: 'thoa1', with: ['khachao', 's5'], gives: ['thoa4'], m: 'vo',
       a: 'Cô Thoa ngồi xuống bên máy khâu. Chân cô đặt lên bàn đạp mà không đạp.',
       near: {
+        thoa4: '“Dạ, lúc đầu em bảo không nghe. Em sợ, em nói dối.”',
         bienban: '“21 giờ 44…” Cô nhìn lên đồng hồ treo tường. “Dạ, lúc ấy em đang ghim áo ạ. Em có một mình… à không, có khách.”',
         duongdi: '“Dạ, cầu thang Tây ngay sát phòng em. Mà cửa trên ấy khóa rồi, có ai đi đâu ạ.” Nói xong cô nhìn ra cửa.',
         cuatay: '“Cửa ấy khóa từ hồi em mới về đây ạ.” Cô vò cái thước dây. “Em không để ý. Em xin lỗi.”',
@@ -468,6 +490,7 @@ const people = [
     { on: 'thoa2', with: ['banthan'], gives: ['thoa3'], m: 'vo',
       a: 'Bạn lật tới tờ không số, giữa trang 48 và trang 49. Cô Thoa chưa đọc đã khóc.',
       near: {
+        thoa3: '“Dạ, chuyện ấy em giấu tới sau cùng.”',
         lathu: '“Dạ, em nghe anh công an đọc rồi.” Cô quay mặt đi. “Chữ thầy đẹp quá ạ.” Hỏi thêm thì cô chỉ lắc đầu.',
         vethan: 'Cô Thoa nhìn những nét lõm, môi run run. “Em… để em nghĩ đã ạ.”',
         s2: '“Thầy chép nó hôm 21/1 ạ?” Cô nói nhỏ quá, bạn phải hỏi lại. Cô lắc đầu: “Dạ, không có gì.”',
@@ -503,6 +526,13 @@ const people = [
     trangcuoi: { a: '“Chữ thầy…” Cô Thoa đưa ngón tay lên, rồi thấy ngón tay mình đen, cô hạ xuống.', m: 'canh' },
     phongbi: '“Chú Sửu cũng nhận phong bì ạ?” Cô Thoa hỏi, rồi giật mình vì chữ “cũng” của mình.',
     othu: { a: '“Dạ… ô ấy của nhà 304. Nhà ấy đi rồi ạ.” Cô xếp lại chồng vải đã ngay ngắn.', m: 'canh' },
+    taythoa: { a: 'Cô Thoa nhìn xuống tay mình. Cô lấy vạt áo lau, lau mãi mà mấy đầu ngón tay vẫn đen.', m: 'canh' },
+    maychu: { a: '“Máy này em mua lại của người ta ạ.” Cô kéo tấm khăn cho ngay ngắn.', m: 'canh' },
+    quydinh: { a: 'Cô Thoa đọc rất nhanh, như đã đọc rồi. “Dạ,” cô nói.', m: 'canh' },
+    banthan: { a: 'Cô Thoa vuốt phẳng mép xấp giấy than. “Em có lệ giữ lại một bản,” cô nói. “Em không nghĩ có ngày phải đem ra.”', m: 'canh' },
+    phieunhap: '“Dạ, tờ này kẹt dưới gầm máy. Em tìm mãi không ra.”',
+    khachao: { a: '“Bà ấy khó tính mà tốt bụng ạ.” Cô Thoa đọc tới dòng cuối thì ngừng lại.', m: 'canh' },
+    s5: { a: 'Cô Thoa nhìn ra phía cầu thang Tây. Cửa phòng cô đang mở, cô đứng dậy khép lại.', m: 'canh' },
     chenbe: '“Đúng bộ của thầy ạ. Thế là tìm lại đủ sáu cái rồi.”',
     bongden: { a: '“Em xin lỗi, em có thấy nó tắt mà em không báo.”', m: 'canh' },
     bienbanbac: '“Anh Dũng hay về muộn. Thầy cứ để đèn đợi, em đi qua thấy suốt.”',
