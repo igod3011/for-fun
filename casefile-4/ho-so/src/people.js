@@ -482,7 +482,7 @@ const people = [
       a: 'Cô Thoa ngồi xuống bên máy khâu. Chân cô đặt lên bàn đạp mà không đạp.',
       near: {
         thoa4: '“Dạ, lúc đầu em bảo không nghe. Em sợ, em nói dối.”',
-        bienban: '“21 giờ 44…” Cô nhìn lên đồng hồ treo tường. “Dạ, lúc ấy em đang ghim áo ạ. Em có một mình… à không, có khách.”',
+        bienban: '“21 giờ 44…” Cô nhìn lên đồng hồ treo tường. “Dạ, lúc ấy em đang ghim áo ạ. Kim nhỏ lắm, em phải nhìn kỹ, em không để ý được gì khác.”',
         duongdi: '“Dạ, cầu thang Tây ngay sát phòng em. Mà cửa trên ấy khóa rồi, có ai đi đâu ạ.” Nói xong cô nhìn ra cửa.',
         cuatay: '“Cửa ấy khóa từ hồi em mới về đây ạ.” Cô vò cái thước dây. “Em không để ý. Em xin lỗi.”',
         bongden: '“Dạ, tối qua đèn cầu thang có tắt. Em tưởng nó cháy bóng.” Cô nói nhỏ dần.',
