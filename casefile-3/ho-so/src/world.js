@@ -40,8 +40,8 @@ const scenes = [
     { x: 52, y: 88, l: 'Cái bục gỗ', t: 'Cái bục nằm giữa sân, kéo dài từ chân hiên này gần tới chân hiên kia.', g: ['bucgo'] },
     { x: 32, y: 79, l: 'Hoa giấy trên mặt bục', t: 'Chị Hạ không cho ai đặt chân lên. Chị cúi xuống nhìn ngang mặt gỗ.', g: ['hoagiam'] },
     { x: 13, y: 92, l: 'Góc bục', t: 'Ở mỗi góc có một vòng sắt chôn dưới nền.', g: ['daybuc'] },
-    { x: 87, y: 91, l: 'Mép phải của bục', t: 'Có một góc vải đỏ lòi ra dưới mép gỗ.', g: ['denlong'] },
-    { x: 72, y: 91, l: 'Gầm bục', t: 'Chị Hạ áp má xuống nền gạch, rọi đèn pin vào khe hở. Có ánh kim loại.', needs: 'denlong', g: ['concadong'] },
+    { x: 79, y: 80, l: 'Mép phải của bục', t: 'Có một góc vải đỏ lòi ra dưới mép gỗ.', g: ['denlong'] },
+    { x: 68, y: 92, l: 'Gầm bục', t: 'Chị Hạ áp má xuống nền gạch, rọi đèn pin vào khe hở. Có ánh kim loại.', needs: 'denlong', g: ['concadong'] },
     { x: 10, y: 50, l: 'Chậu nước của anh Tín', t: 'Chị Hạ xin chú Đấu một khúc gỗ dư, cùng loại với gỗ đóng bục.', needs: 'bucgo', g: ['khucgo'] },
     { x: 90, y: 48, l: 'Anh Tín xắn tay áo', t: '“Để em làm thử cho. Chị coi đồng hồ nghe.”', needs: ['ch3', 'thungden'], g: ['lamthu'] } ] },
 
@@ -71,7 +71,7 @@ const scenes = [
   spots: [
     { x: 49, y: 68, l: 'Thùng đèn lồng', t: 'Bạn nhấc từng cái đèn ra khỏi thùng.', g: ['thungden'] },
     { x: 22, y: 45, l: 'Mấy chồng đồ sứ', t: 'Bạn lật thử đáy một cái tô.', g: ['tusu'] },
-    { x: 87, y: 83, l: 'Rương của bà Hường', t: 'Bà Hường mở khóa, lấy ra một tấm ảnh bọc trong khăn tay.', needs: ['ch4', 'huong6'], g: ['anhxom'] } ] },
+    { x: 80, y: 80, l: 'Rương của bà Hường', t: 'Bà Hường mở khóa, lấy ra một tấm ảnh bọc trong khăn tay.', needs: ['ch4', 'huong6'], g: ['anhxom'] } ] },
 
 { id: 'phongquyen', n: 'Phòng 3, cô Quyên', ch: 4, needs: 'ch4', shut: 'Chưa có lý do gì để khám phòng này.', x: 40, y: 26, lab: 'r', sub: 'giangiua',
   intro: 'Căn phòng gọn gàng. Một cánh cửa mở ra gian giữa, một cánh cửa kính mở thẳng ra hiên. “Anh chị cứ xem,” cô Quyên nói. “Tôi chỉ xin đừng làm nhăn bản vẽ.”',
