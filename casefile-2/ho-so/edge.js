@@ -16,13 +16,15 @@ let bad = 0; const t = (n, ok) => { console.log(ok ? 'đạt ' : 'HỎNG', n); i
 
   // 2. a damaged save must not block the game, and must not be mistaken for blocked storage
   { const p = await b.newPage(), e = []; p.on('pageerror', x => e.push(x.message));
-    await p.goto(url); await p.evaluate(() => localStorage.setItem('benchua.v1', '{"v":1,"on":1,"ch":'));
+    await p.goto(url); await p.evaluate(() => localStorage.setItem('benchua.v2', '{"v":2,"on":1,"ch":'));
     await p.reload(); const started = await p.locator('[data-act=start]').count();
     await p.click('[data-act=start]'); await p.click('[data-go=map]');
     t('bản lưu hỏng: chơi lại từ đầu, không báo nhầm là bị chặn lưu', !e.length && started === 1 && await p.locator('.warn').count() === 0);
     // a save from a future version is ignored, not half-loaded
-    await p.evaluate(() => localStorage.setItem('benchua.v1', JSON.stringify({ v: 9, on: 1, ch: 3 })));
-    await p.reload(); t('bản lưu của phiên bản khác thì bỏ qua', await p.locator('[data-act=start]').count() === 1); }
+    await p.evaluate(() => localStorage.setItem('benchua.v2', JSON.stringify({ v: 9, on: 1, ch: 3 })));
+    await p.reload(); const v9 = await p.locator('[data-act=start]').count() === 1;
+    await p.evaluate(() => { localStorage.clear(); localStorage.setItem('benchua.v1', JSON.stringify({ v: 1, on: 1, ch: 3, cards: ['khamnghiem'] })); });
+    await p.reload(); t('bản lưu của phiên bản khác thì bỏ qua', v9 && await p.locator('[data-act=start]').count() === 1); }
 
   // 3. one round trip using nothing but the keyboard
   { const p = await b.newPage(); await p.goto(url);
@@ -68,7 +70,7 @@ let bad = 0; const t = (n, ok) => { console.log(ok ? 'đạt ' : 'HỎNG', n); i
 
   // 7. nothing in the files the player gets may give the answer away in plain text
   { const files = ['index.html', 'README.md', 'HUONG-DAN-ANH.md', 'css/style.css', 'js/app.js', 'js/data.js', 'images/danh-sach.js'].filter(f => fs.existsSync(path.join(root, f)));
-    const leak = /mép bể|khuôn số 9|xô chú|giật cái két|Conan|thủ phạm là/i;
+    const leak = /mép bể|khuôn số 9|xô chú|giật cái|thùng gỗ|Conan|thủ phạm là/i;
     const hit = files.filter(f => leak.test(fs.readFileSync(path.join(root, f), 'utf8')));
     const data = fs.readFileSync(path.join(root, 'js/data.js'), 'utf8');
     const readable = /[ăâđêôơưàáạảãèéẹẻẽìíịỉĩòóọỏõùúụủũỳýỵỷỹ]/i.test(data);
@@ -78,9 +80,9 @@ let bad = 0; const t = (n, ok) => { console.log(ok ? 'đạt ' : 'HỎNG', n); i
   // 8. text contrast on the colours the interface really uses
   { const lum = h => { const c = [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
     const cr = (a, z) => { const [x, y] = [lum(a), lum(z)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
-    const ink = '#241A13', ink2 = '#6B5B49', clay = '#A33F26', clay2 = '#7E2F1C', pine = '#24301F', ok = '#3A6B3C', bad2 = '#96351A';
+    const ink = '#241A13', ink2 = '#5E4F3E', clay = '#A33F26', clay2 = '#7E2F1C', pine = '#24301F', ok = '#3A6B3C', bad2 = '#96351A';
     const paper = '#E8DFC9', sheet = '#F4EEDE', plaster = '#FBF7EA', sand = '#DCCFB0', glow = '#E2A32A';
-    const pairs = [[ink, paper], [ink, sheet], [ink, plaster], [ink, sand], [ink2, paper], [ink2, sheet], [ink2, plaster],
+    const pairs = [[ink, paper], [ink, sheet], [ink, plaster], [ink, sand], [ink2, paper], [ink2, sand], [ink2, sheet], [ink2, plaster],
       [clay, paper], [clay, sheet], [clay2, paper], [clay2, sand], [ok, paper], [bad2, paper], [bad2, sheet],
       ['#FBF7EA', pine], ['#FBF7EA', clay2], ['#E8DFC9', pine], [ink, glow]].map(([a, z]) => [a, z, cr(a, z)]);
     const low = pairs.filter(x => x[2] < 4.5);

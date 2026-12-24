@@ -14,7 +14,8 @@ for (const k of Object.keys(A).sort()) {
 }
 const art = {}; for (const k in A) art[name[k]] = A[k].replace(/\n/g, '');
 for (const c of cards) if (c.i) { if (!name[c.i]) throw Error('no picture ' + c.i); c.i = name[c.i]; }
-for (const s of world.scenes) { s.i = name['c-' + s.id]; if (!s.i) throw Error('no scene picture ' + s.id); }
+for (const s of world.scenes) { s.i = name['c-' + s.id]; if (s.alt) s.i2 = name['c-' + s.id + s.alt.suffix]; if (!s.i || (s.alt && !s.i2)) throw Error('no scene picture ' + s.id); }
+world.accuse.final.i = name['v-bancuoi'];
 for (const p of people) { p.i = base['p-' + p.id]; if (!p.i) throw Error('no portrait ' + p.id); }
 
 const data = { cards, people, ...world, moods: MO, man: base['p-man'], art };
@@ -26,14 +27,14 @@ fs.writeFileSync(path.join(__dirname, '../js/data.js'), `window.HO_SO="${buf.toS
 const list = (o, fn) => Object.entries(o).map(([k, v]) => fn(name[k] || k, v)).sort().join('\n');
 fs.writeFileSync(path.join(__dirname, '../HUONG-DAN-ANH.md'), `# Thay tranh bằng ảnh của bạn
 
-Trò chơi tự vẽ lấy toàn bộ tranh bằng mã, nên mở ra là chơi được ngay. Nếu bạn muốn thay bằng ảnh do Gemini
-(hoặc bất cứ công cụ nào) tạo ra thì làm ba bước:
+Tranh trong trò chơi được vẽ sẵn bằng mã, mở ra là chơi được ngay. Nếu muốn thay bằng ảnh do Gemini
+(hoặc công cụ khác) tạo ra thì làm ba bước:
 
 1. Tạo ảnh theo đúng tên file bên dưới, ví dụ \`canh-01.png\`, \`nguoi-03-2.jpg\`.
 2. Chép chúng vào thư mục \`images/\`.
 3. Mở \`images/danh-sach.js\` và thêm tên file vào danh sách.
 
-Thiếu file nào thì trò chơi tự dùng lại tranh vẽ sẵn của file đó, nên bạn thay dần cũng được.
+Thiếu file nào thì trò chơi dùng tranh vẽ sẵn của file đó, nên bạn có thể thay dần từng tấm.
 
 ## Đoạn mô tả phong cách (dán trước mọi lời nhắc)
 
@@ -52,21 +53,21 @@ Thiếu file nào thì trò chơi tự dùng lại tranh vẽ sẵn của file �
 ## Bìa và sơ đồ
 
 **\`bia\`**
-> Miệng một lò gốm đốt củi đang cháy trong đêm, nhìn chếch từ bên hông; một người đứng quay lưng về phía người xem, nhìn vào lửa; củi chất thành đống bên cạnh; khói bốc lên bầu trời đầy sao.
+> Miệng một lò gốm đốt củi đang cháy trong đêm, nhìn chếch từ bên hông. Một người đứng quay lưng về phía người xem, nhìn vào lửa. Củi chất thành đống bên cạnh, khói bốc lên bầu trời đầy sao.
 
 **\`bando\`**
-> Sơ đồ một xưởng gốm ven sông nhìn từ trên cao, vẽ như bản đồ tay: nhà ở phía tây, sân phơi hàng mộc ở giữa, buồng khuôn ở phía bắc, lò bầu và kho củi ở phía đông, hố tro và bến đò ở đông bắc, ngõ đất chạy ra đường cái ở tây nam, sông chạy vòng phía trên.
+> Sơ đồ một xưởng gốm ven sông nhìn từ trên cao, vẽ tay. Sông chảy ngang hết mép trên. Buồng khuôn ở phía trên, hơi lệch trái. Hố tro nằm trên bờ, phía trên bên phải, cạnh bến đò. Nhà trên ở bên trái, sân phơi ở giữa phía dưới, lò bầu ở bên phải, nhà kho củi ở dưới lò. Một cái hiên lợp mái nối nhà trên, buồng khuôn và lò. Một lối đất chạy từ sau buồng khuôn, qua hố tro, vòng xuống sân phơi. Ngõ đất ra đường cái ở góc dưới bên trái.
 
 ## Cảnh
 
 ${list(P.scenes, (k, v) => `**\`${k}\`**\n> ${v}.\n`)}
 ## Chân dung
 
-Mỗi người có bốn vẻ mặt. Giữ nguyên khuôn mặt, quần áo và ánh sáng giữa bốn tấm, chỉ đổi vẻ mặt:
+Mỗi người có sáu vẻ mặt. Giữ nguyên khuôn mặt, quần áo và ánh sáng giữa sáu tấm, chỉ đổi vẻ mặt:
 
 ${Object.entries(P.moods).map(([k, v]) => `- \`…-${MO[k]}\`: ${v}`).join('\n')}
 
-${Object.entries(P.people).map(([k, v]) => `**\`${base[k]}-1\` … \`${base[k]}-4\`**\n> ${v}, ${P.moods.binh}.\n`).sort().join('\n')}
+${Object.entries(P.people).map(([k, v]) => `**\`${base[k]}-1\` … \`${base[k]}-6\`**\n> ${v}, ${P.moods.binh}.\n`).sort().join('\n')}
 ## Vật chứng
 
 Lời nhắc cho tranh vật chứng nằm trong \`ho-so/loi-nhac-vat-chung.md\`, vì đọc nó là lộ mất các đầu mối.

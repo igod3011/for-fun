@@ -184,8 +184,8 @@ A['c-lo'] = wrap(800, 560,
   + rect(742, 390, 40, 54, '#4A3322') + line('M762 404v26', C.tin, 5) + circ(762, 436, 5, C.clay)
   + smoke(380, 230, 1.2, '#55504A', .4));
 
-seed = 53;
-A['c-buongkhuon'] = wrap(800, 560,
+// the cupboard is shut until the player has opened it
+const mouldRoom = open => { seed = 53; return wrap(800, 560,
   brickWall(-5, -5, 810, 400, '#A2735A') + rect(-5, -5, 810, 30, C.dark)
   + rect(-5, 390, 810, 180, '#B9B2A2') + grain(0, 396, 800, 170, 220, '#99937F', { r: 2.2, o: .45 })
   + tinRoof(-40, -30, 900, 60, '#6E7478', '#464B4E')
@@ -209,16 +209,18 @@ A['c-buongkhuon'] = wrap(800, 560,
   + path('M62 524L54 448Q96 436 138 448L132 524Z', '#C7B68E') + line('M54 448Q96 436 138 448', C.ink, 2.5)
   + grain(56, 450, 82, 72, 40, '#A8966E', { r: 2.2, o: .5 })
   // the mold cabinet at the back right
-  + rect(452, 96, 210, 300, '#6B4F32') + rect(464, 108, 186, 276, '#4A3322')
+  + (!open ? '<g data-tt="dong">' + rect(452, 96, 210, 300, '#6B4F32') + [462, 560].map(x => rect(x, 108, 92, 276, C.wood) + rect(x + 12, 124, 68, 110, '#7A5630') + rect(x + 12, 252, 68, 116, '#7A5630') + line(`M${x} 108h92v276h-92Z`, C.soot, 3)).join('') + rect(538, 236, 38, 30, C.steel) + circ(557, 248, 5, C.soot) + line('M557 250v9', C.soot, 4) + '</g>'
+  : '<g data-tt="mo">' + rect(452, 96, 210, 300, '#6B4F32') + rect(464, 108, 186, 276, '#4A3322')
   + [0, 1, 2, 3].map(r => [0, 1, 2].map(c2 => { const k = r * 3 + c2 + 1;
     return rect(470 + c2 * 62, 114 + r * 68, 56, 62, k === 9 ? '#3E3226' : '#8A7A5E')
       + (k === 9 ? '' : ell(498 + c2 * 62, 145 + r * 68, 20, 14, C.plaster) + ell(498 + c2 * 62, 148 + r * 68, 13, 8, '#D8CDB4'))
       + txt(474 + c2 * 62, 128 + r * 68, k, 13, C.paper); }).join('')).join('')
-  + circ(466, 250, 7, C.steel) + rect(458, 244, 22, 14, 'none', `stroke="${C.steel}" stroke-width="4"`)
+  + '</g>')
   // hose coiled on a hook, water tap
   + circ(92, 150, 34, 'none', `stroke="#4A6B4A" stroke-width="12"`) + circ(92, 150, 20, 'none', `stroke="#4A6B4A" stroke-width="12"`)
   + line('M92 184l6 60', '#4A6B4A', 10) + rect(80, 244, 28, 18, C.steel)
-  + grain(0, 400, 800, 160, 100, C.plaster, { r: 2.4, o: .35 }));
+  + grain(0, 400, 800, 160, 100, C.plaster, { r: 2.4, o: .35 })); };
+A['c-buongkhuon'] = mouldRoom(false); A['c-buongkhuon-mo'] = mouldRoom(true);
 
 seed = 61;
 A['c-khocui'] = wrap(800, 560,
@@ -338,18 +340,24 @@ A['c-hotro'] = wrap(800, 560,
   + path('M132 352Q180 384 206 420L160 420Q130 384 108 352Z', '#9A9078')
   + grain(110, 352, 100, 70, 40, '#B0A68C', { r: 2.4, o: .5 }));
 
-// ---------------- PORTRAITS 360x440, four expressions each
-const MOODS = ['binh', 'canh', 'dong', 'vo'];
+// ---------------- PORTRAITS 360x440, six expressions each
+// calm, guarded, alarmed, broken, angry, crushed. bi / bo = inner / outer end of the brow, minus is up
+const MOODS = ['binh', 'canh', 'dong', 'vo', 'gan', 'guc'];
 const MO = {
   binh: { lid: 0, py: 0, bi: 0, bo: 0, bw: 0, tilt: 0, sweat: 0 },
-  canh: { lid: 5, py: 0, bi: -6, bo: -2, bw: 1, tilt: -1, sweat: 0 },
-  dong: { lid: -3, py: -1, bi: -10, bo: 5, bw: 1.5, tilt: -3, sweat: 1 },
-  vo: { lid: 9, py: 4, bi: 8, bo: -3, bw: -.5, tilt: 4, sweat: 0 },
+  canh: { lid: 6, py: 0, bi: 4, bo: -2, bw: 1, tilt: -2, sweat: 0 },
+  dong: { lid: -5, py: -2, bi: -11, bo: 4, bw: 1, tilt: -3, sweat: 1 },
+  vo: { lid: 8, py: 4, bi: -10, bo: 6, bw: -.5, tilt: 4, sweat: 0 },
+  gan: { lid: 2, py: 0, bi: 13, bo: -7, bw: 3, tilt: -3, sweat: 0, flush: 1 },
+  guc: { lid: 15, py: 9, bi: -12, bo: 7, bw: -.5, tilt: 7, sweat: 0, tear: 1 },
 };
 const mouths = {
   binh: (x, y, c) => line(`M${x - 26} ${y}Q${x} ${y + 7} ${x + 26} ${y - 1}`, c, 5),
   canh: (x, y, c) => line(`M${x - 25} ${y + 1}L${x + 25} ${y - 2}`, c, 5.5) + line(`M${x - 25} ${y + 1}q4 -5 8 -3M${x + 25} ${y - 2}q-4 -5 -8 -3`, c, 3, 'opacity=".7"'),
   dong: (x, y, c) => path(`M${x - 24} ${y - 2}Q${x} ${y + 4} ${x + 24} ${y - 3}Q${x} ${y + 20} ${x - 24} ${y - 2}Z`, '#5A1F18') + line(`M${x - 24} ${y - 2}Q${x} ${y + 4} ${x + 24} ${y - 3}`, c, 4),
+  // teeth shut, corners pulled down
+  gan: (x, y, c) => path(`M${x - 27} ${y + 3}Q${x} ${y - 8} ${x + 27} ${y + 2}Q${x} ${y + 9} ${x - 27} ${y + 3}Z`, '#F0E4D0') + line(`M${x - 14} ${y - 3}v7M${x} ${y - 4}v9M${x + 14} ${y - 3}v7`, '#9A7A5E', 1.8) + line(`M${x - 28} ${y + 4}Q${x} ${y - 9} ${x + 28} ${y + 3}Q${x} ${y + 10} ${x - 28} ${y + 4}`, c, 4) + line(`M${x - 34} ${y + 10}l7 -7M${x + 34} ${y + 9}l-7 -7`, c, 3),
+  guc: (x, y, c) => line(`M${x - 22} ${y + 6}Q${x} ${y - 7} ${x + 22} ${y + 5}`, c, 5) + line(`M${x - 12} ${y + 15}q12 5 24 0`, c, 2.4, 'opacity=".6"'),
   vo: (x, y, c) => path(`M${x - 17} ${y + 2}Q${x} ${y - 2} ${x + 17} ${y + 1}Q${x} ${y + 16} ${x - 17} ${y + 2}Z`, '#4A1A14') + line(`M${x - 22} ${y - 2}q6 6 12 5M${x + 22} ${y - 3}q-6 6 -12 5`, c, 3, 'opacity=".8"'),
 };
 
@@ -367,6 +375,7 @@ const person = (o, mood) => {
   const shade = `M${cx + 6} ${crown - 16}Q${cx + cheek * .62} ${crown + 32} ${cx + cheek * .5} 198Q${cx + cheek * .34} 238 ${cx + jaw * .72} 272Q${cx + 22} ${chin + 2} ${cx - 8} ${chin + 10}L${cx + cheek + 12} ${chin + 10}L${cx + cheek + 12} ${crown - 34}Z`;
   const core = `M${cx + cheek * .72} ${crown + 24}Q${cx + cheek * .99} 178 ${cx + cheek * .82} 234Q${cx + cheek * .7} 266 ${cx + jaw * .9} 286L${cx + cheek + 12} 286L${cx + cheek + 12} ${crown + 10}Z`;
   const eye = x => {
+    if (m.lid >= 13) return ell(x, ey + 2, 22, 11, sh, 'opacity=".22"') + line(`M${x - 21} ${ey}Q${x} ${ey + 13} ${x + 21} ${ey - 1}`, C.soot, 5) + line(`M${x - 17} ${ey + 14}Q${x} ${ey + 20} ${x + 17} ${ey + 13}`, '#9A6A48', 2.2, 'opacity=".7"') + line(`M${x - 13} ${ey + 7}l-3 6M${x + 13} ${ey + 6}l3 6`, C.soot, 2.4);
     const op = 15 - m.lid, lidTop = `M${x - 21} ${ey + 1}Q${x} ${ey - op - 1} ${x + 21} ${ey}`;
     const ball = `M${x - 20} ${ey}Q${x} ${ey - op} ${x + 20} ${ey}Q${x} ${ey + 11 - m.lid * .3} ${x - 20} ${ey}Z`;
     const iy = ey - 1 + (mood === 'vo' ? 4 : mood === 'dong' ? -1 : 0);
@@ -389,11 +398,13 @@ const person = (o, mood) => {
   const old = (age ? line(`M${cx - 34} ${my - 20}q-10 16 -6 32M${cx + 34} ${my - 21}q10 16 6 32`, '#9A6A48', 2.6, `opacity="${(.16 + age * .46).toFixed(2)}"`) : '')
     + (age >= .5 ? line(`M${cx - 38} ${crown + 64}q38 -11 76 -1M${cx - 34} ${crown + 78}q34 -9 68 0`, '#9A6A48', 2.2, `opacity="${(.1 + age * .3).toFixed(2)}"`) : '');
   const sweat = m.sweat ? [[cx - cheek + 16, 150], [cx + cheek - 22, 176], [cx + cheek - 12, 134]].map(([x, y]) => path(`M${x} ${y}q7 10 0 18q-7 -8 0 -18Z`, '#CFE2E6', 'opacity=".9"')).join('') : '';
+  const red = m.flush ? ell(cx - 50, ey + 34, 30, 20, C.clay, 'opacity=".34"') + ell(cx + 50, ey + 34, 30, 20, C.clay, 'opacity=".34"') + ell(cx, crown + 40, 60, 24, C.clay, 'opacity=".16"') + line(`M${cx - 7} ${ey - 24}l3 14M${cx + 8} ${ey - 25}l-3 14`, '#8A5B3C', 3) : '';
+  const tears = m.tear ? [-1, 1].map(d => line(`M${cx + d * (ex + 4)} ${ey + 16}q${d * 5} 22 ${d * 2} 46`, '#CFE2E6', 4.5, 'opacity=".9"')).join('') : '';
   const face = path(head, skin)
     + clip(head, path(lit, hi, 'opacity=".42"') + path(shade, sh, 'opacity=".26"') + path(core, sh, 'opacity=".14"')
       + ell(cx - ex, ey - 7, 25, 13, sh, 'opacity=".12"') + ell(cx + ex, ey - 7, 25, 13, sh, 'opacity=".16"')
-      + ell(cx, my + 15, 15, 6, sh, 'opacity=".16"') + (o.faceIn || ''))
-    + eye(cx - ex) + eye(cx + ex) + brow(cx - ex, -1) + brow(cx + ex, 1) + nose + mouths[mood](cx, my, C.blood) + tense + old + (o.lines || '') + sweat
+      + ell(cx, my + 15, 15, 6, sh, 'opacity=".16"') + (o.faceIn || '') + red)
+    + eye(cx - ex) + eye(cx + ex) + brow(cx - ex, -1) + brow(cx + ex, 1) + nose + mouths[mood](cx, my, C.blood) + tense + old + (o.lines || '') + sweat + tears
     + line(head, C.soot, 3.4);
   const ear = d => ell(cx + d * (cheek + 2), 206, 12, 22, d < 0 ? skin : sh) + line(`M${cx + d * (cheek + 2)} 196q${d * 5} 8 0 16`, '#9A6A48', 2, 'opacity=".6"');
   return wrap(360, 440,
@@ -402,6 +413,7 @@ const person = (o, mood) => {
     + (o.hairBack || '')
     + path(`M${cx - 38} 262L${cx - 40} 344L${cx + 40} 344L${cx + 38} 262Z`, skin)
     + path(`M${cx - 38} 268Q${cx} ${chin + 30} ${cx + 38} 268L${cx + 40} 344L${cx - 40} 344Z`, sh, 'opacity=".55"')
+    + (m.flush ? path(`M${cx - 38} 268Q${cx} ${chin + 30} ${cx + 38} 268L${cx + 40} 344L${cx - 40} 344Z`, C.clay, 'opacity=".5"') : '')
     + (o.body || '')
     + ear(-1) + ear(1)
     + face + (o.hairFront || '') + (o.over || '')
@@ -460,7 +472,8 @@ for (const k in FOLK) for (const m of MOODS) A[k + '-' + m] = person(FOLK[k], m)
 // ---------------- ITEMS 480x320
 const item = (bg, body) => wrap(480, 320, rect(-5, -5, 490, 330, bg) + grain(0, 0, 480, 320, 90, C.paper, { r: 2.6, o: .3 }) + body, 2);
 const IT = (id, s, bg, fn) => { seed = s; A['v-' + id] = item(bg, fn()); };
-const tag = (x, y, s, w = 120) => rect(x, y, w, 34, C.paper) + txt(x + 10, y + 25, s, 21, C.ink, 'font-style="italic"');
+// labels belong to the redrawn pictures (see the label rules in ../check.js); the first versions below go without
+const tag = () => '';
 const arrow = (d) => line(d, C.clay, 4) + '';
 
 IT('aobay', 21, '#8A8F74', () => path('M150 60Q240 30 330 60L352 120L318 136L322 280Q240 300 158 280L162 136L128 120Z', '#6B4F32')
@@ -695,5 +708,12 @@ IT('bantra', 48, '#8A7A5E', () => path('M30 200L450 180L470 262L10 286Z', C.wood
   + rect(60, 120, 24, 60, '#C9B693') + path('M58 120q14 -30 28 0Z', C.glow) + circ(72, 104, 10, C.glow, 'opacity=".5"')
   + `<g transform="translate(430 230)">${[...Array(16)].map((_, i) => { const a = i / 16 * 6.283, r = 10 + i * 1.6; return circ(Math.cos(a) * r, Math.sin(a) * r * .5, 2.6, i > 10 ? '#8A7A5E' : C.soot); }).join('')}</g>`
   + tag(300, 290, 'nhang muỗi: hơn một vòng rưỡi', 180).replace('font-size="21"', 'font-size="13"'));
+
+IT('tododang', 49, '#8A7A5E', () => ell(240, 180, 130, 70, C.brick));
+IT('bancuoi', 50, '#8A7A5E', () => rect(100, 100, 280, 140, C.wood));
+
+// redrawn pictures live in files of their own and replace the ones above by key
+const kit = { A, C, MOODS, FOLK, R, f1, rect, path, line, circ, ell, txt, clip, grain, hatch, wrap, smoke, item, tag, person, setSeed: n => { seed = n; } };
+for (const f of ['art-vat.js', 'art-canh.js']) if (require('fs').existsSync(__dirname + '/' + f)) Object.assign(A, require('./' + f)(kit));
 
 module.exports = { A, MOODS, FOLK };

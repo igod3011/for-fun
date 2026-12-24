@@ -1,7 +1,7 @@
 # Đêm thứ ba của lò
 
 Trò chơi trinh thám tiếng Việt cho một người, chơi bằng trình duyệt trên điện thoại hoặc máy tính. Bốn chương,
-khoảng 70 đến 110 phút cho lần chơi đầu. Tệp này không tiết lộ gì về vụ án.
+ước chừng 2 đến 3 giờ cho lần chơi đầu. Tệp này không tiết lộ gì về vụ án.
 
 Một lò gốm bên sông, mẻ lửa đốt ba ngày ba đêm. Sáng ngày thứ ba, người thợ cả nằm chết ngoài sân phơi. Bạn là
 cán bộ huyện xuống nhận vụ việc. Bạn đi coi hiện trường, hỏi từng người, đối chiếu lời khai với vật chứng, rồi
@@ -17,8 +17,8 @@ duyệt web thì ván chơi không theo sang. Nếu trình duyệt chặn lưu t
 
 Trên máy tính, phím 1 đến 5 mở năm mục chính, Tab và Enter bấm các nút, Esc đóng cửa sổ đang mở.
 
-Kẹt ở đâu thì vào mục **Chú Mẫn**. Chú gợi ý ba mức cho đúng việc bạn đang mắc: chỉ hướng, nói rõ hơn, nói
-thẳng. Mỗi mức là một lần bấm, không bấm thì không hiện.
+Bí ở đâu thì vào mục **Chú Mẫn**. Với mỗi việc bạn đang mắc, chú gợi ý ba lần: chỉ hướng, nói rõ hơn, rồi nói
+thẳng. Phải bấm thì gợi ý mới hiện.
 
 ## Đừng mở
 

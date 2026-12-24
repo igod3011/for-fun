@@ -17,6 +17,13 @@ async function run(tag, w, h, touch) {
     for (const e of root.querySelectorAll('button,input[type=range],summary,.opts label')) { const q = e.getBoundingClientRect(); if (q.width && (q.width < 43.5 || q.height < 43.5)) o.push(`nút nhỏ ${Math.round(q.width)}x${Math.round(q.height)} ${e.className || e.textContent.slice(0, 20)}`); }
     for (const e of root.querySelectorAll('h1,h2,h3,p,b,small,span,td,button')) if (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline' && getComputedStyle(e).overflowX === 'visible' && e.clientWidth && !e.closest('.spot,.place,.tabs,.scale')) o.push('chữ tràn ' + e.textContent.slice(0, 30));
     for (const e of root.querySelectorAll('.time button,table,.time,.pin,.bar,img,svg')) { const q = e.getBoundingClientRect(), k = ((e.matches('.time button') ? e.closest('.time') : e.closest('.doc,.dbody,.bd,main,.nav')) || document.body).getBoundingClientRect(); if (q.width && !e.closest('.cover') && (q.right > k.right + 1 || q.left < k.left - 1)) o.push('thò ra ngoài ' + e.tagName + '.' + e.className); }
+    const box = [...root.querySelectorAll('.spot,.place')].map(e => [e, e.getBoundingClientRect()]).filter(x => x[1].width); for (let i = 0; i < box.length; i++) for (let j = 0; j < i; j++) { const a = box[i][1], c = box[j][1], w = Math.min(a.right, c.right) - Math.max(a.left, c.left), h2 = Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top); if (w > 8 && h2 > 8) o.push(`hai điểm bấm đè nhau ${Math.round(w)}x${Math.round(h2)}: ${box[i][0].getAttribute('aria-label') || box[i][0].textContent} / ${box[j][0].getAttribute('aria-label') || box[j][0].textContent}`); }
+    const nm = [...root.querySelectorAll('.place b,.pname')].map(e => [e, e.getBoundingClientRect()]); for (let i = 0; i < nm.length; i++) { const a = nm[i][1], f = nm[i][0].closest('.map,.scene,.rmap,main').getBoundingClientRect(); if (a.left < f.left - 1 || a.right > f.right + 1) o.push('tên nơi thò ra ngoài bản đồ: ' + nm[i][0].textContent); for (let j = 0; j < i; j++) { const c = nm[j][1]; if (Math.min(a.right, c.right) - Math.max(a.left, c.left) > 3 && Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top) > 3) o.push('hai tên nơi đè nhau: ' + nm[i][0].textContent + ' / ' + nm[j][0].textContent); } }
+    // every line of text must stand out from what is really behind it
+    const rgb = v => (v.match(/[\d.]+/g) || []).map(Number), lum = c => { const k = c.slice(0, 3).map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * k[0] + .7152 * k[1] + .0722 * k[2]; };
+    for (const e of root.querySelectorAll('h1,h2,h3,h4,p,b,small,span,td,th,li,label,button,summary,figcaption')) { const r = e.getBoundingClientRect(); if (!r.width || !r.height || ![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) || e.closest('.cover,.spot,.map,[disabled],[aria-disabled=true]')) continue;
+      let q = e, bg = null; while (q) { const st = getComputedStyle(q); if (st.backgroundImage !== 'none' && !/gradient/.test(st.backgroundImage)) { bg = null; break; } const c = rgb(st.backgroundColor); if (c.length && (c[3] === undefined || c[3] > .9)) { bg = c; break; } q = q.parentElement; }
+      if (!bg) continue; const x = lum(rgb(getComputedStyle(e).color)), y = lum(bg), k = (Math.max(x, y) + .05) / (Math.min(x, y) + .05); if (k < 4.5) o.push(`chữ khó đọc ${k.toFixed(1)}: ${e.tagName}.${e.className} ${e.textContent.trim().slice(0, 30)}`); }
     for (const i of document.images) if (i.complete && !i.naturalWidth) o.push('ảnh hỏng');
     return o; }); r.forEach(x => issues.add(l + ': ' + x)); };
   const shot = async (n, full) => { await p.waitForTimeout(110); await audit(n); shots++; await p.screenshot({ path: `${out}/${tag}-${n}.png`, fullPage: !!full }); };
@@ -58,14 +65,15 @@ async function run(tag, w, h, touch) {
   // a wrong thing shown, a wrong confrontation
   await navTo('folk'); await click('[data-talk=chuong]'); await click('[data-act=show]'); await pick(['khamnghiem']); await shot('dua-vat', true);
   await confront('chuong', 'chuong1', 'khamnghiem'); await shot('doichat-sai', true);
-  // a question with the wrong pins, then the near miss, then right
+  // a question with no answer chosen, then a wrong answer, then right
   await openQ('q1'); await click(`[data-pin="q:q1"]`); await pick(['duongdi']); await click('[data-try=q1]'); await p.waitForSelector('.fb'); await shot('thieu-dau-moi', true);
   await click('[data-unpin="duongdi"]');
   await solveQ('q1', ['khamnghiem', 'gianphoi'], 'khong', true);
-  await openQ('q2'); await click('[data-pin="q:q2"]'); await pick(['vetbanh', 'gianphoi']); await click('[data-try=q2]'); await p.waitForSelector('.fb');
-  if (!/vệt chân/.test(await p.locator('.fb').textContent())) throw Error('không ra lời nhắc gần đúng của q2');
-  await click('[data-unpin="gianphoi"]'); await click('[data-pin="q:q2"]'); await pick(['depbay']);
+  await openQ('q2'); await click('[data-pin="q:q2"]'); await pick(['vetbanh']);
   await p.locator('.opts label:has(input[name="q2"][value="tu"])').click(); await click('[data-try=q2]'); await p.waitForSelector('.fb'); await shot('sai-loi-dap', true);
+  if (/xe rùa/.test(await p.locator('.fb').textContent())) throw Error('trả lời sai mà nghe được đáp án');
+  await p.locator('.opts label:has(input[name="q2"][value="xe"])').click(); await click('[data-try=q2]'); await p.waitForSelector('.fb'); // right answer, one exhibit short
+  await click('[data-pin="q:q2"]'); await pick(['depbay']);
   await solveQ('q2', [], 'xe');
   await shot('chuong2', true); await click('[data-go=map]');
   await p.reload(); await shot('mo-lai'); await click('[data-act=resume]');
@@ -80,14 +88,15 @@ async function run(tag, w, h, touch) {
 
   // ---- chapter 3
   for (const s of ['phongbay', 'phonggiay', 'hotro']) await visit(s, true);
-  for (const s2 of ['buongkhuon', 'nhatren']) await visit(s2); // corners and favours that open only now
+  for (const s2 of ['lo', 'buongkhuon', 'nhatren']) await visit(s2); // corners and favours that open only now
   for (const x of people.map(q => q.id)) await talkAll(x);
   // the breaks that open the rest of the case
-  await confront('nghia', 'nghia1', 'khamnghiem'); await shot('doichat-gan', true);
+  await confront('nghia', 'nghia1', 'demcui'); await shot('doichat-gan', true);
   await confront('nghia', 'nghia1', 'vongnghia'); await shot('doichat-dung', true);
   await confront('chuong', 'chuong1', 'nghia2');
   await confront('tham', 'tham5', 'vetbanh');
   await confront('tam', 'tam1', 'bamuoi');
+  await confront('chuong', 'chuong2', 'cobantay'); await shot('doichat-giu-lai', true); if (!/giữ lại/.test(await p.locator('main').textContent())) throw Error('mâu thuẫn thật mà trò chơi không nhận');
   await confront('chuong', 'chuong2', 'dauchanho');
   await confront('ky', 'ky1', 'hungam');
   await confront('lua', 'lua1', 'sotaybay');
@@ -100,16 +109,17 @@ async function run(tag, w, h, touch) {
   await click('[data-f=suy]'); await shot('sotay-suy', true); await click('[data-f=mine]'); await p.fill('#note', 'Chú ý cái tủ khuôn.'); await click('[data-f=all]');
   await p.fill('#nq', 'thạch cao'); await p.waitForTimeout(80); await shot('sotay-tim', true); await p.fill('#nq', '');
   for (const s2 of ['sanphoi', 'nhatren', 'lo', 'buongkhuon', 'khocui']) await visit(s2); // nothing left unturned
-  await solveQ('q5', ['sau3', 'chiabay', 'tukhuon'], 'chuong', true);
-  await solveQ('q6', ['demcui', 'solo', 'bangca'], 'chuong');
-  await solveQ('q7', ['dauchanho', 'depchuong', 'depkhac'], 'chuong');
-  await openQ('q8'); await setTime('q8', T('01:45')); await click('[data-pin="q:q8"]'); await pick(['nghia2', 'tham4', 'khamnghiem']);
-  await click('[data-try=q8]'); await p.waitForSelector('.fb'); const w1 = await p.locator('.fb').textContent();
-  await click('[data-try=q8]'); if (w1 === await p.locator('.fb').textContent()) throw Error('lần sai thứ hai nói y hệt lần đầu');
-  await shot('sai-gio', true); await setTime('q8', T('01:18')); await click('[data-try=q8]'); await p.locator('dialog [data-ok]').click();
+  await solveQ('q6', ['demcui', 'solo', 'bangca'], 'chuong', true);
+  await solveQ('q7', ['dauchanho', 'depchuong', 'deptam'], 'chuong');
+  await solveQ('q5', ['sau3', 'chiabay', 'tukhuon'], 'chuong');
   await shot('chuong4', true); await click('[data-go=map]');
 
-  // ---- chapter 4: the board, then a wrong accusation down every branch
+  // ---- chapter 4: the board stays shut until the hour is known, then a wrong accusation down every branch
+  await navTo('think'); await click('[data-t=al]'); if (await p.locator('.scale').count()) throw Error('bảng giờ mở trước khi biết giờ chết'); await shot('bang-gio-khoa', true); await click('[data-t=q]');
+  await openQ('q8'); await setTime('q8', T('01:45')); await click('[data-pin="q:q8"]'); await pick(['nghia2', 'tham4', 'khamnghiem']);
+  await click('[data-try=q8]'); await p.waitForSelector('.fb'); const w1 = await p.locator('.fb').textContent();
+  await setTime('q8', T('00:50')); await click('[data-try=q8]'); if (w1 === await p.locator('.fb').textContent()) throw Error('sớm quá và muộn quá mà lời đáp như nhau');
+  await shot('sai-gio', true); await setTime('q8', T('01:18')); await click('[data-try=q8]'); await p.locator('dialog [data-ok]').click();
   await openQ('q9'); await click('[data-pin="q:q9"]'); await pick(['sachanh', 'manhkhuon', 'hungam']);
   await p.locator('.opts label:has(input[name="q9"][value="vot"])').click(); await click('[data-try=q9]'); await p.waitForSelector('.fb');
   await solveQ('q9', [], 'khuon9');
@@ -117,7 +127,7 @@ async function run(tag, w, h, touch) {
   for (const x of people.map(q => q.id)) await talkAll(x);
   await navTo('think'); await click('[data-t=al]'); await shot('bang-gio', true);
   await click('[data-who=tam][data-al="1"]'); await p.waitForSelector('#al-tam .fb'); await shot('bang-gio-chua-khai', true);
-  const al = { sau: ['sau1', 'lua2'], lua: ['lua2', 'ky3'], ky: ['depky', 'depkhac'], tam: ['bamuoi', 'deptam'], tham: ['tham4', 'depkhac'], nghia: ['nghia2', 'vongnghia'], chuong: ['demcui', 'nghia2', 'dauchanho'] };
+  const al = { sau: ['sau1', 'lua2'], lua: ['lua2', 'ky3'], ky: ['ky3', 'lua2'], tam: ['bamuoi', 'deptam'], tham: ['tham4', 'depkhac'], nghia: ['nghia2', 'vongnghia'], chuong: ['demcui', 'nghia2', 'dauchanho'] };
   for (const k in al) { await click(`[data-pin="a:${k}"]`); await pick(al[k]);
     if (k === 'sau') { await click('[data-who=sau][data-al="0"]'); await p.waitForSelector('#al-sau .fb'); }
     await click(`[data-who=${k}][data-al="${k === 'chuong' ? 0 : 1}"]`);
@@ -126,31 +136,34 @@ async function run(tag, w, h, touch) {
   const form = async o => { await navTo('think'); await click('[data-t=ac]');
     for (const k of ['who', 'place', 'means']) if (o[k]) await p.locator(`.opts label:has(input[name="${k}"][value="${o[k]}"])`).click();
     if (o.t) await setTime('acc', T(o.t));
-    for (const k of ['noi', 'dongco']) if (o[k]) { await click(`[data-fpick="${k}"]`); await pick([o[k]]); }
+    for (const k of ['noi', 'dongco']) if (o[k]) { if ((await p.locator(`[data-fpick="${k}"]`).evaluate(e => e.parentElement.textContent)).includes(name[o[k]])) continue; await click(`[data-fpick="${k}"]`); await pick([o[k]]); }
     await click('[data-act=accuse]'); };
-  const fb = async re => { const t = await p.locator('.fb').textContent(); if (!re.test(t)) throw Error('lời đáp: ' + t); if (/Chương/.test(t) && !/anh Chương/.test(t)) throw Error('lộ tên: ' + t); };
+  const fb = async re => { const t = await p.locator('.fb').textContent(); if (!re.test(t)) throw Error('lời đáp: ' + t); if (/Chương/.test(t)) throw Error('lộ tên: ' + t); };
+  const wrong = { who: 'tam', place: 'sanphoi', t: '00:45', means: 'van', noi: 'aobay', dongco: 'sachanh' };
   await form({}); await shot('buoctoi-thieu', true);
-  await form({ who: 'tam', place: 'sanphoi', t: '00:45', means: 'van', noi: 'aobay', dongco: 'sachanh' }); await fb(/miệng lò còn có người|Trước một giờ/); await shot('buoctoi-sai1', true);
-  await form({ t: '01:05' }); await fb(/01:05|hai phút đi bộ/);
-  await form({ t: '01:20' }); await fb(/Sân phơi|chín phân/);
-  await form({ place: 'buongkhuon', t: '02:10' }); await fb(/02:10|gần 2 giờ/);
-  await form({ t: '01:20' }); await fb(/Vết sau gáy|xi măng/);
-  await form({ means: 'mepbe' });
-  for (const x of ['sau', 'tam', 'tham', 'nghia', 'ky', 'lua', 'nguoila', 'khongai']) { await form({ who: x }); const t = await p.locator('.fb').textContent(); if (t.length < 50) throw Error('lời đáp hời hợt cho ' + x); }
+  await form(wrong); await fb(/Trước một giờ/); await shot('buoctoi-sai1', true);
+  await form({ ...wrong, t: '01:08' }); await fb(/hơi sớm/);
+  await form({ ...wrong, t: '01:20' }); await fb(/xi măng/); await fb(/nghĩ lại từ đầu/); await shot('buoctoi-nghi-lai', true); // the third one takes the evidence back
+  await form({ t: '01:20' }); await fb(/bằng chứng/);
+  await form({ ...wrong, place: 'buongkhuon', t: '02:10' }); await fb(/muộn/);
+  await form({ ...wrong, place: 'buongkhuon', t: '01:20' }); await fb(/Vết sau gáy|xi măng/);
+  const near = { place: 'buongkhuon', t: '01:20', means: 'mepbe', noi: 'aobay', dongco: 'manhkhuon' };
+  for (const x of ['sau', 'tam', 'tham', 'nghia', 'ky', 'lua', 'nguoila', 'khongai']) { await form({ ...near, who: x }); const t = await p.locator('.fb').textContent(); if (t.length < 50) throw Error('lời đáp hời hợt cho ' + x); await fb(/./); }
   await shot('buoctoi-ai', true);
-  await form({ who: 'chuong', noi: 'duongdi' }); await fb(/./);
-  await form({ noi: 'aobay', dongco: 'duongdi' }); await fb(/./);
-  await form({ dongco: 'manhkhuon' });
+  await form({ ...near, who: 'chuong', noi: 'duongdi' }); if (await p.locator('.final').count()) throw Error('bằng chứng sai mà vẫn được nhận');
+  await form({ ...near, who: 'chuong', dongco: 'bienlai' }); if (await p.locator('.final').count()) throw Error('động cơ sai mà vẫn được nhận');
+  await form({ ...near, who: 'chuong' });
   await p.waitForSelector('.final', { timeout: 4000 }); await shot('doichat-1', true);
 
   // ---- the showdown: a wrong card first, then withdraw, then the whole chain
   await click('[data-act=answer]'); await pick(['gianphoi']); await shot('doichat-sai-the', true);
-  await click('[data-act=withdraw]'); if (!await p.locator('[data-act=accuse]').count()) throw Error('rút lời không về phiếu');
+  await navTo('map').catch(() => {}); if (await p.locator('.duelnote').count()) { await shot('dang-do', true); await click('.duelnote [data-go=final]'); }
+  await click('[data-act=withdraw]'); await shot('hoi-rut-loi'); await p.locator('dialog [data-ok]').click(); await p.waitForTimeout(80); if (!await p.locator('[data-act=accuse]').count()) throw Error('rút lời không về phiếu');
   await shot('rut-loi', true); await click('[data-act=accuse]'); await p.waitForSelector('.final');
   await p.reload(); await click('[data-act=resume]');
   const chain = ['aobay', 'baothachcao', 'dauchanho', 'sau4', 'demcui', 'solodem1', 'xerua', 'tukhuon', 'sachanh', 'manhkhuon', 'thubaotang', 'taybay'];
   for (let i = 0; i < chain.length; i++) { await click('[data-act=answer]'); await pick([chain[i]]);
-    if (i === 3) await shot('doichat-giua', true);
+    if ([1, 3, 6, 9, 10].includes(i)) await shot('doichat-buoc' + (i + 2), true);
     if (!await p.locator('.duel').count()) throw Error('mất màn đối chất ở bước ' + (i + 1)); }
   await shot('doichat-cuoi', true);
   await click('[data-act=end]'); await shot('thu-toi', true);
@@ -158,7 +171,7 @@ async function run(tag, w, h, touch) {
   for (let i = 0; i < W.truth.steps.length - 1; i++) { if (i === 6) { await p.waitForTimeout(900); await shot('dung-lai'); } await click('[data-rep="1"]'); }
   await shot('dung-lai-cuoi', true); await click('[data-act=end-next]'); await shot('sau-dem-ay', true);
   await click('[data-act=end-next]'); await shot('tong-ket', true);
-  const st = await p.evaluate(() => JSON.parse(localStorage.getItem('benchua.v1')));
+  const st = await p.evaluate(() => JSON.parse(localStorage.getItem('benchua.v2')));
   const miss = cards.filter(c => !st.cards.includes(c.id));
   await p.reload(); await click('[data-act=resume]'); if (!await p.locator('.ledger').count()) throw Error('kết thúc không được lưu');
   console.log(`${tag} ${w}x${h}: xong. ${shots} ảnh, ${checks} lần soi bố cục, lỗi trang ${errs.length}, yêu cầu mạng ${net.length}, thẻ bỏ sót ${miss.map(c => c.id).join(',') || 0}, buộc tội sai ${st.acc}, lập luận hỏng ${st.tries}`);
