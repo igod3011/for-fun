@@ -1,0 +1,54 @@
+/* Case 3: the old riverside house. Lime-washed ochre walls, tiled eaves, silk lanterns, and the flood line on the wall,
+   which sinks from chapter to chapter. */
+@font-face{font-family:Yeseva;src:url(../fonts/yeseva-one-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Yeseva;src:url(../fonts/yeseva-one-vietnamese-400-normal.woff2);font-display:swap;unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Literata;font-weight:400;src:url(../fonts/literata-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Literata;font-weight:400;src:url(../fonts/literata-vietnamese-400-normal.woff2);font-display:swap;unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Literata;font-weight:400;font-style:italic;src:url(../fonts/literata-latin-400-italic.woff2);font-display:swap}
+@font-face{font-family:Literata;font-weight:400;font-style:italic;src:url(../fonts/literata-vietnamese-400-italic.woff2);font-display:swap;unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Literata;font-weight:700;src:url(../fonts/literata-latin-700-normal.woff2);font-display:swap}
+@font-face{font-family:Literata;font-weight:700;src:url(../fonts/literata-vietnamese-700-normal.woff2);font-display:swap;unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Commissioner;font-weight:500;src:url(../fonts/commissioner-latin-500-normal.woff2);font-display:swap}
+@font-face{font-family:Commissioner;font-weight:500;src:url(../fonts/commissioner-vietnamese-500-normal.woff2);font-display:swap;unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Commissioner;font-weight:700;src:url(../fonts/commissioner-latin-700-normal.woff2);font-display:swap}
+@font-face{font-family:Commissioner;font-weight:700;src:url(../fonts/commissioner-vietnamese-700-normal.woff2);font-display:swap;unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Playpen;src:url(../fonts/playpen-sans-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Playpen;src:url(../fonts/playpen-sans-vietnamese-400-normal.woff2);font-display:swap;unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Plex;src:url(../fonts/ibm-plex-mono-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Plex;src:url(../fonts/ibm-plex-mono-vietnamese-400-normal.woff2);font-display:swap;unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
+
+:root{
+--wall:#E0B057;--ink:#17333A;--ink2:#46595A;--panel:#FCF4E1;--panel2:#F1E1BC;--line:#CDB98C;
+--frame:#17333A;--frame-ink:#F8EBCD;--main:#A14B30;--main-ink:#FFF4DC;--main2:#823820;--glow:#E5AE48;
+--new:#A62D55;--ok:#2A6455;--bad:#A14B30;--badbg:#F8DFCB;--focus:#A62D55;--seg:#6C8A82;
+--display:Yeseva,Georgia,serif;--dw:400;--read:Literata,Georgia,serif;--ui:Commissioner,"Segoe UI",sans-serif;--hand:Playpen,cursive;--mono:Plex,"Courier New",monospace;--r:5px;
+--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 24' preserveAspectRatio='none'%3E%3Cpath d='M0 13c26-9 49-10 78-3s57 9 87 1 52-11 84-4 47 12 79 5 49-13 80-6 46 11 72 7v11H0z'/%3E%3C/svg%3E")}
+
+/* the wall, with the mark the water has left */
+body::before,.page::before{content:"";position:fixed;z-index:-1;inset:auto 0 0 0;height:var(--flood,26vh);background:linear-gradient(#B9733A,#C98F47);-webkit-mask:var(--wave) 0 0/480px 24px repeat-x,linear-gradient(#000,#000) 0 23px/100% 100% no-repeat;mask:var(--wave) 0 0/480px 24px repeat-x,linear-gradient(#000,#000) 0 23px/100% 100% no-repeat}
+body::before{opacity:.55}
+.page{position:relative;isolation:isolate;background:var(--wall)}
+.page::before{height:calc(94vh - var(--ch)*19vh);background:linear-gradient(#A14B30,#6E2F1C)}
+
+/* eaves: a row of round tile ends under every dark bar */
+.top::after,.dhead::after{content:"";position:absolute;left:0;top:100%;height:13px;width:100%;background:radial-gradient(circle at 13px -1px,var(--frame) 11px,transparent 11.8px) 0 0/26px 13px repeat-x;pointer-events:none}
+.dhead::after{display:none}
+.shell main{padding-top:1.9rem}
+@media(min-width:960px){.top::after{width:100vw}.shell main{padding-top:2.4rem}}
+
+/* sign boards: a thin gold line just inside the edge */
+.btn{box-shadow:inset 0 0 0 3px var(--panel),inset 0 0 0 4px var(--line)}
+.btn.go{box-shadow:inset 0 0 0 3px var(--main),inset 0 0 0 4px #DDA25A}
+.btn.go:hover{box-shadow:inset 0 0 0 3px var(--main2),inset 0 0 0 4px #DDA25A}
+.nav [aria-current]::after{content:"";position:absolute;left:50%;top:0;width:44px;height:5px;transform:translateX(-50%);background:var(--glow);border-radius:0 0 5px 5px}
+
+/* the numbers on a picture hang like lanterns */
+.spot i{width:36px;height:31px;border-radius:50%/52%}
+.spot i::before{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:14px;transform:translateX(-50%);border:solid #E5AE48;border-width:4px 0;border-radius:2px}
+.sheet{box-shadow:0 22px 40px -26px rgba(20,20,20,.7)}
+.link{color:inherit}.panel .link,.pick .rd,.addpin{color:var(--main2)}
+.cover{--cover-x:62%;background:#0F2429}
+.cover .kick{color:#F0C26A}
+.cover>img{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+@media(min-width:900px),(orientation:landscape){.cover>img{-webkit-mask-image:none;mask-image:none}.cover::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(20deg,#0F2429F2 12%,#0F2429A8 38%,#0F242900 66%)}.cover .in{z-index:2}}
+.btn[disabled]{box-shadow:none;border-color:var(--ink2)}
