@@ -115,8 +115,9 @@ async function run(tag, w, h, touch) {
   await shot('chuong4', true); await click('[data-go=map]');
 
   // ---- chapter 4: the board stays shut until the hour is known, then a wrong accusation down every branch
-  await navTo('think'); await click('[data-t=al]'); if (await p.locator('.scale').count()) throw Error('bảng giờ mở trước khi biết giờ chết'); await shot('bang-gio-khoa', true); await click('[data-t=q]');
-  await openQ('q8'); await setTime('q8', T('01:45')); await click('[data-pin="q:q8"]'); await pick(['nghia2', 'tham4', 'khamnghiem']);
+  await navTo('think'); await click('[data-t=al]'); if (await p.locator('.scale').count()) throw Error('bảng giờ mở trước khi biết giờ chết'); await shot('bang-gio-khoa', true);
+  await click('[data-t=ac]'); if (await p.locator('[data-act=accuse]').count()) throw Error('buộc tội mở khi chưa trả lời hết câu hỏi'); await shot('buoctoi-khoa', true); await click('[data-t=q]');
+  await openQ('q8'); await setTime('q8', T('01:45')); await click('[data-pin="q:q8"]'); await pick(['nghia2', 'tham4', 'thungho']);
   await click('[data-try=q8]'); await p.waitForSelector('.fb'); const w1 = await p.locator('.fb').textContent();
   await setTime('q8', T('00:50')); await click('[data-try=q8]'); if (w1 === await p.locator('.fb').textContent()) throw Error('sớm quá và muộn quá mà lời đáp như nhau');
   await shot('sai-gio', true); await setTime('q8', T('01:18')); await click('[data-try=q8]'); await p.locator('dialog [data-ok]').click();
@@ -127,7 +128,7 @@ async function run(tag, w, h, touch) {
   for (const x of people.map(q => q.id)) await talkAll(x);
   await navTo('think'); await click('[data-t=al]'); await shot('bang-gio', true);
   await click('[data-who=tam][data-al="1"]'); await p.waitForSelector('#al-tam .fb'); await shot('bang-gio-chua-khai', true);
-  const al = { sau: ['sau1', 'lua2'], lua: ['lua2', 'ky3'], ky: ['ky3', 'lua2'], tam: ['bamuoi', 'deptam'], tham: ['tham4', 'depkhac'], nghia: ['nghia2', 'vongnghia'], chuong: ['demcui', 'nghia2', 'dauchanho'] };
+  const al = { sau: ['sau1', 'lua4'], lua: ['lua2', 'ky3'], ky: ['ky3', 'lua4'], tam: ['bamuoi', 'deptam'], tham: ['tham4', 'depkhac'], nghia: ['nghia2', 'vongnghia'], chuong: ['demcui', 'nghia2', 'dauchanho'] };
   for (const k in al) { await click(`[data-pin="a:${k}"]`); await pick(al[k]);
     if (k === 'sau') { await click('[data-who=sau][data-al="0"]'); await p.waitForSelector('#al-sau .fb'); }
     await click(`[data-who=${k}][data-al="${k === 'chuong' ? 0 : 1}"]`);

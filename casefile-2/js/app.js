@@ -203,6 +203,8 @@ function tryAl(who, v) {
 function thinkAc() {
   const f = S.form, A = D.accuse, sel = k => f[k] ? `<div class="pins"><span class="pin"><button data-card="${f[k]}">${card[f[k]].n}</button></span><button class="btn" data-fpick="${k}">Đổi</button></div>` : `<div class="pins"><button class="btn" data-fpick="${k}">Chọn từ Sổ tay</button></div>`;
   if (S.fin >= 0) return `${duelNote()}<p style="margin-top:1rem"><button class="btn" data-act="withdraw">Rút lời buộc tội</button></p>`;
+  const shut = !A.needs.every(n => S.q[n]) ? [A.lock, 'q', 'Về các câu hỏi'] : !D.alibis.every(a => S.al[a.who]) ? [A.lock2, 'al', 'Mở Bảng giờ'] : 0;
+  if (shut) return `<p class="read">${shut[0]}</p><p style="margin-top:1rem"><button class="btn go" data-t="${shut[1]}">${shut[2]}</button></p>`;
   return `<p class="read">Biết tên thôi thì chưa đủ. Bạn phải nói được ở đâu, lúc nào, vết thương do vật gì gây ra, và đưa ra hai bằng chứng. Sau đó người bị buộc tội sẽ cãi lại từng câu, và bạn trả lời bằng vật chứng.</p>
 <div class="field" style="margin-top:1rem"><h3>Ai đã ra tay?</h3>${radios('who', [...D.people.map(p => [p.id, p.n]), ...A.who], f.who)}</div>
 <div class="field"><h3>Ở đâu?</h3>${radios('place', A.places, f.place)}</div>
@@ -315,14 +317,12 @@ function confront() {
   const p = person[arg];
   pickCards({ title: 'Đối chất: câu nào?', note: `Chọn câu ${p.n} đã khai mà bạn không tin.`, max: 1, filter: c => c.who === p.id, cta: 'Tiếp', done: ([st]) => pickCards({ title: 'Bằng gì?', note: `“${card[st].n}”. Chọn đầu mối cho thấy câu này sai.`, max: 1, filter: c => c.who !== p.id, cta: 'Đặt lên bàn', done: ([ev]) => {
     const b = p.breaks.find(x => x.on === st), q = `Bạn đặt “${card[ev].n}” cạnh câu “${card[st].n}”`, done = b && S.broke[p.id + st];
-    if (b && b.with.includes(ev)) {
-      if (done) return speak({ q, m: p.m, a: 'Chuyện này hai bên đã nói rồi.' });
-      S.broke[p.id + st] = 1; give(b.gives); return speak({ q, a: b.as && b.as[ev] || b.a, m: b.m, got: b.gives });
-    }
+    if (done) return speak({ q, m: p.m, a: `Câu này ${p.x} đã đổi lời rồi. Muốn bắt bẻ thì phải nhắm vào lời khai mới.` });
+    if (b && b.with.includes(ev)) { S.broke[p.id + st] = 1; give(b.gives); return speak({ q, a: b.as && b.as[ev] || b.a, m: b.m, got: b.gives }); }
     S.tries++; save();
-    if (b && !done && b.near && b.near[ev]) return speak({ q, a: b.near[ev], m: 'canh' });
+    if (b && b.near && b.near[ev]) return speak({ q, a: b.near[ev], m: 'canh' });
     if (p.holds && (p.holds[st] || []).includes(ev)) return speak({ q: `Bạn định đặt “${card[ev].n}” cạnh câu “${card[st].n}”`, m: p.m, a: `Hai thứ này đúng là không khớp nhau. Nhưng nói ra lúc này thì ${p.x} kịp nghĩ cách chối. Bạn giữ lại đã.` });
-    speak({ q, m: p.m, a: b && !done ? `${p.n} nhìn thứ bạn đưa ra, rồi nhìn bạn. Câu khai ấy nghe chưa ổn, nhưng đầu mối này chưa đủ để bắt bẻ.` : p.no[noI++ % p.no.length] + '\n\nThứ này không dính gì tới câu ấy.' });
+    speak({ q, m: p.m, a: b ? `${p.n} nhìn thứ bạn đưa ra, rồi nhìn bạn. Câu khai ấy nghe chưa ổn, nhưng đầu mối này chưa đủ để bắt bẻ.` : p.no[noI++ % p.no.length] + '\n\nThứ này không làm câu ấy sai.' });
   } }) });
 }
 

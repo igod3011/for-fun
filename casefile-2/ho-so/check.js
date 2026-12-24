@@ -9,11 +9,34 @@ global.window = {}; eval(fs.readFileSync(path.join(__dirname, '../js/data.js'), 
 const buf = Buffer.from(window.HO_SO, 'base64'), key = 'ben-chua-2007'; for (let i = 0; i < buf.length; i++) buf[i] ^= key.charCodeAt(i % key.length) ^ (i * 31 & 255);
 const D = JSON.parse(buf.toString()), card = Object.fromEntries(D.cards.map(c => [c.id, c]));
 const mins = s => { const [h, m] = s.split(':').map(Number); return (h < 12 ? h + 24 : h) * 60 + m; }, clock = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
-let bad = 0; const fail = m => { bad++; console.log('  LỖI', m); }, plain = h => h.replace(/<[^>]+>/g, '');
+let bad = 0; const fail = m => { bad++; console.log('  LỖI', m); }, plain = h => h.replace(/<[^>]+>/g, ''), plain2 = h => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
 // ---- 1. no fact may say more than the card says
 let facts = 0; for (const c of D.cards) for (const f of c.f || []) { facts++; if (!f.q || !plain(c.h).toLowerCase().includes(plain(f.q).toLowerCase())) fail(`dữ kiện không có trong thẻ: ${c.id} "${f.q}"`); }
 console.log(`1. ${facts} dữ kiện, dữ kiện nào cũng trích được nguyên văn từ thẻ: ${bad ? 'KHÔNG' : 'đạt'}`);
+
+// ---- 1b. every number inside a fact must be readable in the words it quotes (q, plus further quotes in q2).
+// ref = the hours are those of another card's event; suy = worked out from other numbers, checked by the sums below
+{ const W = { không: 0, một: 1, mốt: 1, hai: 2, ba: 3, bốn: 4, năm: 5, lăm: 5, sáu: 6, bảy: 7, tám: 8, chín: 9, mười: 10 };
+  const num = w => { if (/^\d/.test(w)) return parseFloat(w.replace(',', '.')); const t = w.toLowerCase().split(/\s+/); let v = 0; for (let i = 0; i < t.length; i++) { if (t[i] === 'mươi' || t[i] === 'chục') v *= 10; else if (t[i] === 'mười') v = 10; else if (t[i] in W) v += W[t[i]]; } return v; };
+  const D0 = '(?:không|một|hai|ba|bốn|năm|sáu|bảy|tám|chín)', NW = `(?:${D0} (?:mươi|chục)(?: (?:mốt|lăm|${D0}))?|mười(?: (?:lăm|${D0}))?|${D0}|\\d+(?:,\\d+)?)`, B = '(?<![\\p{L}\\d,.])', E = '(?![\\p{L}\\d])';
+  const nums = t => { const S1 = new Set(); for (const m of t.matchAll(new RegExp(B + NW + E, 'giu'))) S1.add(num(m[0])); return S1; };
+  const hours = t => { const o = []; for (const m of t.matchAll(new RegExp(`(gần |chừng |khoảng )?${B}(${NW}) giờ(?! kém)(?: (rưỡi|${NW})(?! (?:phút nữa|bó)))?${E}`, 'giu'))) { const v = num(m[2]) * 60 + (!m[3] ? 0 : /rưỡi/i.test(m[3]) ? 30 : num(m[3])); o.push([v % 720, m[1] && /gần/i.test(m[1]) ? 10 : m[1] ? 5 : 0]); } for (const m of t.matchAll(new RegExp(`(${NW}) giờ kém (${NW})${E}`, 'giu'))) o.push([(num(m[1]) * 60 - num(m[2])) % 720, 0]); for (const m of t.matchAll(/(\d\d):(\d\d)/g)) o.push([(m[1] * 60 + +m[2]) % 720, 0]); for (const m of t.matchAll(/(\d\d) tới (\d\d) giờ/g)) o.push([m[1] * 60 % 720, 0], [m[2] * 60 % 720, 0]); return o; };
+  let n = 0, der = 0; const all1 = D.cards.flatMap(c => (c.f || []).map(f => ({ ...f, id: c.id })));
+  for (const c of D.cards) for (const f of c.f || []) { const h = plain(c.h).toLowerCase(), t = plain2([f.q, ...(f.q2 || [])].join(' | ')); for (const x of f.q2 || []) if (!h.includes(plain(x).toLowerCase())) fail(`${c.id} (${f.t}): câu trích thêm không có trong thẻ "${x}"`);
+    const H1 = hours(t), N1 = nums(t);
+    for (const k in f.ref || {}) { der++; const [rt, id, key, who] = f.ref[k], r = all1.find(x => x.t === rt && x.id === id && (!who || x.who === who)); if (!r || r[key] !== f[k]) fail(`${c.id} (${f.t}): giờ ${k} không khớp với thẻ ${id}`); }
+    if (f.t === 'shift') for (const x of [f.q, ...f.q2]) if (!D.people.find(p => p.id === f.who).n.split(' ').slice(1).some(w => x.includes(w))) fail(`bảng ca: dòng "${x}" không có tên ${f.who}`);
+    for (const [k, v] of Object.entries(f)) { if (typeof v !== 'number' || ['straight', 'full'].includes(k)) continue; if ((f.suy || []).includes(k)) { der++; continue; } if (f.ref && f.ref[k]) continue; n++;
+      const ok = ['a', 'b', 'at'].includes(k) ? H1.some(([x, slack]) => { const d = ((x - v) % 720 + 720) % 720; return d <= slack; }) : N1.has(v);
+      if (!ok) fail(`${c.id} (${f.t}): ${k} = ${['a', 'b', 'at'].includes(k) ? clock(v) : v} không đọc được trong câu trích "${t}"`); }
+    if (f.m) { const rows = c.h.split('<li>').slice(1).map(plain2), nm = { nhatren: 'nhà trên', sanphoi: 'sân phơi', phonggiay: 'phòng giấy', buongkhuon: 'buồng khuôn', lo: 'miệng lò', khocui: 'nhà kho củi', hotro: 'hố tro', ngo: 'nhà bà Mười' };
+      if (rows.length !== Object.keys(f.m).length) fail(`${c.id}: bảng có ${rows.length} dòng, dữ kiện có ${Object.keys(f.m).length}`);
+      for (const k in f.m) { n++; const [u, v] = k.split('>'); if (!rows.some(r => r.startsWith(`${f.m[k]} ${nm[u]} và ${nm[v]}`))) fail(`${c.id}: đoạn ${k} = ${f.m[k]} phút không có trong bảng`); } } }
+  const g = (t, k) => all1.find(f => f.t === t)[k], sums = [[g('woodCount', 'start') - g('logClaim', 'total'), g('woodCount', 'should'), 'củi phải còn'], [g('woodCount', 'left') - g('woodCount', 'should'), g('bundleSum', 'spare'), 'củi dư'], [g('bundleSum', 'forged') - g('bundleSum', 'burnt'), g('bundleSum', 'spare'), 'ba dòng ghi bù trừ hai bó đốt dồn'], [g('logForged', 'n') * g('stokeRate', 'bundles'), g('bundleSum', 'forged'), 'ba đợt, mỗi đợt hai bó'], [g('coil', 'mins'), g('coil', 'turn') * 1.5, 'nhang một vòng rưỡi'], [g('logForged', 'b') - g('logForged', 'a'), (g('logForged', 'n') - 1) * g('stokeRate', 'every'), 'ba dòng sổ cách nhau hai mươi phút'], [g('gratePrint', 'gap'), g('grateAt', 'gap'), 'khe nắp rãnh'], [g('crate', 'width'), g('pulled', 'width'), 'nẹp thùng và vệt bầm'], [g('cut', 'a'), g('cutEnd', 'a'), 'giờ cúp điện trong sổ và ở trạm'], [g('woodCount', 'burnt'), g('logClaim', 'total'), 'số bó đã đốt trong hai thẻ'], [g('cashIn', 'each') * 3, g('cashIn', 'total'), 'ba lần trả nợ'], [g('receipt', 'paid') + g('receipt', 'rest'), g('debt', 'sum'), 'giá sáu món và món nợ'], [g('debt', 'sum') - g('cashIn', 'total') <= g('receipt', 'rest'), true, 'tiền còn lại đủ trả hết nợ'], [g('handPrint', 'size'), all1.find(f => f.t === 'hand' && f.who === D.accuse.ok.who).size, 'dấu tay trên xô'], [g('sandalPrint', 'size'), all1.find(f => f.t === 'ownsSandal' && f.who === D.accuse.ok.who).size, 'cỡ dép']];
+  for (const [x, y, what] of sums) if (x !== y) fail(`phép tính không khớp: ${what} (${x} khác ${y})`);
+  console.log(`1b. ${n} con số trong dữ kiện đọc được ngay trong câu trích; ${der} số suy ra; ${sums.length} phép tính khớp`);
+}
 
 // ---- 2. a hypothesis: who struck, which minute, where, with what
 const PEOPLE = [...D.people.map(p => p.id), 'nguoila', 'khongai'];
@@ -45,7 +68,7 @@ function rules(have) {
 
   // who
   const outside = h => h.who === 'nguoila' || h.who === 'khongai';
-  if (one('noStranger')) R.push(['con chó và bà Mười: không người lạ vào xưởng', h => h.who !== 'nguoila']);
+  if (one('noStranger') && one('noBoat')) R.push(['con chó, bà Mười và anh lái ghe: không người lạ vào xưởng', h => h.who !== 'nguoila']);
   if (one('barrowTrack') || one('rackPulled')) R.push(['có người chở xác và kéo đổ giàn phơi', h => h.who !== 'khongai']);
   // chain 1, the sole: pressed into the wet film in the night, by the only pair that fits, and its owner had it on his feet
   const sp = one('sandalPrint'), owns = get('ownsSandal'), fit = sp ? owns.filter(o => o.size === sp.size && o.patch === sp.patch) : [];
@@ -55,7 +78,7 @@ function rules(have) {
   const hp = one('handPrint'), hands = get('hand');
   if (hp && one('bucketTipped') && hands.length === D.people.length) R.push([`dấu bàn tay ${hp.size} cm đủ năm ngón trên xô`, h => outside(h) || hands.some(x => x.who === h.who && Math.abs(x.size - hp.size) < .3 && x.full === hp.full)]);
   // chain 3, the key: the cupboard was locked after the spill, and his own key was sealed in his pocket by then
-  const keys = one('keys'); if (keys && one('cabinetLocked') && one('mouldsReturnedAfterSpill') && one('pocketSealed')) R.push(['chìa thứ hai khóa tủ sau khi xô đổ', h => outside(h) || (keys.who.includes(h.who) && h.who !== 'bay')]);
+  const keys = one('keys'); if (keys && one('cabinetLocked') && one('mouldsReturnedAfterSpill') && one('pocketSealed') && one('keyClean')) R.push(['chìa thứ hai khóa tủ sau khi xô đổ', h => h.who === 'khongai' || (keys.who.includes(h.who) && h.who !== 'bay')]);
 
   // with what
   const we = one('weaponEdge'), wo = one('woundEdge');
@@ -267,19 +290,25 @@ console.log(`7. Khoảng ${words} chữ phải đọc, tức ${Math.round(words 
 
 // ---- 11. nobody may talk about a thing the player has not found yet
 { const NAMES = [[/dấu dép/i, ['dauchanho']], [/cái võng|võng/i, ['vongnghia']], [/bốn cái hũ|mấy cái hũ|hũ thứ/i, ['hungam', 'sotaybay']], [/mảnh khuôn|mảnh vỡ/i, ['manhkhuon']], [/thùng gỗ|đèn pin/i, ['ketgo', 'nghia2']], [/côn số|côn chưa|cái côn/i, ['con7', 'solo', 'tam2']],
-    [/xe rùa/i, ['xerua', 'vetbanh']], [/trang 44|sách ảnh/i, ['sachanh', 'sotaybay', 'ky2', 'thubaotang']], [/dư (có )?bốn|củi dư/i, ['demcui']], [/dấu (bàn )?tay/i, ['thungho']], [/biên nhận/i, ['biennhan', 'sau6']], [/biên lai/i, ['bienlai']], [/lá thư|tờ thư/i, ['thubaotang']], [/ba dòng/i, ['netchu', 'solo', 's7']],
-    [/ngăn số 9|ngăn 9/i, ['tukhuon']], [/khuôn số (9|chín)/i, ['tukhuon', 'sokhuon', 'tham2', 'sotaybay', 'manhkhuon', 'thubaotang']], [/miếng vá/i, ['dauchanho', 'depchuong']], [/hố tro|tro ướt/i, ['manhkhuon', 'depchuong', 'duongdi']], [/phong bì/i, ['lua1']], [/áo mưa/i, ['aomua', 'tham4']], [/hai cái chìa|cái chìa/i, ['chiabay', 'sau3', 'tukhuon']], [/rửa nền|xối nước/i, ['ranh', 'voinuoc', 'dauchanho']]];
+    [/xe rùa/i, ['xerua', 'vetbanh']], [/trang 44|sách ảnh/i, ['sachanh', 'sotaybay', 'ky2', 'ky4', 'thubaotang']], [/dư (có )?bốn|củi dư/i, ['demcui']], [/dấu (bàn )?tay/i, ['thungho']], [/biên nhận/i, ['biennhan', 'sau6']], [/biên lai/i, ['bienlai']], [/lá thư|tờ thư/i, ['thubaotang', 'sachanh']], [/ba dòng/i, ['netchu', 'solo', 's7']],
+    [/ngăn số 9|ngăn 9/i, ['tukhuon']], [/khuôn số (9|chín)/i, ['tukhuon', 'sokhuon', 'tham2', 'sotaybay', 'manhkhuon', 'thubaotang']], [/miếng vá/i, ['dauchanho', 'depchuong']], [/xô thạch cao|cái xô/i, ['thungho', 'chuong2']], [/bàn tay dài|dấu tay/i, ['thungho']], [/hai cái buồng/i, ['lua4']], [/hố tro|tro ướt/i, ['manhkhuon', 'depchuong', 'duongdi']], [/phong bì/i, ['lua1']], [/áo mưa/i, ['aomua', 'tham4']], [/hai cái chìa|cái chìa/i, ['chiabay', 'sau3', 'tukhuon']], [/rửa nền|xối nước/i, ['ranh', 'voinuoc', 'dauchanho']]];
   const R11 = []; for (const p of D.people) {
-    for (const t of p.topics) R11.push([`${p.id}.${t.id}`, t.q + ' ' + t.a, [].concat(t.needs || [])]);
-    for (const b of p.breaks) { for (const w of b.with) R11.push([`${p.id}.${b.on}+${w}`, (b.as && b.as[w]) || b.a, [b.on, w]]); for (const w in b.near || {}) R11.push([`${p.id}.${b.on}~${w}`, b.near[w], [b.on, w]]); }
+    for (const t of p.topics) R11.push([`${p.id}.${t.id}`, t.q + ' ' + t.a + ' ' + (t.gives || []).map(id => plain(card[id].h)).join(' '), [].concat(t.needs || []), t.gives]);
+    for (const b of p.breaks) { for (const w of b.with) R11.push([`${p.id}.${b.on}+${w}`, ((b.as && b.as[w]) || b.a) + ' ' + b.gives.filter(id => card[id].who).map(id => plain(card[id].h)).join(' '), [b.on, w], b.gives]); for (const w in b.near || {}) R11.push([`${p.id}.${b.on}~${w}`, b.near[w], [b.on, w]]); }
     for (const w in p.show || {}) R11.push([`${p.id}.show.${w}`, p.show[w], [w]]);
   }
   for (const s of D.scenes) s.spots.forEach((x, i) => { R11.push([`${s.id}.${i}`, x.l + ' ' + x.t, ['ch' + s.ch, ...[].concat(x.needs || [])], x.g]); (x.more || []).forEach((m, j) => R11.push([`${s.id}.${i}.${j}`, m.l, ['ch' + s.ch, ...[].concat(m.needs || [])], [...(x.g || []), ...m.g]])); });
-  for (const s of D.accuse.final.steps) { const all12 = D.questions.map(q => '?' + q.id); R11.push([s.id + '.say', s.say + ' ' + s.ask, all12]); for (const w of s.ok) R11.push([`${s.id}+${w}`, (s.opens || {})[w] || '', [...all12, w]]); R11.push([s.id + '.win', s.win, all12, s.ok]); for (const w in s.nos || {}) R11.push([`${s.id}~${w}`, s.nos[w], [...all12, w]]); }
+  for (const s of D.accuse.final.steps) { const all12 = D.questions.map(q => '?' + q.id); R11.push([s.id + '.say', s.say + ' ' + s.ask, all12]); for (const w of s.ok) R11.push([`${s.id}+${w}`, (s.opens || {})[w] || '', [...all12, w]]); R11.push([s.id + '.win', s.win, all12, s.ok.length === 1 ? s.ok : []]); for (const w in s.nos || {}) R11.push([`${s.id}~${w}`, s.nos[w], [...all12, w]]); }
+  for (const w in D.accuse.whoNo) R11.push(['buộc tội.' + w, D.accuse.whoNo[w], [...D.questions.map(q => '?' + q.id), ...D.alibis.flatMap(a => a.need.map(n => n)).filter(n => n.length === 1).map(n => n[0])]]);
+  for (const p of D.people) R11.push([p.id + '.chào', p.hello + ' ' + p.bio + ' ' + p.no.join(' '), []]);
+  for (const s of D.scenes) R11.push([s.id + '.vào', s.intro, ['ch' + s.ch]]);
+  for (const q of D.questions) { const base = ['ch' + q.ch, ...(q.after ? ['?' + q.after] : [])]; R11.push([q.id + ' (đề bài)', q.n + ' ' + q.p, base]); q.miss.forEach((t, i) => R11.push([`${q.id} (lời nhắc ${i + 1})`, t, [...base, ...q.need.slice(0, i).filter(g => g.length === 1).map(g => g[0])]])); for (const t of [q.wrongAns, q.early, q.late, ...Object.values(q.wrongs || {})]) if (t) R11.push([q.id + ' (trả lời sai)', t, base]); }
+  for (const a of D.alibis) { const base = ['?' + D.board.needs]; R11.push([a.who + ' (bảng giờ)', [a.first, ...a.miss].join(' '), base]); R11.push([a.who + ' (bảng giờ, sai)', a.wrong, [...base, ...a.need.filter(g => g.length === 1).map(g => g[0])], a.need.flat()]); }
   const memo = {}, bans = ids => memo[ids.join()] || (memo[ids.join()] = closure(new Set(ids))); let n = 0, early = 0;
   const steps = D.accuse.final.steps, told = re => { const i = steps.findIndex(s => re.test(s.win)); return i < 0 ? 99 : i; };
   for (const [where, text, needs, gives] of R11) for (const [re, ids] of NAMES) { if (!re.test(text)) continue; n++;
     // standing at the ash pit is knowing the ash pit; and what the detective has said in the showdown is said
+    if (where === 'q9 (đề bài)') continue; // the title of chapter 4 is that book, and this question sends the player to find it
     if (/^hotro\./.test(where) && ids.includes('manhkhuon')) continue;
     const at = steps.findIndex(s => where.startsWith(s.id + '.') || where.startsWith(s.id + '+') || where.startsWith(s.id + '~')); if (at > told(re)) continue;
     if (ids.some(i => needs.includes(i) || (gives || []).includes(i))) continue;
@@ -309,14 +338,14 @@ console.log(`7. Khoảng ${words} chữ phải đọc, tức ${Math.round(words 
 
 // ---- 14. when a card really contradicts a statement, the game may not say it does not
 { const has = (c, t, w) => (c.f || []).some(f => f.t === t && (!w || f.who === w)), CLASH = {
-    lo: c => ['expertGap', 'coneGap', 'woodCount', 'bundleSum', 'logForged'].some(t => has(c, t)) || has(c, 'sandalPrint') || has(c, 'ownsSandal', 'chuong') || has(c, 'asleep') && c.id !== 'nghia2',
-    'khong-buongkhuon': c => has(c, 'sandalPrint') || has(c, 'ownsSandal', 'chuong') || has(c, 'sackSealed') || has(c, 'castingLeft') || has(c, 'twoSacks') || has(c, 'handPrint'),
+    lo: c => ['expertGap', 'coneGap', 'woodCount', 'bundleSum', 'logForged'].some(t => has(c, t)) || has(c, 'sandalPrint') || has(c, 'ownsSandal', 'chuong') || has(c, 'coneLate') || ['s6', 's7', 's8', 'cobantay'].includes(c.id) || has(c, 'asleep') && c.id !== 'nghia2',
+    'khong-buongkhuon': c => has(c, 'sandalPrint') || has(c, 'ownsSandal', 'chuong') || has(c, 'sackSealed') || has(c, 'castingLeft') || has(c, 'twoSacks') || has(c, 'handPrint') || ['s6', 's8', 'cobantay'].includes(c.id),
     'chuyen-men': c => has(c, 'overheard') || has(c, 'victimKnew') || has(c, 'victimWriting'), 'tien-hang-dat': c => has(c, 'receipt') || ['sosach', 'ky4', 's10'].includes(c.id),
-    'mold9-bo': c => has(c, 'mouldStillUsed') || has(c, 'moldScar') || has(c, 'scarOnBowl') || has(c, 'catalogueScar'), 'to-ban-cho': c => has(c, 'ageingJar') || has(c, 'receipt') || has(c, 'catalogueScar'), 'vay-ban': c => has(c, 'receipt'),
+    'mold9-bo': c => has(c, 'mouldStillUsed') || has(c, 'moldScar') || has(c, 'scarOnBowl') || has(c, 'catalogueScar') || has(c, 'victimKnew') || has(c, 'overheard') || c.id === 's9', 'to-ban-cho': c => has(c, 'ageingJar') || has(c, 'receipt') || has(c, 'catalogueScar') || has(c, 'victimKnew') || has(c, 'victimWriting') || ['s9', 's10', 'ky4'].includes(c.id), 'vay-ban': c => has(c, 'receipt'),
     'buongkhuon-sang': c => has(c, 'barefootMorning') || has(c, 'filmDry'), ngo: c => has(c, 'present', 'tam'), sanphoi: c => has(c, 'barrowTrack') || has(c, 'barrowWashed'),
-    'chi-hang-cho': c => ['catalogueScar', 'scarOnBowl', 'victimKnew', 'victimWriting', 'receipt'].some(t => has(c, t)) && c.id !== 'biennhan', 'mua-rach-gia': c => ['scarOnBowl', 'moldScar', 'victimKnew', 'victimWriting'].some(t => has(c, t)) };
+    'chi-hang-cho': c => ['catalogueScar', 'scarOnBowl', 'victimKnew', 'victimWriting', 'receipt'].some(t => has(c, t)) && c.id !== 'biennhan' || c.id === 'sau6', 'mua-rach-gia': c => ['scarOnBowl', 'moldScar', 'victimKnew', 'victimWriting'].some(t => has(c, t)) || c.id === 'sau6' };
   let n = 0, stm = 0; for (const c of D.cards) for (const f of c.f || []) if (f.t === 'claim') { stm++; const p = D.people.find(x => x.id === c.who), b = p.breaks.find(x => x.on === c.id), known = new Set([...(b ? [...b.with, ...Object.keys(b.near || {})] : []), ...((p.holds || {})[c.id] || [])]); if (!CLASH[f.at]) { fail(`lời khai ${c.id}: chưa có luật cho "${f.at}"`); continue; }
-    for (const e of D.cards) if (e.who !== c.who && CLASH[f.at](e)) { if (c.id === 'nghia1' && ['depchuong', 'dauchanho'].includes(e.id)) continue; n++; if (!known.has(e.id)) fail(`${c.id} và ${e.id} đúng là mâu thuẫn, mà trò chơi sẽ nói là không dính gì`); } }
+    for (const e of D.cards) if (e.who !== c.who && CLASH[f.at](e)) { n++; if (!known.has(e.id)) fail(`${c.id} và ${e.id} đúng là mâu thuẫn, mà trò chơi sẽ nói là không dính gì`); } }
   console.log(`14. ${stm} lời khai sai, ${n} vật chứng thật sự mâu thuẫn: vật nào cũng có câu đáp riêng`);
 }
 

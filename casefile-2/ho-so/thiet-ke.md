@@ -24,7 +24,7 @@ ra khỏi tủ, định sáng mai đem lên huyện làm bằng chứng.
 | Bà Sáu Chiêu (Nguyễn Thị Chiêu) | 63 | Chủ lò, mẹ Chương, đầu gối yếu | Món nợ 180 triệu, và tờ biên nhận bà thấy trong ngăn kéo con trai hồi tháng năm. |
 | **Anh Hai Chương (Trần Hữu Chương)** | 41 | Quản lý xưởng, **thủ phạm** | Tất cả. |
 | Chú Tám Riềng (Nguyễn Văn Riềng) | 49 | Thợ đốt lò, tay phải cụt một đốt ngón út | Khai ngủ một mạch. Thật ra 1 giờ 20 sang bà Mười xin điếu thuốc, và 23 giờ 40 bỏ lò mười lăm phút đi uống rượu. Sợ mất việc. |
-| Chị Năm Thắm (Phạm Thị Thắm) | 37 | Thợ chuốt, thợ vẽ men | Khai ngủ suốt. Thật ra gần 2 giờ đang lấy hai cái tô hàng dạt, thấy người đẩy xe rùa, nghe tiếng giàn đổ. Sợ mang tiếng ăn cắp. |
+| Chị Năm Thắm (Phạm Thị Thắm) | 37 | Thợ chuốt, thợ vẽ men | Khai ngủ suốt. Thật ra 2 giờ kém 10 đang lấy hai cái tô hàng dạt, thấy người đẩy xe rùa, nghe tiếng giàn đổ. Sợ mang tiếng ăn cắp. |
 | Út Nghĩa (Lê Trọng Nghĩa) | 19 | Thợ học việc | Khai ngồi cạnh Chương suốt ca. Thật ra ngủ võng trong kho củi từ 1 giờ 10. Sợ bị đuổi. |
 | Ông Vũ Đình Kỳ | 52 | Khách buôn đồ xưa, **hướng nghi oan** | Biết mấy món "đồ cổ" là đồ mới. Giữ thân. |
 | Chị Lụa (Trần Thị Lụa) | 34 | Con gái ông Bảy, bán hàng chợ huyện | Cái phong bì cha gửi. Sợ mang tiếng tố người nhà. |
@@ -68,9 +68,9 @@ Lúc 5 giờ 35 Chương, bà Sáu, Thắm đều hết ca. Chương ngủ ở n
 | 01:35 | Tạnh mưa. |
 | 01:36 | Ôm thùng gỗ và cây đèn pin vỡ sang kho củi giấu sau đống đất, lấy áo mưa và xe rùa. Nghĩa nghe tiếng bánh xe lọc cọc. |
 | 01:45 | Đưa xác lên xe, đi cửa sau, vòng lối sau lò. |
-| 01:50 | Thắm thấy người mặc áo mưa đẩy xe rùa qua sân. |
-| 01:52 | Lật tấm bạt, kéo đổ giàn thứ ba lên người ông. Thắm nghe tiếng rầm, trốn trong lán. |
-| 01:57 | Vùi bao mảnh khuôn dưới hố tro, múc nước sông rửa xe. |
+| 01:50 | Thắm thấy người mặc áo mưa đẩy xe rùa qua sân. Đồng hồ trong lán chỉ 2 giờ kém 10. |
+| 01:52 | Lật tấm bạt, kéo đổ giàn thứ ba lên người ông. Thắm nghe tiếng rầm, trốn trong lán. Lụa ở bàn nước và ông Kỳ trong buồng cũng nghe, tưởng gió xô tấm tôn. Chó không sủa vì là người nhà. |
+| 01:57 | Vùi bao mảnh khuôn dưới hố tro, múc nước sông rửa xe. Anh Thiện lái ghe nghe tiếng múc nước, tưởng thợ lò. |
 | 02:03 | Trả xe và áo mưa về kho củi. |
 | 02:05 | Về miệng lò. Đốt dồn 2 bó. Ghi bù ba dòng 01:20, 01:40, 02:00. |
 | 02:30 | Nghĩa dậy. |
@@ -83,8 +83,8 @@ Củi: 120 bó, sổ ghi 76, phải còn 44, đếm được 48. Ba dòng ghi th
 Đợt củi 1 giờ cháy tới 1 giờ 20, sau đó lò không có củi chừng bốn mươi phút: **lỡ ba đợt củi**.
 
 ## Thạch cao
-Trộn xong hai mươi phút thì đặc như cháo, đổ xuống vẫn chảy thành mảng dày; thêm nửa tiếng nữa mới cứng.
-Trộn 00:50, đổ 01:15 (25 phút tuổi), cứng khoảng 01:40, xác rời buồng khuôn 01:45.
+Trộn xong hai mươi phút thì đặc như cháo, đổ xuống vẫn chảy thành mảng dày; từ lúc đổ ra phải ít nhất hai chục phút nữa mới cứng.
+Trộn 00:50, đổ 01:15 (25 phút tuổi), cứng khoảng 01:35 tới 01:40, xác rời buồng khuôn 01:45.
 Bao cũ ngả vàng, bao mới trắng tinh. Vệt trắng ở đâu cũng là sau 8 giờ tối.
 
 ## Giờ chết
@@ -95,7 +95,8 @@ Bao cũ ngả vàng, bao mới trắng tinh. Vệt trắng ở đâu cũng là s
 1. **Dấu dép**: dép rọ cỡ 42, đế chiếc trái vá miếng ruột xe hình vuông. Đôi 42 thứ hai là của Tám, đế khâu kẽm. Nghĩa nhớ 1 giờ 10 Chương
    mang chính đôi ấy. Đế dép Chương: thạch cao trắng, ngoài bết cát và tro ướt. Sáng ra anh chạy chân đất.
 2. **Dấu bàn tay** trên mép xô, đè lên vệt thạch cao đã chảy: tay phải, đủ năm ngón, dài 19,5 cm. Tám cùng cỡ nhưng cụt ngón út. Người khác tay nhỏ hơn.
-3. **Chìa thứ hai**: ba cái khuôn xếp nhầm dính thạch cao mới, nên tủ còn mở sau khi xô đổ. Miệng túi quần đựng chìa của ông Bảy bị thạch cao bịt cứng.
+3. **Chìa thứ hai**: ba cái khuôn xếp nhầm dính thạch cao mới, nên tủ còn mở sau khi xô đổ. Miệng túi quần đựng chìa của ông Bảy bị thạch cao bịt cứng,
+   mặt thạch cao phẳng, trong túi khô ráo, chìa sạch trơn: người xếp khuôn tay dính thạch cao không hề đụng tới nó.
    Chỉ có hai chìa.
 
 ## Vì sao từng người vô can
@@ -104,7 +105,7 @@ Bao cũ ngả vàng, bao mới trắng tinh. Vệt trắng ở đâu cũng là s
 - **Chú Tám**: 1 giờ 20 tới 1 giờ 35 ở nhà bà Mười. Ngón út cụt, đế dép khâu kẽm.
 - **Chị Thắm**: tay 17 cm, dép cỡ 36.
 - **Út Nghĩa**: khoảng khô trên võng ướt mưa, tay 17,5 cm, dép cỡ 39.
-- **Người lạ**: con chó chỉ sủa mấy tiếng; bà Mười ngồi ngay lối vào duy nhất.
+- **Người lạ**: con chó chỉ sủa mấy tiếng; bà Mười ngồi ngay lối vào duy nhất; anh Thiện ngủ trên ghe, không ghe nào cặp bến; người lạ không có chìa.
 - **Tai nạn**: máu chỉ ở sau gáy, cát dưới đầu sạch, ván không dính máu, tấm bạt bị gấp lại.
 
 ## Khuôn số 9
@@ -114,7 +115,7 @@ Mặt khuôn có vết nứt đã trám, chỗ trám hơi lõm, nên trong lòng
 
 ## Tiền
 Vay 180 triệu ngày 30/8/2006, hạn 30/8/2007. Đã trả 45 triệu (20/2, 18/5, 14/7). Biên nhận 12/5: ông Kỳ nhận sáu món, đưa trước 40 triệu,
-còn 140 triệu trả trước ngày 20/8. Vì vậy Chương chỉ xin chú chờ tới tháng tám.
+còn 140 triệu trả trước ngày 20/8. Món 180 triệu đã gồm cả tiền lời một năm, nên 180 − 45 = 135, tiền còn lại đủ trả hết. Vì vậy Chương chỉ xin chú chờ tới tháng tám.
 
 ## Động cơ, từng mắt một
 Sách ảnh trang 44 (đường gân) · mảnh khuôn số 9 · cái tô mới giấu dưới gầm giường · hũ ngâm · sổ khuôn (H.C, lần cuối 1/7/2007) · biên nhận T.H.C ·
@@ -123,11 +124,11 @@ ba biên lai tiền mặt · cuốn sổ của ông Bảy · lá thư viết d�
 ## Chương và câu hỏi
 - **1. Cái giàn phơi**: q1 giàn phơi có giết ông Bảy không; q2 ông tới sân phơi bằng cách nào.
 - **2. Màu của thạch cao**: q3 chết ở đâu; q4 vào buồng khuôn làm gì.
-- **3. Ba đợt củi**: q6 lò bị bỏ trong ca của ai; q7 dấu dép của ai; rồi q5 ai khóa tủ. Đủ ba câu thì mở chương 4.
-- **4. Cái tô trong sách**: q8 giờ chết; q9 cái tô ra lò nào; q10 ai làm và bán cho ai; rồi Bảng giờ (chỉ mở sau q8) và Buộc tội.
+- **3. Ba đợt củi**: q6 lò bị bỏ trong ca của ai; q7 ai đã đứng trong buồng khuôn sau khi nền bị xối nước; rồi q5 ai khóa tủ. Đủ ba câu thì mở chương 4.
+- **4. Cái tô trong sách**: q8 giờ chết; q9 cái tô ra lò nào; q10 ai làm và bán cho ai; rồi Bảng giờ (chỉ mở sau q8) và Buộc tội (chỉ mở khi xong q8, q9, q10 và cả bảy người trong Bảng giờ).
 
 Giữ người khác đáng ngờ tới lúc có dấu dép: giày ông Kỳ dính thạch cao từ chương 1, lời giải thích phải hỏi chị Thắm mới có;
-chú Tám nói dối về giờ giấc và mang đúng cỡ 42. Đếm củi, đọc côn, soi nét chữ sổ lò chỉ mở ở chương 3.
+chú Tám nói dối về giờ giấc và mang đúng cỡ 42. Đếm củi, đọc côn, soi nét chữ sổ lò, sổ khuôn chỉ mở ở chương 3. Lời chị Lụa về hai cửa buồng chỉ hỏi được sau khi có dấu dép.
 
 ## Từ dùng thống nhất
 thùng gỗ (của ông Bảy) · xô thạch cao · lớp thạch cao mỏng (trên nền) · vạch (không dùng "vằn") · đợt củi · hàng mộc (đồ đất đã nặn xong, chưa nung) ·

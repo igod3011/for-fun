@@ -239,8 +239,9 @@ IT('con7', 144, '#5A3425', () => {
 
 IT('vongnghia', 146, '#4A3A2B', () => {
   const IN = 'M84 92Q240 176 396 92Q392 190 330 236Q240 276 150 236Q88 190 84 92Z', OUT = 'M84 92Q92 206 150 236Q240 276 330 236Q388 206 396 92Q404 226 336 270Q240 310 144 270Q76 226 84 92Z';
-  const DRY = 'M282 196C286 222 312 232 336 230C360 228 370 212 364 194L378 190C384 184 380 176 372 176L326 172C310 170 304 178 302 188Q294 192 288 188Z';
-  const dry = line(DRY, '#1C3C48', 5) + circ(271, 186, 16.5, '#1C3C48') + path(DRY, '#9CC9CF') + circ(271, 186, 14, '#9CC9CF') + path('M276 178L294 190L284 204Z', '#9CC9CF') + line('M303 188Q322 206 348 204M364 194L332 188M296 198Q306 204 314 198', '#4E8492', 2.8);
+  // the dry patch: someone curled up on one side, head to the left, knees drawn up
+  const limb = (d, w) => line(d, '#2F6A7B', w + 5) + line(d, '#93C2CA', w);
+  const dry = g('translate(256 176) scale(1.02)', limb('M24 14Q50 30 80 20', 32) + limb('M80 18L50 -14L94 -20L103 -12', 15) + limb('M28 8L37 -9L15 -14', 9) + limb('M0 0h.1', 25));
   let pl = ''; for (let x = 60; x < 420; x += 44) pl += `M${x} -5V262`;
   return line(pl, '#2C2017', 3) + rect(-5, 262, 490, 64, '#2C2017') + dots(0, 268, 480, 50, 50, '#8A6238', 2, .5)
     // the open door on the right, rain light outside
@@ -249,10 +250,10 @@ IT('vongnghia', 146, '#4A3A2B', () => {
     + line('M36 52L84 92M36 60L86 98M416 52L396 92M416 60L394 98', INK, 7) + line('M36 52L84 92M36 60L86 98M416 52L396 92M416 60L394 98', '#C9B88A', 3) + line('M24 50H48M24 58H48M406 50H430M406 58H430', '#C9B88A', 6)
     + path('M110 300Q240 330 380 298Q240 288 110 300Z', INK, 'opacity=".5"')
     + obj(OUT, '#3E7384', path('M250 240Q340 250 404 90V300H250Z', '#234A57') + shade(150, 230, 240, 70, INK, { step: 10, o: .3 }), 3.4)
-    + obj(IN, '#6FA3AE', path('M250 60Q196 120 226 170Q204 210 246 280H420V60Z', '#2F5A68') + shade(230, 90, 190, 180, '#1C3C48', { step: 13, o: .6, k: -.3 }) + dry
+    + obj(IN, '#6FA3AE', path('M232 60Q196 120 218 170Q200 210 236 280H420V60Z', '#2F5A68') + shade(236, 90, 190, 180, '#1C3C48', { step: 13, o: .6, k: -.3 }) + dry
       + line('M110 112Q130 190 176 228M150 124Q160 180 200 240', '#4E8492', 2.6), 3.4)
     // bark
-    + [[176, 176, 20], [206, 204, -30], [146, 164, 60], [190, 232, 8], [318, 218, 24], [346, 216, -20], [246, 222, 50]].map(([x, y, r]) => g(`translate(${x} ${y}) rotate(${r})`, path('M-9 -3L4 -5L10 1L-2 5Z', '#8A5A30', `stroke="${INK}" stroke-width="1.8"`))).join('')
+    + [[176, 176, 20], [206, 204, -30], [146, 164, 60], [190, 232, 8], [318, 206, 24], [232, 212, 50]].map(([x, y, r]) => g(`translate(${x} ${y}) rotate(${r})`, path('M-9 -3L4 -5L10 1L-2 5Z', '#8A5A30', `stroke="${INK}" stroke-width="1.8"`))).join('')
     + [[344, 282], [372, 268], [390, 250]].map(([x, y]) => path(`M${x} ${y}q-6 12 0 14q6 -2 0 -14Z`, '#BFD8DA', `stroke="${INK}" stroke-width="1.6"`)).join('');
 });
 
@@ -319,7 +320,7 @@ IT('tomau', 143, '#B5A286', () => {
     news(276, 26, 4, 214, 270) + path(el(384, 172, 102, 100), INK, 'opacity=".34"')
       + obj(el(374, 160, 100, 98), GLAZE, path(el(404, 190, 96, 92), GLAZE2, 'opacity=".55"') + path(el(362, 146, 78, 76), GLAZE) + [...Array(16)].map((_, i) => { const t = i * .3927; return g(`translate(${f1(374 + Math.cos(t) * 84)} ${f1(160 + Math.sin(t) * 82)}) rotate(${Math.round(t * 57.3 + 90)})`, line('M-17 0Q-8 -7 0 0T17 0', CREAM, 2.4) + `<g fill="${CREAM}"><ellipse cx="-8" cy="4" rx="6" ry="3" transform="rotate(24 -8 4)"/><ellipse cx="8" cy="-4" rx="6" ry="3" transform="rotate(24 8 -4)"/></g>`); }).join('') + line('M296 128Q310 92 344 78', GLAZE3, 5))
       + obj(el(374, 160, 71, 69), '#D9B78A', path(el(378, 166, 62, 60), '#A57C52') + path(el(374, 160, 61, 59), '#E0C39A') + dots(322, 112, 104, 96, 30, '#B58F63', 1.6, .6)) + line(el(374, 160, 61, 59), INK, 2.4)
-      + num(323, 168, 'ra lò 4/7', 25, '#4A4844', 'font-style="italic" transform="rotate(-6 374 160)"'));
+      + num(323, 168, 'ra lò 14/7', 25, '#4A4844', 'font-style="italic" transform="rotate(-6 374 160)"'));
 });
 
 IT('manhkhuon', 140, '#7D7C74', () => {
@@ -354,39 +355,40 @@ IT('hungam', 141, '#6E7F5E', () => {
 
 // ---- the mould room
 IT('beloc', 128, '#9A6A4C', () => {
-  let br = ''; for (let r = 0; r < 4; r++) { br += `M-5 ${r * 24}H485`; for (let x = (r % 2) * 30; x < 490; x += 60) br += `M${x} ${r * 24}v24`; }
-  return line(br, '#6B3E28', 3) + rect(-5, 84, 490, 20, '#6B3E28', 'opacity=".5"')
-    // back rim, muddy water, front rim, the front wall
-    + obj('M-10 66H490V84H-10Z', '#B9B2A2') + obj('M-10 84H490V150H-10Z', '#A98560', path('M-10 84H490V100H-10Z', '#5F4630', 'opacity=".6"') + line('M20 118h70M130 130h90M260 114h80M360 132h70M60 140h40', '#C9A680', 4))
-    + obj('M-10 150H490V206H-10Z', '#B9B2A2', dots(0, 152, 480, 52, 50, '#8E8778', 1.8, .7))
+  let br = ''; for (let r = 0; r < 5; r++) { br += `M-5 ${r * 24}H485`; for (let x = (r % 2) * 30; x < 490; x += 60) br += `M${x} ${r * 24}v24`; }
+  const RIM = 'M22 190L86 60H490V190Z', IN = 'M96 146L124 84H490V146Z';
+  return line(br, '#6B3E28', 3) + rect(-5, 112, 490, 220, '#7E7969') + line('M-5 112H485', INK, 3) + dots(0, 116, 120, 200, 50, '#5E5A4E', 2, .7)
+    + path('M22 300L-20 316V330H490V300Z', INK, 'opacity=".35"')
+    // a cement tank: the rim, the clay water inside, the front wall
+    + obj(RIM, '#B9B2A2', dots(24, 62, 460, 126, 90, '#8E8778', 1.8, .7)) + obj(IN, '#6E5236', path('M112 146L132 104H490V146Z', '#B08A60') + path('M124 84H490V96H132L104 150H92Z', INK, 'opacity=".35"') + line('M160 118h70M270 112h90M200 134h80M330 130h100M400 116h60', '#D3B08A', 4))
     // white dust on the rim, wiped away over one stretch
-    + clip('M-10 152H490V204H-10Z', path('M-10 150H156Q166 162 158 176Q170 190 160 206H-10ZM490 150H330Q318 164 328 178Q316 192 326 206H490Z', WHITE) + dots(0, 152, 156, 50, 40, PSH, 2.2, .9) + dots(332, 152, 150, 50, 40, PSH, 2.2, .9) + dots(150, 152, 26, 52, 18, WHITE, 2.4, .9) + dots(312, 152, 26, 52, 18, WHITE, 2.4, .9) + line('M182 164Q240 156 300 166M176 178Q240 172 308 180', '#D3CDBE', 3))
-    // the wall, and the angle iron along its edge
-    + obj('M-10 218H490V330H-10Z', '#928B7C', dots(0, 230, 480, 90, 130, '#6E6A5C', 2, .7) + rect(-10, 218, 500, 26, INK, 'opacity=".28"') + line('M60 262L84 290L76 330M400 250L390 280', '#5E5A4E', 2.4))
-    + path('M176 205Q240 200 310 205V210H176Z', INK) + obj('M-10 207H490V236H-10Z', '#6C7879', rect(-10, 207, 500, 7, '#AEB9BA') + rect(-10, 228, 500, 10, '#3E4849') + dots(0, 208, 480, 26, 40, '#8A5A3C', 1.8, .7) + [40, 440].map(x => circ(x, 221, 5, '#3E4849')).join(''))
-    // a dried dark smear in the gap and one silver hair
-    + path('M226 202Q242 194 262 200Q276 204 270 212Q264 224 256 216Q248 226 242 214Q228 214 226 202Z', '#4E1E16')
-    + line('M250 206Q268 160 306 170Q338 180 330 146', INK, 5, 'opacity=".55"') + line('M250 206Q268 160 306 170Q338 180 330 146', '#F4F6F4', 2.8)
+    + clip('M24 188L44 148H490V188Z', path('M20 146H176Q186 158 178 170Q190 180 180 192H20ZM490 146H346Q334 158 344 170Q332 182 342 192H490Z', WHITE) + dots(30, 148, 146, 40, 34, PSH, 2.2, .9) + dots(350, 148, 130, 40, 34, PSH, 2.2, .9) + dots(172, 148, 26, 42, 18, WHITE, 2.4, .9) + dots(328, 148, 26, 42, 18, WHITE, 2.4, .9) + line('M200 160Q250 154 320 162M196 172Q256 166 322 174', '#D9D3C5', 3)) + path('M24 186L84 64L98 84L70 146Z', WHITE, 'opacity=".9"')
+    + line(RIM, INK, 3.4) + line(IN, INK, 3)
+    + obj('M22 200H490V304H22Z', '#928B7C', dots(24, 214, 456, 88, 100, '#6E6A5C', 2, .7) + rect(20, 200, 480, 26, INK, 'opacity=".28"') + line('M70 246L92 270L86 304M420 240L410 268', '#5E5A4E', 2.4))
+    + path('M190 187Q250 183 336 187V194H190Z', INK) + obj('M20 191H490V218H20Z', '#6C7879', rect(20, 191, 480, 7, '#B6C1C2') + rect(20, 211, 480, 10, '#3E4849') + dots(20, 192, 460, 24, 36, '#8A5A3C', 1.8, .7) + [52, 440].map(x => circ(x, 205, 4.6, '#3E4849')).join(''))
     // torch light on that stretch
-    + path('M146 300L196 176Q250 150 316 180L176 312Z', C.glow, 'opacity=".28"')
-    + g('translate(110 330) rotate(-42)', obj('M-70 -14H20L44 -24V24L20 14H-70Z', '#4A5758', rect(-70, 2, 120, 24, INK, 'opacity=".4"') + line('M-60 -8H18', '#AEB9BA', 3)) + obj('M44 -26H56V26H44Z', '#C9CDCE', '', 3) + path('M56 -20Q66 0 56 20Z', C.glow, `stroke="${INK}" stroke-width="2.4"`));
+    + path('M330 286L200 196Q200 150 258 142Q330 140 340 180L362 262Z', C.glow, 'opacity=".32"')
+    // a dried dark smear in the gap and one silver hair
+    + path('M236 184Q252 176 272 182Q286 186 280 194Q274 206 266 198Q258 208 252 196Q238 196 236 184Z', '#4E1E16')
+    + line('M260 188Q272 128 312 136Q346 146 336 108', INK, 4.4, 'opacity=".55"') + line('M260 188Q272 128 312 136Q346 146 336 108', '#FBFCFA', 2.2)
+    + g('translate(400 330) rotate(-140)', obj('M-70 -14H20L38 -22V22L20 14H-70Z', '#4A5758', rect(-70, -24, 120, 24, INK, 'opacity=".4"') + line('M-60 8H18', '#AEB9BA', 3)) + obj('M38 -25H50V25H38Z', '#C9CDCE', '', 3) + path('M50 -19Q60 0 50 19Z', C.glow, `stroke="${INK}" stroke-width="2.4"`));
 });
 
-IT('ranh', 129, '#A8A393', () => {
-  // perspective: the drain runs from the far wall to the viewer
-  const L = y => 192 - (y - 40) * .36, Rr = y => 288 + (y - 40) * .36;
-  const q = (y1, y2, m, c, o = '') => path(`M${f1(L(y1) - m)} ${y1}L${f1(Rr(y1) + m)} ${y1}L${f1(Rr(y2) + m)} ${y2}L${f1(L(y2) - m)} ${y2}Z`, c, o);
-  let bars = ''; for (let i = 0, y = 52; i < 11; i++) { const h = 6.6 + i * .95; bars += q(f1(y), f1(y + h), -8, '#5C6465') + q(f1(y), f1(y + h * .32), -8, '#A3ACAC'); y += h * 2; }
-  return rect(-5, -5, 490, 40, '#8C5A40') + line('M-5 10H485M40 -5V10M120 -5V10M200 -5V10M280 -5V10M360 -5V10M440 -5V10M0 10V34M80 10V34M160 10V34M240 10V34M320 10V34M400 10V34M480 10V34', '#5E3826', 3) + line('M-5 35H485', INK, 3.4)
-    + dots(0, 40, 480, 280, 150, '#7E7969', 2, .6) + dots(0, 40, 90, 280, 70, WHITE, 2.4, .7) + dots(396, 40, 84, 280, 70, WHITE, 2.4, .7)
-    // the floor round the drain has been hosed clean: darker and wet
-    + path('M176 36Q110 120 84 220Q66 280 60 325H420Q414 280 396 220Q370 120 304 36Z', '#8B8778') + line('M130 150Q112 200 104 250M352 140Q372 200 380 262M110 280L104 306M150 100L142 124M388 286L392 306', '#D9DCD0', 4, 'opacity=".9"')
-    + q(38, 330, 16, INK) + q(40, 330, 11, '#BDB6A4') + q(40, 330, 2, INK) + q(286, 330, -4, '#3A352C')
-    // white sediment at the open end of the channel
-    + path('M112 330L122 288Q150 276 176 284Q214 272 246 282Q290 272 320 284Q346 278 360 288L372 330Z', WHITE) + path('M116 318Q170 300 240 312T368 312L372 330H112Z', PSH) + line('M150 296Q190 288 230 296M260 292Q300 288 330 298', PSH, 3)
-    // the cast-iron cover: a frame with a row of parallel bars
-    + q(44, 278, 0, INK) + bars + line(`M${f1(L(46) + 5)} 47L${f1(L(274) + 5)} 274M${f1(Rr(46) - 5)} 47L${f1(Rr(274) - 5)} 274`, INK, 15) + line(`M${f1(L(46) + 5)} 47L${f1(L(274) + 5)} 274M${f1(Rr(46) - 5)} 47L${f1(Rr(274) - 5)} 274`, '#6C7475', 9)
-    + obj(`M${f1(L(268))} 268H${f1(Rr(268))}L${f1(Rr(284))} 284H${f1(L(284))}Z`, '#6C7475', line('M110 271H370', '#AEB9BA', 4), 3) + obj('M190 41H290L293 50H187Z', '#6C7475', '', 3) + dots(120, 60, 240, 210, 40, '#7A4A2C', 1.8, .6);
+IT('ranh', 129, '#B4AE9D', () => {
+  // the drain runs across the floor, seen from above; bars lean a little towards the vanishing point
+  const px = (x, y) => f1(240 + (x - 240) * (1 + (y - 160) * .0011));
+  const quad = (x1, x2, y1, y2, c, o = '') => path(`M${px(x1, y1)} ${y1}L${px(x2, y1)} ${y1}L${px(x2, y2)} ${y2}L${px(x1, y2)} ${y2}Z`, c, o);
+  let bars = ''; for (let x = 24; x < 356; x += 20.6) bars += quad(x + 2, x + 13, 98, 218, INK) + quad(x + 1, x + 11, 98, 218, '#667071') + quad(x + 1, x + 4, 98, 218, '#A9B3B3');
+  return dots(0, 0, 480, 320, 150, '#8E8874', 2, .6) + dots(0, 0, 480, 30, 50, WHITE, 2.6, .8) + dots(0, 290, 480, 30, 60, WHITE, 2.6, .8)
+    // the floor on both sides is wet and cleaner than the rest
+    + path('M-5 44Q80 26 190 38T380 30T490 46V282Q400 298 280 284T90 292T-5 278Z', '#8F8B7B') + line('M40 58Q90 50 130 58M210 52Q260 46 300 54M360 58h50M30 262Q80 270 140 262M200 268h70M330 262Q380 272 430 262', '#DADDD0', 4, 'opacity=".95"')
+    + [[96, 60, 20], [250, 56, 24], [330, 62, 18]].map(([x, y, h]) => path(`M${x - 7} ${y}Q${x - 2} ${y + h * .6} ${x - 5} ${y + h}H${x + 5}Q${x + 3} ${y + h * .5} ${x + 8} ${y}Z`, '#C3CFCB', 'opacity=".9"')).join('')
+    // cement lips and the dark channel
+    + obj('M-10 76H490V244H-10Z', '#C6BFAE', rect(-10, 232, 500, 14, '#8E8778')) + obj('M-10 88H490V230H-10Z', '#2A2620', rect(-10, 88, 500, 20, '#5E5A4E'))
+    // white sediment at the far end of the channel, where the cover stops
+    + clip('M372 90H490V228H372Z', path('M360 130Q400 116 430 128T490 120V232H360Z', WHITE) + path('M360 206Q420 190 490 204V232H360Z', PSH) + line('M392 150Q420 142 452 152M400 176Q430 168 470 178M388 196h30', PSH, 3.4) + path('M360 88H384Q392 160 380 232H360Z', INK, 'opacity=".45"'))
+    // the cast-iron cover: one row of parallel bars in a frame
+    + bars + obj('M-10 90H374V104H-10Z', '#7A8485', rect(-10, 90, 390, 5, '#B6C1C2')) + obj('M-10 212H378V230H-10Z', '#7A8485', rect(-10, 212, 390, 5, '#B6C1C2') + rect(-10, 224, 390, 8, '#3E4849')) + obj('M356 90H374L378 230H359Z', '#7A8485', rect(354, 90, 6, 140, '#B6C1C2')) + [97, 221].map(y => circ(367, y, 4, INK)).join('') + dots(0, 92, 360, 136, 46, '#8A5232', 1.9, .7);
 });
 
 IT('thungho', 130, '#A2805E', () => {
@@ -435,11 +437,11 @@ IT('tukhuon', 132, '#8C5A40', () => {
     out += rect(x + 2, y + 2, W - 4, 50, '#3A281A') + rect(x + 2, y + 38, W - 4, 14, '#6B4F32');
     if (n === 9) out += path(el(cx, y + 45, 21, 5.4), '#D8C9A0') + line(el(cx, y + 45, 21, 5.4), '#A08C68', 1.6);
     else { const off = wrong[n] ? (n === 14 ? -6 : 6) : 0, m = wrong[n] || n, t = String(m);
-      out += (off ? path(el(cx, y + 45, 21, 5.4), '#D8C9A0') : '') + `<use href="#kh" x="${f1(cx + off)}" y="${by}"/>` + (off ? path(`M${cx + off - 20} ${by - 6}q5 -16 13 -12q0 10 -6 18Z`, '#FFFFFF') + dots(cx + off - 18, by - 2, 38, 6, 9, '#FFFFFF', 2, 1) : '') + num(cx + off - t.length * 5.6, by - 8, t, 20, '#A8301E', 'font-weight="bold"'); }
-    out += rect(x, y + 52, W, 21, '#A8763F') + line(`M${x} ${y + 52}h${W}M${x} ${y + 73}h${W}`, INK, 2) + num(cx - String(n).length * 5.6, y + 70, n, 20, '#8E1F12', 'font-weight="bold"') + rect(x - 2, y, 4, H, '#A8763F') + line(`M${x - 2} ${y}v${H}M${x + 2} ${y}v${H}`, INK, 1.4); }
+      out += (off ? path(el(cx, y + 45, 21, 5.4), '#D8C9A0') : '') + `<use href="#kh" x="${f1(cx + off)}" y="${by}"/>` + (off ? path(`M${cx + off - 20} ${by - 6}q5 -16 13 -12q0 10 -6 18Z`, '#FFFFFF') + dots(cx + off - 18, by - 2, 38, 6, 9, '#FFFFFF', 2, 1) : '') + `<text x="${f1(cx + off)}" y="${by - 7}">${t}</text>`; }
+    out += rect(x, y + 52, W, 21, '#A8763F') + line(`M${x} ${y + 52}h${W}M${x} ${y + 73}h${W}`, INK, 2) + `<text x="${cx}" y="${y + 71}">${n}</text>` + rect(x - 2, y, 4, H, '#A8763F') + line(`M${x - 2} ${y}v${H}M${x + 2} ${y}v${H}`, INK, 1.4); }
   const door = m => g(m > 0 ? '' : 'translate(480 0) scale(-1 1)', obj('M4 2L48 12V308L4 322Z', '#8A5F36', path('M12 24L40 30V148L12 146ZM12 168L40 166V288L12 298Z', '#6B4526', `stroke="${INK}" stroke-width="2.4"`) + shade(4, 0, 44, 320, '#4A2E18', { step: 9, o: .5, k: .3 }))).replace('transform=""', '');
   return `<defs><g id="kh"><path d="M-22 -2Q-22 -32 -9 -38Q0 -41 9 -38Q22 -32 22 -2Q0 6 -22 -2Z" fill="${WHITE}" stroke="${INK}" stroke-width="2.4"/><path d="M8 -37Q20 -30 20 -2L10 0Q16 -20 8 -37Z" fill="${PSH}"/></g></defs>` + rect(-5, -5, 490, 330, '#7A4E36')
-    + door(1) + door(-1) + rect(46, 4, 388, 312, '#5A3A20') + out + line('M46 6H434V314H46Z', INK, 5) + rect(46, 4, 388, 8, '#A8763F') + line('M46 13H434', INK, 2) + circ(40, 160, 5, C.tin, `stroke="${INK}" stroke-width="2"`) + circ(440, 160, 5, C.tin, `stroke="${INK}" stroke-width="2"`);
+    + door(1) + door(-1) + rect(46, 4, 388, 312, '#5A3A20') + `<g font-family="Georgia,'Times New Roman',serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#98261A">${out}</g>` + line('M46 6H434V314H46Z', INK, 5) + rect(46, 4, 388, 8, '#A8763F') + line('M46 13H434', INK, 2) + circ(40, 160, 5, C.tin, `stroke="${INK}" stroke-width="2"`) + circ(440, 160, 5, C.tin, `stroke="${INK}" stroke-width="2"`);
 });
 
 IT('voinuoc', 134, '#ADA791', () => {
@@ -455,7 +457,95 @@ IT('voinuoc', 134, '#ADA791', () => {
     + hose('M274 80Q350 60 408 100Q440 130 432 180')
     + g('translate(431 186) rotate(6)', obj('M-15 -8H15V16H-15Z', '#C6A15E', rect(2, -8, 20, 30, '#7E5F2A', 'opacity=".6"'), 3) + obj('M-10 16H10L6 42H-6Z', '#C6A15E', rect(2, 12, 20, 34, '#7E5F2A', 'opacity=".6"'), 3))
     + [[427, 236], [427, 262]].map(([x, y]) => path(`M${x} ${y}q-9 16 0 20q9 -4 0 -20Z`, '#CFE4E4', `stroke="${INK}" stroke-width="2"`)).join('')
-    + obj(el(414, 300, 74, 14), '#A9C6CB', path(el(404, 298, 44, 7), '#E4EFEC') + path(el(404, 299, 32, 4), '#A9C6CB'), 2.6);
+    + obj(el(402, 298, 66, 14), '#A9C6CB', path(el(400, 296, 40, 7), '#E4EFEC') + path(el(400, 297, 29, 4), '#A9C6CB'), 2.6);
+});
+
+// ---- wood, tools, the river
+const torch = (label) => obj('M-104 -20H52L78 -30V30L52 20H-104Q-112 0 -104 -20Z', '#A3AEB0', rect(-112, 12, 200, 30, '#56615F', 'opacity=".8"') + line('M-98 -15H52', '#E9EEED', 4)) + line('M-86 -20V20M-80 -20V20M40 -20V20M46 -20V20', INK, 2.4) + obj(rrect(4, -26, 24, 9, 4), '#A8442A', '', 2.6)
+  + obj('M78 -32H92V32H78Z', '#C9CDCE', rect(78, 6, 16, 28, '#8E9494'), 3) + path('M92 -27L106 -20L98 -9L110 -2L97 6L104 17L92 27Z', '#DCE8E6', `stroke="${INK}" stroke-width="2.6"`) + line('M92 -8L82 0L92 8', INK, 2) + (label ? num(-70, 6, label, 25, INK, 'font-weight="bold"') : '');
+// an open pine crate. Local size about 352 x 178, front face from 0,0 to 300,104
+const crate = (inside) => {
+  const straw = (n) => { let d = '', e = ''; for (let i = 0; i < n; i++) { const x = R(20, 316), y = R(-44, -4), k = R(-22, 22), t = `M${f1(x)} ${f1(y)}q${f1(k * .4)} ${f1(R(-9, 3))} ${f1(k)} ${f1(R(-7, 7))}`; i % 2 ? d += t : e += t; } return line(d, '#8A6A2A', 3) + line(e, '#E9CF7E', 2.6); };
+  const O = 'M0 0L52 -58H352L300 0Z';
+  return obj('M300 0L352 -58V46L300 106Z', '#8A6238', line('M300 36L352 -22M300 70L352 12', INK, 2.4) + shade(300, -60, 54, 170, INK, { step: 9, o: .35, k: -.5 })) + [[316, 0], [340, -26]].map(([x, y]) => circ(x, y, 4.6, INK)).join('') + line('M316 0q-3 12 3 20M340 -26q4 8 0 18', '#C9B88A', 5) + line('M319 20l-5 8M319 20l3 9M340 -8l-4 7M340 -8l5 7', '#C9B88A', 2)
+    + obj(O, '#5A3E22', path('M52 -58H352L346 -40H50Z', '#A8763F') + path('M4 -2L44 -46Q120 -62 190 -48T344 -48L300 0Z', '#C9A24E') + straw(110))
+    + inside + obj('M0 0H300V104H0Z', '#C99B66', path('M0 34H300M0 69H300', 'none') + line('M0 34.5H300M0 69.5H300', INK, 3) + hatch(8, 6, 270, 94, 26, '#8E5E34', { len: 60, ang: .02, t: 2, o: .7 }) + rect(0, 0, 24, 104, '#B98A56') + rect(276, 0, 24, 104, '#A87846') + line('M24 0V104M276 0V104', INK, 2.4) + rect(200, 0, 76, 104, '#8E5E34', 'opacity=".25"'))
+    + [16, 52, 86].map(y => circ(12, y, 2.6, INK) + circ(288, y, 2.6, INK)).join('')
+    + obj('M306 104L358 44V60L306 122Z', '#6E4526', '', 3) + obj('M-6 104H306V121H-6Z', '#E0BC88', rect(-6, 114, 312, 8, '#B98A56'), 3) + [20, 150, 280].map(x => circ(x, 112, 2.6, INK)).join('');
+};
+const shard = (x, y, r, k = 1) => g(`translate(${x} ${y}) rotate(${r}) scale(${k})`, obj('M-11 -4L2 -10L12 -2L5 9L-8 7Z', WHITE, path('M2 -10L12 -2L5 9Z', PSH), 2.6));
+
+IT('ketgo', 136, '#4A3828', () => shade(0, 0, 480, 200, INK, { step: 52, t: 3, o: .45, k: 0 }) + rect(-5, 216, 490, 110, '#6B5138') + line('M-5 216H485', INK, 3) + dots(0, 222, 480, 96, 90, '#3E2C1C', 2.2, .7)
+  // the heap of clay it was hidden behind
+  + obj('M-10 226Q-6 92 60 66Q118 50 150 120Q176 180 210 226Z', '#9C6242', path('M60 60Q130 100 130 240H220V100Z', '#6B3E28', 'opacity=".7"') + line('M10 150Q40 130 66 140M50 100Q76 90 96 104', '#6B3E28', 3))
+  + path('M40 268L20 290H410L474 214H440Z', INK, 'opacity=".5"')
+  + g('translate(24 134) scale(1.2)', crate('')) 
+  + g('translate(214 100) rotate(-5)', cast('M-100 -14H70V24H-96Z', 6, 9, .45) + torch('LẠC')) + shard(368, 84, 20, 1.1) + shard(92, 118, -24, 1) + dots(230, 74, 180, 44, 26, WHITE, 2.2, .95) + dots(64, 100, 50, 24, 9, WHITE, 2.2, .95)
+  + line('M84 128q14 -14 28 -8M216 124q12 -12 28 -6M262 116q14 -10 28 -4M300 104q8 -12 24 -10M236 112q10 -10 20 -4', '#E9CF7E', 3.4));
+
+IT('bancuoi', 150, '#A98C5E', () => {
+  const T = 'M-10 150H490V330H-10Z', lines = (() => { let d = ''; for (let i = 0; i < 6; i++) { d += `M12 ${20 + i * 12}`; const n = i < 5 ? 16 : 6; for (let k = 0; k < n; k++) d += `q2.4 ${k % 3 ? -6 : -3} 4.8 0`; } return d; })();
+  return shade(0, 0, 480, 150, '#7E6B4A', { step: 60, t: 3, o: .5, k: 0 }) + obj(T, '#94623A', line('M-5 206H485M-5 268H485', '#5F3F22', 3) + hatch(0, 156, 470, 160, 34, '#6E4526', { len: 70, ang: .02, t: 2.2, o: .6 }))
+    // late sun, slanting in from the left
+    + path('M-5 -5H90L420 330H150ZM140 -5H210L490 280V330H470Z', C.glow, 'opacity=".26"')
+    + path('M128 214L170 232H420L470 206L380 150Z', INK, 'opacity=".42"')
+    + g('translate(112 106) scale(.84)', crate('') + g('translate(0 0)', shard(110, -20, 20, 1.1) + shard(210, -30, -30, 1)))
+    // the letter that stops half way
+    + g('translate(40 218) rotate(-9)', rect(0, 0, 110, 92, INK, 'opacity=".38" transform="translate(9 8)"') + rect(0, 0, 110, 92, C.paper) + line('M0 0H110V92H0Z', INK, 2.8) + line('M0 46H110', '#D8CDB4', 2.4) + line(lines, '#33405E', 2))
+    + g('translate(318 272) rotate(-7)', path('M-104 -12H92V34H-90Z', INK, 'opacity=".4" transform="translate(12 6)"') + torch('LẠC')) + shard(196, 282, 10, 1.5) + shard(178, 254, -40, 1.1) + shard(186, 306, 70, .9);
+});
+
+IT('xerua', 135, '#8A6E4E', () => {
+  const TR = 'M92 96L404 88L336 190L168 198Z', bar = (d, w = 15) => line(d, INK, w) + line(d, '#5F7F8A', w - 7) + line(d, '#B6CBD0', 2, 'transform="translate(-1 -2)"');
+  return shade(0, 0, 480, 200, '#5A4028', { step: 54, t: 3.4, o: .7, k: 0 }) + rect(-5, 238, 490, 90, '#A98C66') + line('M-5 238H485', INK, 3) + dots(0, 246, 480, 74, 110, '#6E5236', 2, .7)
+    + path('M40 292Q200 316 400 290L372 272H70Z', INK, 'opacity=".35"')
+    + bar('M118 226L300 168L474 118') // far handle
+    // tray: the inside, then the near side, washed and shining
+    + obj('M92 96L134 60H430L404 88Z', '#59666A', path('M134 60H430L420 72H128Z', '#8E9A9E') + path('M92 96L134 60L150 92Z', '#3E4849'), 3.4)
+    + obj(TR, '#A9B5B9', path('M300 90L250 196H350L410 86Z', '#6A777B', 'opacity=".75"') + path('M128 94H166L206 198H176Z', '#EDF3F3', 'opacity=".85"') + path('M184 94H196L230 198H218Z', '#EDF3F3', 'opacity=".6"') + line('M250 92L262 196M330 90L304 192', '#6A777B', 2.6)) + line('M88 97L408 88', INK, 9) + line('M88 97L408 88', '#D3DCDD', 4)
+    // white powder left in the seam
+    + line('M166 200L338 191', INK, 11) + line('M168 200L336 191', WHITE, 6) + dots(168, 188, 168, 10, 26, WHITE, 2, .95)
+    // legs, near handle
+    + bar('M306 196L322 290H366L372 172') + bar('M104 246L250 214L466 160', 17) + line('M430 169L470 159', INK, 24) + line('M430 169L470 159', '#3A3330', 17) + line('M436 164L466 156', '#8E8778', 3)
+    // the wheel, a piece missing from the tyre
+    + circ(104, 246, 54, INK) + circ(104, 246, 50, '#4A443F') + circ(104, 246, 35, INK) + circ(104, 246, 31, '#A9B5B9') + line('M104 218V274M76 246H132M84 226L124 266M124 226L84 266', INK, 4) + circ(104, 246, 10, '#5F7F8A', `stroke="${INK}" stroke-width="3"`) + line('M66 222Q74 204 92 200', '#8E8778', 4)
+    + g('rotate(-52 104 246)', path('M94 186H116L112 208Q104 214 97 208Z', '#8A6E4E') + line('M95 194L97 208Q104 214 112 208L114 194', INK, 3.4))
+    // the bolt at the handle and what is caught on it
+    + circ(398, 177, 8, '#D3DCDD', `stroke="${INK}" stroke-width="3"`) + line('M394 177H402', INK, 2.4) + line('M399 176Q414 204 396 220Q384 236 402 250', INK, 5, 'opacity=".6"') + line('M399 176Q414 204 396 220Q384 236 402 250', '#F7F8F6', 2.8)
+    // still wet
+    + [[226, 206], [286, 202], [154, 110], [240, 122], [352, 112], [204, 150], [322, 226]].map(([x, y]) => path(`M${x} ${y}q-6 11 0 14q6 -3 0 -14Z`, '#DCEBEC', `stroke="${INK}" stroke-width="1.6"`)).join('');
+});
+
+IT('depky', 139, '#8B8797', () => {
+  const UP = 'M-166 44C-176 14 -150 -4 -112 -14C-74 -24 -48 -46 -22 -80L6 -92Q60 -78 118 -96Q128 -50 140 -14Q148 18 142 46Q60 50 0 48T-166 44Z';
+  const shoe = g2 => cast('M-170 52H146V84H60V68H-170Z', 12, 10, .4) + obj('M-172 42Q-176 62 -160 64H52L58 84H146L146 40Z', '#5A3E28', rect(-172, 58, 330, 30, '#33210F', 'opacity=".7"'))
+    + obj(UP, '#2C2826', path('M-166 44C-120 30 -40 34 10 20T142 -10V60H-166Z', '#151210') + line('M-150 14C-130 2 -106 -4 -88 -8M-70 -18Q-44 -32 -28 -58', '#8E8890', 5) + line('M100 -80Q108 -40 122 -6', '#6E6870', 4)
+      + line('M-98 -20Q-84 14 -94 46M-22 -78Q-40 -30 -6 -8Q20 6 24 48M70 -84Q64 -20 84 48', '#6E6870', 2.4, 'stroke-dasharray="6 4"')
+      + g2)
+    + obj('M-22 -80L6 -92Q60 -78 118 -96L112 -84Q60 -66 2 -78Z', '#7A5A44', '', 3)
+    + line('M-26 -70L0 -52M-38 -54L-10 -36M-52 -40L-24 -20M-24 -52L-2 -68M-36 -36L-12 -52M-50 -24L-26 -38', '#E9E1CC', 4.4) + line('M-10 -72Q-46 -106 -58 -82Q-54 -66 -14 -70M-8 -72Q14 -114 36 -96Q36 -78 -6 -70M-12 -70Q-34 -60 -44 -66M-8 -70Q14 -56 26 -62', INK, 8) + line('M-10 -72Q-46 -106 -58 -82Q-54 -66 -14 -70M-8 -72Q14 -114 36 -96Q36 -78 -6 -70', '#E9E1CC', 3.8);
+  // plaster dust gone yellow, on the toe and on the heel only
+  const Y = '#E3CD90', dust = path('M-176 60Q-176 0 -132 -12Q-140 4 -126 10Q-140 18 -124 26Q-138 34 -128 60ZM150 60H104Q112 44 102 36Q116 28 106 14Q122 12 120 -8L150 -20Z', Y) + dots(-170, -10, 74, 56, 46, Y, 2.4, .95) + dots(88, -20, 60, 66, 40, Y, 2.4, .95) + dots(-168, 6, 34, 40, 14, '#B59A55', 2, .8) + dots(112, 0, 34, 46, 14, '#B59A55', 2, .8);
+  return shade(0, 0, 480, 320, '#6E6A7C', { step: 30, t: 2, o: .4, k: .2 }) + g('translate(286 126) rotate(-4) scale(.92)', shoe(dust)) + g('translate(214 218) rotate(2) scale(1.12)', shoe(dust)) + dots(20, 288, 110, 20, 16, Y, 2.2, .9) + dots(320, 300, 100, 16, 12, Y, 2.2, .9);
+});
+
+IT('benso', 142, C.river, () => {
+  const HULL = 'M96 176Q130 206 190 210H400Q440 206 472 170Q470 236 420 270Q300 290 186 268Q118 240 96 176Z';
+  const box = (x, y) => obj(`M${x} ${y}H${x + 62}V${y + 58}H${x}Z`, '#C99B66', line(`M${x} ${y + 20}h62M${x} ${y + 40}h62`, '#6E4526', 2.6) + rect(x + 44, y, 20, 60, '#6E4526', 'opacity=".4"'), 3) + obj(`M${x - 4} ${y - 8}H${x + 66}V${y + 3}H${x - 4}Z`, '#A87846', '', 3) + rect(x + 14, y + 12, 34, 34, C.paper) + line(`M${x + 14} ${y + 12}h34v34h-34Z`, INK, 2) + path(`M${x + 23} ${y + 17}h16l-3 12q-5 4 -10 0ZM${x + 29} ${y + 30}h4v7h5v3h-14v-3h5Z`, '#B2301F');
+  return rect(-5, -5, 490, 66, C.dawn) + path('M-5 62Q60 34 130 48T270 44T400 50T490 40V80H-5Z', C.pine) + hatch(0, 48, 480, 24, 30, '#5E7352', { len: 26, ang: .3, t: 2.4, o: .7 }) + rect(-5, 72, 490, 256, C.river) + line('M-5 73H485', INK, 2.6) + hatch(0, 84, 460, 230, 60, '#A9C6BC', { len: 66, ang: .02, t: 2.4, o: .6 })
+    + path('M110 268Q260 312 440 274L470 292Q300 326 100 296Z', '#2A4645', 'opacity=".55"')
+    // landing: planks on bamboo posts
+    + [[36, 150], [96, 146]].map(([x, y]) => line(`M${x} ${y - 60}V${y + 110}`, INK, 15) + line(`M${x} ${y - 60}V${y + 110}`, '#C6A656', 9) + line(`M${x - 5} ${y - 20}h10M${x - 5} ${y + 30}h10M${x - 5} ${y + 76}h10`, INK, 2.4)).join('')
+    + obj('M-10 176L108 158L146 184L-10 214Z', '#A87846', line('M20 172L52 204M48 168L84 198M78 163L116 190M-10 190L6 208', INK, 2.6)) + obj('M-10 214L146 184V198L-10 230Z', '#6E4526', '', 3)
+    // arched cover, then the hull with two nailed crates in front of the cover
+    + obj('M296 214Q286 110 366 106Q446 110 438 208Z', '#B08A4E', path('M390 100Q420 150 400 220H450V100Z', '#6E5226', 'opacity=".7"') + line('M320 214Q312 122 366 108M346 214Q342 130 376 108M372 214Q376 140 386 110M400 212Q408 150 404 116M292 170H442M298 140H434', '#6E5226', 2.6)) + obj('M296 214Q286 110 346 107Q322 124 326 214Z', '#33251A', '', 3)
+    + box(150, 158) + box(222, 160)
+    + obj(HULL, '#4F7466', path('M180 240Q300 262 456 216L420 290H180Z', '#2A4338', 'opacity=".8"') + line('M100 184Q134 214 190 218H400Q440 214 470 182', '#E9DDBE', 5) + line('M150 244Q300 268 440 238', '#2A4338', 3))
+    + path('M112 200q14 -6 20 4q-8 8 -20 -4Z', '#E9DDBE', `stroke="${INK}" stroke-width="2"`) + circ(123, 203, 3, INK)
+    // the motor with its long shaft
+    + line('M436 170L482 236', INK, 9) + line('M436 170L482 236', C.tin, 4) + obj('M420 146H456V176H420Z', '#8A3A26', line('M426 154H450M426 162H450', INK, 2.4), 3)
+    // the rope is still tied
+    + line('M106 184Q92 206 96 146', INK, 9) + line('M106 184Q92 206 96 146', '#E0CB94', 4.6) + line('M86 134H106M86 142H106M86 150H106', INK, 8) + line('M87 134H105M87 142H105M87 150H105', '#E0CB94', 4.4);
 });
 
 return V;

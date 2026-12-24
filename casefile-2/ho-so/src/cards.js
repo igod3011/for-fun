@@ -17,7 +17,8 @@ const cards = [
 <p>Bác sĩ Đoan gõ bút vào dòng cuối. “Máu chảy xuống chỗ thấp, cán bộ. Máu dồn hết ở sau gáy thì lúc còn chảy máu, ông này nằm ngửa, mặt hướng lên trời.”</p>
 <p>“Nằm sấp như sáng nay thì máu phải chảy vòng xuống cổ, xuống mặt. Mặt ông sạch trơn. Giàn phơi đổ thì nó đè người ta, chứ nó đâu có lật người ta lại.”</p>`,
   y: 'Chỉ một vết ở sau gáy, thẳng cạnh, có xi măng. Máu dồn ở sau gáy mà không chảy xuống mặt: ông nằm ngửa trong lúc còn chảy máu, sau đó mới có người đặt ông nằm sấp ở sân phơi.', key: 1,
-  f: [{ t: 'deathBetween', a: M('00:30'), b: M('02:30'), q: '0 giờ 30 đến 2 giờ 30' },
+  f: [{ t: 'foundAt', at: M('05:35'), q: 'Tìm thấy lúc 5 giờ 35' },
+      { t: 'deathBetween', a: M('00:30'), b: M('02:30'), q: '0 giờ 30 đến 2 giờ 30' },
       { t: 'woundEdge', len: 5, straight: 1, grit: 'xi măng', q: 'Vết lõm thẳng cạnh, dài 5 cm' },
       { t: 'diedSlowly', q: 'còn sống thêm vài phút' },
       { t: 'noDefence', q: 'Hai lòng bàn tay không trầy xước' },
@@ -39,7 +40,7 @@ const cards = [
 <p>Ông ấn nhẹ vào vệt bầm. “Ôm đồ nặng thì chỉ hằn đỏ rồi hết. Bầm tím vầy là vật đó bị giật mạnh.”</p>`,
   y: 'Ông ngã ngửa mà không chống tay vì đang ôm một vật nặng. Có người đã giật mạnh vật ấy, mép dưới của nó để lại hai vệt bầm.',
   f: [{ t: 'handsFull', q: 'Hai tay ông đang ôm vật gì đó' },
-      { t: 'pulled', width: 3, q: 'Bầm tím vầy là vật đó bị giật mạnh' },
+      { t: 'pulled', width: 3, q: 'Bầm tím vầy là vật đó bị giật mạnh', q2: ['rộng đúng 3 cm'] },
       { t: 'plasterNew', on: 'tay nạn nhân', q: 'dính bột thạch cao trắng' }] },
 
 { id: 'depbay', k: 'vat', n: 'Đôi dép ông Bảy', i: 'v-depbay', src: 'Dưới chân thi thể',
@@ -52,11 +53,13 @@ const cards = [
 
 { id: 'chiabay', k: 'vat', n: 'Chìa khóa trong túi quần ông Bảy', i: 'v-chiabay', src: 'Túi quần bên phải',
   h: `<p>Một chìa khóa sắt dẹp, buộc mẩu dây chuối. Trong túi còn một mẩu bút chì và ba tờ hai nghìn đồng.</p>
-<p>Thạch cao từ lưng chảy xuống đã <b>bịt kín miệng túi rồi đông cứng</b>. Bác sĩ Đoan phải bẻ lớp thạch cao đó ra mới thò tay vào được.</p>
+<p>Thạch cao từ lưng chảy xuống đã <b>bịt kín miệng túi rồi đông cứng</b>. Mặt thạch cao phẳng, không có dấu tay ai thọc qua. Bác sĩ Đoan phải bẻ lớp đó ra mới thò tay vào được.</p>
+<p>Trong túi khô ráo. <b>Cái chìa sạch trơn</b>, không dính chút thạch cao nào.</p>
 <p>Chú Mẫn nhìn là biết ngay: “Chìa tủ khuôn. Hồi nào tới giờ chú Bảy đeo nó trong người.”</p>`,
-  y: 'Từ lúc thạch cao đổ lên người ông, không ai lấy được cái chìa này ra nữa. Vậy người khóa tủ khuôn sau đó phải dùng chìa khác.', key: 1,
+  y: 'Từ lúc thạch cao đổ lên người ông, không ai đụng tới cái chìa này nữa. Nếu có người lấy ra dùng thì thạch cao phải có dấu tay, và chìa phải dính thạch cao.', key: 1,
   f: [{ t: 'keyInPocket', who: 'bay', q: 'Chìa tủ khuôn' },
-      { t: 'pocketSealed', q: 'bịt kín miệng túi rồi đông cứng' }] },
+      { t: 'pocketSealed', q: 'bịt kín miệng túi rồi đông cứng' },
+      { t: 'keyClean', q: 'Cái chìa sạch trơn' }] },
 
 // ---------------- sân phơi
 { id: 'gianphoi', k: 'vat', n: 'Giàn phơi đổ', i: 'v-gianphoi', src: 'Sân phơi',
@@ -97,13 +100,13 @@ const cards = [
 <li><b>05 tới 07 giờ</b><span>Tám Riềng, Út Nghĩa</span></li>
 </ol><p>Cứ hai mươi phút bỏ củi một đợt. Mỗi đợt hai bó. Bỏ củi xong thì ghi sổ liền.</p></div>`,
   y: 'Từ một giờ tới ba giờ sáng, trông lò là việc của anh Hai Chương và Út Nghĩa. Lúc 5 giờ 35, cả anh Chương, bà Sáu lẫn chị Thắm đều đã hết ca.', key: 1,
-  f: [{ t: 'shift', who: 'tam', a: M('19:00'), b: M('01:00'), q: '<li><b>19 tới 21 giờ</b><span>Tám Riềng, Năm Thắm</span></li>' },
-      { t: 'shift', who: 'tham', a: M('19:00'), b: M('23:00'), q: '<li><b>21 tới 23 giờ</b><span>Tám Riềng, Năm Thắm</span></li>' },
-      { t: 'shift', who: 'nghia', a: M('23:00'), b: M('03:00'), q: 'Tám Riềng, Út Nghĩa <i>(đổi ca với Hai Chương)</i>' },
-      { t: 'shift', who: 'chuong', a: M('01:00'), b: M('03:00'), q: '<li><b>01 tới 03 giờ</b><span>Hai Chương, Út Nghĩa</span></li>' },
-      { t: 'shift', who: 'sau', a: M('03:00'), b: M('05:00'), q: '<li><b>03 tới 05 giờ</b><span>Tám Riềng, bà Sáu</span></li>' },
-      { t: 'shift', who: 'tam', a: M('03:00'), b: M('07:00'), q: '<li><b>03 tới 05 giờ</b><span>Tám Riềng, bà Sáu</span></li>' },
-      { t: 'shift', who: 'nghia', a: M('05:00'), b: M('07:00'), q: '<li><b>05 tới 07 giờ</b><span>Tám Riềng, Út Nghĩa</span></li>' },
+  f: [{ t: 'shift', who: 'tam', a: M('19:00'), b: M('01:00'), q: '<li><b>19 tới 21 giờ</b><span>Tám Riềng, Năm Thắm', q2: ['<li><b>21 tới 23 giờ</b><span>Tám Riềng, Năm Thắm', '<li><b>23 tới 01 giờ</b><span>Tám Riềng, Út Nghĩa'] },
+      { t: 'shift', who: 'tham', a: M('19:00'), b: M('23:00'), q: '<li><b>19 tới 21 giờ</b><span>Tám Riềng, Năm Thắm', q2: ['<li><b>21 tới 23 giờ</b><span>Tám Riềng, Năm Thắm'] },
+      { t: 'shift', who: 'nghia', a: M('23:00'), b: M('03:00'), q: '<li><b>23 tới 01 giờ</b><span>Tám Riềng, Út Nghĩa', q2: ['<li><b>01 tới 03 giờ</b><span>Hai Chương, Út Nghĩa'] },
+      { t: 'shift', who: 'chuong', a: M('01:00'), b: M('03:00'), q: '<li><b>01 tới 03 giờ</b><span>Hai Chương, Út Nghĩa', q2: [] },
+      { t: 'shift', who: 'sau', a: M('03:00'), b: M('05:00'), q: '<li><b>03 tới 05 giờ</b><span>Tám Riềng, bà Sáu', q2: [] },
+      { t: 'shift', who: 'tam', a: M('03:00'), b: M('07:00'), q: '<li><b>03 tới 05 giờ</b><span>Tám Riềng, bà Sáu', q2: ['<li><b>05 tới 07 giờ</b><span>Tám Riềng, Út Nghĩa'] },
+      { t: 'shift', who: 'nghia', a: M('05:00'), b: M('07:00'), q: '<li><b>05 tới 07 giờ</b><span>Tám Riềng, Út Nghĩa', q2: [] },
       { t: 'stokeRate', every: 20, bundles: 2, q: 'Cứ hai mươi phút bỏ củi một đợt. Mỗi đợt hai bó' }] },
 
 { id: 'duongdi', k: 'giay', n: 'Thời gian đi lại trong xưởng', src: 'Chú Mẫn đi bộ thử trong lúc chờ đò',
@@ -131,8 +134,8 @@ const cards = [
 <li><b>25 phút</b><span>Xối nước, lau dọn, chở đi, kéo đổ một cái giàn, rửa xe. Một mình tui làm hết sức cũng mất <b>ít nhất 25 phút</b>. Có thêm thằng con phụ thì 18 phút.</span></li>
 </ol></div>`,
   y: 'Lấy khuôn mất năm phút. Dọn dẹp rồi dựng lại cảnh tai nạn thì ít nhất hai mươi lăm phút. Hai con số này giúp tính ra giờ ông Bảy chết và khoảng giờ cần xem lại lời khai.', key: 1,
-  f: [{ t: 'packMoulds', mins: 5, n: 4, q: 'Lấy bốn cái khuôn thạch cao trong tủ ra, lót rơm, xếp vào thùng gỗ' },
-      { t: 'deedTime', deed: 25, pair: 18, q: 'ít nhất 25 phút' }] },
+  f: [{ t: 'packMoulds', mins: 5, n: 4, q: '<b>5 phút</b><span>Lấy bốn cái khuôn thạch cao trong tủ ra, lót rơm, xếp vào thùng gỗ' },
+      { t: 'deedTime', deed: 25, pair: 18, q: 'ít nhất 25 phút', q2: ['Có thêm thằng con phụ thì 18 phút'] }] },
 
 // ---------------- lò
 { id: 'solo', k: 'giay', n: 'Sổ lò, đêm 20 rạng 21', src: 'Treo ở miệng lò',
@@ -154,8 +157,8 @@ const cards = [
 <li><b>03:20</b><span>3 bó. <i>Riềng</i></span></li>
 </ol><p>Cộng theo sổ, từ 7 giờ tối tới 7 giờ sáng đốt hết 76 bó.</p></div>`,
   y: 'Sổ ghi đủ từng đợt củi, nhưng ba giờ sáng người lên ca lại thấy lửa yếu. Một trong hai chuyện đó không đúng.', key: 1,
-  f: [{ t: 'logClaim', who: 'chuong', a: M('01:00'), b: M('03:00'), bundles: 12, total: 76, q: 'từ 7 giờ tối tới 7 giờ sáng đốt hết 76 bó' },
-      { t: 'cut', a: M('01:12'), q: 'Cúp điện, quạt thổi tắt' },
+  f: [{ t: 'logClaim', who: 'chuong', a: M('01:00'), b: M('03:00'), total: 76, q: 'từ 7 giờ tối tới 7 giờ sáng đốt hết 76 bó', q2: ['<b>01:00</b><span>2 bó. Giao ca. <i>Chương</i>', '<b>03:00</b><span>2 bó. Giao ca.'] },
+      { t: 'cut', a: M('01:12'), q: '<b>01:12</b><span>Cúp điện, quạt thổi tắt' },
       { t: 'coneLate', q: 'Côn 7 bầu sau chưa ngã' }] },
 
 { id: 'netchu', k: 'giay', n: 'Ba dòng sổ cùng một nét mực', src: 'Sổ lò, soi dưới nắng',
@@ -163,7 +166,7 @@ const cards = [
 <p>Các dòng khác, của ai cũng vậy, đều nguệch ngoạc, mực chỗ đậm chỗ nhạt. Người ta ghi vội lúc vừa bỏ củi xong, tay còn nóng.</p>
 <p>Riêng ba dòng <b>01:20, 01:40 và 02:00</b> thì chữ ngay ngắn, nét đều nhau, cùng một độ đậm. Giống như viết một hơi hết ba dòng.</p>`,
   y: 'Ba dòng ấy được ghi bù một lượt, chứ không phải bỏ củi tới đâu ghi tới đó.', key: 1,
-  f: [{ t: 'logForged', n: 3, a: M('01:20'), b: M('02:00'), q: 'viết một hơi hết ba dòng' }] },
+  f: [{ t: 'logForged', n: 3, a: M('01:20'), b: M('02:00'), q: 'viết một hơi hết ba dòng', q2: ['<b>01:20, 01:40 và 02:00</b>'] }] },
 
 { id: 'solodem1', k: 'giay', n: 'Sổ lò, đêm đầu của mẻ', src: 'Trang trước, cùng cuốn sổ',
   h: `<div class="doc"><h4>Đêm 18 rạng 19/7, bầu trước</h4><ol class="log">
@@ -176,7 +179,7 @@ const cards = [
 </ol></div>
 <p>Đêm đầu cũng cúp điện, mà lửa không tụt, côn vẫn ngã.</p>`,
   y: 'Cùng cái lò, cùng chuyện cúp điện, mà đêm đầu lửa không tụt. Đêm đầu có người bỏ củi đều.', key: 1,
-  f: [{ t: 'cutNoDip', mins: 22, q: 'lửa không tụt' }] },
+  f: [{ t: 'cutNoDip', mins: 22, q: 'lửa không tụt', q2: ['cúp hết 22 phút'] }] },
 
 { id: 'demcui', k: 'vat', n: 'Đống củi ở miệng lò', i: 'v-demcui', src: 'Đếm cùng chú Mẫn',
   h: `<p>Bảy giờ tối hôm qua, Út Nghĩa xếp đủ 120 bó cho ca đêm, chú Tám đứng đếm cùng. Bảy giờ sáng nay chú Tám chuyển sang đốt củi trong kho, đống này để nguyên.</p>
@@ -184,14 +187,14 @@ const cards = [
 <p>Đếm đi đếm lại ba lần: <b>còn 48 bó</b>.</p>
 <p>Dư bốn bó. Trong sổ thì bốn bó này đã đốt rồi.</p>`,
   y: 'Có bốn bó ghi trong sổ mà không đốt.', key: 1,
-  f: [{ t: 'woodCount', start: 120, left: 48, q: 'còn 48 bó' }] },
+  f: [{ t: 'woodCount', start: 120, burnt: 76, should: 44, left: 48, q: 'còn 48 bó', q2: ['xếp đủ 120 bó', 'cả đêm đốt 76 bó', 'phải còn 44 bó'] }] },
 
 { id: 'con7', k: 'vat', n: 'Côn báo nhiệt ở bầu sau', i: 'v-con7', src: 'Lỗ nhòm bầu sau',
   h: `<p>Trong lỗ nhòm có ba cái côn, tức là ba cái chóp đất nhỏ đánh số 5, 7 và 9. Lò đủ nóng thì côn mềm ra rồi ngã xuống, số nhỏ ngã trước. Thợ nhìn côn là biết lò nóng tới đâu.</p>
 <p>Côn số 5 đã ngã. <b>Côn số 7 còn đứng, mới hơi nghiêng.</b> Côn số 9 thẳng đơ.</p>
 <p>Chú Tám nhìn vào rồi lắc đầu. “Theo cái đà hồi đầu đêm thì hai giờ sáng số 7 phải nằm rồi. Ba giờ tui lên ca nó còn đứng thẳng. Tui bỏ củi liên tục từ đó tới giờ nó mới chịu nghiêng.”</p>`,
   y: 'Đêm đó bầu sau thiếu nhiệt. Sổ lò có thể ghi sai, còn mấy cái côn thì không.', key: 1,
-  f: [{ t: 'coneGap', mins: 40, q: 'Côn số 7 còn đứng' }] },
+  f: [{ t: 'coneGap', q: 'Côn số 7 còn đứng' }] },
 
 { id: 'tramdien', k: 'giay', n: 'Giấy xác nhận của trạm điện xã', src: 'Chú Mẫn xin về lúc 10 giờ',
   h: `<div class="doc typed"><h4>Trạm điện xã Bến Chùa</h4>
@@ -221,7 +224,7 @@ const cards = [
 <p>Trên dĩa có một khoanh nhang muỗi, cháy hết <b>một vòng rưỡi</b> rồi có người dụi tắt.</p>
 <p>Chú Mẫn đốt thử một khoanh cùng loại, coi đồng hồ: một vòng cháy hết bốn mươi phút.</p>`,
   y: 'Một vòng rưỡi là sáu mươi phút. Nhang đốt lúc mất điện, vậy tới hơn hai giờ sáng vẫn còn người ngồi ở bàn này.',
-  f: [{ t: 'coil', mins: 60, q: 'một vòng rưỡi' }] },
+  f: [{ t: 'coil', mins: 60, turn: 40, suy: ['mins'], q: 'một vòng rưỡi', q2: ['một vòng cháy hết bốn mươi phút'] }] },
 
 { id: 'muadem', k: 'giay', n: 'Giờ mưa đêm qua', src: 'Chú Mẫn hỏi quanh xóm',
   h: `<div class="doc"><h4>Cơn mưa đêm 20 rạng 21/7</h4><ol class="log">
@@ -231,7 +234,7 @@ const cards = [
 <p>Dưới mái kho củi, nền còn ướt sâu vào cả gang tay vì mưa tạt.</p>
 <p>Ba mươi phút mưa. Cát sân phơi bị đập phẳng lì, dấu vết in trước cơn mưa đều mất sạch.</p>`,
   y: 'Mưa từ 1 giờ 05 tới 1 giờ 35. Dấu vết in trên sân phơi trước đó thì mất, in sau đó thì còn.', key: 1,
-  f: [{ t: 'rain', a: M('01:05'), b: M('01:35'), q: '<li><b>01:35</b><span>Tạnh hẳn' }] },
+  f: [{ t: 'rain', a: M('01:05'), b: M('01:35'), q: '<li><b>01:35</b><span>Tạnh hẳn', q2: ['<li><b>01:05</b><span>Mưa rào đổ xuống'] }] },
 
 { id: 'bamuoi', k: 'giay', n: 'Lời bà Mười ngoài đầu ngõ', src: 'Chú Mẫn ghi lại',
   h: `<div class="doc"><h4>Bà Nguyễn Thị Mười, 71 tuổi, nhà đầu ngõ</h4>
@@ -239,7 +242,7 @@ const cards = [
 <p>“Thằng Riềng có che cái nón lá chạy qua xin điếu thuốc. Nó qua lúc <b>chưa có điện lại</b>, ngồi nói chuyện với tui tới tạnh mưa mới về.”</p>
 <p>“Ngõ này chỉ có một lối. Tui ngồi ngay đó, ngoài thằng Riềng ra không có ai đi vô đi ra hết.”</p></div>`,
   y: 'Bà Mười thức từ lúc mất điện tới lúc tạnh mưa. Chú Tám ngồi với bà, và không người lạ nào đi vào xưởng bằng lối ấy.', key: 1,
-  f: [{ t: 'present', who: 'tam', at: 'ngo', a: M('01:25'), b: M('01:35'), q: 'ngồi nói chuyện với tui tới tạnh mưa mới về' },
+  f: [{ t: 'present', who: 'tam', at: 'ngo', a: M('01:25'), b: M('01:35'), ref: { a: ['cutEnd', 'tramdien', 'b'], b: ['rain', 'muadem', 'b'] }, q: 'ngồi nói chuyện với tui tới tạnh mưa mới về' },
       { t: 'noStranger', q: 'không có ai đi vô đi ra hết' }] },
 
 // ---------------- buồng khuôn
@@ -250,7 +253,7 @@ const cards = [
 <p>Bác sĩ Đoan đứng ngắm từ mép bể ra giữa phòng. “Bể cao ngang hông. Muốn gáy đập trúng mép thì phải đứng cách bể hơn một thước, rồi ngã ngửa thẳng ra sau.”</p>`,
   y: 'Gáy ông Bảy đập vào chính mép bể này. Có người đã lau mép bể nhưng không lau được trong khe.', key: 1,
   f: [{ t: 'bloodAt', place: 'buongkhuon', q: 'một vệt sẫm đã khô' },
-      { t: 'weaponEdge', len: 40, straight: 1, q: 'cạnh thẳng và sắc' }] },
+      { t: 'weaponEdge', len: 40, straight: 1, q: 'cạnh thẳng và sắc', q2: ['một đoạn chừng 40 cm'] }] },
 
 { id: 'ranh', k: 'vat', n: 'Rãnh thoát nước và nắp rãnh', i: 'v-ranh', src: 'Buồng khuôn',
   h: `<p>Giữa nền buồng khuôn có một cái rãnh thoát nước, đậy bằng nắp gang. Nắp là một hàng thanh song song, <b>cách nhau đúng 2 cm</b>.</p>
@@ -264,11 +267,11 @@ const cards = [
   h: `<p>Xô nhựa 20 lít để trộn thạch cao với nước. Thạch cao trắng còn lại đã đông cứng trong xô.</p>
 <p>Mặt thạch cao <b>nghiêng hẳn một bên</b>. Xô để ngay ngắn thì mặt thạch cao phải bằng phẳng. Vậy cái xô từng bị đổ, đổ xong một lúc mới có người dựng dậy.</p>
 <p>Bên hông xô có vệt thạch cao chảy tràn. Đè lên vệt ấy là <b>dấu một bàn tay phải, đủ năm ngón</b>, từ gốc bàn tay tới đầu ngón giữa dài 19,5 cm.</p>
-<p>Chị Năm Thắm gõ gõ lên cục thạch cao. “Trộn xong chừng hai chục phút là nó đặc như cháo. Rót vô khuôn thì không được nữa, nhưng đổ xuống thì nó vẫn chảy thành một mảng dày. Phải thêm nửa tiếng nữa nó mới cứng ngắc vầy.”</p>`,
+<p>Chị Năm Thắm gõ gõ lên cục thạch cao. “Trộn xong chừng hai chục phút là nó đặc như cháo. Rót vô khuôn thì không được nữa, nhưng đổ xuống thì nó vẫn chảy thành một mảng dày. Đổ ra rồi thì <b>ít nhất hai chục phút nữa</b> nó mới cứng ngắc vầy.”</p>`,
   y: 'Xô thạch cao bị đổ rồi mới có người chụp lấy mép xô dựng dậy. Dấu tay in sau khi thạch cao đã chảy tràn, nên đó là tay của người dọn dẹp.', key: 1,
-  f: [{ t: 'plasterSets', mins: 20, hard: 50, q: 'chừng hai chục phút là nó đặc như cháo' },
+  f: [{ t: 'plasterSets', mins: 20, q: 'Đổ ra rồi thì <b>ít nhất hai chục phút nữa</b> nó mới cứng' },
       { t: 'bucketTipped', q: 'nghiêng hẳn một bên' },
-      { t: 'handPrint', side: 'phải', full: 1, size: 19.5, q: 'dấu một bàn tay phải, đủ năm ngón' }] },
+      { t: 'handPrint', side: 'phải', full: 1, size: 19.5, q: 'dấu một bàn tay phải, đủ năm ngón', q2: ['dài 19,5 cm'] }] },
 
 { id: 'cobantay', k: 'giay', n: 'Bàn tay phải của bảy người', src: 'Chú Mẫn lấy phấn in tay cả nhà',
   h: `<div class="doc"><h4>Từ gốc bàn tay tới đầu ngón giữa</h4><ol class="log">
@@ -339,7 +342,7 @@ const cards = [
 </ol><p>Ai mượn khuôn thì ký tên và ghi ngày.</p></div>
 <p>Khuôn số 9 được mượn mười một lần trong hai năm. <b>Lần nào cũng ký H.C.</b> Lần cuối ghi ngày 1/7/2007.</p>`,
   y: 'Khuôn số 9 do anh Chương đúc, và chỉ một mình anh từng mượn nó. Lần cuối mới ba tuần trước.', key: 1,
-  f: [{ t: 'moldUser', who: 'chuong', n: 9, q: 'Lần nào cũng ký H.C.' },
+  f: [{ t: 'moldUser', who: 'chuong', n: 9, q: 'Lần nào cũng ký H.C.', q2: ['Khuôn số 9 được mượn mười một lần'] },
       { t: 'mouldStillUsed', q: 'Lần cuối ghi ngày 1/7/2007' }] },
 
 // ---------------- kho củi, xe rùa
@@ -365,18 +368,19 @@ const cards = [
 { id: 'depchuong', k: 'vat', n: 'Đế dép của anh Chương', i: 'v-depchuong', src: 'Thềm nhà trên',
   h: `<p>Dép rọ cao su, cỡ 42. Đế chiếc trái thủng một lỗ, vá bằng <b>một miếng ruột xe cắt vuông</b>, khâu chỉ dù.</p>
 <p>Kẽ đế đóng thạch cao <b>trắng</b>. Bám bên ngoài lớp thạch cao là cát, rồi tới tro ướt.</p>
-<p>Chú Mẫn nhắc: “Đôi này nằm ngoài thềm từ sáng. Sáu giờ mười tui tới, tui giăng dây, không ai đụng vô nữa.”</p>`,
+<p>“Tro ở miệng lò thì khô queo,” chú Mẫn nói. “Tro ướt vầy chỉ có ngoài hố.”</p>
+<p>Chú nhắc thêm: “Đôi này nằm ngoài thềm từ sáng. Sáu giờ mười tui tới, tui giăng dây, không ai đụng vô nữa.”</p>`,
   y: 'Đôi dép in đúng cái dấu trong buồng khuôn. Thạch cao, rồi cát, rồi tro: nó đã đi từ buồng khuôn, qua sân phơi, tới hố tro.', key: 1,
-  f: [{ t: 'ownsSandal', who: 'chuong', size: 42, patch: 'vuông', q: 'một miếng ruột xe cắt vuông' },
+  f: [{ t: 'ownsSandal', who: 'chuong', size: 42, patch: 'vuông', q: 'một miếng ruột xe cắt vuông', q2: ['Dép rọ cao su, cỡ 42'] },
       { t: 'soleLayers', q: 'Bám bên ngoài lớp thạch cao là cát, rồi tới tro ướt' },
       { t: 'plasterNew', on: 'dép Chương', q: 'Kẽ đế đóng thạch cao <b>trắng</b>' }] },
 
-{ id: 'deptam', k: 'vat', n: 'Đế dép của chú Tám', i: 'v-deptam', src: 'Nhà chú Tám, ngoài ngõ',
+{ id: 'deptam', k: 'vat', n: 'Đế dép của chú Tám', i: 'v-deptam', src: 'Dưới chân chú Tám',
   h: `<p>Cũng dép rọ cao su cỡ 42. Đế chiếc trái cũng nứt, nhưng chú Tám <b>khâu lại bằng dây kẽm</b>, mối kẽm lòi ra dưới đế.</p>
 <p>In thử xuống đất, mối kẽm để lại một vệt ngoằn ngoèo, không ra hình vuông.</p>
 <p>Kẽ đế toàn bùn ngõ, không có thạch cao.</p>`,
   y: 'Cùng cỡ, cùng kiểu, nhưng chỗ vá khác hẳn. Đôi này không in ra dấu trong buồng khuôn.', key: 1,
-  f: [{ t: 'ownsSandal', who: 'tam', size: 42, patch: 'kẽm', q: 'khâu lại bằng dây kẽm' }] },
+  f: [{ t: 'ownsSandal', who: 'tam', size: 42, patch: 'kẽm', q: 'khâu lại bằng dây kẽm', q2: ['dép rọ cao su cỡ 42'] }] },
 
 { id: 'depky', k: 'vat', n: 'Giày của ông Kỳ', i: 'v-depky', src: 'Buồng khách, nhà trên',
   h: `<p>Giày da đen cỡ 40, loại đi phố.</p>
@@ -393,7 +397,7 @@ const cards = [
 <li><b>Chị Thắm</b><span>Dép nhựa mỏng, cỡ 36</span></li>
 <li><b>Út Nghĩa</b><span>Dép tổ ong, cỡ 39</span></li>
 <li><b>Ông Kỳ</b><span>Giày da, cỡ 40</span></li>
-<li><b>Chú Tám</b><span>Dép rọ cao su, cỡ 42</span></li>
+<li><b>Chú Tám</b><span>Dép rọ cao su, cỡ 42 (chú đang mang)</span></li>
 <li><b>Anh Chương</b><span>Dép rọ cao su, cỡ 42</span></li>
 </ol><p>Trong nhà không có đôi thứ ba nào cỡ 42.</p></div>
 <p>“Hai đôi bốn hai này đều có vá dưới đế,” chú Mẫn nói. “Cán bộ lật lên coi miếng vá.”</p>`,
@@ -408,11 +412,11 @@ const cards = [
 { id: 'giayno', k: 'giay', n: 'Giấy vay tiền', src: 'Ngăn kéo bàn phòng giấy',
   h: `<div class="doc typed"><h4>Giấy vay</h4>
 <p>Bà Nguyễn Thị Chiêu vay của bà Trương Thị Hoa 180.000.000đ (một trăm tám mươi triệu đồng).</p>
-<p>Lãi 3%/tháng. Hạn trả: 30/8/2007. Thế chấp: lò gốm và đất xưởng tại ấp Bến Chùa.</p>
+<p>Số tiền trên đã gồm cả tiền lời một năm. Hạn trả: 30/8/2007. Thế chấp: lò gốm và đất xưởng tại ấp Bến Chùa.</p>
 <p class="sig">Ngày 30/8/2006</p></div>
 <p>Tiền này đem sửa lò năm ngoái, hết sạch rồi. Xưởng bán hàng mỗi tháng chỉ lời chừng tám, chín triệu.</p>`,
   y: 'Món nợ gấp hai mươi lần tiền lời một tháng, hạn trả chỉ còn hơn một tháng. Không trả được thì mất lò.',
-  f: [] },
+  f: [{ t: 'debt', sum: 180, q: '180.000.000đ' }] },
 
 { id: 'bienlai', k: 'giay', n: 'Ba tờ biên lai trả nợ', src: 'Kẹp cùng giấy vay',
   h: `<div class="doc"><h4>Biên lai nhận tiền</h4><ol class="log">
@@ -422,10 +426,10 @@ const cards = [
 </ol></div>
 <p>Cộng lại là bốn mươi lăm triệu. Xưởng này lời mỗi tháng chỉ tám, chín triệu, mà tiền đó còn phải lo cơm nước cho cả nhà.</p>`,
   y: 'Bốn mươi lăm triệu tiền mặt đem trả nợ mà không phải tiền của xưởng.', key: 1,
-  f: [{ t: 'cashIn', who: 'chuong', q: 'Người nộp: Trần Hữu Chương' }] },
+  f: [{ t: 'cashIn', who: 'chuong', each: 15, total: 45, q: 'Người nộp: Trần Hữu Chương', q2: ['15.000.000đ tiền mặt', 'Cộng lại là bốn mươi lăm triệu'] }] },
 
 { id: 'sosach', k: 'giay', n: 'Sổ thu chi của xưởng', src: 'Phòng giấy',
-  h: `<div class="doc"><h4>Thu chi tháng 5, 6, 7</h4><ol class="log">
+  h: `<div class="doc"><h4>Thu chi từ tháng 1 tới tháng 7</h4><ol class="log">
 <li><b>Thu</b><span>Bán chợ huyện, bán cho mối Sài Gòn, bán hàng dạt (đồ lỗi). Cao nhất một tháng: 31 triệu.</span></li>
 <li><b>Chi</b><span>Củi, men, đất, công thợ, điện. Thấp nhất một tháng: 22 triệu.</span></li>
 <li><b>Hàng dạt</b><span>Mỗi tháng được một, hai triệu.</span></li>
@@ -450,7 +454,7 @@ const cards = [
 <p>Đây là khuôn lồi, giống cái tô úp ngược. Thợ úp miếng đất lên rồi ép xuống, nên <b>lòng tô in y theo mặt khuôn</b>.</p>
 <p>Mặt khuôn có một vết nứt cũ đã trám, chỗ trám hơi <b>lõm xuống</b>. Tô nào làm từ khuôn này, trong lòng cũng <b>nổi lên một đường gân</b> dài cỡ móng tay.</p>`,
   y: 'Khuôn số 9 bị vỡ và bị đem giấu ngay đêm ông Bảy chết. Tô nào làm từ khuôn này cũng có cùng một đường gân trong lòng.', key: 1,
-  f: [{ t: 'moldScar', n: 9, q: 'nổi lên một đường gân' }] },
+  f: [{ t: 'moldScar', n: 9, q: 'nổi lên một đường gân', q2: ['số sơn đỏ: <b>9</b>'] }] },
 
 { id: 'hungam', k: 'vat', n: 'Mấy cái hũ ngâm sau buồng khuôn', i: 'v-hungam', src: 'Góc khuất sau buồng khuôn',
   h: `<p>Bốn cái hũ sành lớn, đậy nắp gỗ, xếp sau buồng khuôn, chỗ không ai đi qua.</p>
@@ -462,11 +466,12 @@ const cards = [
       { t: 'scarOnBowl', q: 'đường gân nổi dài cỡ móng tay' }] },
 
 { id: 'benso', k: 'vat', n: 'Bến đò và chiếc ghe của ông Kỳ', i: 'v-benso', src: 'Bờ sông sau lò',
-  h: `<p>Ghe máy của ông Kỳ buộc ở cọc bến. Anh lái ghe tên Thiện ngủ trong khoang suốt đêm, năm giờ sáng dậy nấu nước.</p>
-<p>Anh nói ghe không rời bến. Ai bước xuống ghe thì sàn kêu, thế nào anh cũng biết.</p>
+  h: `<p>Ghe máy của ông Kỳ buộc ở cọc bến. Anh lái ghe tên Thiện ngủ trong khoang suốt đêm. Anh đi chân đất, dưới ghe không có đôi dép nào.</p>
+<p>“Ghe không rời bến, cũng <b>không có chiếc nào khác cặp vô</b>,” anh nói. “Có ghe vô là sóng vỗ, thế nào tui cũng biết. Chừng hai giờ tui nghe ai múc nước trên bờ. Tui tưởng thợ lò rửa đồ.”</p>
 <p>Trong khoang có hai thùng hàng đã đóng nắp, dán giấy “HÀNG DỄ VỠ”.</p>`,
-  y: 'Đêm đó ghe của ông Kỳ không rời bến, cũng không ai xuống ghe.',
-  f: [{ t: 'boatStayed', who: 'ky', q: 'ghe không rời bến' }] },
+  y: 'Đêm đó không có ghe nào tới bến. Khoảng hai giờ có người múc nước sông, ngay cạnh hố tro.',
+  f: [{ t: 'boatStayed', who: 'ky', q: 'Ghe không rời bến' },
+      { t: 'noBoat', q: 'không có chiếc nào khác cặp vô' }] },
 
 // ---------------- buồng ông Bảy
 { id: 'sotaybay', k: 'giay', n: 'Cuốn sổ của ông Bảy', src: 'Dưới gối, buồng ông Bảy',
@@ -486,10 +491,10 @@ const cards = [
   h: `<p>Một cái tô men nâu hoa dây, gói giấy báo, nhét dưới gầm giường cùng mấy cái lọ hỏng.</p>
 <p>Tô còn mới tinh, men chưa rạn, chân tô sạch.</p>
 <p>Trong lòng tô có <b>đường gân nổi</b>, chạy từ đáy lên thành.</p>
-<p>Lật đáy lên có vết bút chì mờ: “ra lò 4/7”.</p>`,
+<p>Lật đáy lên có vết bút chì mờ: “ra lò 14/7”.</p>`,
   y: 'Ông Bảy giữ sẵn một cái tô mới ra lò để đối chiếu. Cùng khuôn, cùng đường gân, chỉ khác là chưa ngâm.', key: 1,
   f: [{ t: 'scarOnBowl', q: 'đường gân nổi' },
-      { t: 'mouldStillUsed', q: 'ra lò 4/7' }] },
+      { t: 'mouldStillUsed', q: 'ra lò 14/7' }] },
 
 // ---------------- phong bì của chị Lụa (chương 4)
 { id: 'sachanh', k: 'giay', n: 'Sách ảnh, trang 44', src: 'Phong bì chị Lụa giữ',
@@ -508,7 +513,7 @@ const cards = [
 <p>Tôi xin báo một việc. Mấy món gốm ông Vũ Đình Kỳ nói là đồ cổ vớt tàu đắm thật ra là đồ mới. Cái tô in ở trang 44 cuốn sách ảnh của ông là một trong số đó. Nó ra từ khuôn số 9 của xưởng tôi. Tôi biết chắc, vì cái khuôn đó do chính tay cháu tôi</p>
 <p>(Thư dừng ở đây. Góc trên đề ngày 20/7/2007.)</p></div>`,
   y: 'Ông Bảy viết lá thư này ngay ngày cuối cùng, tới chữ “cháu tôi” thì dừng lại.', key: 1,
-  f: [{ t: 'victimWriting', at: M('20:00'), q: 'Góc trên đề ngày 20/7/2007' }] },
+  f: [{ t: 'victimWriting', q: 'Góc trên đề ngày 20/7/2007' }] },
 
 { id: 'biennhan', k: 'giay', n: 'Biên nhận của ông Kỳ', src: 'Ông Kỳ đưa ra',
   h: `<div class="doc"><h4>Biên nhận</h4>
@@ -517,7 +522,7 @@ const cards = [
 <p class="sig">Ngày 12/5/2007, Vũ Đình Kỳ</p></div>
 <p>Ông Kỳ đặt tờ giấy xuống bàn, vuốt phẳng. “Tôi giữ giấy tờ cẩn thận. Nghề tôi phải vậy.”</p>`,
   y: 'Sáu món gốm giá một trăm tám mươi triệu, đúng bằng món nợ. Người bán ghi tắt là T.H.C, ở ngay xưởng này. Tiền còn lại tới tháng tám mới có.', key: 1,
-  f: [{ t: 'receipt', who: 'chuong', q: 'nhận của anh T.H.C sáu món gốm' }] },
+  f: [{ t: 'receipt', who: 'chuong', paid: 40, rest: 140, q: 'nhận của anh T.H.C sáu món gốm', q2: ['Đưa trước: 40.000.000đ', 'Phần còn lại 140.000.000đ'] }] },
 
 ...require('./loikhai.js').cards,
 ];
