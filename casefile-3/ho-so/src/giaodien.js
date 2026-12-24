@@ -10,12 +10,12 @@ const ui = {
   how: 'Bạn tự chọn nơi để xem, người để hỏi. Tìm được gì thì Sổ tay ghi lại hết. Muốn ghép các đầu mối với nhau thì vào mục Suy luận. Bí thì hỏi chị Hạ.',
   map, mapEnd, turn: 1, mapAlt: 'Mặt bằng lầu nhà số 19: nhà trước ở phía phố, cái sân ở giữa, phòng ông Thạnh ở nhà sau', mapNote: 'Bản vẽ của cô Quyên, vẽ xong tối 12/11/2009. Ô nhỏ bên dưới là tầng trệt nhà trước.', mapNoteTall: 'Bản vẽ của cô Quyên, vẽ xong tối 12/11/2009. Phía phố ở trên. Ô hẹp bên cạnh là tầng trệt nhà trước.',
   words: { where: 'Đi đâu?', closed: 'chưa vào được', shut: 'Chưa có lý do gì để tới đó.', opened: 'Vừa có thêm việc để làm:',
-    hold: 'Hai điều này đúng là không khớp nhau. Nhưng nói ra lúc này thì {x} kịp nghĩ cách chối. Bạn giữ lại đã.', nolink: 'Món này không dính gì tới câu ấy.', finalT: 'Gian giữa, 4 giờ chiều' },
+    hold: 'Hai điều này đúng là không khớp nhau. Nhưng nói ra lúc này thì {x} kịp nghĩ cách chối. Bạn giữ lại đã.', nolink: 'Bạn đặt hai thứ cạnh nhau, chưa thấy chỗ nào vướng.', finalT: 'Gian giữa, 4 giờ chiều' },
   helper: { n: 'Chị Hạ', tab: 'Chị Hạ', p: 'p-ha', role: 'Đại úy, đội điều tra công an thị xã', bio: 'Nói nhỏ, hỏi ngắn. Túi áo lúc nào cũng có giấy vụn để gấp thuyền.', count: 'nhờ chị Hạ',
     first: '“Bí hả? Tôi gợi ý được, từ xa tới gần. Lần đầu tôi chỉ hướng thôi. Tới lần thứ ba thì tôi nói gần hết, mà nói hết rồi thì mất vui.”',
     ask: ['Nhờ chị chỉ hướng', 'Nhờ chị nói rõ hơn', 'Nhờ chị nói thẳng'], third: 'Thôi tôi nói thẳng.', spent: 'Bước này chị Hạ nói hết rồi. Làm xong thì chị gợi ý bước sau.',
     done: '“Tới đây thì bạn biết nhiều hơn tôi rồi. Vào Suy luận, mở phần Buộc tội.”',
-    nudge: 'Chị Hạ ghé tai bạn: “Đưa không như vậy thì họ lảng đi. Phải đặt nó cạnh đúng câu họ đã khai.”',
+    nudge: 'Chị Hạ ghé tai bạn: “Đưa không vậy thì người ta lảng đi. Đặt nó cạnh đúng câu họ đã khai ấy.”',
     odd: 'Chị Hạ nhìn mấy đầu mối bạn ghim. “Có {n} món tôi không thấy dính gì tới câu này. Bỏ bớt đi cho chắc.”' },
 };
 module.exports = { ui };

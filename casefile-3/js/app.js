@@ -129,7 +129,7 @@ const V = {
 
   talk: () => {
     const p = person[arg], ts = p.topics.filter(t => met(t.needs)), st = S.cards.some(i => card[i].who === p.id), hi = [...(p.hi || [])].reverse().find(x => met(x.needs)), now = ui.say || { a: hi ? hi.a : p.hello, m: hi && hi.m || rest(p) };
-    return shell(`<div class="talk"><div class="who">${face(p.id, now.m, undefined, { now: 1 })}<div><h1>${p.n}</h1><p>${p.role}</p><p class="bio">${p.bio}</p></div></div><div>
+    return shell(`<div class="talk"><div class="who">${face(p.id, now.m, undefined, { now: 1 })}<div><h1>${p.n}</h1><p>${p.role}</p><p class="bio">${p.bio}</p>${(p.them || []).filter(x => met(x.needs)).map(x => `<p class="bio">${x.t}</p>`).join('')}</div></div><div>
 <div class="say panel" id="panel" tabindex="-1">${now.q ? `<p class="asked">${now.q}</p>` : ''}<div class="read">${paras(now.a)}</div>${(now.got || []).map(id => card[id].who ? stmt(id) : evid(id, true)).join('')}${openedNote()}</div>
 <div class="row two"><button class="btn" data-act="show">Đưa vật chứng</button><button class="btn go" data-act="break" ${st ? '' : 'disabled'}>Đối chất lời khai</button></div>
 <section class="panel"><h2>Hỏi</h2><ul class="asks">${ts.map(t => `<li><button data-topic="${t.id}" class="${S.asked[p.id + '.' + t.id] ? 'old' : ''}"><i></i>${t.q}${S.asked[p.id + '.' + t.id] ? '<span class="sr"> (đã hỏi)</span>' : ''}</button></li>`).join('')}</ul></section>
@@ -341,7 +341,8 @@ function watch() {
 // ---------- moving about; the browser's back button works
 const okView = (v, a) => v === 'cover' || (S.on && S.ch && (S.end >= 0 ? v === 'ending' : v === 'scene' ? scene[a] && openS(scene[a]) : v === 'talk' ? person[a] : v === 'final' ? S.fin >= 0 : v === 'chapter' || parentOf[v]));
 const mark = fn => { try { fn(); } catch (e) { /* no history in this frame */ } };
-function show(v, a, keep, y = 0) { view = v; arg = a; ui = keep || {}; if (v === 'talk') warm(a); if (v === 'final') warm(culprit()); draw(); scrollTo(0, y); const m = $('#main'); if (m) m.focus({ preventScroll: true }); document.title = v === 'cover' ? U.title : `${{ scene: a && scene[a] && scene[a].n, talk: a && person[a] && person[a].n, final: 'Đối mặt', ending: 'Kết', chapter: 'Chương ' + S.ch }[v] || nav.find(n => n[0] === v)[1]} | ${U.title}`; }
+let shownOnce = 0;
+function show(v, a, keep, y = 0) { view = v; arg = a; ui = keep || {}; if (v === 'talk') warm(a); if (v === 'final') warm(culprit()); draw(); scrollTo(0, y); const m = $('#main'); if (m && shownOnce) m.focus({ preventScroll: true }); shownOnce = 1; document.title = v === 'cover' ? U.title : `${{ scene: a && scene[a] && scene[a].n, talk: a && person[a] && person[a].n, final: 'Đối mặt', ending: 'Kết', chapter: 'Chương ' + S.ch }[v] || nav.find(n => n[0] === v)[1]} | ${U.title}`; }
 function go(v, a = null, keep) {
   if (v !== 'cover' && S.on && S.end < 0 && due()) return openChapter();
   if (!okView(v, a)) v = 'map', a = null;
@@ -425,17 +426,20 @@ function showTo(id) {
   if (br) return speak({ q, a: `${p.n} nhìn rất lâu, rồi trả lại mà không nói gì.\n\n${H.nudge}`, m: 'canh' });
   speak({ q, a: shrug(p), m: rest(p) });
 }
+const SAID = 'Chuyện này hai bên đã nói rồi.';
 // four kinds of reply: the statement breaks; they argue back; the two really clash but it is too early to say so; no link at all
 function confront() {
   const p = person[arg];
   pickCards({ title: 'Đối chất: câu nào?', note: `Chọn câu ${p.n} đã khai mà bạn không tin.`, max: 1, filter: c => c.who === p.id, cta: 'Tiếp', done: ([st]) => pickCards({ title: 'Bằng gì?', note: `“${card[st].n}”. Chọn đầu mối cho thấy câu này sai.`, max: 1, filter: c => c.id !== st, cta: 'Đặt lên bàn', done: ([ev]) => {
     const q = `Bạn đặt “${card[ev].n}” cạnh câu “${card[st].n}”`, all = p.breaks.map((b, i) => ({ ...b, k: b.on + '#' + i })).filter(b => b.on === st), hit = all.find(b => b.with.includes(ev)), left = all.filter(b => !S.broke[b.k]); ui.opened = null;
-    if (hit && S.broke[hit.k]) return speak({ q, m: rest(p), a: 'Chuyện này hai bên đã nói rồi.' });
+    if (hit && S.broke[hit.k]) return speak({ q, m: rest(p), a: SAID });
     if (hit) { const got = opening(() => { S.broke[hit.k] = S.broke[st] = 1; (S.mood = S.mood || {})[p.id] = hit.after || (hit.m === 'cai' ? 'canh' : hit.m || 'canh'); give(hit.gives); return hit.gives; }); save(); return speak({ q, a: hit.as && hit.as[ev] || hit.a, m: hit.m || 'canh', got }); }
     S.tries++; save();
-    const near = left.map(b => b.near && b.near[ev]).find(Boolean); if (near) return speak({ q, m: 'cai', ...text(near) });
+    // the same words for every pair without a link, so that trying cards at random never tells which statements are lies
+    const near = left.map(b => b.near && b.near[ev]).find(Boolean) || !(all.length > left.length && all.some(b => b.near && b.near[ev])) && ((p.near || {})[st] || {})[ev]; if (near) return speak({ q, m: 'cai', ...text(near) });
+    if (all.some(b => S.broke[b.k] && b.near && b.near[ev])) return speak({ q, m: rest(p), a: SAID });
     if (p.holds && (p.holds[st] || []).includes(ev)) return speak({ q: `Bạn định đặt “${card[ev].n}” cạnh câu “${card[st].n}”`, m: rest(p), a: U.words.hold.replace('{x}', p.x) });
-    speak({ q, m: rest(p), a: left.length ? `${p.n} nhìn món bạn đưa, rồi nhìn bạn. Câu ấy nghe chưa ổn, nhưng thứ bạn vừa đưa ra chưa bắt bẻ được nó.` : shrug(p) + '\n\n' + U.words.nolink });
+    speak({ q, m: rest(p), a: shrug(p) + '\n\n' + U.words.nolink });
   } }) });
 }
 

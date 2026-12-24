@@ -9,6 +9,6 @@ const people = [
     hi: [{ needs: 'x:ba1', a: 'Bác không nhìn bạn nữa.', m: 'canh' }],
     topics: [{ id: 't1', q: 'Tối đó bác làm gì?', a: 'Bác hắng giọng.', gives: ['ba1'], m: 'binh' }],
     breaks: [{ on: 'ba1', with: ['khantay', 's2'], gives: ['ba2'], m: 'vo', a: 'Bác nhìn cái khăn, mặt đỏ lên.', near: { dongho: '“Đồng hồ đứng thì liên quan gì tới tôi?”' } }],
-    holds: { ba1: ['s1'] }, show: { hopbanh: { a: '“Ai mà ăn hết vậy?”', m: 'cai' } }, no: ['Bác nhún vai.', '“Cái này lạ quá.”'] },
+    holds: { ba1: ['s1'] }, near: { ba2: { hopbanh: '“Tôi đã nói là có đứng dậy rồi.”' } }, them: [{ needs: 'x:ba1', t: 'Có rời ghế trong lúc tiệc.' }], show: { hopbanh: { a: '“Ai mà ăn hết vậy?”', m: 'cai' } }, no: ['Bác nhún vai.', '“Cái này lạ quá.”'] },
 ];
 module.exports = { people };

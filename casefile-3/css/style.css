@@ -160,7 +160,7 @@ summary::-webkit-details-marker{display:none}
 .talk .who{display:grid;grid-template-columns:112px 1fr;gap:1rem;align-items:center}
 .talk .who img,.talk .who .nopic{width:100%;height:auto;aspect-ratio:9/11;border:1.5px solid var(--ink);border-radius:var(--r);background:var(--frame)}
 .talk .bio{margin-top:.35rem}
-@media(max-width:560px){.talk .bio{display:none}}
+@media(max-width:560px){.talk .who{grid-template-columns:96px 1fr;align-items:start}.talk .who h1{font-size:1.45rem}}
 @media(min-width:960px){.talk{grid-template-columns:300px minmax(0,1fr);gap:2rem}.talk .who{display:block;position:sticky;top:104px;align-self:start}.talk .who>div{margin-top:.9rem}}
 .say{min-height:9rem}.say .asked{font-weight:700;color:var(--main);margin-bottom:.6rem}
 .asks li{border-top:1.5px solid var(--line)}.asks li:first-child{border-top:0}

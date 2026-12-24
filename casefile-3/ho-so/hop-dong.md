@@ -66,9 +66,15 @@ No inline styles, no `<img>`, no links.
       near: { depbay: 'They argue back. Nothing changes.' } } ],
   holds: { sau1: ['solo', 's7'] },   // a real contradiction the player should keep for later
   show: { aobay: 'Reaction to a card put in front of them.', solo: { a: '…', m: 'cai' } },   // text, or NEW text with a mood
+  near: { sau2: { solo: 'They argue back, for a statement without a break of its own.' } },     // NEW
+  them: [{ needs: 'x:sau1', t: 'One more line in the profile, once needs holds.' }],            // NEW
   no: ['Two or more general replies.', '…'] }
 ```
 - The statement card is printed in the conversation directly under `a`. So `a` never repeats it and never says "bà kể lại".
+- Order of the answers when a card is put against a statement: break → `breaks[].near` → person `near` → `holds` → no link.
+  Once a statement is broken, its `with` and `near` cards answer “Chuyện này hai bên đã nói rồi.”
+  A pair without any link always gets the same words (a line of `no` plus one fixed sentence), for lies and true
+  statements alike, so trying cards at random gives nothing away. edge.js tests this.
 - `on` may appear in several breaks. The statements of one person are told apart by `who`.
 - Every reply may only mention cards the player must already have (through `needs`, `on`, `with`, or the shown card).
 - `x` is how the narrator says he/she: “bà”, “anh ta”, “cô”.
@@ -181,6 +187,9 @@ The list of names after each build is in `ho-so/ten-anh.json`.
 Any other proportion works too (the real size is read from the file). Under 350 KB each. No readable text in a picture.
 Missing file: the page shows a quiet grey card with the name, and the game goes on.
 
+`noi` in tranh.js: place of each scene on the map, `{ kho: [x, y, 'b', 'short name'] }`; it replaces x, y, lab from world.js.
+`npm`-free thumbnails go to `images/nho/`, written by build.js (needs ImageMagick once). Do not edit that folder.
+
 ## 7. giaodien.js (engineer of the case) → the words and settings of the interface
 
 Title, cover text, save key, helper (name, role, portrait id, sentences on the hint page), start of the day for the clock.
@@ -198,6 +207,7 @@ window.QUAN_SAT = {
 ```
 | api | |
 | --- | --- |
+| `api.missing` in `pic()` | true when the file is not there yet |
 | `api.state` | what was saved for this spot last time, or `{}` |
 | `api.save(state)` | keeps it (plain JSON) |
 | `api.give(['card1'])` | puts cards into the notebook, returns the new ones; the page shows them under the box |
@@ -212,3 +222,16 @@ window.QUAN_SAT = {
 
 The spot counts as "chưa xem xong" on the map until `done()` was called. Without the module the spot acts like a plain one
 (text `t`, cards `g`), so no case can get stuck. check.js counts the cards named in `cfg.gives` (a list) as reachable there.
+
+The box takes the place of the scene picture (the wide column), and stays alive while cards are given. If mount() throws,
+the player gets all cards of `gives` and `g`, and the game goes on. `ho-so/quan-sat-choi.js` (optional) exports
+`async (page, cfg, { shot, look }) => {}`, which play.js calls to solve the picture.
+
+## 9. soat.js (engineer) → word lists for check.js
+
+`ten: [[/regex/, ['card', 'ch3']]]` a name and what must be known before anybody says it; `lo: { q3: /…/, 'ac-who': /…/,
+truocCuoi: /…/ }` words a wrong answer must not contain; `khongKhop: [['statement', ['card', …]]]` pairs that may never be
+called "no link"; `cam: [/…/]` words to avoid.
+
+Commands: `node ho-so/build.js` · `node ho-so/check.js` (add `--thieu-anh` while pictures are missing) ·
+`node ho-so/play.js <folder for screenshots>` · `node ho-so/edge.js`.
