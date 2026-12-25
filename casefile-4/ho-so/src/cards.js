@@ -199,7 +199,7 @@ const cards = [
   h: `<p>Hai phong bì, viết toàn chữ in hoa. Cái đầu đề ngày 5/1:</p>
 <div class="doc"><p>TÔI THUÊ PHÒNG ĐỌC CŨ TỪ 11 THÁNG 1. MỖI THÁNG 100.000. BÁC BỎ HAI CHÌA KHÓA VÀO Ô THƯ 304. ĐỪNG HỎI THÊM.</p></div>
 <p>Cái thứ hai mới tới chiều thứ Tư 27/1:</p>
-<div class="doc"><p>TIỀN THÁNG SAU ĐỂ Ở PHÒNG ĐỌC. LẤY SAU 9 GIỜ TỐI THỨ NĂM 28.</p></div>`,
+<div class="doc"><p>TIỀN THÁNG SAU TÔI KẸP SAU CÁNH CỬA PHÒNG ĐỌC. LẤY SAU 9 GIỜ TỐI THỨ NĂM 28.</p></div>`,
   y: 'Người thuê cố ý kéo chú Sửu rời cổng đúng đêm 28/1.',
   f: [{ t: 'lured', q: 'LẤY SAU 9 GIỜ TỐI THỨ NĂM 28' }, { t: 'rent', q: 'TÔI THUÊ PHÒNG ĐỌC CŨ' }] },
 
@@ -248,7 +248,7 @@ const cards = [
 { id: 'bienbanbac', k: 'giay', ch: 3, pl: 'cong', n: 'Biên bản của công an phường Ga', src: 'Fax trưa 29/1', key: 1,
   h: `<div class="doc typed"><p>Hồi <b>21 giờ 40</b> ngày 28/1/1999, tại quán nước số 6 phố Ga, bắt quả tang năm người đánh bạc. Trong đó có: Đàm Việt Dũng, 26 tuổi, trú tại nhà tập thể Dệt.</p>
 <p>Chủ quán khai anh Dũng ngồi tại quán từ 19 giờ 30. Lập biên bản, phạt tiền, tạm giữ xe máy, cho về lúc 22 giờ 40.</p></div>`,
-  y: 'Lúc thầy Nhã rơi, anh Dũng đang ngồi trước mặt công an phường Ga.',
+  y: 'Lúc thầy Nhã rơi, anh Dũng đang đứng trước mặt công an phường Ga.',
   f: [{ t: 'present', who: 'dung', at: 'GA', a: M('19:31'), b: M('22:40'), q: 'Trong đó có: Đàm Việt Dũng' }] },
 
 { id: 'hangngo', k: 'giay', ch: 4, pl: 'cong', n: 'Lời bà Ngọ bán ngô nướng', src: 'Cạnh cổng nhà máy cũ',
@@ -344,7 +344,7 @@ const cards = [
 { id: 's1', k: 'suy', ch: 1, n: 'Có người thứ hai trên sân thượng', h: '<p>Bộ sáu chén, trên khay còn bốn, trên gờ bể có một. Thầy đã mang lên hai cái. Có một người nữa ngồi uống chè với thầy, rồi biến mất trước khi mọi người lên tới nơi.</p>', y: 'Thầy không ở đó một mình.' },
 { id: 's2', k: 'suy', ch: 2, n: 'Lá thư được chép tối 21/1', h: '<p>Vết hằn trên tờ 49 trùng với lá thư. Theo lịch bàn, tờ 49 hỏng tối 21/1. Vậy lá thư được viết ở phòng đọc cũ, bảy ngày trước khi thầy chết.</p>', y: 'Lá thư có trước cái chết một tuần.' },
 { id: 's3', k: 'suy', ch: 2, n: 'Việc chép sách là để lấy lá thư', h: '<p>Người ta trả tiền cho thầy chép một cuốn truyện, chỉ để thầy tự tay viết ra một lá thư vĩnh biệt. Người thuê chép giữ lá thư ấy từ 22/1. Đêm 28/1 chỉ người ấy mới có nó để đặt lên sân thượng.</p>', y: 'Đây là vụ giết người đã tính từ trước. Người thuê chép chính là hung thủ.' },
-{ id: 's4', k: 'suy', ch: 3, n: 'Trong rương chỉ có giấy báo', h: '<p>Hai gói trong rương là giấy báo cắt bằng cỡ tiền, bọc ngoài cho giống. Ngày 26/1, khi thầy còn sống, chúng đã là giấy báo. Thầy không tiêu đồng nào. Thầy cũng không biết.</p>', y: 'Tiền đã mất từ trước khi tới tay thầy.' },
+{ id: 's4', k: 'suy', ch: 3, n: 'Trong rương chỉ có giấy báo', h: '<p>Hai gói trong rương là giấy báo cắt bằng cỡ tiền, bọc ngoài cho giống. Ngày 26/1, khi thầy còn sống, chúng đã là giấy báo. Mà ngày 24/1 thầy vẫn ghi “còn đủ hai gói, niêm phong nguyên”. Chắc thầy không hề biết.</p>', y: 'Tiền đã mất từ trước khi tới tay thầy.' },
 { id: 's5', k: 'suy', ch: 3, n: 'Hung thủ ra bằng cửa Tây', h: '<p>Cửa Đông cài từ bên trong, trên sân thượng không có ai. Người thứ hai đã ra bằng cửa Tây, khóa lại bằng chìa, rồi đi xuống cầu thang Tây lúc khoảng 21 giờ 45.</p>', y: 'Người ấy có chìa cửa Tây.' },
 { id: 's6', k: 'suy', ch: 3, n: 'Bà Phượng chỉ giấu vàng của mình', h: '<p>Hốc tường sâu 20 cm, không thông sang đâu. Không ai đào vào tiệm vàng. Việc thầy Nhã vắng nhà mỗi tối không liên quan gì tới tiếng đục tường.</p>', y: 'Tiệm vàng là hướng sai.' },
 { id: 's7', k: 'suy', ch: 4, n: 'Tiền bà con mất trong dây họ', h: '<p>Hai lần thu quỹ, ông Lộc đem hết 174 triệu gửi lãi ở dây họ của bà Phượng. Ngày 8/12 dây họ vỡ. Ông đưa thầy Nhã hai gói giấy báo. Sáng 1/2 hai gói sẽ được mở trước mặt mọi người.</p>', y: 'Trước ngày 1/2, ông Lộc cần một người khác nhận là đã tiêu tiền.' },

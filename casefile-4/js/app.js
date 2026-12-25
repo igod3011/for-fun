@@ -426,7 +426,7 @@ function showTo(id) {
   if (br) return speak({ q, a: `${p.n} nhìn rất lâu, rồi trả lại mà không nói gì.\n\n${H.nudge}`, m: 'canh' });
   speak({ q, a: shrug(p), m: rest(p) });
 }
-const SAID = 'Chuyện này hai bên đã nói rồi.';
+const SAID = 'Câu khai này đã đối chất xong rồi, không cần đặt thêm gì nữa.';
 // four kinds of reply: the statement breaks; they argue back; the two really clash but it is too early to say so; no link at all
 function confront() {
   const p = person[arg];

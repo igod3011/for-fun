@@ -375,6 +375,8 @@ const people = [
   near: {
     suu2: {
       suu3: '“Vâng, tối qua tôi đi lấy tiền, có lên được đâu. Tôi bảo ngại lạnh là nói tránh đi.”',
+      phongbi: '“Cái này là chuyện khác.” Chú gấp phong bì lại, gấp sai nếp, phải gấp lần nữa. “Lạnh thì… đi đâu cũng lạnh, các đồng chí ạ.”',
+      hangngo: '“Ngồi ngoài đường thì còn lạnh hơn trên mái.” Chú cúi đầu. “Vâng, tôi bảo ngại lạnh là nói tránh đi.”',
       suu4: '“Không phải vì lạnh. Thầy giáo dặn thì tôi không lên.” Chú cúi đầu. “Tôi nói tránh đi, tôi xin lỗi.”',
       khaychen: '“Tôi uống chè bằng bộ chén này suốt.” Chú nhìn cái khay. “Nhưng tối qua thì không phải tôi.”',
       phich: '“Tối thứ Năm nào thầy giáo cũng mang cái phích này.” Chú định sờ vào, rồi rụt tay lại. “Tôi không lên. Tôi nói thật.”',

@@ -74,7 +74,7 @@ L('suu3', 2, 'suu', 'Chú Sửu: cho thuê phòng đọc', `
 L('thoa2', 2, 'thoa', 'Cô Thoa: người thuê đánh máy', `
 “Dạ, em có nhận đánh máy thêm. Hôm 3/1 ai đó nhét một phong bì dày qua khe cửa: bản nháp viết toàn chữ in hoa, với tiền công. Người ta dặn đánh xong thì bỏ hết vào ô thư 304, cả bản nháp nữa, và đừng kể với ai.”
 “Em đánh cuốn truyện, rồi đánh cả thư mời gửi thầy với tờ dặn người chép. Nên em biết thầy là người chép. Em tưởng có nhà sách thật. Em còn mừng cho thầy.”
-“Người ấy là ai thì em không biết. Em định nói từ sáng rồi, mà… thôi, em xin lỗi.”`,
+“Người ấy là ai thì em không biết. Sáng nay em ngồi đánh nốt tờ đơn cho người ngoài chợ, đánh cho khỏi nghĩ, nghe gõ cửa là em phủ khăn lại. Em định nói rồi, mà… thôi, em xin lỗi.”`,
   'Đúng, nhưng cô còn giấu một chuyện: cô đã nhận ra lá thư.',
   { true: 2, f: [{ t: 'typist', q: 'Em đánh cuốn truyện, rồi đánh cả thư mời gửi thầy với tờ dặn người chép' }, { t: 'hiredAt', q: 'Hôm 3/1' }, { t: 'dropBoxUse', q: 'bỏ hết vào ô thư 304' }] }),
 
