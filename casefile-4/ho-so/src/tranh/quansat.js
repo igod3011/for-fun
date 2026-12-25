@@ -39,7 +39,7 @@ A['v-taythoa'] = wrap(512, 768, (() => { const N = require('./nguoi'), J = '#5E9
   // left arm goes down behind the covered thing, right arm bent up
   s += arm('M372 334Q412 400 408 500', 66) + arm('M138 336Q84 400 100 474', 70) + arm('M100 474Q140 524 194 520', 52) + g('translate(212 506) rotate(-4)', S(box(-31, -14, 62, 26), lit(J, .14), { w: 2.6, h: 1 }));
   // five pins in a row on the lapel
-  s += range(5).map(i => line(`M${340 + i * 10} 322l-4 -32`, C.ink, 3.6) + line(`M${340 + i * 10} 322l-4 -32`, '#DCE4E6', 2) + circ(336 + i * 10, 288, 4.6, '#F7F3E6', `stroke="${C.ink}" stroke-width="1.6"`)).join('');
+  s += range(5).map(i => line(`M${334 + i * 10} 354l-3 -34`, C.ink, 3.6) + line(`M${334 + i * 10} 354l-3 -34`, '#DCE4E6', 2) + circ(331 + i * 10, 318, 4.6, '#F7F3E6', `stroke="${C.ink}" stroke-width="1.6"`)).join('');
   // the hand, palm to us, tips of fore and middle finger black with the print showing
   s += g('translate(214 456) scale(1.12) rotate(4)', S('M-28 34Q-38 4 -30 -20L30 -22Q36 6 24 34Z', sk, { w: 2.8, rim: .1 })
     + [[-23, -16, 44, -12, 0], [-8, -22, 56, -4, 0], [8, -22, 60, 3, 1], [23, -18, 52, 11, 1]].map(([x, y, L, a, st]) => g(`translate(${x} ${y}) rotate(${a})`, S(`M-8 8L-7.6 ${-L + 8}Q0 ${-L - 5} 7.6 ${-L + 8}L8 8Z`, sk, { w: 2.6, rim: .08, c2: line(`M-6 ${-L * .4}h12M-6 ${-L * .68}h12`, '#B98A70', 1.6) + (st ? path(`M-10 ${-L + 20}Q0 ${-L + 25} 10 ${-L + 19}V${-L - 8}H-10Z`, '#23263A') + line(`M-4 ${-L + 15}q4 -7 8 0M-5 ${-L + 10}q5 -8 10 0M-3 ${-L + 4}q3 -5 6 0`, '#9A9CB4', 1.3) : '') }))).join('')
@@ -76,13 +76,14 @@ A['v-cuatay'] = wrap(768, 512, (() => { const rust = '#8E5236', W = [], w = '#F1
   return s; })(), { vig: .3 });
 function pts2(p) { return f1(p[0]) + ' ' + f1(p[1]); }
 
-// ---------------- 4. the accountant's room from the inside, door to the gallery open on the right
+// ---------------- 4. the accountant's room from the inside, seen whole
 setSeed(249);
 A['v-phongloc'] = wrap(768, 512, (() => {
   let s = rect(-5, -5, 780, 330, '#D8CDA2') + S(box(-5, 170, 780, 190), '#6E8C94', { h: 0 }) + S(poly([-5, 356], [773, 356], [773, 520], [-5, 520]), '#B17A5E', { w: 2.6 }) + line('M250 356L170 520M410 356L400 520M570 356L640 520M-5 402H773M-5 456H773', '#7A4E3C', 1.8, 'opacity=".55"') + dots(0, 0, 768, 160, 40, '#A8975E', 1.8, .4);
-  // door to the gallery at the left, the stove just outside with the gloves drying on its rim
-  s += S(box(14, 22, 180, 340), C.green2, { w: 3, h: 1 }) + S(box(28, 36, 152, 326), '#C9D6D8', { c2: rect(20, 36, 170, 150, '#D9E4E6') + rect(20, 178, 170, 90, '#A9A596') + line('M20 178H190', C.ink, 4) + line(range(6).map(i => `M${40 + i * 28} 180v88`).join(''), C.con2, 5) + rect(20, 268, 170, 100, '#BDB9A9') }) + S(poly([14, 22], [-5, 6], [-5, 392], [14, 362]), C.green, { h: 1 });
-  s += at(104, 356, 1.06, D.bep(0)) + (() => { const G = D.gang({ stain: 1 }); return g('translate(68 214) rotate(-14) scale(.31)', G.trai) + g('translate(128 208) rotate(10) scale(.35)', G.phai); })();
+  // tiled cooking ledge inside the room, the gloves drying on it against the wall, a paraffin stove beside them
+  s += S(box(-5, 92, 208, 146), '#E9E4D0', { h: 0, c2: line(range(9).map(i => `M${-5 + i * 26} 92v146`).join('') + range(6).map(i => `M-5 ${92 + i * 26}h208`).join(''), '#A9B7B0', 1.6) }) + S(box(-5, 262, 200, 106), '#C9C4B2', { w: 2.8, h: 1 }) + S(box(22, 282, 76, 82), '#8E6244', { w: 2.4, h: 1 }) + S(box(104, 282, 76, 82), '#8E6244', { w: 2.4, h: 1 }) + circ(88, 322, 4, C.ink) + circ(114, 322, 4, C.ink) + S(box(-5, 236, 214, 28), '#B9BDB2', { w: 2.8 });
+  s += (() => { const G = D.gang({ stain: 1 }); return ell(80, 240, 70, 6, C.ink, 'opacity=".25"') + g('translate(40 198) rotate(-6) scale(.35)', G.trai) + g('translate(106 198) rotate(6) scale(.35)', G.phai); })();
+  s += at(174, 240, .5, S('M-34 0V-34H34V0Z', '#4F7A9A', { h: 1 }) + S('M-26 -34L-22 -62H22L26 -34Z', C.iron, { h: 1 }) + circ(0, -18, 6, C.gold) + S('M-40 -64H40L36 -112H-36Z', '#AEB6BA', { h: 1 }) + S('M-40 -112H40L30 -124H-30Z', '#C9CDD0') + circ(0, -130, 7, C.ink) + line('M-40 -96h-14M40 -96h14', C.ink, 7));
   // window with the dead plant, photograph of two young men at a window
   s += S(box(236, 24, 140, 128), C.green2, { h: 1 }) + S(box(246, 34, 120, 108), '#D9E4E6') + line('M306 34v108M246 68h120', C.green2, 6) + line(range(6).map(i => `M${263 + i * 17} 34v108`).join(''), C.iron, 2) + S(box(224, 150, 166, 13), lit(C.green2, .3)) + at(268, 152, .84, D.chau(1));
   s += S(box(590, 40, 112, 92), C.wood2, { w: 2.8, h: 1 }) + S(box(600, 50, 92, 72), '#D8CDB4', { w: 1.8 }) + S(box(630, 54, 32, 36), '#9FB0B4', { w: 1.8 }) + line('M646 54v36', '#5F6F78', 2.4) + [-1, 1].map(k => S(`M${646 + k * 21 - 17} 121q0 -28 17 -30q17 2 17 30Z`, k < 0 ? '#6F665A' : '#8E8576', { w: 2 }) + S(oval(646 + k * 21, 79, 10.5, 12.5), '#CDB494', { w: 2 }) + path(`M${646 + k * 21 - 11} 78q0 -15 11 -15q11 0 11 15q-5 -8 -11 -8q-6 0 -11 8Z`, '#3A3438') + (k > 0 ? line(oval(662, 80, 4) + oval(672, 80, 4), C.ink, 1.6) : '')).join('');
@@ -98,8 +99,8 @@ A['v-phongloc'] = wrap(768, 512, (() => {
   return s; })(), { vig: .12 });
 module.exports = A;
 Object.defineProperty(A, 'diem', { enumerable: false, value: {
-  'v-banviet': { phich: [10.2, 47, 6], khay: [29.5, 62.5, 8], muc: [49.5, 38.5, 5.5], vo: [70.5, 51, 7.5], phieu: [51.5, 73.5, 7], kinh: [71.6, 79.5, 7], '(plain) hoa': [90, 36, 7] },
-  'v-taythoa': { tay: [43.5, 52.5, 8], thuoc: [50, 39, 7], kim: [70, 40, 6], may: [82, 65, 10], than: [31, 83, 8], phan: [59, 82, 6] },
+  'v-banviet': { phich: [10.2, 47, 6], khay: [31, 62.5, 9], muc: [49.5, 38.5, 5.5], vo: [70.5, 51, 7.5], phieu: [51.5, 73.5, 7], kinh: [71.6, 79.5, 7], '(plain) hoa': [90, 36, 7] },
+  'v-taythoa': { tay: [46.5, 51, 7.5], thuoc: [38, 40, 6.5], kim: [68.5, 43.8, 6.5], may: [82, 65, 10], than: [31, 83, 8], phan: [59, 82, 6] },
   'v-cuatay': { mang: [24, 12, 8], giay: [49.5, 33, 7], dau: [66, 60, 6], khoen: [82.3, 50, 6], banle: [22.3, 62, 6], bui: [56, 92, 8] },
-  'v-phongloc': { gang: [13, 41, 7.5], phieu: [33, 62, 6.5], to: [53.4, 74.5, 6], dai: [62, 33, 7], bao: [85.7, 59, 8], '(plain) banco': [52, 58, 5.5] },
+  'v-phongloc': { gang: [9.8, 39.5, 8], phieu: [33, 62, 6.5], to: [53.4, 74.5, 6], dai: [62, 33, 7], bao: [85.7, 59, 8], '(plain) banco': [52, 58, 5.5] },
 } });

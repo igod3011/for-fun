@@ -116,6 +116,6 @@ const P = {
     body: () => torso('#7D7C52', 160, 336) + S('M106 330L64 372L112 404L150 378Z', '#8B8A5E', { w: 3 }) + S('M254 330L296 372L248 404L210 378Z', '#6E6D47', { w: 3, h: 1 }) + S('M122 312Q180 360 238 312L250 344Q212 392 180 392Q148 392 110 344Z', '#8E2E35', { w: 3, h: 1 }) + S('M166 380L200 378L212 428L172 434Z', '#8E2E35', { w: 3, h: 1 }) + line('M116 352Q124 420 236 424M246 350Q258 390 240 420', '#D9C48E', 2.4) + line('M244 432L262 452', '#6B452C', 8) + circ(238, 424, 15, '#DCE9EA', 'opacity=".85"') + line(oval(238, 424, 15), C.ink, 7) + line(oval(238, 424, 15), '#D0A24A', 3.6),
     front: q => { const b = q.bow; return hairIn(`M98 256Q86 140 106 104Q134 66 186 68Q240 70 258 108Q276 146 262 256L246 250Q254 184 240 ${146 + b}Q206 ${142 + b} 148 ${112 + b}Q120 ${132 + b} 114 ${164 + b}Q108 210 114 250Z`, '#221E26', 100, 72, 160, 180, 26, '#6A6478', .9, 44); } },
 };
-const out = {}; for (const k in P) ['binh', 'canh', 'gan', 'guc'].forEach((m, i) => { out[k + '-' + (i + 1)] = portrait(P[k], i === 3 && P[k].low || m); });
+const out = {}; for (const k in P) (k === 'p-nha' ? ['binh'] : ['binh', 'canh', 'gan', 'guc']).forEach((m, i) => { out[k + '-' + (i + 1)] = portrait(P[k], i === 3 && P[k].low || m); });
 Object.defineProperty(out, 'dau', { enumerable: false, value: (k, m) => portrait(P[k], m, 1) });
 module.exports = out;
