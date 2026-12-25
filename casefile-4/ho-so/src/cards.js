@@ -77,7 +77,8 @@ const cards = [
 { id: 'cuatay', k: 'vat', ch: 1, pl: 'santhuong', n: 'Cửa Tây của sân thượng', src: 'Sân thượng, đầu bên kia',
   h: `<p>Cửa sắt gỉ nâu, đẩy không nhúc nhích. Cửa này không có then ở phía sân thượng. Nó khóa bằng một cái khóa móc ở <b>phía cầu thang Tây</b>.</p>
 <p>Thiếu úy Hưng nói: “Cửa này bỏ lâu rồi. Cả khu ai cũng nói mất chìa từ hồi nhà máy giải thể.”</p>
-<p>Chị Khuê nhờ chú Sửu tìm lại cuốn sổ mượn chìa khóa cũ của nhà máy. Chú gãi đầu: “Sổ nằm trong tủ sắt nào đó. Để tôi lục, chắc phải tới chiều.”</p>`,
+<p>Chị Khuê nhờ chú Sửu tìm lại cuốn sổ mượn chìa khóa cũ của nhà máy. Chú gãi đầu: “Sổ nằm trong tủ sắt nào đó. Để tôi lục, chắc phải tới chiều.”</p>
+<p>“Mặt ngoài cửa này thì phải đi vòng cầu thang bên kia mới thấy,” chị Khuê nói. Chị cho một công an ra đứng giữ ở đó. “Không ai được động vào. Lát nữa mình sang xem.”</p>`,
   y: 'Khóa nằm ở phía cầu thang, nên người đi ra có thể khóa lại sau lưng mình, nếu có chìa.',
   f: [{ t: 'westLocked', q: 'khóa móc ở phía cầu thang Tây' }] },
 
@@ -129,7 +130,7 @@ const cards = [
   y: 'Người thuê không cần sách chép tay. Người ấy cần một tờ trong đó.',
   f: [{ t: 'job', a: M('19:00'), b: M('21:00'), q: 'từ 19 giờ tới 21 giờ' }, { t: 'typeG', on: 'thư mời', q: 'chữ g nào cũng bị cụt đuôi' }] },
 
-{ id: 'ghico', k: 'giay', ch: 1, pl: 'p401', n: 'Tập giấy ghi ván cờ', src: 'Trên nóc tủ sách, cạnh bàn cờ tướng',
+{ id: 'ghico', k: 'giay', ch: 1, pl: 'p401', n: 'Tập giấy ghi ván cờ', src: 'Trên bàn cờ, cạnh tủ sách phòng 401',
   h: `<p>Tám tờ giấy ghi từng nước cờ, bạn cờ thì nhiều: chú Sửu, ông Lộc, ông Cửu, có ván chỉ ghi “khách”. Ván cuối đề ngày 20/12/1998.</p>
 <p>Giấy ghi cờ là mặt sau của <b>phiếu xuất kho</b> nhà máy dệt, số in sẵn từ <b>004409 tới 004416</b>.</p>
 <p>“Nhà máy giải thể, phiếu thừa cả bao tải,” chị Khuê nói. “Khu này nhà nào cũng dùng làm giấy nháp.”</p>`,
@@ -139,7 +140,7 @@ const cards = [
 // ================= chương 2
 { id: 'lichban', k: 'giay', ch: 2, pl: 'p401', n: 'Lịch bàn của thầy Nhã', src: 'Kệ con cạnh cửa sổ', key: 1,
   h: `<p>Mỗi tối đi chép về, thầy ghi một dòng bằng mực tím.</p>
-<div class="doc hand"><table><tr><th>Thứ Hai 11/1 tới thứ Tư 20/1</th><td>chín tối, trang 1 tới 45. Tối thứ ba, 13/1: “Trang 14 có chuyện cái chăn. Hóa ra là vậy. Vui quá. Mà thôi, coi như không biết.”</td></tr>
+<div class="doc hand"><table><tr><th>Thứ Hai 11/1 tới thứ Tư 20/1</th><td>chín tối, trang 1 tới 45. Tối 13/1: “Trang 14 có chuyện cái chăn. Hóa ra là vậy. Vui quá. Mà thôi, coi như không biết.”</td></tr>
 <tr><th>Thứ Năm 21/1</th><td><b>trang 46 tới 49, thêm một tờ rời, hỏng một tờ</b></td></tr>
 <tr><th>Thứ Sáu 22/1 tới thứ Tư 27/1</th><td>năm tối, trang 50 tới 74</td></tr>
 <tr><th>Chủ nhật 24/1</th><td>Xem rương. Còn đủ hai gói, niêm phong nguyên.</td></tr>
@@ -150,7 +151,8 @@ const cards = [
 { id: 'biennhan', k: 'giay', ch: 2, pl: 'p401', n: 'Biên nhận của người thuê chép', src: 'Kẹp ở trang 22/1 của lịch bàn', key: 1,
   h: `<div class="doc"><p>ĐÃ NHẬN TRANG 46 ĐẾN 49 VÀ MỘT TỜ THƯ RỜI. CÔNG 30.000 ĐỒNG.</p></div>
 <p>Một mẩu giấy nhỏ, viết toàn chữ in hoa, không ký tên. Có lẽ nó nằm trong ngăn kéo phòng đọc cùng với tiền công tối 21/1.</p>
-<p>Phía dưới thầy Nhã ghi bút chì: “Cẩn thận quá. Đúng tính người ấy.”</p>`,
+<p>Phía dưới thầy Nhã ghi bút chì: “Cẩn thận quá. Đúng tính người ấy.”</p>
+<p>Thiếu úy Hưng đã soi dấu tay: chỉ có của thầy. Chữ in hoa nắn từng nét thì người giám định chưa so được với chữ của ai.</p>`,
   y: 'Từ ngày 22/1 lá thư nằm trong tay người thuê. Đêm 28/1 chỉ người ấy mới đem nó lên sân thượng được.',
   f: [{ t: 'handedOver', q: 'MỘT TỜ THƯ RỜI' }] },
 
@@ -229,7 +231,7 @@ const cards = [
 
 // ================= chương 3
 { id: 'cuataysoi', k: 'suy', ch: 3, pl: 'santhuong', n: 'Cửa Tây vừa được mở bằng chìa', src: 'Bạn nhìn ra', key: 1,
-  h: `<p>Quanh lỗ khóa có dầu mới, mùi dầu máy khâu. Mạng nhện giăng từ cửa sang tường bị rách. Trên khóa và trên then không có vết cạy.</p>
+  h: `<p>Quanh lỗ khóa có dầu mới, mùi dầu máy khâu. Mạng nhện giăng từ cửa sang tường bị rách. Trên khóa và trên khoen sắt không có vết cạy.</p>
 <p>Mấy hôm nay đã có người mở cửa này, bằng đúng chìa của nó, rồi khóa lại.</p>`,
   y: 'Người ra khỏi sân thượng đêm đó đi lối này.', f: [{ t: 'westUsed', q: 'bằng đúng chìa của nó' }] },
 
@@ -245,18 +247,18 @@ const cards = [
 
 { id: 'bienbanbac', k: 'giay', ch: 3, pl: 'cong', n: 'Biên bản của công an phường Ga', src: 'Fax trưa 29/1', key: 1,
   h: `<div class="doc typed"><p>Hồi <b>21 giờ 40</b> ngày 28/1/1999, tại quán nước số 6 phố Ga, bắt quả tang năm người đánh bạc. Trong đó có: Đàm Việt Dũng, 26 tuổi, trú tại nhà tập thể Dệt.</p>
-<p>Chủ quán khai anh Dũng ngồi tại quán từ 19 giờ 30. Lập biên bản, phạt tiền, cho về lúc 22 giờ 40.</p></div>`,
+<p>Chủ quán khai anh Dũng ngồi tại quán từ 19 giờ 30. Lập biên bản, phạt tiền, tạm giữ xe máy, cho về lúc 22 giờ 40.</p></div>`,
   y: 'Lúc thầy Nhã rơi, anh Dũng đang ngồi trước mặt công an phường Ga.',
   f: [{ t: 'present', who: 'dung', at: 'GA', a: M('19:31'), b: M('22:40'), q: 'Trong đó có: Đàm Việt Dũng' }] },
 
 { id: 'hangngo', k: 'giay', ch: 4, pl: 'cong', n: 'Lời bà Ngọ bán ngô nướng', src: 'Cạnh cổng nhà máy cũ',
-  h: `<div class="doc hand"><p>Chú Sửu bảo vệ thì tôi quen. Tối qua loa phố vừa báo 21 giờ 30 một chút thì chú ở trong nhà máy đi ra, ngồi ăn hai bắp ngô, chừng mười phút. Chú đi lúc <b>21 giờ 42</b>, tôi nhìn đồng hồ vì chú trả tiền xong tôi dọn hàng.</p></div>
+  h: `<div class="doc hand"><p>Chú Sửu bảo vệ thì tôi quen. Tối qua, loa phố báo 21 giờ 30 được một lúc thì chú từ trong nhà máy đi ra, ngồi ăn hai bắp ngô, chừng mười phút. Chú đi lúc <b>21 giờ 42</b>, tôi nhìn đồng hồ vì chú trả tiền xong tôi dọn hàng.</p></div>
 <p>Hàng ngô ở cách khu nhà 11 phút đi bộ.</p>`,
   y: 'Lúc 21 giờ 44 chú Sửu còn cách khu nhà hơn chín phút đi bộ.',
   f: [{ t: 'present', who: 'suu', at: 'NM', a: M('21:32'), b: M('21:42'), q: 'Chú đi lúc 21 giờ 42' }] },
 
 { id: 'khachao', k: 'giay', ch: 3, pl: 'p408', n: 'Lời bà Nhàn, khách may áo', src: 'Mẹ cô dâu, phố bên', key: 1,
-  h: `<div class="doc hand"><p>Tôi lên thử áo lúc <b>21 giờ kém 10</b>, đèn cầu thang Tây còn sáng. Cô Thoa ghim áo cho tôi suốt, không rời tay. Tôi xuống lúc <b>21 giờ 55</b>, đèn đã tối om.</p>
+  h: `<div class="doc hand"><p>Tôi lên thử áo lúc <b>21 giờ kém 10</b>, đèn cầu thang Tây còn sáng. Cô Thoa ghim áo cho tôi suốt, không rời tay. Nghe ngoài sân kêu thì tôi thay áo, mà kim gài khắp người nên mãi mới cởi ra được. Tôi xuống lúc <b>21 giờ 55</b>, đèn đã tối om.</p>
 <p>Đang thử thì nghe tiếng huỵch ngoài sân sau. Tôi nhìn đồng hồ nhà cô: 21 giờ 44. Rồi có tiếng <b>sắt kêu lách cách</b> ở phía cầu thang và tiếng chân người đi xuống. Tôi hỏi thì cô Thoa bảo chắc hàng xóm.</p></div>`,
   y: 'Bà Nhàn làm chứng cho cô Thoa. Bà còn nghe tiếng khóa cửa Tây và bước chân người đi xuống ngay sau khi thầy rơi.',
   f: [{ t: 'present', who: 'thoa', at: 'P408', a: M('20:50'), b: M('21:55'), q: 'không rời tay' }, { t: 'stepsWest', at: M('21:45'), q: 'tiếng sắt kêu lách cách ở phía cầu thang và tiếng chân người đi xuống' }] },
@@ -267,7 +269,7 @@ const cards = [
   y: 'Tiếng đục tường hằng đêm chỉ là bà Phượng làm chỗ giấu vàng.', f: [{ t: 'holeShallow', cm: 20, q: 'Hốc không thông sang đâu cả' }] },
 
 { id: 'thocuu', k: 'giay', ch: 4, pl: 'tiemvang', n: 'Lời ông Cửu thợ nề', src: 'Người đục tường',
-  h: `<div class="doc hand"><p>Bà Phượng thuê tôi làm buổi tối cho khỏi ai để ý. Hôm qua tôi đục từ <b>20 giờ 30 tới 21 giờ 50</b>. Bà ấy đứng cầm đèn soi cho tôi từ đầu tới cuối, sợ tôi thấy hộp vàng rồi nảy lòng tham.</p>
+  h: `<div class="doc hand"><p>Bà Phượng thuê tôi làm buổi tối, mỗi tối đục một ít, cho khỏi ai để ý. Hôm qua tôi đục từ <b>20 giờ 30 tới 21 giờ 50</b>. Bà ấy đứng cầm đèn soi cho tôi từ đầu tới cuối, sợ tôi thấy hộp vàng rồi nảy lòng tham.</p>
 <p>Đang đục thì nghe ngoài sân kêu, hai chúng tôi cùng chạy ra.</p></div>`,
   y: 'Bà Phượng ở trong tiệm suốt lúc thầy Nhã rơi.', f: [{ t: 'present', who: 'phuong', at: 'TV', a: M('20:30'), b: M('21:50'), q: 'Bà ấy đứng cầm đèn soi cho tôi từ đầu tới cuối' }] },
 
@@ -311,7 +313,7 @@ const cards = [
   y: 'Tiến Vũ là Vũ Tiến Lộc viết ngược lại. Ông là tác giả cuốn truyện.', f: [{ t: 'author', who: 'loc', q: 'Trong khu nhà này bây giờ chỉ còn một người: Vũ Tiến Lộc' }] },
 
 { id: 'cuonphieu', k: 'vat', ch: 4, pl: 'p208', n: 'Cuốn phiếu xuất kho dùng dở', i: 'v-cuonphieu', src: 'Cạnh bàn cờ, phòng 208', key: 1,
-  h: `<p>Bìa ghi: 100 tờ, số 004401 tới 004500. Trong cuốn chỉ còn bốn tờ cuối, từ <b>004497</b>. Tám tờ đầu kẹp dưới bàn cờ, ghi mấy ván hồi tháng 11.</p>
+  h: `<p>Bìa ghi: 100 tờ, số 004401 tới 004500. Trong cuốn chỉ còn bốn tờ cuối, từ <b>004497</b>. Tám tờ đầu để cạnh bàn cờ, ghi mấy ván hồi tháng 11.</p>
 <p>Ông Lộc nói ông xé dần làm giấy ghi cờ.</p>`,
   y: 'Sau tờ ghi cờ 004416 thiếu 80 tờ liền: đúng bằng 79 trang truyện và một lá thư.',
   f: [{ t: 'formsBlock', who: 'loc', a: 4401, b: 4500, rest: 4497, q: 'từ 004497' }] },
@@ -321,9 +323,9 @@ const cards = [
 <p>Chị Khuê nhẩm: một số báo cắt được chừng 192 mảnh bằng tờ 50.000. Hai mươi số được hơn 3.800 mảnh. Hai gói 90 triệu cần 3.600 mảnh.</p>`,
   y: 'Đây là chỗ giấy báo đã thành ruột hai gói tiền giả.', f: [{ t: 'papersGone', who: 'loc', n: 20, from: '4/7/1998', to: '14/11/1998', per: 192, q: '20 số liền' }] },
 
-{ id: 'gangtay', k: 'vat', ch: 4, pl: 'p208', n: 'Đôi găng tay len', i: 'v-gangtay', src: 'Phơi trên thành bếp, phòng 208', key: 1,
+{ id: 'gangtay', k: 'vat', ch: 4, pl: 'p208', n: 'Đôi găng tay len', i: 'v-gangtay', src: 'Phơi trên thành bếp, trong phòng 208', key: 1,
   h: `<p>Găng len xám. Ngón cái và ngón trỏ bên phải có vệt <b>dầu lẫn gỉ sắt nâu</b>, sờ còn nhờn.</p>
-<p>Chị Khuê đặt cạnh miếng giấy đã lau khóa cửa Tây. Hai vệt cùng màu, cùng mùi dầu máy khâu. “Loại này hàng xén nào cũng bán,” chị nói, “nhưng gỉ nâu lẫn trong dầu thì chỉ có ở cái khóa ấy.”</p>`,
+<p>Chị Khuê đặt cạnh miếng giấy đã lau khóa cửa Tây. Hai vệt cùng màu, cùng mùi dầu máy khâu. “Loại dầu này hàng xén nào cũng bán,” chị nói. “Nhưng dầu lẫn gỉ sắt, dính ở đúng hai ngón người ta cầm chìa, thì ông ấy phải nói được là đã cầm vào đâu.”</p>`,
   y: 'Người đeo đôi găng này vừa cầm cái khóa cửa Tây.', f: [{ t: 'gloveOil', who: 'loc', q: 'Hai vệt cùng màu, cùng mùi dầu máy khâu' }] },
 
 { id: 'xoxi', k: 'vat', ch: 4, pl: 'p208', n: 'Xô xỉ than phòng 208', i: 'v-xoxi', src: 'Hành lang tầng hai', key: 1,
@@ -347,7 +349,7 @@ const cards = [
 { id: 's7', k: 'suy', ch: 4, n: 'Tiền bà con mất trong dây họ', h: '<p>Hai lần thu quỹ, ông Lộc đem hết 174 triệu gửi lãi ở dây họ của bà Phượng. Ngày 8/12 dây họ vỡ. Ông đưa thầy Nhã hai gói giấy báo. Sáng 1/2 hai gói sẽ được mở trước mặt mọi người.</p>', y: 'Trước ngày 1/2, ông Lộc cần một người khác nhận là đã tiêu tiền.' },
 { id: 's8', k: 'suy', ch: 4, n: 'Người viết cuốn truyện', h: '<p>Truyện “Người coi kho” của Tiến Vũ, tức là Vũ Tiến Lộc. Bản nháp viết trên 80 tờ phiếu xé từ cuốn phiếu ở phòng 208. Ông Lộc là người thuê thầy Nhã chép sách.</p>', y: 'Tác giả, người thuê đánh máy và người thuê chép là một.' },
 { id: 's9', k: 'suy', ch: 4, n: 'Người giữ chìa cửa Tây', h: '<p>Cửa Tây chỉ có một chìa. Ông Lộc mượn năm 1992 và không trả. Sáng nay cái chìa nằm trong xô xỉ phòng 208.</p>', y: 'Chỉ ông Lộc mở được cửa Tây.' },
-{ id: 's10', k: 'suy', ch: 4, n: 'Bốn người có chứng, một người không', h: '<p>Lúc 21 giờ 44, anh Dũng, bà Phượng, chú Sửu và cô Thoa đều có người ngoài nhìn thấy ở chỗ khác. Chỉ có ông Lộc là không. Lúc 21 giờ 35 phòng ông có đèn, có tiếng đài, mà không có ai mở cửa.</p>', y: 'Chỉ còn một người có thể ở trên sân thượng.' },
+{ id: 's10', k: 'suy', ch: 4, n: 'Bốn người có chứng, một người không', h: '<p>Lúc 21 giờ 44, anh Dũng, bà Phượng, chú Sửu và cô Thoa đều có người ngoài làm chứng là đang ở chỗ khác. Chỉ có ông Lộc là không. Lúc 21 giờ 35 phòng ông có đèn, có tiếng đài, mà không có ai mở cửa.</p>', y: 'Chỉ còn một người có thể ở trên sân thượng.' },
 { id: 's11', k: 'suy', ch: 4, pl: 'p208', n: 'Bản nháp xé từ cuốn phiếu này', h: '<p>Cuốn phiếu có 100 tờ. Tập ghi cờ dừng ở số 004416, cuốn phiếu còn từ số 004497. Ở giữa thiếu 80 tờ. Trang 30 của bản nháp là tờ 004446, nằm đúng trong khoảng thiếu ấy.</p>', y: '79 trang truyện cộng một lá thư là 80 tờ.' },
 ];
 let all = cards;

@@ -42,7 +42,7 @@ Drawn as SVG in code, one hand for the whole set. Few flat colours, clear dark o
 ### `c-sansau` · chương 1
 Back yard between a four-storey yellow apartment block (left) and a brick boundary wall. Low sun of a dry winter morning. Chalk circle on the cement at the foot of the wall, laundry lines, a small bicycle shed with a sheet of paper pinned to its post, back door of the ground-floor flat, rows of windows above.
 
-- (32, 78) Vòng phấn dưới chân tường
+- (32, 78) Hình vẽ phấn dưới chân tường
 - (80, 46) Tờ giấy dán ở nhà để xe
 - (14, 56) Cửa sau phòng 101
 - (56, 30) Dãy cửa sổ phía trên
@@ -120,7 +120,7 @@ x, y = centre in percent of width and height, r = radius in percent of the width
 ### `v-banviet` · Bàn viết của thầy Nhã
 Writing desk by a window seen from above at an angle, cool morning light. Wide.
 
-- (11, 50, r 6) **Vòng tròn ố nước**: Trên mặt gỗ có một vòng tròn còn ẩm, to bằng đáy phích. Không có cái phích nào ở đây.
+- (11, 50, r 6) **Vòng tròn ố nước**: Trên mặt gỗ có một vòng ố nước, to bằng đáy phích. Không có cái phích nào ở đây.
 - (29, 62, r 8) **Khay chén**: Trên khay có bốn cái chén. Khăn lót khay hằn sáu vòng tròn, hai vòng để trống.
 - (50, 42, r 5) **Lọ mực tím**: Lọ mực màu tím, mở nắp. Bút sắt cắm bên cạnh, ngòi cũng tím.
 - (69, 46, r 7) **Chồng vở kẻ ô**: Vở học trò, giấy mỏng, trang nào cũng kẻ ô vuông.
@@ -151,7 +151,7 @@ Rusty brown iron door at the top of a dark staircase, lit by a torch from the fr
 ### `v-phongloc` · Phòng 208
 Tidy room of an old bachelor, stove rail at the left, table with a chess board in the middle, cupboard with radio behind, newspaper rack at the right. Wide.
 
-- (13, 40, r 7) **Đôi găng tay len**: Găng len xám phơi trên thành bếp. Hai đầu ngón bên phải có vệt nâu, sờ còn nhờn.
+- (13, 40, r 7) **Đôi găng tay len**: Găng len xám phơi trên thành bếp, còn ẩm. Hai đầu ngón bên phải có vệt nâu, sờ còn nhờn.
 - (34, 60, r 7) **Cuốn phiếu xuất kho**: Cuốn phiếu 100 tờ, bìa in số 004401 tới 004500. Bên trong còn bốn tờ, từ số 004497.
 - (54, 72, r 6) **Mấy tờ ghi ván cờ**: Tám tờ ghi cờ hồi tháng 11, số 004401 tới 004408. Tập ở nhà thầy Nhã là tám tờ kế tiếp, tới 004416.
 - (62, 36, r 6) **Cái đài**: Đài bán dẫn, núm âm lượng vặn to.

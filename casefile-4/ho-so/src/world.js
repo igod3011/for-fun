@@ -3,9 +3,9 @@ const { M } = require('./model.js');
 
 const scenes = [
 { id: 'sansau', n: 'Sân sau', ch: 1, x: 66, y: 38, lab: 'r',
-  intro: 'Sân xi măng nằm giữa dãy nhà và bức tường rào. Có nhà để xe đạp, mấy dây phơi quần áo và một vòng phấn dưới chân tường. Thầy Nhã đã được đưa về bệnh viện từ đêm qua.',
+  intro: 'Sân xi măng nằm giữa dãy nhà và bức tường rào. Có nhà để xe đạp, mấy dây phơi quần áo. Dưới chân tường là một hình người vẽ bằng phấn. Thầy Nhã đã được đưa về bệnh viện từ đêm qua.',
   spots: [
-    { x: 32, y: 78, l: 'Vòng phấn dưới chân tường', t: 'Đây là chỗ thầy rơi xuống. Nhìn thẳng lên là lan can sân thượng, cách mặt đất 13 mét. Chị Khuê đưa bạn tờ giấy khám nghiệm.', g: ['khamnghiem'] },
+    { x: 32, y: 78, l: 'Hình vẽ phấn dưới chân tường', t: 'Đây là chỗ thầy rơi xuống. Nhìn thẳng lên là lan can sân thượng, cách mặt đất 13 mét. Chị Khuê đưa bạn tờ giấy khám nghiệm.', g: ['khamnghiem'] },
     { x: 80, y: 46, l: 'Tờ giấy dán ở nhà để xe', t: 'Một tờ lịch phân công, bọc ni lông, gió thổi phần phật.', g: ['lichtruc'] },
     { x: 14, y: 56, l: 'Cửa sau phòng 101', t: 'Bà Tý ở phòng này. Bà kể: “Tôi nghe thầy kêu có một tiếng, ngắn lắm, rồi huỵch một cái. Tôi tìm mãi mới ra cái đèn pin. Soi thấy thầy, tôi mới kêu lên.”\n\nTừ lúc nghe tiếng rơi tới lúc bà kêu là bốn phút. Trong bốn phút ấy chưa có ai ra sân.' },
     { x: 56, y: 30, l: 'Dãy cửa sổ phía trên', t: 'Tầng nào cũng có hành lang dài, hai đầu là hai cầu thang. Đầu Đông có tiệm vàng xây áp vào tường. Đầu Tây sát bờ rào, ít người qua lại.' } ] },
@@ -18,7 +18,7 @@ const scenes = [
     { x: 86, y: 40, l: 'Cửa Đông', t: 'Cánh cửa này đêm qua người ta phải nạy mới vào được.', g: ['cuadong'] },
     { x: 13, y: 36, l: 'Cửa Tây', t: 'Cánh cửa ở đầu bên kia, gần như không ai để ý.', g: ['cuatay'],
       more: [{ l: 'Xem bóng đèn ở cầu thang Tây', needs: 'ch3', g: ['bongden'] }] },
-    { x: 62, y: 80, l: 'Lan can', t: 'Lan can chỉ cao 70 cm. Đứng sát mà cúi nhìn xuống thì rất dễ mất thăng bằng.\n\nChị Khuê cúi xem từng đoạn. “Không có dấu trèo. Cũng không có dấu trượt chân.”' },
+    { x: 62, y: 80, l: 'Lan can', t: 'Lan can chỉ cao 70 cm. Đứng sát mà cúi nhìn xuống thì rất dễ mất thăng bằng.\n\nChị Khuê cúi xem từng đoạn. “Đêm qua nước tràn chảy về phía máng, chỗ này vẫn khô. Không có dấu trèo. Cũng không có dấu trượt chân.”' },
     { x: 30, y: 70, l: 'Chuồng chim bồ câu', t: 'Chuồng chim của chú Sửu, mười hai con. Bà con kể chú hay ngồi đây uống chè với thầy Nhã, tay thì vãi thóc.' },
     { x: 13, y: 58, l: 'Mặt ngoài cửa Tây', needs: 'ch3', type: 'quan-sat', qs: 'cuatay', t: 'Bạn vòng xuống, đi lên bằng cầu thang Tây và soi cánh cửa từ phía bên kia.' } ] },
 
@@ -27,10 +27,10 @@ const scenes = [
   spots: [
     { x: 58, y: 50, l: 'Bàn viết', type: 'quan-sat', qs: 'banviet', t: 'Bàn viết kê cạnh cửa sổ. Từ đêm qua chưa ai dọn.' },
     { x: 28, y: 84, l: 'Rương gỗ gầm giường', t: 'Bạn kéo cái rương ra chỗ sáng.', g: ['ruong'], more: [{ l: 'Soi khe đáy rương', g: ['maubao'] }] },
-    { x: 82, y: 32, l: 'Tủ sách', t: 'Sách bọc giấy báo cẩn thận, gáy nào cũng ghi tên. Trong cuốn từ điển kẹp một lá thư gấp tư.', g: ['thumoi'], more: [{ l: 'Xem bàn cờ trên nóc tủ', g: ['ghico'] }] },
+    { x: 82, y: 32, l: 'Tủ sách', t: 'Sách bọc giấy báo cẩn thận, gáy nào cũng ghi tên. Trong cuốn từ điển kẹp một lá thư gấp tư.', g: ['thumoi'], more: [{ l: 'Xem bàn cờ cạnh tủ', g: ['ghico'] }] },
     { x: 60, y: 74, l: 'Ngăn kéo bàn', t: 'Kim chỉ, thuốc ho, tem thư và một cuốn sổ mỏng.', g: ['chuthuong'] },
     { x: 94, y: 60, l: 'Tường đầu hồi', t: 'Trong tường có ống khói bếp cũ, chạy thẳng xuống tầng một. Áp tai vào thì nghe được cả tiếng nói dưới tiệm vàng.\n\nAnh Dũng bảo nửa tháng nay tối nào cũng có tiếng đục, nghe như đục ngay trong tường nhà mình.' },
-    { x: 44, y: 36, l: 'Quyển lịch trên kệ con cạnh cửa sổ', needs: 'ch2', t: 'Lịch để bàn, mỗi ngày một trang. Hôm nay bạn mới để ý: tối nào thầy cũng ghi một dòng ngắn.', g: ['lichban'], more: [{ l: 'Xem mẩu giấy kẹp ở ngày 22/1', g: ['biennhan'] }] },
+    { x: 44, y: 36, l: 'Quyển lịch trên kệ con cạnh cửa sổ', needs: 'ch2', t: 'Lịch để bàn, mỗi ngày một trang. Bây giờ bạn mới để ý: tối nào thầy cũng ghi một dòng ngắn.', g: ['lichban'], more: [{ l: 'Xem mẩu giấy kẹp ở ngày 22/1', g: ['biennhan'] }] },
     { x: 10, y: 40, l: 'Tờ giấy ghim cạnh cửa', needs: 'ch2', t: 'Tờ giấy ghi đồ mua Tết. Giấy trắng dày, khác hẳn giấy vở trong phòng.', g: ['giayhong'], more: [{ l: 'Soi đèn pin nghiêng', g: ['vethan'] }] } ] },
 
 { id: 'cong', n: 'Cổng và phòng bảo vệ', ch: 2, shut: 'Chú Sửu đang bận với công an phường ở cổng. Xem xong trên này rồi hãy xuống.', x: 84, y: 68, lab: 'b',
@@ -52,7 +52,7 @@ const scenes = [
     { x: 14, y: 40, l: 'Kệ sách trống', t: 'Bụi phủ dày trên kệ. Trên nền nhà có một lối đi sạch bụi từ cửa tới bàn.' } ] },
 
 { id: 'p408', n: 'Phòng 408, nhà cô Thoa', ch: 2, shut: 'Cô Thoa xin một lúc để dọn hàng. Lát nữa quay lại.', x: 24, y: 24, lab: 'l',
-  intro: 'Phòng sát cầu thang Tây. Vải lụa treo kín một bên tường, giữa phòng là bàn cắt. Gần Tết nhiều đám cưới, áo dài may dở mặc trên ba con ma nơ canh.',
+  intro: 'Phòng sát cầu thang Tây. Vải lụa treo kín một bên tường, giữa phòng là bàn cắt. Gần Tết nhiều đám cưới, áo may xong treo trên sào, cái áo cưới thì mặc trên con ma nơ canh.',
   spots: [
     { x: 50, y: 46, l: 'Cô Thoa', type: 'quan-sat', qs: 'taythoa', t: 'Cô Thoa rót nước mời bạn rồi đứng nép bên bàn.' },
     { x: 80, y: 60, l: 'Vật phủ khăn hoa', needs: 'taythoa', t: 'Chị Khuê nhấc tấm khăn lên.', g: ['maychu'] },
@@ -68,7 +68,7 @@ const scenes = [
     { x: 86, y: 48, l: 'Cửa ra buồng trong', t: 'Em Mận, mười chín tuổi, giúp việc cho tiệm. Em bưng nước ra rồi đi vào ngay.', more: [{ l: 'Hỏi em Mận về đêm qua', needs: 'phuong4', g: ['gapman'] }] } ] },
 
 { id: 'phongsh', n: 'Phòng sinh hoạt', ch: 3, shut: 'Phòng 108, chỗ họp của khu nhà, đang khóa. Chị Khuê đã cho người đi lấy chìa.', x: 26, y: 56, lab: 'l',
-  intro: 'Phòng 108, cuối tầng một phía Tây. Một cái bàn dài, hai chục cái ghế, trên tường dán đầy thông báo. Sáng thứ Hai tới, bà con hẹn nhau ở đây để cùng đi nộp tiền.',
+  intro: 'Phòng 108, cuối tầng một phía Tây. Một cái bàn dài, hai chục cái ghế, trên tường có khẩu hiệu, cái loa và tấm bảng treo chìa mấy phòng kho đã bỏ. Sáng thứ Hai tới, bà con hẹn nhau ở đây để cùng đi nộp tiền.',
   spots: [
     { x: 50, y: 62, l: 'Cuốn sổ trên bàn dài', t: 'Chị Khuê đã lấy cuốn sổ của ban mua nhà ra khỏi tủ.', g: ['soquy'] },
     { x: 18, y: 42, l: 'Tủ sắt của nhà máy', t: 'Tủ sắt sơn xanh, từ hồi nhà máy còn chạy. Chú Sửu đang lần thử từng cái chìa trong chùm.', more: [{ l: 'Xem cuốn sổ chú Sửu vừa tìm thấy', needs: 'ch4', g: ['sochia'] }] },
@@ -162,7 +162,7 @@ const questions = [
 ];
 
 const board = { t0: '21:00', t1: '22:10', a: '21:24', b: '21:47', needs: 'q7', ch: 4, lock: 'Hãy trả lời xong các câu hỏi của chương 3 đã.',
-  t: 'Thầy Nhã lên sân thượng lúc 21 giờ 29 và rơi lúc 21 giờ 44. Người thứ hai phải có mặt trên ấy trong khoảng đó, cộng thêm lúc đi lên và đi xuống. Hãy xét từng người: lúc ấy họ ở đâu, và ai làm chứng cho họ?',
+  t: 'Thầy Nhã qua cổng lúc 21 giờ 12, về pha chè, rồi lên trực nước lúc gần 21 giờ 30. Thầy rơi lúc 21 giờ 44. Người thứ hai phải có mặt trên ấy trong khoảng đó, cộng thêm lúc đi lên và đi xuống. Hãy xét từng người: lúc ấy họ ở đâu, và ai làm chứng cho họ?',
   legend: { s: 'khoảng giờ người đó khai', w: 'khoảng giờ cần xem' } };
 
 const alibis = [
@@ -183,7 +183,7 @@ const alibis = [
   wrong: 'Có người gõ cửa phòng ông ba phút mà không ai mở. Lời khai này chưa tin được.', done: 'Lúc 21 giờ 35 phòng 208 có đèn, có tiếng đài, mà không ai mở cửa. Và ông đã dùng cái khóa cửa Tây.' },
 ];
 
-const accuse = { ch: 4, needs: ['q8', 'q9', 'q10', 'q11', 'biennhan', 'giaytrang', 'trangcuoi', 'goiqua', 'chenbe', 'suu4', 'xoxi', 'gangtay'],
+const accuse = { ch: 4, needs: ['q8', 'q9', 'q10', 'q11', 'biennhan', 'giaytrang', 'trangcuoi', 'goiqua', 'chenbe', 'suu4', 'xoxi', 'gangtay', 'alibi'],
   // all questions are answered, but the showdown will put this on the table: chị Khuê says where it is
   locks: [['biennhan', '“Khoan đã,” chị Khuê nói. “Người ta sẽ bảo thầy tự giữ lá thư. Xem lại quyển lịch ở phòng 401, chỗ có mẩu giấy kẹp.”'],
     ['giaytrang', '“Khoan đã,” chị Khuê nói. “Mình chưa đếm giấy. Ra phòng đọc cũ, xem trên mặt bàn còn mấy tờ.”'],
@@ -192,7 +192,8 @@ const accuse = { ch: 4, needs: ['q8', 'q9', 'q10', 'q11', 'biennhan', 'giaytrang
     ['chenbe', '“Khoan đã,” chị Khuê nói. “Bộ chén vẫn thiếu một cái. Lên sân thượng, xem cho hết quanh bể nước.”'],
     ['suu4', '“Khoan đã,” chị Khuê nói. “Chú Sửu là người cuối cùng nói chuyện với thầy ở cổng. Hỏi chú xem thầy đã nói gì.”'],
     ['xoxi', '“Khoan đã,” chị Khuê nói. “Phòng 208 còn một món để ngoài hành lang. Mình chưa xem.”'],
-    ['gangtay', '“Khoan đã,” chị Khuê nói. “Đồ để ngoài hành lang thì ai chạm vào cũng được. Tìm món nào nằm hẳn trong phòng 208.”']],
+    ['gangtay', '“Khoan đã,” chị Khuê nói. “Đồ để ngoài hành lang thì ai chạm vào cũng được. Tìm món nào nằm hẳn trong phòng 208.”'],
+    ['alibi', '“Khoan đã,” chị Khuê nói. “Thế nào cũng có người hỏi: sao không nghi bốn người kia? Mở Bảng giờ, xét cho đủ năm người đã.”']],
   lock: 'Còn câu hỏi của chương 4 chưa trả lời. Phải biết đủ cả người, cách làm và lý do.',
   t: 'Chị Khuê đặt lên bàn một tờ giấy trắng. “Đồng chí viết đi. Ai, bằng cách nào, lá thư ở đâu ra, và vì sao. Thiếu một câu thì tôi chưa gọi người.”',
   fields: [

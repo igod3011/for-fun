@@ -87,7 +87,7 @@ L('thoa3', 2, 'thoa', 'Cô Thoa: em thuộc lá thư ấy', `
 
 // ================= CHƯƠNG 3
 L('dung3', 3, 'dung', 'Anh Dũng: đánh bạc ở phố Ga', `
-“Ừ thì em đánh bạc. 19 giờ 30 em ngồi vào, 21 giờ 40 công an phường Ga ập tới. Lúc chú em rơi thì em đang đứng úp mặt vào tường, đợi tới lượt khai tên.”
+“Ừ thì em đánh bạc. 19 giờ 30 em ngồi vào, 21 giờ 40 công an phường Ga ập tới. Lúc chú em rơi thì em đang đứng úp mặt vào tường, đợi tới lượt khai tên. Người ta giữ xe, em phải đi bộ về.”
 “Chú vừa cho em 50.000, dặn đừng chạy xe khuya. Em cầm đúng tờ ấy đi đánh. Nói ra thì em còn mặt mũi nào.”
 “Còn cái rương thì em không đụng tới. Em không biết gì về cái rương hết.”`,
   'Chuyện đánh bạc là thật. Câu cuối về cái rương là nói dối.',
@@ -155,7 +155,7 @@ L('loc6', 4, 'loc', 'Ông Lộc: Tiến Vũ là tôi', `
 L('phuong4', 4, 'phuong', 'Bà Phượng: tôi không gói gói nào', `
 “Tôi không gói gói nào hết. Hồi tháng 10 ông Lộc xin tôi hai tờ giấy gói có dấu tiệm. Ông ấy dặn ai hỏi thì bảo tôi đổi tiền chẵn và gói hộ. Còn tiền thì ông ấy gửi cả vào dây họ của tôi, mỗi lần 87 triệu. Tôi biết là tiền của ai, mà tôi không hỏi.”
 “Ngày 8/12 họ vỡ, mất hết. Đêm qua người ta bảo thầy Nhã tiêu tiền, tôi biết là sai. Nhưng khai ra thì người đi tù là tôi. Còn vì sao thầy chết thì tôi không biết, tôi thề.”
-“Lúc 21 giờ 33 tôi sai con Mận đem lên cho ông ấy tờ giấy khất nợ với 2 triệu, xin ông ấy đừng làm ầm lên trước Tết. Phòng không ai mở cửa.”`,
+“Lúc 21 giờ 32 tôi sai con Mận đem lên cho ông ấy tờ giấy khất nợ với 2 triệu, xin ông ấy đừng làm ầm lên trước Tết. Phòng không ai mở cửa.”`,
   'Đúng hết. Bà im vì sợ tội của mình. Ông Lộc cũng tin là bà sẽ im.',
   { true: 1, key: 1, f: [{ t: 'noWrap', who: 'phuong', q: 'Tôi không gói gói nào hết' }, { t: 'huiFrom', who: 'loc', each: 87, q: 'ông ấy gửi cả vào dây họ của tôi, mỗi lần 87 triệu' }] }),
 ];

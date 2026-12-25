@@ -113,7 +113,7 @@ if (duel) { const S = duel.final.steps; let n = 0; for (const s of S) { const ok
   const LAY = { f1: ['banthan'], f2: ['biennhan', 'giaytrang', 'vethan'], f3: ['chenbe', 'khaychen', 'phich', 'suu4'], f4: ['cuataysoi', 'khachao'], f5: ['sochia', 'chiatay'], f6: ['gangtay', 'xoxi'], f7: ['bienbanbac', 'hangngo', 'thocuu', 'khachao', 'gapman'], f8: ['noisan'], f9: ['phieunhap', 'cuonphieu', 'goiqua'], f10: ['soho', 'soquy', 'phuong4'], f11: ['lichban', 'dung4'], f12: ['xoxi', 'gapman'], last: ['trangcuoi', 'goiqua'] };
   // these come together with the second card (same picture, same drawer), so they cannot be the only one missing
   const PAIR = ['khaychen', 'lichban', 'cuonphieu'];
-  let shut = 0; for (const x of ids) { if (card[x].k === 'suy' || PAIR.includes(x)) continue; const p = play(null, [x]), ready = p.ch === 4 && W.accuse.needs.every(n => p.got.has(n) || p.q.has(n)); if (!ready) { shut++; continue; }
+  let shut = 0; for (const x of ids) { if (card[x].k === 'suy' || PAIR.includes(x)) continue; const p = play(null, [x]), ready = p.ch === 4 && W.accuse.needs.every(n => n === 'alibi' ? W.alibis.every(b => p.grp(b.need) && (!b.claim2 || p.got.has(b.claim2[0]))) : p.got.has(n) || p.q.has(n)); if (!ready) { shut++; continue; }
     for (const s of S) { const g = s.need || [s.ok]; if (!g.every(o => o.some(c => p.got.has(c)))) fail(`${s.id}: thiếu ${x} thì không trả lời được`); }
     for (const k in LAY) for (const c of LAY[k]) if (!p.got.has(c)) fail(`${k}: bày ra ${c} mà người chơi có thể chưa tìm được (thiếu ${x})`); }
   console.log(`   Thiếu một thẻ bất kỳ: ${shut} thẻ thì phần buộc tội còn khóa, các thẻ khác thiếu vẫn đi hết màn đối chất`);

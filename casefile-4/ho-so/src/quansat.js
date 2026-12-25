@@ -3,7 +3,7 @@ const quansat = {
 banviet: { n: 'Bàn viết của thầy Nhã', i: 'v-banviet', alt: 'Một cái bàn gỗ kê sát cửa sổ, nhìn từ trên xuống.', t: 'Đêm qua thầy rời cái bàn này lúc gần 21 giờ 30. Chưa ai dọn. Bạn nhìn kỹ xem thầy đã sửa soạn những gì.',
   gives: ['khaychen', 'muctim', 'goiqua', 's12', 's13'], help: 40,
   spots: [
-    { id: 'phich', x: 11, y: 50, r: 6, in: 'Góc bàn bên trái', l: 'Vòng tròn ố nước', t: 'Trên mặt gỗ có một vòng tròn còn ẩm, to bằng đáy phích. Không có cái phích nào ở đây.' },
+    { id: 'phich', x: 11, y: 50, r: 6, in: 'Góc bàn bên trái', l: 'Vòng tròn ố nước', t: 'Trên mặt gỗ có một vòng ố nước, to bằng đáy phích. Không có cái phích nào ở đây.' },
     { id: 'khay', x: 29, y: 62, r: 8, in: 'Bên trái bàn', l: 'Khay chén', t: 'Trên khay có bốn cái chén. Khăn lót khay hằn sáu vòng tròn, hai vòng để trống.', g: ['khaychen'] },
     { id: 'muc', x: 50, y: 42, r: 5, in: 'Giữa bàn, phía trong', l: 'Lọ mực tím', t: 'Lọ mực màu tím, mở nắp. Bút sắt cắm bên cạnh, ngòi cũng tím.', g: ['muctim'] },
     { id: 'vo', x: 69, y: 46, r: 7, in: 'Bên phải, phía trong', l: 'Chồng vở kẻ ô', t: 'Vở học trò, giấy mỏng, trang nào cũng kẻ ô vuông.' },
@@ -55,7 +55,7 @@ cuatay: { n: 'Cửa Tây, nhìn từ cầu thang', i: 'v-cuatay', alt: 'Một c�
 phongloc: { n: 'Phòng 208', i: 'v-phongloc', alt: 'Một căn phòng gọn gàng, có bàn cờ tướng, giá báo và cái đài.', t: 'Phòng ông Lộc món nào cũng có chỗ của nó. Bạn nhớ tới tờ nháp số 004446 ở nhà cô Thoa.',
   gives: ['cuonphieu', 'chongbao', 'gangtay', 's11'], help: 40,
   spots: [
-    { id: 'gang', x: 13, y: 40, r: 7, in: 'Thành bếp bên trái', l: 'Đôi găng tay len', t: 'Găng len xám phơi trên thành bếp. Hai đầu ngón bên phải có vệt nâu, sờ còn nhờn.', g: ['gangtay'] },
+    { id: 'gang', x: 13, y: 40, r: 7, in: 'Thành bếp bên trái', l: 'Đôi găng tay len', t: 'Găng len xám phơi trên thành bếp, còn ẩm. Hai đầu ngón bên phải có vệt nâu, sờ còn nhờn.', g: ['gangtay'] },
     { id: 'phieu', x: 34, y: 60, r: 7, in: 'Cạnh bàn cờ', l: 'Cuốn phiếu xuất kho', t: 'Cuốn phiếu 100 tờ, bìa in số 004401 tới 004500. Bên trong còn bốn tờ, từ số 004497.', g: ['cuonphieu'] },
     { id: 'to', x: 54, y: 72, r: 6, in: 'Dưới mép bàn cờ', l: 'Mấy tờ ghi ván cờ', t: 'Tám tờ ghi cờ hồi tháng 11, số 004401 tới 004408. Tập ở nhà thầy Nhã là tám tờ kế tiếp, tới 004416.' },
     { id: 'dai', x: 62, y: 36, r: 6, in: 'Trên tủ, ở giữa', l: 'Cái đài', t: 'Đài bán dẫn, núm âm lượng vặn to.' },
