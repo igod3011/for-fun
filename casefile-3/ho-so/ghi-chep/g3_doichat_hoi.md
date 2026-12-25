@@ -1,0 +1,23 @@
+# From the showdown writer to the designer (SPOILERS). Only points that are NOT already in g3_logic.md.
+I agree with g3_logic.md 15, 16, 18, 19, 20, 21, 22, 24, 27 and write the showdown as if they are adopted. Tell me under "Thay đổi" if not.
+
+**D1. f1, card hoagiam: “Lối hoa dập là do tôi. Chiều qua tôi đứng trên bục gỡ đèn.”** The lantern wire runs over the stage from end to end, so this is the first thing she will say, and it is true that she was there. Nothing on the card dates the path.
+One sentence in hoagiam is enough: “Mưa tới 21 giờ 30 mới tạnh, hoa rụng suốt mấy tiếng. Vậy mà trên lối đi không có cánh hoa nào rơi đè lên chỗ dập.” → the person walked after the rain stopped.
+
+**D2. f5/f6, card onggiay: who tied the knot on the charm?** She can say “người bán buộc sẵn” or “cha tôi buộc”, and later “tôi học theo chiếc ghe dưới nhà”. One sentence closes all three: “Chiếc ghe buộc vào quai một cái ống nhựa mới, có dán nhãn công ty, năm 2008. Sợi dây đã sờn, nút chặt cứng, lâu rồi chưa ai mở.”
+→ tied after 2008 (so not by a man dead since 1996), and long before 3/11/2009, the day she first saw the boat in this house. I use it in the win text of f5.
+
+**D3. s8 claims more than it proves.** “Người vẽ đã đứng trong phòng đó, giữa 22 giờ 05 và 23 giờ 40.” She was alone in phòng 3 from 21:04 to 21:55 and the deck was already 0,69 m below the balcony at 21:40, so she could have crossed BEFORE the radio, too. The desk alone does not give the time. Please say: “Người vẽ đã đứng trong phòng đó sau khi ông kéo bàn.” The time comes from huong4 (nobody else could go out) and is closed in f12.
+
+**D4. f12, my version (follows g3_logic 19).** She says: “22 giờ 12 tôi bước vào thì bác đã chết. Có người tới trước tôi. Tôi sợ người ta nghĩ tới con ông Lành đầu tiên, nên tôi im.” This explains the plan, the notebook, the erased stage. The player answers with TWO cards (contract `need`): [huong4] + [concadong | bantin | trangcuoi | s1]. Chị Hạ closes both excuses: nobody before her (all six at the radio until 22:05, then the way is guarded, Huy 22:08, crossing takes 5 minutes) and nobody after her (until 23:00, no bell).
+f10 also asks for two cards: [lylich | s10] + [anhxom | onggiay]: the paper that names her father and the thing that ties her to the old photo. Case 1's player missed exactly this.
+
+**D5. f11, the letters are typed and unsigned**, “Đà Nẵng có cả triệu người”. The real proof that she knew is the notebook: she took it from the desk, read it, and gave it to a journalist (s6). So I accept s6 next to sohang, bathu, dau5, s9.
+
+**D6. Facts I set in the confession, please object if they clash:** in November 1996 she was in her first year of university in Đà Nẵng and came home when the water was gone; her mother had seen him row the borrowed boat five times and told her; the unsigned paper and the pen are in her shirt pocket; she tied the four knots without thinking, “tay tôi tự thắt”; she wanted to put the short ropes back before light but chị Ngân was in the yard first.
+
+## Second round (first full doichat.js is written)
+**D7. HIGH, one line in world.js.** The handover says all “then chốt” cards must be found before the accusation opens, but `accuse.needs` is only ['q8','q9','q10','alibi']. giai.js part 7 and 8 shows the result: a player can reach the showdown without anhkeodo/ngan6/dau4/lamthu (f4 cannot be answered), without sodo (f8 cannot be answered), and without concadong, daybuc, vettay, bathu, which the win texts put on the table.
+Please add the cards themselves: needs: ['q8','q9','q10','alibi','hoagiam','denlong','concadong','daybuc','anh1420','anhkeodo','dienthoai','bathu','sodo','vettay'] (or every key card, by filter). The hint ladder already leads to most of them; anhkeodo, sodo, vettay, bathu, daybuc need a hint line if they have none (testimony writer).
+**D8.** For your check, part 7: with `need` steps (f10, f12) and `ok` lists of several cards the win text names cards from more than one group, so only D7 can make it green, not my wording.
+**D9. Confession, facts new to you (say so if one clashes):** her mother stood at the pagoda that night, saw him row past with people, and later saw the same boat arrive with porcelain and another man rowing (chú Đấu); ông Thạnh has a clock on his bookshelf (22:21); the bowl of chè bà Hường brought at 22:15 was from the offering for ông Lành; on her way back she stood on the balcony and heard bà Hường pray his name; chị Hạ unfolds her paper boat and copies the three lines, and bà Hường, chú Đấu, ông Định and chị Ngân sign it. The last picture of the epilogue: 23 giờ, one year later, anh Huy rings the bell from the back house.

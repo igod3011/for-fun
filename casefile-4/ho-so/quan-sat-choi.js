@@ -3,6 +3,7 @@ module.exports = async (p, cfg, { shot, look }) => {
   const touch = (await p.viewportSize()).width < 900, stage = p.locator('.qs-stage'), id = cfg.i.slice(2);
   const press = async (x, y) => { await stage.scrollIntoViewIfNeeded(); const b = await stage.boundingBox(), X = b.x + b.width * x / 100, Y = b.y + b.height * y / 100; const top = await p.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return !!(e && e.closest('.qs-stage')); }, [X, Y]); if (!top) throw Error(`${id}: điểm ${x},${y} bị che`); if (touch) await p.touchscreen.tap(X, Y); else await p.mouse.click(X, Y); await p.waitForTimeout(60); };
   const note = () => p.locator('.qs-note').innerText(), again = async () => { if (await p.locator('.qs [data-act=look]').count()) await p.click('.qs [data-act=look]'); };
+  if (await p.locator('.qs-card').count() || !await p.locator('.qs [data-act=help]').count()) return; // opened a second time
   if (await stage.count() !== 1) throw Error(id + ': không có tranh');
   for (const s of cfg.plain || []) { await press(s.x, s.y); if (!(await note()).includes(s.t.slice(0, 20))) throw Error(`${id}: chỗ trống ${s.in} không đáp`); }
   await p.click('.qs [data-act=help]'); await p.waitForTimeout(700); await shot('kinh-goi-y-' + id, false);
