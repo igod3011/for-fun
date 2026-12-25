@@ -94,7 +94,7 @@ L('huong3', 1, 'huong', 'Bà Hường: tiếng gỗ ngoài sân', `
 
 // ================= CHƯƠNG 3
 L('huy3', 3, 'huy', 'Anh Huy: bốn mươi hai phút dưới nước', `
-“Tôi giấu cái cặp trên nóc tủ ở tầng trệt. Radio nói nước còn lên, tôi sợ ướt giấy tờ. 22 giờ 08 tôi xuống. Cái tủ đã ngã, cái cặp trôi mất. Tôi mò tới 22 giờ 50 mới thấy.”
+“Tôi giấu cái cặp trên nóc tủ ở tầng trệt. Lúc kéo đồ có chú Đấu đứng sát bên, tôi không dám đem lên. Tôi tưởng để cao vậy là chắc ăn. Tới tối radio nói nước còn lên, tôi sợ ướt giấy tờ. 22 giờ 08 tôi xuống. Cái tủ đã ngã, cái cặp trôi mất. Tôi mò tới 22 giờ 50 mới thấy.”
 “Lúc tôi xuống, bà Hường với chú Đấu đang ngồi ở gian giữa. Lúc tôi lên, hai người vẫn còn đó. Ở dưới tôi nghe bà Hường khấn, chú Đấu ho, suốt từ đầu tới cuối. Ngoài sân thì tôi không thấy gì. Cửa ra sân ngập kín rồi.”
 “Tôi giả chữ ký của ba để bán nhà. Chuyện đó tôi chịu. Nhưng tôi không giết ba.”`,
   'Sự thật. Lời này khớp với lời bà Hường, và làm chứng cho cả bà Hường lẫn chú Đấu.',
@@ -160,9 +160,9 @@ L('huong5', 4, 'huong', 'Bà Hường: hai lần tới phòng 3', `
   { true: 1, key: 1, f: [{ t: 'blankAt', at: M('21:00'), q: 'còn trống đúng một chỗ là phòng ông chủ' }, { t: 'noAnswer', who: 'quyen', at: M('22:15'), q: 'Tui gõ cửa ba lần, không nghe thưa' }] }),
 
 L('huong6', 4, 'huong', 'Bà Hường: người chèo ghe năm đó', `
-“Đêm đó tối đen. Người chèo ghe trùm áo mưa kín mít, không nói tiếng nào. Tới đây, người đó cột ghe vô lan can rồi đỡ tui lên. Sáng ra ông Thạnh đứng đó phát mền. Tui cảm ơn, ổng không nói gì. Tui tưởng ổng khiêm tốn.”
+“Đêm đó tối đen. Người chèo ghe trùm áo mưa kín mít. Mưa gió ầm ầm, người đó có nói gì tui cũng không nghe. Tới đây, người đó cột ghe vô lan can rồi đỡ tui lên. Sáng ra ông Thạnh đứng đó phát mền. Tui cảm ơn, ổng không nói gì. Tui tưởng ổng khiêm tốn.”
 Bà nhìn cái nút hai tai trên đoạn dây ghe rất lâu.
-“Đêm đó người ta cột bằng cái nút này nè. Hồi đó tui sợ quá, có nghĩ gì tới cái nút đâu.”
+“Đêm đó người ta cột bằng cái nút này nè. Hồi đó tui sợ quá, có nghĩ gì tới cái nút đâu. Sau này chiếc ghe để dưới kho, tui cũng chưa bao giờ coi kỹ sợi dây.”
 “Mà ông Thạnh đâu có biết cột cái nút này. Cả xóm chỉ có ông Lành. Trời ơi, mười ba năm nay tui cảm ơn lộn người.”`,
   'Người cứu bà Hường là ông Lành.', { true: 1, key: 1, f: [{ t: 'rowerKnot', q: 'Cả xóm chỉ có ông Lành' }] }),
 

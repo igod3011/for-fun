@@ -26,7 +26,7 @@ const scenes = [
     { x: 40, y: 46, l: 'Phong bì của công an thị xã', t: 'Anh Tín vừa đem về, đặt giữa bàn.', needs: 'ch4', g: ['lylich'] } ] },
 
 { id: 'hien', n: 'Hiên nhà trước', ch: 1, x: 51, y: 38, lab: 't',
-  intro: 'Cái hiên hẹp, sàn gỗ. Bên kia là hiên nhà sau, giống hệt, gần tới mức nghe được tiếng nói chuyện. Dưới sân còn nước ngang mắt cá. Hoa giấy rụng phủ lên mọi vật dưới đó: chum, ghế đá, bục gỗ.',
+  intro: 'Cái hiên hẹp, sàn gỗ. Bên kia là hiên nhà sau, giống hệt, gần tới mức nghe được tiếng nói chuyện. Lúc bạn mới tới, dưới sân còn nước ngang mắt cá. Hoa giấy rụng phủ lên mọi vật dưới đó: chum, ghế đá, bục gỗ.',
   spots: [
     { x: 34, y: 75, l: 'Khoảng trống giữa hai hiên', t: 'Anh Tín cầm một đầu thước dây ở hiên bên kia.', g: ['haihien'] },
     { x: 51, y: 86, l: 'Cửa lan can', t: 'Giữa lan can có một cánh cửa nhỏ. Ngày xưa người ta mở ra để kéo đồ từ dưới ghe lên.', g: ['chotcua'] },

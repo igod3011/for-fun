@@ -58,7 +58,7 @@ const cards = [
 { id: 'napthang', ch: 1, pl: 'phongong', k: 'vat', n: 'Cái rương trên nắp cầu thang', i: 'v-ruong', src: 'Phòng ông Thạnh',
   h: `<p>Phòng này có một cầu thang đi thẳng xuống bếp nhà sau. Miệng cầu thang đậy bằng nắp gỗ. Trên nắp có một cái rương đầy sách, nặng chừng 60 kg.</p>
 <p>Anh Tín đứng dưới cầu thang đẩy thử. Cái nắp không nhúc nhích.</p>
-<p>Mấy bậc thang trên cùng không bị ngập. Trên đó không có một dấu bùn nào.</p>`,
+<p>Mấy bậc thang trên cùng không bị ngập. Trên đó không có một dấu bùn nào. Dấu chân của chị Ngân lúc 5 giờ sáng dừng lại ở mấy bậc bên dưới.</p>`,
   y: 'Không ai vào phòng bằng cầu thang nhà sau. Chỉ còn đường qua hiên.', key: 1, ex: 'Loại đường cầu thang nhà sau.',
   f: [{ t: 'hatch', q: 'Cái nắp không nhúc nhích' }] },
 
@@ -121,7 +121,8 @@ const cards = [
 
 { id: 'vetbun', ch: 1, pl: 'giangiua', k: 'vat', n: 'Vệt bùn trên cầu thang', i: 'v-vetbun', src: 'Gian giữa',
   h: `<p>Mấy bậc thang trên cùng không bị ngập, vậy mà dính đầy bùn đỏ.</p>
-<p>Bùn nhỏ thành vệt, băng qua gian giữa, tới trước cửa phòng 4 thì hết. Phòng 4 là phòng anh Huy.</p>`,
+<p>Bùn nhỏ thành vệt, băng qua gian giữa, tới trước cửa phòng 4 thì hết. Phòng 4 là phòng anh Huy.</p>
+<p>Vệt bùn này đã khô cứng, nứt ra từng miếng. Dấu chân còn ướt của chị Ngân lúc sáng sớm in đè lên trên.</p>`,
   y: 'Trong đêm anh Huy đã xuống nước rồi trở lên phòng.',
   f: [{ t: 'huyWet', q: 'tới trước cửa phòng 4 thì hết' }] },
 
@@ -214,11 +215,11 @@ const cards = [
 <p>Cả cái bục: 685 lít gỗ, nặng 330 kg.</p>
 <p>Muốn dìm cái bục xuống phải đè thêm 355 kg nữa.</p>
 <p>Một người đứng ở đầu bục thì chỗ đó chúi xuống chừng 2,5 cm. Mặt bục vẫn khô.</p>
-<p>Nước sâu 20 cm là bục bắt đầu nổi.</p>
+<p>Nước sâu chừng 18 cm là bục bắt đầu nổi. Lúc nổi, mặt bục cao hơn mặt nước chừng 4 cm.</p>
 <p>Nếu buộc bục xuống nền thì mỗi sợi dây bị kéo căng gần 90 kg. Tay không gỡ nút không nổi.</p></div>
 <p>“Trên cạn thì sáu người khiêng,” chị Hạ gấp một chiếc thuyền giấy thả vào chậu, lấy ngón tay đẩy nhẹ. “Dưới nước thì một ngón tay là đủ.”</p>`,
   y: 'Bục gỗ nổi trên nước và chở được người. Khi nước đã nhấc bục lên thì dây căng cứng, không gỡ ra được.', key: 1,
-  f: [{ t: 'floats', kg: 330, litres: 685, spare: 355, q: '685 lít gỗ, nặng 330 kg' }, { t: 'tight', kg: 90, q: 'mỗi sợi dây bị kéo căng gần 90 kg' }, { t: 'dip', cm: 2.5, q: 'chúi xuống chừng 2,5 cm' }, { t: 'liftAt', cm: 20, q: 'Nước sâu 20 cm là bục bắt đầu nổi' }] },
+  f: [{ t: 'floats', kg: 330, litres: 685, spare: 355, q: '685 lít gỗ, nặng 330 kg' }, { t: 'tight', kg: 90, q: 'mỗi sợi dây bị kéo căng gần 90 kg' }, { t: 'dip', cm: 2.5, q: 'chúi xuống chừng 2,5 cm' }, { t: 'liftAt', cm: 18, q: 'Nước sâu chừng 18 cm là bục bắt đầu nổi' }] },
 
 { id: 'gheco', ch: 2, pl: 'tangtret', k: 'vat', n: 'Chiếc ghe cũ', i: 'v-gheco', src: 'Tầng trệt nhà trước, để trên kệ cho khách xem',
   h: `<p>Tấm bảng nhỏ ghi: chiếc ghe cứu người đêm lụt 1996.</p>
@@ -341,7 +342,7 @@ const cards = [
   h: `<div class="doc typed"><p><b>Tháng 8:</b> Ông Thạnh, người chèo ghe cứu người đêm 14/11/1996 không phải là ông. Xin ông nói lại cho đúng.</p>
 <p><b>Tháng 9:</b> Tôi không cần tiền. Tôi chỉ cần ông nói lại một câu cho đúng.</p>
 <p><b>Tháng 10:</b> Ông không trả lời. Vậy tôi sẽ tới gặp ông.</p></div>
-<p>“Em đọc trước ba,” chị Ngân nói. “Ba biểu em đốt. Em không dám đốt. Trừ bác Định, hễ ai hỏi chuyện năm 1996 là ba kêu em tiễn khách.”</p>`,
+<p>“Em đọc trước ba,” chị Ngân nói. “Ba biểu em đốt. Em không dám đốt, em bỏ vô phong bì cất trong ngăn kéo. Trừ bác Định, hễ ai hỏi chuyện năm 1996 là ba kêu em tiễn khách.”</p>`,
   y: 'Người viết thư biết ông Thạnh không phải là người cứu người, và báo trước là sẽ tới.', key: 1,
   f: [{ t: 'letters', q: 'người chèo ghe cứu người đêm 14/11/1996 không phải là ông' }, { t: 'willCome', q: 'Vậy tôi sẽ tới gặp ông' }] },
 

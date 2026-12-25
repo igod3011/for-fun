@@ -184,7 +184,7 @@ const texts = [];                                                               
       if (/(cháy được|chừng|gần|suốt|hơn|mấy|mất|trong|từng|cả|sau) $/.test(before) && !m[2] && isNaN(m[1])) continue; if (/cháy được $/.test(before)) continue; if (/ đồng hồ/.test(after)) continue; n++;
       const c = [hh(num, m[2])]; if (num < 13 && !/sáng/.test(after)) c.push(hh(num + 12, m[2])); if (!c.some(x => mk.has(x) || ps.has(x))) fail(`${id}: giờ lạ “${t.slice(Math.max(0, m.index - 20), re.lastIndex + 15)}”`); } }
   ok(`${n} mốc giờ đều có trong model.js`); }
-{ const okm = new Set([4.40, 4.00, 2.00, .22, 2.70, .90, 3.20, 2.50, 1.20, 6.00, 3, .60, 2.10, 1.60, 2.20, 1.30, 2.15, .20, .65, 1.15, 1.70, 1.85, .50, 4, 50, 38, 12]), okc = new Set([1, 2.5, 3, 6, 20, 22, 40]), okk = new Set([1.4, 1.9, 4, 330, 355, 60, 90]); let n = 0;
+{ const okm = new Set([4.40, 4.00, 2.00, .22, 2.70, .90, 3.20, 2.50, 1.20, 6.00, 3, .60, 2.10, 1.60, 2.20, 1.30, 2.15, .20, .65, 1.15, 1.70, 1.85, .50, 4, 50, 38, 12]), okc = new Set([1, 2.5, 3, 4, 6, 18, 20, 22, 40]), okk = new Set([1.4, 1.9, 4, 330, 355, 60, 90]); let n = 0;
   for (const { id, t } of texts) for (const [re, set, u] of [[/(\d+(?:,\d+)?) m(?![\p{L}])/gu, okm, 'm'], [/(\d+(?:,\d+)?) cm/g, okc, 'cm'], [/(\d+(?:,\d+)?) kg/g, okk, 'kg']]) { let m; while ((m = re.exec(t))) { n++; if (!set.has(+m[1].replace(',', '.'))) fail(`${id}: số đo lạ ${m[1]} ${u} trong “${t.slice(Math.max(0, m.index - 25), m.index + 15)}”`); } }
   ok(`${n} số đo đều khớp`); }
 

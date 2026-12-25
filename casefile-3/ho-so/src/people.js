@@ -39,18 +39,21 @@ const people = [
     { on: 'ngan1', with: ['aouot'], gives: ['ngan4'], m: 'vo',
       a: 'Mặt chị Ngân tái đi. Chị nhìn về phía phòng 4, rồi nhìn xuống tay mình.',
       near: {
-        vetbun: '“Dạ… chắc sáng nay anh Huy đi ra đi vô.” Chị nói nhanh. “Nhà lụt mà chị, chỗ nào chẳng có bùn.”',
+        vetbun: '“Dạ… chắc sáng nay anh Huy đi ra đi vô.” Chị nói nhanh. “Nhà lụt mà chị, chỗ nào chẳng có bùn.”\n\n“Bùn này khô trước lúc em chạy lên gọi mọi người,” chị Hạ nói. “Dấu chân em còn in đè lên trên.” Chị Ngân không nói nữa.',
         nhangden: '“Dạ, 23 giờ 05 em đi ngang, có thấy ánh nến.” Chị ngập ngừng. “Chuyện đó chị hỏi bà Hường giùm em. Em nói ra thì em có lỗi với bà.”',
         chotcua: '“Lúc ra hiên em lo kêu ba, em không nhìn tới cánh cửa nhỏ.” Chị cắn môi. “Phải chi em có nhìn.”',
         phongbi: '“Dạ, thư từ của ba thì em ít coi lắm.” Chị xếp lại chồng chén, xếp lệch, rồi xếp lại lần nữa.',
         huy2: '“Ảnh nói với chị rồi hả?” Chị thở ra. “Vậy là ảnh có xuống tầng trệt. Em… em cũng đoán vậy.”' } },
   ],
   near: {
-    ngan2: { hoagiam: '“Dấu này không phải của em. Sáng nay em bước xuống sân là dính bùn tới mắt cá liền.”',
+    ngan2: { vetbun: '“Lúc đó chân em ướt nhẹp. Em chạy lên gọi, chắc giẫm lên vệt bùn đó mà không để ý.”',
+      napthang: '“Em đứng mấy bậc dưới, với tay lên đẩy hoài không nổi. Em đâu có biết trên đó có cái rương.”',
+      hoagiam: '“Dấu này không phải của em. Sáng nay em bước xuống sân là dính bùn tới mắt cá liền.”',
       daygiau: '“Sợi dây này thì em không biết. Lúc đó tối thui, em chỉ lo chạy qua với ba.”' },
   },
   holds: {},
   show: {
+    napthang: '“Hồi 5 giờ em đứng mấy bậc dưới, đẩy hoài không nổi. Em đâu có biết trên đó có cái rương.”',
     banve: '“Dạ, cô Quyên vẽ đó. Đêm qua mấy người đứng coi dưới ánh nến, ai cũng khen đẹp.”',
     khamnghiem: '“Gần như ngay lập tức,” chị đọc lại. “Vậy là ba không đau, phải không chị?” Chị Hạ gật đầu.',
     banviet: '“Con cá đó nằm trên bàn ba từ hồi em còn nhỏ.” Chị nhìn quanh. “Sao em không thấy đâu hết vậy chị?”',
@@ -132,6 +135,7 @@ const people = [
   near: {},
   holds: { huy1: ['capda'] },
   show: {
+    baocu: '“Bài khen ba tôi. Hồi đó tôi đọc tới đọc lui.” Anh gấp tờ báo lại theo đúng nếp cũ.',
     khamnghiem: { a: '“Đánh từ phía sau.” Đọc xong, anh nắm chặt hai bàn tay. “Đánh một ông già từ phía sau.”', m: 'cai' },
     trangcuoi: '“Ba tiếng, đầu giờ nào cũng gõ. Hồi nhỏ tôi với Ngân nằm đếm.” Anh nhìn cái chuông. “22 giờ là lần cuối hả.”',
     xodot: { a: '“Viên ngói đó tôi hứa leo lên sửa từ tháng trước.” Anh nhìn cái xô. “Hứa ba lần.”', m: 'vo' },
@@ -219,6 +223,7 @@ const people = [
   },
   holds: {},
   show: {
+    thungden: 'Chú cầm một sợi lên, ướm vô cánh tay mình. “Dài cỡ này. Dây tui cắt chiều hôm qua chớ đâu.”',
     banve: '“Tui đâu biết coi bản vẽ. Thấy cái nhà nằm bẹp trên giấy là tui chịu rồi.”',
     vachphan: '“Vạch của tui đó. Phấn trắng, mỗi giờ một vạch.”',
     viecchieu: '“Cô Ngân chia sao tui làm vậy. Xong việc ngoài sân là tui vô cột đồ liền.”',
@@ -284,6 +289,10 @@ const people = [
         vetbun: '“Tui ngủ mà, tui có thấy cậu Huy đi lên đi xuống gì đâu.”\n\n“Tôi chưa nhắc gì tới anh Huy mà bà,” chị Hạ nói. Bà quay qua khuấy nồi cháo.',
         aouot: '“Bộ đồ nào? Tui không biết. Tui ngủ.” Bà ngó về phía phòng 4 rồi ngó lại bạn liền.',
         huy2: '“Cậu Huy khai có xuống hả?” Bà thở ra. “Vậy là cậu tự nói nghen, không phải tui nói.”' } },
+    { on: 'huong1', with: ['huy3', 'dinh3'], gives: ['huong4'], m: 'vo',
+      a: 'Bà kéo ghế ngồi xuống, tay còn cầm cái muôi.',
+      as: { huy3: '“Cậu Huy nói hết rồi hả? Cậu nghe tui khấn nữa hả?” Bà ngồi xuống ghế, nhẹ cả người. “Ừ, tui có ngủ gì đâu.”',
+        dinh3: '“Ông Định thấy hả. Tui đã biểu ông Đấu thắp nhỏ nhỏ thôi mà.” Bà nhìn lên bàn thờ, rồi kéo ghế ngồi xuống. “Ừ, tui có ngủ gì đâu.”' } },
     { on: 'huong3', with: ['huy3', 'dinh3', 'daygiau'], gives: ['huong4'], m: 'vo',
       a: 'Bà kéo ghế ngồi xuống, tay còn cầm cái muôi.',
       as: { huy3: '“Cậu Huy nói hết rồi hả? Cậu nghe tui khấn nữa hả?” Bà ngồi xuống ghế, nhẹ cả người.',
@@ -376,6 +385,9 @@ const people = [
   near: {},
   holds: { dinh1: ['sohang', 'anh2346'] },
   show: {
+    sohang: 'Ông nhìn cuốn vở bìa xanh mà không cầm. “Cuốn này thì cô hỏi thẳng tôi đi, đừng đưa vòng vòng.”',
+    anh2346: '“Tấm này tôi chụp lúc mọi người xem bản vẽ. Có ánh nến mà nét được vậy là khéo rồi.”',
+    anhkeodo: '“Họ kéo, tôi bấm máy. Sáu tấm, tấm nào cũng có giờ ở góc.”',
     banve: '“Đẹp chứ? Tôi xin cô Quyên một bản để in vào sách rồi.”',
     khamnghiem: 'Ông đọc hai lượt rồi đưa tay sờ gáy mình. “Tôi làm báo gần hai chục năm, chưa quen được mấy tờ này.”',
     bantin: '“Bà Hường chép không sai chữ nào. Tòa soạn mà có bà thì tôi đỡ khổ.”',
@@ -452,6 +464,7 @@ const people = [
   },
   holds: { quyen1: ['s8', 'sodo', 'vettay', 'dungnhin'], quyen2: ['anhxom', 'lylich', 's10', 'onggiay'], quyen3: ['s8'], quyen4: ['sodo', 'vettay'] },
   show: {
+    viecchieu: '“Phần tôi là gỡ đèn lồng. Tôi gỡ được mười một cái, còn một cái kẹt móc.”',
     banve: '“Bản hiện trạng thì phải vẽ đúng cái đang có, đẹp xấu gì cũng vẽ. Chỗ nào chưa rõ thì cứ hỏi tôi.”',
     haihien: '“4,40 m, 2,70 m, 0,90 m.” Cô gật đầu. “Khớp với số của tôi.”',
     khamnghiem: 'Cô đọc từ đầu tới cuối rồi trả lại. “Chị Ngân đọc tờ này chưa?” cô hỏi nhỏ.',
