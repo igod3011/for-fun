@@ -8,7 +8,7 @@ const tranh = {
 ['nha', 'loc', 'dung', 'phuong', 'suu', 'thoa', 'khue'].forEach((k, i) => tranh['p-' + k] = { f: 'nguoi-0' + (i + 1) });
 ['sansau', 'santhuong', 'p401', 'cong', 'phongdoc', 'p408', 'tiemvang', 'phongsh', 'p208'].forEach((k, i) => tranh['c-' + k] = { f: 'canh-0' + (i + 1) });
 const alt = { banviet: 'Mặt bàn viết của thầy Nhã, nhìn từ trên xuống', taythoa: 'Cô Thoa đứng sau bàn cắt vải, một tay giơ lên', cuatay: 'Cửa sắt phía cầu thang Tây, nhìn gần', phongloc: 'Phòng ông Lộc nhìn từ trong ra, cửa mở ra hành lang' };
-['banviet', 'taythoa', 'cuatay', 'phongloc', 'phich', 'khaychen', 'muctim', 'ruong', 'maubao', 'vethan', 'giaytrang', 'othu', 'maychu', 'chenbe', 'bongden', 'hoctuong', 'cuonphieu', 'gangtay', 'xoxi', 'chiatay', 'bancuoi']
+['banviet', 'taythoa', 'cuatay', 'phongloc', 'phich', 'khaychen', 'muctim', 'ruong', 'maubao', 'vethan', 'giaytrang', 'othu', 'maychu', 'chenbe', 'bongden', 'hoctuong', 'cuonphieu', 'gangtay', 'xoxi', 'chiatay', 'bancuoi', 'cuadong', 'matcuatay', 'vanbe', 'chongbao']
   .forEach((k, i) => tranh['v-' + k] = { f: 'vat-' + String(i + 1).padStart(2, '0'), ...(alt[k] ? { alt: alt[k] } : {}) });
 const diem = {
   'c-sansau': [[55, 74], [24.5, 60], [90, 42], [36, 30]],

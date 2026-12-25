@@ -33,6 +33,7 @@ const list = x => x === undefined ? [] : Array.isArray(x) ? x : [x];
 // ---------- cards: both files, one entry per id, the solver's notes stay at home
 const byId = new Map(); for (const c of [...src.cards.cards, ...((src.loikhai || {}).cards || [])]) byId.set(c.id, c);
 const cards = [...byId.values()].map(({ id, k, n, h, y, key, opt, i, src, who }) => ({ id, k, n, h, y, key, opt, i, src, who }));
+for (const c of cards) if (!c.i && (DAT.the || {})[c.id]) c.i = DAT.the[c.id];
 const people = src.people.people;
 
 // ---------- pictures
@@ -44,7 +45,7 @@ const noi = { ...T.noi, ...DAT.noi }, diem = { ...T.diem, ...DAT.diem };
 for (const c of cards) ask(c.i);
 const scenes = W.scenes.map(s => { const o = { ...s, i: s.i || 'c-' + s.id }; if (noi[s.id]) { [o.x, o.y, o.lab, o.short] = noi[s.id]; o.sub = undefined; } ask(o.i); if (s.alt) { o.i2 = o.i + s.alt.suffix; ask(o.i2); } const d = diem[o.i]; o.spots = s.spots.map((p, i) => d && d[i] ? { ...p, x: d[i][0], y: d[i][1] } : p); return o; });
 const portraits = [...people.map(p => 'p-' + p.id), ui.helper.p, ...(T.nguoi || [])];
-if (C.final.i) ask(C.final.i);
+const last = C.final.i || DAT.cuoi; if (last) ask(last);
 const quansat = (src.quansat || {}).quansat;
 for (const k in quansat || {}) for (const s of [...quansat[k].spots, ...(quansat[k].plain || [])]) { const m = ((DAT.qs || {})[k] || {})[s.id || s.in]; if (m) [s.x, s.y, s.r] = m; }
 for (const q of Object.values(quansat || {})) JSON.stringify(q, (k, v) => { if ((k === 'i' || k === 'anh') && typeof v === 'string') ask(v); return v; });
@@ -81,14 +82,15 @@ function accusation() {
     order = order || ['time', 'place', 'means', 'who'].filter(i => fields.some(f => f.id === i));
   }
   fields = fields.map(f => { const n = sai[f.id] || {}; return f.type === 'time' ? { ...f, min: mins(f.min), max: mins(f.max), ok: f.ok.map(mins), early: n.early || f.early, late: n.late || f.late, nos: (n.nos || f.nos || []).map(z => ({ ...z, to: mins(z.to) })) } : { ...f, no: { ...(typeof f.no === 'string' ? { '*': f.no } : f.no), ...(typeof n === 'string' ? { '*': n } : n) } }; });
-  const cs = {}; for (const k in A.cards) cs[k] = { ...A.cards[k], ...(sai.cards && sai.cards[k] || {}) };
+  const cs = {}; // a field and a proof may carry the same id in world.js; on the form they are two different things
+  for (const k in A.cards) cs[fields.some(f => f.id === k) ? 'bang-' + k : k] = { ...A.cards[k], ...(sai.cards && sai.cards[k] || {}) };
   return { ch: A.ch || W.chapters.length, needs: A.needs, lock: A.lock, locks: A.locks, t: A.t || 'Biết tên thôi thì chưa đủ. Bạn phải trả lời hết các câu dưới đây và đưa ra bằng chứng. Sau đó người bị buộc tội sẽ cãi lại từng câu, và bạn trả lời bằng vật chứng.', fields, order: order || fields.map(f => f.id), cards: cs, again: sai.again || A.again };
 }
 
 // ---------- everything the page needs
 const chapters = W.chapters.map(c => { const o = (C.chapters || []).find(x => x.n === c.n) || {}; return { n: c.n, t: o.t || c.t, x: o.x || c.x || [], g: c.g || o.g || [] }; });
 const questions = W.questions.map(q => q.ans && q.ans.type === 'time' ? { ...q, ans: { ...q.ans, min: mins(q.ans.min), max: mins(q.ans.max), ok: q.ans.ok.map(mins) } } : q);
-const final = { t: ui.words.finalT || 'Đối mặt', back: 'Quay lại đối mặt', cta: 'Nghe người đó nói', ...C.final };
+const final = { t: ui.words.finalT || 'Đối mặt', back: 'Quay lại đối mặt', cta: 'Nghe người đó nói', ...C.final, i: last };
 const fix = p => ({ ...p, topics: p.topics || [], breaks: p.breaks || [], no: p.no && p.no.length ? p.no : ['“Cái này tôi không biết.”'] });
 const data = { ui, cards, people: people.map(fix), scenes, chapters, questions, board: { ch: W.chapters.length, ...W.board }, alibis: W.alibis, accuse: accusation(), hints: G.hints || W.hints, final, truth: DAT.truth ? { ...C.truth, places: { ...C.truth.places, ...DAT.truth } } : C.truth, ending: C.ending, pic, quansat };
 if (!data.hints) { data.hints = [{ until: 'end', h: ['…', '…', '…'] }]; note.push('chưa có gợi ý'); }

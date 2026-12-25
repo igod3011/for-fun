@@ -18,7 +18,7 @@ const audit = () => { const o = [], root = [...document.querySelectorAll('dialog
   const num = v => (v.match(/[\d.]+/g) || []).map(Number), lum = c => { const k = c.map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * k[0] + .7152 * k[1] + .0722 * k[2]; };
   const flood = [201, 143, 71]; for (const e of text) { if (e.closest('.cover,.place,[disabled]') || e.matches('.pname')) continue; let q = e, bg = null; while (q && !bg) { const c = num(getComputedStyle(q).backgroundColor); if (c.length && (c[3] === undefined || c[3] > .9)) bg = c.slice(0, 3); q = q.parentElement; }
     const x = lum(num(getComputedStyle(e).color).slice(0, 3)), k = b => { const y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }; if (!bg) bg = flood; if (k(bg) < 4.5) o.push(`khó đọc ${k(bg).toFixed(1)} ${name(e)}`); }
-  for (const i of document.images) if (i.complete && !i.naturalWidth) o.push('ảnh hỏng ' + i.src.split('/').pop());
+  for (const i of document.images) if (i.getAttribute('src') && i.complete && !i.naturalWidth) o.push('ảnh hỏng ' + i.src.split('/').pop());
   for (const e of root.querySelectorAll('button')) if (!(e.getAttribute('aria-label') || e.textContent).trim()) o.push('nút không tên');
   return o; };
 

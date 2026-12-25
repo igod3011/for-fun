@@ -5,21 +5,12 @@ const noi = {
   santhuong: [56.4, 17.5, 't', 'Sân thượng'], p408: [38.6, 32, 't', 'Phòng 408'], p401: [71.5, 32, 'r', 'Phòng 401'], p208: [35.5, 52.7, 'l', 'Phòng 208'], phongsh: [45, 63.3, 'r', 'Phòng sinh hoạt'],
   tiemvang: [84.5, 61, 't', 'Tiệm vàng'], sansau: [54, 80, 'b', 'Sân sau'], cong: [86, 81.5, 'b', 'Cổng'], phongdoc: [16.5, 36, 'b', 'Phòng đọc cũ'] };
 const truth = { hangngo: [13, 60, 'Hàng ngô'], quanga: [89, 97, 'Quán phố Ga'] };
-const diem = {
-  'c-sansau': [[55, 73], [9, 30], [21, 27], [59, 7]],
-  'c-santhuong': [[43, 66], [86, 62], [8, 61], [62, 90], [73, 57], [18, 50]],
-  'c-p401': [[58, 54], [15, 68], [71, 44], [36, 67], [93, 62], [47, 57], [95, 34]],
-  'c-cong': [[28, 44], [7, 58], [17, 49], [52, 88]],
-  'c-phongdoc': [[65, 53], [40, 60], [53, 67], [17, 44]],
-  'c-p408': [[62, 70], [27, 51], [11, 44], [43, 54]],
-  'c-tiemvang': [[67, 36], [36, 66], [90, 60]],
-  'c-phongsh': [[35, 59], [20, 44], [86, 48]],
-  'c-p208': [[63, 58], [25, 76], [42.5, 31]] };
+const diem = {}; // the marks in tranh.js fit
 const qs = {
-  banviet: { phich: [50.3, 31.5, 6.5], khay: [22.7, 38, 12], muc: [67.7, 34, 6], vo: [60.5, 63, 8], phieu: [86, 66, 8], kinh: [23.4, 68.5, 7.5], 'Lọ hoa': [61, 11.5, 4.5] },
-  taythoa: { tay: [29, 93.5, 8], thuoc: [33, 64, 7], kim: [51.5, 68, 6], may: [11, 73.5, 9], than: [88, 86.5, 9], phan: [12.5, 92, 6] },
-  cuatay: { mang: [78.5, 15.5, 7.5], giay: [46.8, 24.5, 8.5], dau: [76, 65, 6], khoen: [83, 43.5, 5], banle: [15.5, 64.5, 6], bui: [73, 92, 8] },
-  phongloc: { gang: [78, 47, 6], phieu: [44.5, 71.5, 7], to: [31, 71, 5], dai: [60, 38.5, 7], bao: [37, 57, 7], 'Bàn cờ tướng': [14, 72, 9] } };
-// ids of pictures that are called differently in tranh.js
-const tranh = { 'v-taythoa': 'v-cothoa' };
-module.exports = { noi, truth, diem, qs, tranh };
+  banviet: { phich: [10.2, 47, 6], khay: [31, 62.5, 9], muc: [49.5, 38.5, 5.5], vo: [70.5, 51, 7.5], phieu: [51.5, 73.5, 7], kinh: [71.6, 79.5, 7], 'Lọ hoa': [90, 36, 7] },
+  taythoa: { tay: [46.5, 51, 7.5], thuoc: [38, 40, 6.5], kim: [68.5, 43.8, 6.5], may: [82, 65, 10], than: [31, 83, 8], phan: [59, 82, 6] },
+  cuatay: { mang: [24, 12, 8], giay: [49.5, 33, 7], dau: [66, 60, 6], khoen: [82.3, 50, 6], banle: [22.3, 62, 6], bui: [56, 92, 8] },
+  phongloc: { gang: [9.8, 39.5, 8], phieu: [33, 62, 6.5], to: [53.4, 74.5, 6], dai: [62, 33, 7], bao: [85.7, 59, 8], 'Bàn cờ tướng': [52, 58, 5.5] } };
+// pictures for cards that have none in cards.js, and for the last moment of the showdown
+const the = { cuadong: 'v-cuadong', cuatay: 'v-matcuatay', vanbe: 'v-vanbe', chongbao: 'v-chongbao' }, cuoi = 'v-bancuoi';
+module.exports = { noi, truth, diem, qs, the, cuoi };
