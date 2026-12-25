@@ -341,8 +341,8 @@ function watch() {
 // ---------- moving about; the browser's back button works
 const okView = (v, a) => v === 'cover' || (S.on && S.ch && (S.end >= 0 ? v === 'ending' : v === 'scene' ? scene[a] && openS(scene[a]) : v === 'talk' ? person[a] : v === 'final' ? S.fin >= 0 : v === 'chapter' || parentOf[v]));
 const mark = fn => { try { fn(); } catch (e) { /* no history in this frame */ } };
-let shownOnce = 0;
-function show(v, a, keep, y = 0) { view = v; arg = a; ui = keep || {}; if (v === 'talk') warm(a); if (v === 'final') warm(culprit()); draw(); scrollTo(0, y); const m = $('#main'); if (m && shownOnce) m.focus({ preventScroll: true }); shownOnce = 1; document.title = v === 'cover' ? U.title : `${{ scene: a && scene[a] && scene[a].n, talk: a && person[a] && person[a].n, final: 'Đối mặt', ending: 'Kết', chapter: 'Chương ' + S.ch }[v] || nav.find(n => n[0] === v)[1]} | ${U.title}`; }
+let shownOnce = 0, movedAt = 0;
+function show(v, a, keep, y = 0) { movedAt = Date.now(); view = v; arg = a; ui = keep || {}; if (v === 'talk') warm(a); if (v === 'final') warm(culprit()); draw(); scrollTo(0, y); const m = $('#main'); if (m && shownOnce) m.focus({ preventScroll: true }); shownOnce = 1; document.title = v === 'cover' ? U.title : `${{ scene: a && scene[a] && scene[a].n, talk: a && person[a] && person[a].n, final: 'Đối mặt', ending: 'Kết', chapter: 'Chương ' + S.ch }[v] || nav.find(n => n[0] === v)[1]} | ${U.title}`; }
 function go(v, a = null, keep) {
   if (v !== 'cover' && S.on && S.end < 0 && due()) return openChapter();
   if (!okView(v, a)) v = 'map', a = null;
@@ -445,7 +445,9 @@ function confront() {
 
 // ---------- events
 app.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b || b.disabled || b.closest('.watch')) return; const d = b.dataset;
+  const b = e.target.closest('button'); if (!b || b.disabled || b.closest('.watch')) return;
+  if (e.detail > 1 && Date.now() - movedAt < 450) return; // the second half of a double click must not press whatever the new page has there
+  const d = b.dataset;
   if (d.go) return go(d.go);
   if (d.zoom) return zoom(d.zoom);
   if (d.scene) { const s = scene[d.scene]; if (!openS(s)) return popup(s.n, `<div class="read"><p>${s.shut || U.words.shut}</p></div>`, 'Để sau'); return go('scene', d.scene); }
