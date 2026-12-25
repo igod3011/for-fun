@@ -158,7 +158,7 @@ ${f === 'mine' ? `<section class="panel"><label for="note">Viết gì tùy bạn
   final: () => {
     const F = D.final, st = F.steps[S.fin], m = ui.fb, who = culprit();
     const settled = F.steps.slice(0, S.fin).map(x => `<li>${cap(x.done)}.</li>`).join('');
-    if (!st) return shell(`<div class="final"><h1>${F.t}</h1><div class="duel">${face(who, 'vo', undefined, { now: 1 })}<div class="said panel read" id="panel" tabindex="-1">${m ? paras(m.t) : ''}${paras(F.last)}</div></div>${F.i ? `<div class="scene still">${img(F.i, pic(F.i).a, { name: F.t })}</div>` : ''}<div class="row two"><button class="btn go" data-act="end">${F.cta}</button></div></div>`);
+    if (!st) return shell(`<div class="final"><h1>${F.t}</h1><div class="duel">${face(who, 'vo', undefined, { now: 1 })}<div class="said panel read" id="panel" tabindex="-1">${m ? paras(m.t) : ''}${paras(F.last)}</div></div>${F.i ? `<div class="scene still">${img(F.i, pic(F.i).a, { name: F.t, now: 1 })}</div>` : ''}<div class="row two"><button class="btn go" data-act="end">${F.cta}</button></div></div>`);
     return shell(`<div class="final"><h1>${F.t}</h1><div id="panel" tabindex="-1">${S.fin === 0 && !m ? `<div class="read panel">${paras(F.intro)}</div>` : ''}${m ? (m.good ? `<div class="read panel won">${paras(m.t)}</div>` : `<div class="fb" role="alert">${paras(m.t)}</div>`) : ''}</div>
 <div class="duel">${face(who, m && !m.good ? 'cai' : st.m || 'cai', undefined, { now: 1 })}<div class="said panel read">${paras(st.say)}</div></div>
 <p class="ask">${st.ask}</p><div class="row two"><button class="btn go" data-act="answer">Chọn vật chứng</button><button class="btn" data-go="map">Tạm dừng, tìm thêm</button><button class="btn" data-act="withdraw">Rút lời buộc tội</button></div>

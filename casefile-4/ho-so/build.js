@@ -52,6 +52,7 @@ for (const q of Object.values(quansat || {})) JSON.stringify(q, (k, v) => { if (
 const taken = new Set(Object.values(named).map(x => x.f)), next = pre => { for (let n = 1; ; n++) { const f = `${pre}-${String(n).padStart(2, '0')}`; if (!taken.has(f)) { taken.add(f); return f; } } };
 const kind = id => id === 'bia' || id === 'bando' ? null : { c: 'canh', p: 'nguoi', v: 'vat' }[id.split('-')[0]] || 'vat';
 for (const id of [...Object.keys(want), ...portraits]) if (!named[id]) named[id] = { f: kind(id) ? next(kind(id)) : id };
+for (const k in DAT.alt || {}) if (named[k] && !named[k].alt) named[k] = { ...named[k], alt: DAT.alt[k] };
 const jpeg = f => { const b = fs.readFileSync(f); for (let i = 2; i < b.length;) { if (b[i] !== 0xff) { i++; continue; } const m = b[i + 1]; if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; i += 2 + b.readUInt16BE(i + 2); } throw Error('không đọc được cỡ ảnh ' + f); };
 const exts = ['.jpg', '.jpeg', '.png', '.webp'], sizeOf = f => /\.jpe?g$/.test(f) ? jpeg(f) : /\.png$/.test(f) ? [fs.readFileSync(f).readUInt32BE(16), fs.readFileSync(f).readUInt32BE(20)] : [3, 2];
 const pic = {}, lost = [], names = {};

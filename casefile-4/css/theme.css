@@ -33,6 +33,7 @@ body{background:linear-gradient(#C6CFE4 1px,transparent 1px) 0 0/100% 36px,linea
 .read{font-size:1.1875rem;line-height:1.58}
 h1{font-family:Charm,cursive;font-size:clamp(2.15rem,1.8rem + 1.6vw,3rem);line-height:1.22}
 .head h1,.shell main>h1{text-shadow:0 0 5px var(--wall),0 0 5px var(--wall),0 0 3px var(--wall)}
+.shell main>h1{margin-bottom:.55rem}
 .head{flex-wrap:nowrap}.head h1{min-width:0}.head .btn{flex:none}
 @media(max-width:560px){.head h1{font-size:1.95rem}}
 .lead,.folk+.end,.end .link{background:linear-gradient(var(--wall),var(--wall)) 0/100% 100% no-repeat;width:fit-content;padding:.1rem .4rem;margin-left:-.4rem}
@@ -81,8 +82,9 @@ h1{font-family:Charm,cursive;font-size:clamp(2.15rem,1.8rem + 1.6vw,3rem);line-h
 .doc.hand,.doc.letter{font:400 1.42rem/1.5 var(--hand);color:#1F3049;background:#FFFEFA}.doc.hand h4,.doc.letter h4{font:700 1.5rem/1.3 var(--hand)}
 .doc.typed{font-size:1.02rem}textarea{font:400 1.4rem/1.5 var(--hand)}
 
+.doc th{min-width:4.8em}
 /* cover */
-@media(max-width:899px) and (orientation:portrait){.cover>img{height:42vh}.cover .in{padding-top:.4rem}.cover h1{margin:.1rem 0 .5rem}}
+@media(max-width:899px) and (orientation:portrait){.cover>img{height:42vh}.cover .in{padding-top:.4rem}.cover h1{margin:.1rem 0 .9rem}}
 .cover{--cover-x:60%;background:#12172E}
 .cover .kick{color:var(--glow);font-size:1.15rem}
 .cover h1{font-size:clamp(3.3rem,2.2rem + 5.4vw,6rem);line-height:1.1}
