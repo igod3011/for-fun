@@ -258,8 +258,9 @@ const cards = [
   f: [{ t: 'present', who: 'suu', at: 'NM', a: M('21:32'), b: M('21:42'), q: 'Chú đi lúc 21 giờ 42' }] },
 
 { id: 'khachao', k: 'giay', ch: 3, pl: 'p408', n: 'Lời bà Nhàn, khách may áo', src: 'Mẹ cô dâu, phố bên', key: 1,
-  h: `<div class="doc hand"><p>Tôi lên thử áo lúc <b>21 giờ kém 10</b>, đèn cầu thang Tây còn sáng. Cô Thoa ghim áo cho tôi suốt, không rời tay. Nghe ngoài sân kêu thì tôi thay áo, mà kim gài khắp người nên mãi mới cởi ra được. Tôi xuống lúc <b>21 giờ 55</b>, đèn đã tối om.</p>
-<p>Đang thử thì nghe tiếng huỵch ngoài sân sau. Tôi nhìn đồng hồ nhà cô: 21 giờ 44. Rồi có tiếng <b>sắt kêu lách cách</b> ở phía cầu thang và tiếng chân người đi xuống. Tôi hỏi thì cô Thoa bảo chắc hàng xóm.</p></div>`,
+  h: `<div class="doc hand"><p>Tôi lên thử áo lúc <b>21 giờ kém 10</b>, đèn cầu thang Tây còn sáng. Cô Thoa ghim áo cho tôi suốt, không rời tay.</p>
+<p>Đang thử thì nghe tiếng huỵch ngoài sân sau. Tôi nhìn đồng hồ nhà cô: 21 giờ 44. Rồi có tiếng <b>sắt kêu lách cách</b> ở phía cầu thang và tiếng chân người đi xuống. Tôi hỏi thì cô Thoa bảo chắc hàng xóm.</p>
+<p>Mấy phút sau ngoài sân có người kêu to. Tôi thay áo để về, mà kim gài khắp người nên mãi mới cởi ra được. Tôi xuống lúc <b>21 giờ 55</b>, đèn đã tối om.</p></div>`,
   y: 'Bà Nhàn làm chứng cho cô Thoa. Bà còn nghe tiếng khóa cửa Tây và bước chân người đi xuống ngay sau khi thầy rơi.',
   f: [{ t: 'present', who: 'thoa', at: 'P408', a: M('20:50'), b: M('21:55'), q: 'không rời tay' }, { t: 'stepsWest', at: M('21:45'), q: 'tiếng sắt kêu lách cách ở phía cầu thang và tiếng chân người đi xuống' }] },
 
