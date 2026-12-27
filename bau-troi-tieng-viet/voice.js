@@ -9,8 +9,8 @@
 'use strict';
 var SR = 24000, HOP = 48;                      // 2 ms control frames
 /* global knobs; values were tuned by nghien-cuu/giong/chinh.py against an offline recogniser */
-var NUM = { sang: 0.9, bw: 0.775, xat: 0.95, hoi: 1, muiBw: 160, murO: 0.77, murC: 0.77, vDai: 1.4, cDai: 1.05, oDai: 0.95, chuyen: 1.5, rd: 0.125,
-  hutA: 0.62, vot: 1, nhip: 0.62, chan: 1.12, f1: 1.05, f2: 1.08, ton: 0.68, noA: 0.6, rungX: 1, rungV: 0.75, xuong: 0.5, muiV: 0.125, kp: 0.45, ch: 0.55, luot: 0.8, luotF: 380, tatNg: 26, nga: 1, dot: 0 };
+var NUM = { sang: 0.56, bw: 0.775, xat: 0.95, hoi: 1, muiBw: 100, murO: 0.77, murC: 0.77, vDai: 1.4, cDai: 1.05, oDai: 1.15, chuyen: 1.5, rd: 0.125,
+  hutA: 0.62, vot: 1, nhip: 0.62, chan: 1.12, f1: 1.05, f2: 1.08, ton: 0.78, tonC: 1.1, noA: 0.6, rungX: 1, rungV: 0.75, xuong: 0.5, muiV: 0.125, kp: 0.65, ch: 0.79, luot: 0.8, luotF: 380, tatNg: 26, nga: 1, dot: 0 };
 
 /* ---------- 1. Spelling -> phonemes ---------- */
 var DAU = { '\u0300': 1, '\u0309': 2, '\u0303': 3, '\u0301': 4, '\u0323': 5 };
@@ -103,7 +103,7 @@ function xatMac(V) { var c = V[1] > 1700 ? 2350 : Math.max(1000, 0.92 * V[1] + 2
 /* tones: semitones against the speaker's middle, at even steps through the voiced rime */
 var THANH = [
   { st: [0.2, 0.3, 0.3, 0.2, 0.1, 0, -0.2, -0.4, -0.6], rd: [1.1, 1.2], d: 1 },
-  { st: [-3.0, -3.5, -4.0, -4.5, -5.0, -5.5, -6.0, -6.5, -7.0], rd: [1.7, 2.3], d: 1.02, hoi: 0.055 },
+  { st: [-3.4, -4.1, -4.7, -5.2, -5.7, -6.2, -6.6, -7.0, -7.4], rd: [1.5, 1.95], d: 1.02, hoi: 0.055 },
   { st: [-2.2, -3.0, -4.4, -6.0, -7.5, -8.4, -8.2, -6.6, -4.4], rd: [1.2, 1.5], d: 1.06, day: [0.62, 0.45] },
   { st: [-0.6, -0.8, -1.4, -2.6, -4.0, 0.0, 4.2, 6.2, 7.0], rd: [0.95, 0.95], d: 1.04, gay: 0.47 },
   { st: [-0.8, -1.1, -1.2, -0.7, 0.4, 2.0, 3.9, 5.8, 7.2], rd: [1.0, 0.8], d: 0.96 },
@@ -124,7 +124,7 @@ var GIONG = {
 };
 
 /* corrections to the tables above, found by nghien-cuu/giong/chinh.py (path -> value) */
-var CHINH = {};
+var CHINH = {"NA.aː.1": 1546.0, "NA.a.1": 1602.0, "NA.ə.1": 1386.0, "NA.o.0": 395.6, "NA.Ʌ.0": 441.6, "NA.Ʌ.1": 1235.0, "NA.O.0": 423.2, "NA.W.1": 702.0, "NA.aw.1": 1134.0, "DAU.ɓ.ms": 105.6, "DAU.t.ms": 72.0, "DAU.k.a": 1.538, "DAU.tʰ.a": 0.81, "DAU.tɕ.a": 0.7425, "DAU.s.a": 0.325, "DAU.x.ms": 88.0, "DAU.h.a": 0.0595, "CUOI.ɲ.F.1": 1800.0, "XAT.ch.0.0": 4550.0, "NA.i.0": 310.0, "NA.i.1": 2200.0, "NA.ɛ.1": 2002.0, "DAU.l.F.1": 1400.0, "CHO.moi.f2.0": 600.0, "CHO.moi.f2.1": 0.5, "CHO.rang.f2.0": 1660.0, "XAT.sh.0.0": 3410.0, "THANH.1.hoi": 0.03, "DAU.t.vot": 10.0};
 /* ---------- 3. Phonemes -> control tracks ---------- */
 function Vet(v0, muot) { this.t = [0]; this.v = [v0]; this.m = muot; }
 Vet.prototype.den = function (t, v) { // append a point; time never runs backwards
@@ -273,7 +273,7 @@ function vietAm(B, S, t0, C) {
   } else giuF(B, tEnd);
   // --- tone: pitch, voice quality, amplitude
   var a = O.k === 'mui' || O.k === 'ben' || O.k === 'rung' || O.k === 'hut' ? tr - dO * 0.35 : vong, b = tEnd, len = b - a, N2 = 16;
-  var bien = C.cau ? NUM.ton : 1, truoc = C.stCuoi, H = C.stLech || 0;
+  var bien = C.cau ? (C.cuoi ? NUM.tonC : NUM.ton) : 1, truoc = C.stCuoi, H = C.stLech || 0;
   function cao(x) {
     if (C.not) return noiSuy(C.not, x);
     var s = noiSuy(T.st, x);
@@ -376,7 +376,7 @@ function tongHop(B, dai, G, hat) {
       pha += buoc;
       if (pha >= 1) { // new glottal cycle
         pha -= 1; if (pha >= 1) pha = 0; dem++;
-        var run = hat && !g ? Math.sin(2 * pi * 5.1 * s / SR) * 0.22 * Math.min(1, st.length ? 1 : 0) : 0;
+        var run = hat && !g ? Math.sin(2 * pi * 5.1 * s / SR) * 0.22 : 0;
         var hz = G.f0 * Math.pow(2, (st[f] + (st[f + 1] - st[f]) * u + run) / 12) * (1 + 0.006 * ran() + 0.007 * Math.sin(s / SR * 11.3) + 0.005 * Math.sin(s / SR * 29.1 + 1));
         if (g > 0.02) hz *= (1 - 0.42 * g) * (1 + g * (0.16 * (dem & 1 ? 1 : -1) + 0.1 * ran()));   // creak: slow, irregular, paired pulses
         if (hz < 38) hz = 38; buoc = hz / SR;
@@ -468,7 +468,12 @@ var ac = null, cong = null, dem = new Map(), dang = [], phien = 0;
 function mo() {
   if (ac) { if (ac.state === 'suspended') ac.resume(); return ac; }
   var K = root.AudioContext || root.webkitAudioContext; if (!K) return null;
-  ac = new K(); cong = ac.createGain(); cong.gain.value = 0.9;
+  ac = new K(); cong = noiDay(ac);
+  if (ac.state === 'suspended') ac.resume();
+  return ac;
+}
+function noiDay(ac) { // voice bus: a little warmth, a small room, a gentle limiter; returns its input
+  var cong = ac.createGain(), ra = ac.createGain(); cong.gain.value = 0.9; ra.gain.value = 1.1;   // output level, measured in do-loa.html: peaks stay under 0.85
   var nen = ac.createDynamicsCompressor(); nen.threshold.value = -10; nen.ratio.value = 4; nen.attack.value = 0.004; nen.release.value = 0.2;
   var am = ac.createBiquadFilter(); am.type = 'highshelf'; am.frequency.value = 5200; am.gain.value = -2.5;
   var phong = ac.createConvolver(), uot = ac.createGain(), n = Math.round(ac.sampleRate * 1.5), ir = ac.createBuffer(2, n, ac.sampleRate);
@@ -480,10 +485,9 @@ function mo() {
     }
     [[0.011, 0.5], [0.019, -0.36], [0.029, 0.3], [0.041, -0.22]].forEach(function (e, j) { d[Math.round((e[0] + c * 0.0017 * (j + 1)) * ac.sampleRate)] += e[1]; });
   }
-  phong.buffer = ir; uot.gain.value = 0.3;
-  cong.connect(am); am.connect(nen); cong.connect(phong); phong.connect(uot); uot.connect(nen); nen.connect(ac.destination);
-  if (ac.state === 'suspended') ac.resume();
-  return ac;
+  phong.buffer = ir; uot.gain.value = 0.42;
+  cong.connect(am); am.connect(nen); cong.connect(phong); phong.connect(uot); uot.connect(nen); nen.connect(ra); ra.connect(ac.destination);
+  return cong;
 }
 function chuCua(i) { return typeof i === 'number' ? (root.AM && root.AM.s[i] ? root.AM.s[i][0] : null) : i; }
 function nho(khoa, f) {
@@ -538,7 +542,7 @@ function caoDo(i, n) {
   return r;
 }
 
-var Tieng = { NUM: NUM, bang: BANG, noi: noi, cau: cau, tat: tat, caoDo: caoDo, mo: mo, render: render, renderCau: renderCau, phanTich: phanTich, tach: tach, SR: SR, GIONG: GIONG,
+var Tieng = { NUM: NUM, bang: BANG, noi: noi, cau: cau, tat: tat, caoDo: caoDo, mo: mo, noiDay: noiDay, render: render, renderCau: renderCau, phanTich: phanTich, tach: tach, SR: SR, GIONG: GIONG,
   giaiDieu: function (v) { var d = []; tach(v).forEach(function (c, j) { giaiDieu(c.map(function (a) { return a.S; }), j).forEach(function (m) { d.push(m.not); }); }); return d; } };
 if (typeof module !== 'undefined' && module.exports) module.exports = Tieng;
 root.Tieng = Tieng;
