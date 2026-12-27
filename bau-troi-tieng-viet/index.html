@@ -5,7 +5,7 @@
 <title>Bầu trời tiếng Việt</title>
 <meta name="claude:search" content="Bản đồ sao của tiếng Việt: mỗi âm tiết đọc được là một ngôi sao, xếp thành thiên hà sáu nhánh theo sáu thanh. Người xem gõ tên mình để thấy tên thành chòm sao và nghe giai điệu của nó, chạm vào sao để nghe giọng đọc tổng hợp ngay trong trình duyệt, đặt nghĩa cho những tiếng chưa có trong từ điển, và xem cả Truyện Kiều như một tấm dệt màu theo thanh. An interactive galaxy map of Vietnamese syllables with a synthetic voice, a playground for words not yet born, and the Tale of Kiều as a woven tapestry of tones.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#160D12">
+<meta name="theme-color" content="#060507">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap&subset=vietnamese">
@@ -44,13 +44,13 @@
       </div>
     </div>
   </div>
-  <a class="xuong" href="#chua-ra-doi">Xuống dưới, có một tiếng đang chờ bạn đặt nghĩa</a>
+  <p class="xuong"><a href="#chua-ra-doi">Một tiếng đang chờ bạn đặt nghĩa</a> <button type="button" class="chu" id="vao-bay-2">Bay giữa các sao</button></p>
 </section>
 
 <section id="chua-ra-doi" class="thoang">
   <div class="khoi">
     <h2>Những tiếng chưa ra đời</h2>
-    <p class="dan">Tiếng Việt ghép từ phụ âm đầu, vần và thanh. Ghép hết các mảnh ấy ta được <b data-so="tong"></b> tiếng, nhưng từ điển và sách báo mới dùng <b data-so="dung"></b>. Phần còn lại đọc lên nghe rất Việt, chỉ là chưa ai cho chúng một nghĩa.</p>
+    <p class="dan">Tiếng Việt ghép từ phụ âm đầu, vần và thanh. Ghép hết các mảnh ấy ta được <b data-so="tong"></b> tiếng, nhưng tra mọi danh sách có trong tay mới thấy <b data-so="dung"></b>. Phần còn lại đọc lên nghe rất Việt, chỉ là chưa ai cho chúng một nghĩa.</p>
     <div id="moi" aria-live="polite"></div>
     <div class="hang nut">
       <button type="button" class="chinh" id="moi-nghe">Nghe</button>
@@ -82,6 +82,7 @@
     <h2>Cả Truyện Kiều trên một tấm dệt</h2>
     <p class="dan">Mỗi ô là một tiếng, màu là thanh của tiếng ấy. Đọc từ trên xuống là một cặp lục bát, sáu tiếng rồi tám tiếng. Đi từ trái sang phải là đi hết <b data-so="kieu"></b> câu thơ. Lướt tay trên tấm dệt để đọc.</p>
   </div>
+  <div id="khung-det">
   <div id="doc-kieu">
     <div class="rong">
       <p id="cap" aria-live="off"></p>
@@ -93,6 +94,7 @@
     </div>
   </div>
   <canvas id="det" tabindex="0" role="slider" aria-label="Tấm dệt Truyện Kiều, dùng phím mũi tên để đi từng cặp câu" aria-valuemin="1" aria-valuemax="1627" aria-valuenow="1"></canvas>
+  </div>
   <div class="rong">
     <div id="chu-giai"></div>
     <form id="f-cau" autocomplete="off">
@@ -101,6 +103,7 @@
       <p class="nho" id="cau-bao" role="status"></p>
     </form>
   </div>
+  <div id="kieu-sau"></div>
 </section>
 
 <section id="cach-lam">
@@ -119,8 +122,8 @@
     <input id="tim" type="text" maxlength="60" spellcheck="false" placeholder="Tìm một tiếng, một câu">
     <button type="submit">Tìm</button>
   </form>
-  <div class="loc" role="group" aria-label="Lọc sao"></div>
   <button type="button" id="ra">Về trang</button>
+  <div class="loc" role="group" aria-label="Lọc sao"></div>
 </div>
 
 <div id="rap" hidden role="region" aria-label="Đọc Kiều giữa trời sao">
@@ -129,6 +132,7 @@
     <button type="button" id="r-lui">Lùi</button>
     <button type="button" class="chinh" id="r-dung">Dừng</button>
     <button type="button" id="r-toi">Tới</button>
+    <button type="button" id="r-hat">Đọc thường</button>
     <button type="button" id="r-ra">Về trang</button>
   </div>
   <label class="an" for="r-truot">Vị trí trong Truyện Kiều</label>

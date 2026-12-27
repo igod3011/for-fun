@@ -100,9 +100,9 @@ var PROJ = 'uniform vec4 uCam;uniform vec4 uRot;uniform vec2 uTilt;uniform vec4 
 var VS_STAR = 'precision highp float;attribute vec3 aP;attribute vec4 aC;attribute vec4 aQ;' + PROJ +
   'uniform vec4 uS;uniform vec4 uE;varying vec3 vC;varying vec4 vK;' + // aC: rgb,mag  aQ: living,visA,visB,seed ; uS: dpr,zoom,time,mix ; uE: dustGain,starGain,maxPoint
   'void main(){gl_Position=vec4(proj(aP),0.,1.);float m=aC.a,live=step(.75,aQ.x),rare=step(.25,aQ.x)-live;float vis=mix(aQ.y,aQ.z,uS.w)*2.;' +
-  'float z=pow(uS.y,.46);float core=uS.x*(live>.5?(.50+2.10*pow(m,2.0))*z:(.50+.14*rare+.12*uE.w)*pow(uS.y,.50));' +
+  'float z=pow(uS.y,.46);float core=uS.x*(live>.5?(.50+2.10*pow(m,2.0))*z*(1.+.55*smoothstep(2.,7.,uS.y)):(.50+.14*rare+.24*uE.w)*pow(uS.y,.50));' +
   'float ext=live>.5?mix(2.6,9.5,smoothstep(.12,.75,m)):2.4;float tw=1.+.10*sin(uS.z*(.6+aQ.w*1.3)+aQ.w*97.)*live;' +
-  'float g=live>.5?(.46+1.0*pow(m,.8))*(1.+.5*smoothstep(1.3,6.,uS.y))*uE.y*tw:mix(.36,.52,rare)*uE.x*mix(1.,1.7,smoothstep(1.3,6.,uS.y))*(1.+1.3*uE.w);' +
+  'float g=live>.5?(.46+1.0*pow(m,.8))*(1.+.5*smoothstep(1.3,6.,uS.y))*uE.y*tw:mix(.36,.52,rare)*uE.x*mix(1.,1.7,smoothstep(1.3,6.,uS.y))*(1.+1.9*uE.w);' +
   'float mn=.62*uS.x;if(core<mn){g*=mix(1.,core*core/(mn*mn),.6);core=mn;}' +
   'float P=core*ext*2.;if(P>uE.z){ext*=uE.z/P;P=uE.z;}gl_PointSize=P;vC=aC.rgb;vK=vec4(ext,g*vis,m*live,live);' +
   'if(vis<.004)gl_Position=vec4(2.,2.,0.,1.);}';
@@ -114,7 +114,7 @@ var FS_STAR = 'precision mediump float;varying vec3 vC;varying vec4 vK;void main
 var VS_QUAD = 'attribute vec2 aP;varying vec2 v;void main(){v=aP;gl_Position=vec4(aP,0.,1.);}';
 var VS_NEB = 'precision highp float;attribute vec2 aP;' + PROJ + 'varying vec2 v;void main(){v=aP*.5+.5;gl_Position=vec4(proj(vec3(aP*' + HALF.toFixed(1) + ',0.)),0.,1.);}';
 var FS_NEB = 'precision mediump float;varying vec2 v;uniform sampler2D uT;uniform float uG;uniform vec3 uN;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}' +
-  'void main(){vec3 c=texture2D(uT,v).rgb;c=max(c*c/.34-uN,0.)*uG;float m=max(c.r,max(c.g,c.b));c*=m>.7?(.7+.3*(1.-exp(-(m-.7)/.3)))/m:1.;c+=uN;c+=(h(gl_FragCoord.xy*.37)-.5)/255.*1.6;gl_FragColor=vec4(max(c,0.),1.);}';
+  'void main(){vec3 c=texture2D(uT,v).rgb;c=max(c*c/.34-uN,0.)*uG;float m=max(c.r,max(c.g,c.b));c*=m>.7?(.7+.3*(1.-exp(-(m-.7)/.3)))/m:1.;c=mix(c,vec3(max(c.r,max(c.g,c.b))),smoothstep(.62,1.,m*.55)*.7);c+=uN;c+=(h(gl_FragCoord.xy*.37)-.5)/255.*1.6;gl_FragColor=vec4(max(c,0.),1.);}';
 // Bakes the glow plane once. uL.rgb = blurred light of living stars in tone colours, uL.a = blurred unborn density.
 var FS_BAKE = 'precision highp float;varying vec2 v;uniform sampler2D uL;uniform vec3 uN;' +
   'float h(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*1.7+p.y*3.1);}' +
@@ -199,7 +199,7 @@ function mo(canvas, AM, opts) {
   if (!canvas.hasAttribute('role')) canvas.setAttribute('role', 'application');
   if (!canvas.hasAttribute('aria-label')) canvas.setAttribute('aria-label', 'Bầu trời các tiếng Việt. Phím mũi tên để đi sang tiếng bên cạnh, Enter để nghe, phím 1 đến 6 để đổi thanh, cộng trừ để phóng to thu nhỏ, 0 để về toàn cảnh.');
 
-  var W = 1, H = 1, dpr = 1, quality = 1, inset = { top: 0, right: 0, bottom: 0, left: 0 }, ox = 0, oy = 0, oxT = 0, oyT = 0;
+  var W = 1, H = 1, dpr = 1, quality = 1, inset = { top: 0, right: 0, bottom: 0, left: 0 }, che = [], ox = 0, oy = 0, oxT = 0, oyT = 0;
   var cam = { x: 0, y: 0, k: 400 }, kHome = 400, kMax = 60 / L.dr, roll = -.3, spin = .35, tiltHome = .60, swayT = 0;
   var R = { cs: 1, sn: 0, cr: 1, sr: 0, ct: 1, st: 0 }, atHome = true;
   var stats = { khung: 0, ms: 0, msMax: 0, ve: 0, nhan: 0, sao: n };
@@ -310,7 +310,7 @@ function mo(canvas, AM, opts) {
     gl.bindTexture(gl.TEXTURE_2D, nt); gl.generateMipmap(gl.TEXTURE_2D); gl.disableVertexAttribArray(bake.a.aP);
     function camU(p) { gl.uniform4f(p.u.uCam, cam.x, cam.y, cam.k, 0); gl.uniform4f(p.u.uRot, R.cs, R.sn, R.cr, R.sr); gl.uniform2f(p.u.uTilt, R.ct, R.st); gl.uniform4f(p.u.uView, W, H, ox, oy); }
     return { ten: 'webgl', vis: vis, ve: function (time, dim) {
-      var z = cam.k / kHome; fog += ((onlyDark ? .22 : filtering ? .45 : 1) - fog) * .06; dark += ((onlyDark ? 1 : 0) - dark) * .06;
+      var z = cam.k / kHome; fog += ((onlyDark ? .16 : filtering ? .30 : 1) - fog) * (still() ? 1 : .06); dark += ((onlyDark ? 1 : 0) - dark) * (still() ? 1 : .06);
       gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(nen[0], nen[1], nen[2], 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.disable(gl.BLEND);
       gl.useProgram(neb.p); camU(neb); gl.bindTexture(gl.TEXTURE_2D, nt); gl.uniform1i(neb.u.uT, 0); gl.uniform3fv(neb.u.uN, nen); gl.uniform1f(neb.u.uG, mix(1, .11, smooth(.3, 1.95, Math.log(z))) * mix(1, .42, dim) * fog);
       gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(neb.a.aP); gl.vertexAttribPointer(neb.a.aP, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.disableVertexAttribArray(neb.a.aP);
@@ -332,7 +332,7 @@ function mo(canvas, AM, opts) {
       var z = cam.k / kHome, g = .8 * Math.pow(z, .36), i, a, K = cam.k;
       c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.fillStyle = rgba(nen, 1); c.fillRect(0, 0, canvas.width, canvas.height);
       var o = toScreen(0, 0, 0), ex = toScreen(1, 0, 0), ey = toScreen(0, 1, 0); c.setTransform(dpr * (ex[0] - o[0]), dpr * (ex[1] - o[1]), dpr * (ey[0] - o[0]), dpr * (ey[1] - o[1]), dpr * o[0], dpr * o[1]);
-      c.globalAlpha = mix(1, .4, smooth(.2, 2.6, Math.log(z))) * mix(1, .55, dim); c.drawImage(im, -HALF, -HALF, HALF * 2, HALF * 2); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.globalCompositeOperation = 'lighter';
+      c.globalAlpha = mix(1, .4, smooth(.2, 2.6, Math.log(z))) * mix(1, .55, dim); c.drawImage(im, -HALF, -HALF, HALF * 2, HALF * 2); c.globalCompositeOperation = 'lighter'; var bg = c.createRadialGradient(0, 0, 0, 0, 0, .3); bg.addColorStop(0, 'rgba(255,226,186,.85)'); bg.addColorStop(.18, 'rgba(255,205,150,.42)'); bg.addColorStop(.5, 'rgba(255,190,140,.10)'); bg.addColorStop(1, 'rgba(255,190,140,0)'); c.fillStyle = bg; c.fillRect(-.3, -.3, .6, .6); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.globalCompositeOperation = 'lighter';
       for (var pass = 0; pass < 2; pass++) for (i = 0; i < n; i++) {
         if ((L.S[i] === 2) !== (pass === 1)) continue; var p = toScreen(L.X[i], L.Y[i], L.Z[i]); if (p[0] < -20 || p[1] < -20 || p[0] > W + 20 || p[1] > H + 20) continue;
         a = visOf(i); if (a < .02) continue; var m = L.M[i];
@@ -354,14 +354,14 @@ function mo(canvas, AM, opts) {
   var shown = new Map(), labelsAt = 0, boxes = [], rimeShown = new Map(), widths = new Map();
   function textW(s, font) { var k = font + '|' + s, w = widths.get(k); if (w == null) { octx.font = font; w = octx.measureText(s).width; if (widths.size > 9000) widths.clear(); widths.set(k, w); } return w; }
   function hits(b) { for (var i = 0; i < boxes.length; i++) { var c = boxes[i]; if (b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]) return true; } return false; }
-  function starPx(i) { var z = Math.pow(cam.k / kHome, .46); return L.S[i] === 2 ? (.4 + 2.05 * Math.pow(L.M[i], 2.2)) * z * 1.5 : 1.4 * z; }
+  function starPx(i) { var z = Math.pow(cam.k / kHome, .46); return L.S[i] === 2 ? (.5 + 2.1 * L.M[i] * L.M[i]) * z * 1.3 * (1 + .55 * smooth(2, 7, cam.k / kHome)) : 1.4 * z; }
   function fontOf(i) { var z = cam.k / kHome, b = L.S[i] === 2 ? L.M[i] : 0; return Math.round(clamp(10.5 + 1.2 * Math.log(z) + 5.5 * b, 11, 20)); }
   function planLabels() {
     var z = cam.k / kHome, cell = L.dr * cam.k, i, j, p, next = new Map(), looked = 0; boxes = [];
     var ps = new Set(path ? path.ids : []); if (hover >= 0) ps.add(hover); if (focus >= 0) ps.add(focus);
     ps.forEach(function (i) { p = toScreen(L.X[i], L.Y[i], L.Z[i]); boxes.push([p[0] - 34, p[1] - 30, p[0] + 60, p[1] + 26]); });
     [inset.top && [0, 0, W, inset.top], inset.bottom && [0, H - inset.bottom, W, H], inset.left && [0, 0, inset.left, H], inset.right && [W - inset.right, 0, W, H]].forEach(function (b) { if (b) boxes.push(b); });
-    names.forEach(function (b) { boxes.push(b); });
+    che.concat(names).forEach(function (b) { boxes.push(b); });
     var budget = z < 1.35 ? 0 : Math.round(clamp(W * H / 9000, 26, 170) * smooth(Math.log(1.2), Math.log(4.5), Math.log(z)) * (path ? .22 : 1));
     var maxM = z < 2 ? .42 : z < 3.2 ? .25 : z < 5 ? .08 : -1;
     var tryOne = function (i, keep) {
@@ -382,11 +382,12 @@ function mo(canvas, AM, opts) {
     g.forEach(function (c) { octx.fillText(c, q, 0); q += octx.measureText(c).width + gap; }); octx.restore(); return w;
   }
   function drawNames(z) { // tones at the arm ends, vowels along the arms, then single rimes
-    names = []; var a = clamp(1.25 - Math.max(0, Math.log(z)) * 1.05, 0, 1) * (path ? .45 : 1), t, i, p, small = Math.min(W, H) < 560;
+    var under = function (b) { return che.some(function (c) { return b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]; }); }; names = []; var a = clamp(1.25 - Math.max(0, Math.log(z)) * 1.05, 0, 1) * (path ? .45 : 1), t, i, p, small = Math.min(W, H) < 560;
     octx.textBaseline = 'middle';
     if (opts.tenThanh !== false && a > .02) for (t = 0; t < 6; t++) {
       var end = t >= 4 ? 1.0 : L.endFree, q = polar(end + (t >= 4 ? .045 : .06), ARM_OF_TONE[t], .06); p = toScreen(q[0], q[1], 0);
       var f = small ? 13 : 16, w = textW(TONE_NAMES[t], 'italic ' + f + 'px ' + serif) + 14; p[0] = clamp(p[0], w / 2 + 10, W - w / 2 - 10); p[1] = clamp(p[1], inset.top + 16, H - inset.bottom - 16);
+      if (under([p[0] - w / 2, p[1] - f, p[0] + w / 2, p[1] + f])) continue;
       octx.globalAlpha = a * .92; octx.fillStyle = rgba(pale(COL[t], .25), 1); octx.shadowColor = 'rgba(0,2,8,.9)'; octx.shadowBlur = 8; spaced(TONE_NAMES[t], p[0], p[1], 0, 'italic ' + f + 'px ' + serif, small ? 1.2 : 2); octx.shadowBlur = 0;
       names.push([p[0] - w / 2, p[1] - f, p[0] + w / 2, p[1] + f]);
     }
@@ -394,7 +395,7 @@ function mo(canvas, AM, opts) {
     var put = function (word, r, t, alpha, fs) {
       var q = polar(r, ARM_OF_TONE[t], .60), p = toScreen(q[0], q[1], 0); if (p[0] < 14 || p[1] < inset.top + 12 || p[0] > W - 14 || p[1] > H - inset.bottom - 12) return;
       var font = 'italic ' + fs + 'px ' + serif, w = textW(word, font), b = [p[0] - w / 2 - 5, p[1] - fs * .7, p[0] + w / 2 + 5, p[1] + fs * .7];
-      for (var i = 0; i < names.length; i++) { var c = names[i]; if (b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]) return; }
+      if (under(b)) return; for (var i = 0; i < names.length; i++) { var c = names[i]; if (b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]) return; }
       names.push(b); octx.globalAlpha = alpha; octx.fillStyle = rgba(pale(COL[t], .15), 1); octx.textAlign = 'center'; octx.font = font; octx.fillText(word, p[0], p[1]);
     };
     if (gv > .02) for (t = 0; t < 6; t++) L.groups.forEach(function (g) { if (!g.stop || t >= 4) put(g.stop ? g.w + '…' : g.w, L.rad((g.a + g.b) / 2), t, gv * .85, 17); });
@@ -556,7 +557,7 @@ function mo(canvas, AM, opts) {
       if (!active && !manual) setActive(true); var now = e.timeStamp, dbl = now - tapT < 320 && tapP && Math.hypot(p[0] - tapP[0], p[1] - tapP[1]) < 30; tapT = dbl ? 0 : now; tapP = p; setRot();
       if (dbl) { zoomTo = { x: p[0], y: p[1], k: clamp(cam.k * 2.4, kHome, kMax) }; dirty(); return; }
       var i = near(p[0], p[1], d.type === 'touch' ? 34 : 24); focus = -1; setHover(i, d.type === 'touch' ? 'cham' : 'chuot'); if (i >= 0) nhipDap(i); emit('chon', i, d.type);
-    } else if (d.v && e.timeStamp - d.t < 70 && !still()) vel = d.v; dirty();
+    } else if (d.v && e.timeStamp - d.t < 110 && !still()) vel = d.v; dirty();
   }
   listen(canvas, 'pointerup', up); listen(canvas, 'pointercancel', up);
   listen(canvas, 'pointerleave', function (e) { if (!pts.size && e.pointerType !== 'touch') setHover(-1); });
@@ -602,7 +603,8 @@ function mo(canvas, AM, opts) {
     khi: on, // 'xem' {x,y,zoom,nha} | 'dung' | 'hover' (i, how) | 'chon' (i, how) | 'kichhoat' (bool)
     viTri: function (i) { setRot(); var p = P(i); return { x: p[0], y: p[1], trong: p[0] >= inset.left && p[1] >= inset.top && p[0] <= W - inset.right && p[1] <= H - inset.bottom }; },
     gan: function (x, y, r) { setRot(); return near(x, y, r || 24); },
-    chua: function (r) { inset = { top: r && r.top || 0, right: r && r.right || 0, bottom: r && r.bottom || 0, left: r && r.left || 0 }; var z = cam.k / kHome; measure(); if (!fly && Math.abs(z - 1) < .02 && Math.hypot(cam.x, cam.y) < .02) flyTo(0, 0, kHome, { ms: 500 }); labelsAt = 0; dirty(); },
+    chua: function (r) { inset = { top: r && r.top || 0, right: r && r.right || 0, bottom: r && r.bottom || 0, left: r && r.left || 0 }; che = (r && r.o || []).map(function (q) { var x = q.x != null ? q.x : q.left, y = q.y != null ? q.y : q.top; return [x - 8, y - 6, x + q.width + 8, y + q.height + 6]; }); // o: DOMRects of text lying over the sky; no label goes under them
+      var z = cam.k / kHome; measure(); if (!fly && Math.abs(z - 1) < .02 && Math.hypot(cam.x, cam.y) < .02) flyTo(0, 0, kHome, { ms: 500 }); labelsAt = 0; dirty(); },
     tam: function (p) { var home = view().nha && !fly; tamO = p ? { x: p.x, y: p.y } : null; measure(); if (home) flyTo(0, 0, kHome, { ms: 700 }); else if (!fly) cam.k = Math.max(cam.k, kHome); labelsAt = 0; dirty(); },
     dung: function (v) { paused = v !== false; last = 0; if (!paused) { labelsAt = 0; dirty(); } },
     tuongTac: function (v) { manual = true; setActive(v !== false); },

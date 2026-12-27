@@ -2,7 +2,7 @@
 {
 const $ = (s, g = document) => g.querySelector(s), $$ = (s, g = document) => [...g.querySelectorAll(s)];
 const AM = window.AM, KIEU = window.KIEU, PH = window.PHATHIEN, Tieng = window.Tieng, Troi = window.Troi;
-const MAU = ['#F4E4B8', '#86AAF0', '#8FD3B4', '#CB9FE6', '#FFB45E', '#F07A66'];
+const MAU = ['#FFF4DE', '#FFC25C', '#78E6CC', '#E696DE', '#8CBDFF', '#FF7847'];   // cùng màu với sáu nhánh sao
 const THANH = ['ngang', 'huyền', 'hỏi', 'ngã', 'sắc', 'nặng'];
 const it = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const so = (n, d = 0) => Number(n).toLocaleString('vi-VN', { maximumFractionDigits: d, minimumFractionDigits: 0 });
@@ -48,11 +48,11 @@ const im = () => { luot++; try { Tieng && Tieng.tat && Tieng.tat(); } catch {} }
 const noi = async (i, o) => {
   if (coTieng && Tieng) try { const r = Tieng.noi(i, o); const v = r && r.then ? await r : r; return v; } catch (e) { console.warn(e); }
 };
-const cau = async (ds, onAm, nhanh = 1) => {
+const cau = async (ds, onAm, nhanh = 1, hat = false) => {
   const l = ++luot, goi = (k) => { if (l === luot) onAm && onAm(k, ds[k]); };
   if (coTieng && Tieng && Tieng.cau) try {
     let co = false;
-    const p = Promise.resolve(Tieng.cau(ds, { nhanh, onAm: k => { co = true; goi(k); } }));
+    const p = Promise.resolve(Tieng.cau(ds, { nhanh, hat, onAm: k => { co = true; goi(k); } }));
     const r = await Promise.race([p.then(() => 1), cho(1600).then(() => co ? p.then(() => 1) : 0)]);
     if (r) return l === luot;
   } catch (e) { console.warn(e); }
@@ -65,14 +65,14 @@ $('#tieng').onclick = e => {
 };
 
 /* ---------- trời ---------- */
-const T = {};
-for (const k of ['bay', 'chom', 'xoa', 'loc', 'viTri', 'veNhà', 'nhipDap', 'tuongTac', 'tam', 'dung', 'khung'])
-  T[k] = (...a) => { try { return Troi && Troi[k] ? Troi[k](...a) : undefined; } catch (e) { console.warn(k, e); } };
+let troi = null; const T = {};
+for (const k of ['bay', 'chom', 'dan', 'xoa', 'loc', 'viTri', 'veNha', 'nhipDap', 'tuongTac', 'tam', 'dung', 'khung'])
+  T[k] = (...a) => { try { const r = troi && troi[k] ? troi[k](...a) : undefined; r && r.catch && r.catch(() => {}); return r; } catch (e) { console.warn(k, e); } };
 const hep = () => innerWidth <= 820;
-const tamTrai = () => T.tam(hep() ? { x: .5, y: .3 } : { x: .67, y: .46 });
+const tamTrai = () => T.tam(hep() ? { x: .5, y: .3 } : { x: .69, y: .47 });
 if (Troi) try {
-  Troi.mo($('#troi'), AM, { mau: MAU, nen: '#160D12', font: 'Alegreya, "Noto Serif", Georgia, serif', giamDong: it });
-  if (Troi.tim) Troi.tim({ onPick: i => i >= 0 && chon(i, true), onHover: () => {} });
+  troi = Troi.mo($('#troi'), AM, { phongSao: '"Alegreya Sans","Noto Sans",system-ui,sans-serif', phongTen: 'Alegreya,"Noto Serif",Georgia,serif' });
+  troi.tim({ onPick: i => i >= 0 && chon(i, true) });
 } catch (e) { console.warn(e); }
 tamTrai();
 addEventListener('resize', () => { if (!document.body.classList.contains('kham')) tamTrai(); });
@@ -105,7 +105,7 @@ function chon(i, moBang) {
   bang.innerHTML = `<button type="button" class="dong">Đóng</button><div class="to">${thoat(chu(i))}</div><p>Thanh ${THANH[thanh(i)]}. ${coi(i)}</p>
   <div class="hang nut"><button type="button" class="chinh" data-nghe="${i}">Nghe</button>${loai(i) ? '' : `<button type="button" data-dat="${i}">Đặt nghĩa</button>`}</div>${veGan(i)}`;
   bang.hidden = false;
-  if (document.body.classList.contains('kham')) T.bay(i, { ms: 800 });
+  if (document.body.classList.contains('kham')) T.bay(i, { ms: 800, chon: true });
 }
 bang.onclick = e => {
   const t = e.target;
@@ -142,7 +142,9 @@ const phienAm = t => {         // chữ lạ -> vài tiếng Việt gần nhất
   };
   const f = [[0, []]];
   for (let e = 1; e <= s.length; e++) { f[e] = [1e9, []]; for (let a = Math.max(0, e - 6); a < e; a++) { const [d, i] = gan(s.slice(a, e)); if (i < 0) continue; const c = f[a][0] + d + .75; if (c < f[e][0]) f[e] = [c, [...f[a][1], i]]; } }
-  return s ? f[s.length][1] : [];
+  if (!s) return [];
+  const ra = f[s.length][1]; if (ra.length < 2) return ra;       // tên nước ngoài: đưa về thanh ngang, vần tắc thì thanh sắc
+  return ra.map(i => theoKhoa.get(khoa(S[i][1], S[i][2], /(p|t|c|ch)$/.test(AM.rimes[S[i][2]].w) ? 4 : 0)) ?? i).filter((i, k, a) => !kin.has(i));
 };
 const doc = vanBan => {
   const ds = [], la = [];
@@ -153,11 +155,12 @@ const doc = vanBan => {
   }
   return { ds, la };
 };
-const DONG = ['giữ ngang', 'xuống nhẹ', 'trũng xuống rồi vòng lên', 'gãy ở giữa rồi vút lên', 'đi lên', 'rơi xuống rồi tắt'];
+const DONG = ['giữ ngang', 'xuống nhẹ', 'trũng xuống mà vòng lên', 'gãy giữa chừng mà vút lên', 'đi lên', 'rơi xuống mà tắt'];
 const BAC = ['', '', ' hai tiếng', ' ba tiếng', ' bốn tiếng', ' năm tiếng'];
 const keDieu = ds => {
   const g = []; ds.forEach(i => { const t = thanh(i); g.length && g.at(-1)[0] === t ? g.at(-1)[1]++ : g.push([t, 1]); });
-  return g.map(([t, n]) => DONG[t] + (BAC[n] ?? ' nhiều tiếng')).join(', rồi ');
+  const v = g.slice(0, 7).map(([t, n]) => DONG[t] + (BAC[n] ?? ' nhiều tiếng')), c = v.pop();
+  return (v.length ? v.join(', ') + ', rồi ' : '') + c;
 };
 const veKhuc = (o, ds, cho) => {
   const dai = ds.reduce((n, [, t]) => n + t.length + .6, 0), W = Math.min(600, innerWidth - 40);
@@ -168,30 +171,29 @@ const veKhuc = (o, ds, cho) => {
 let ten = null;
 const sang = (o, k) => $$('.am', o).forEach((e, j) => { if (j <= k) e.classList.add('da'); e.classList.toggle('dang', j === k); });
 async function thap(vb) {
-  const r = doc(vb); if (!r.ds.length) { $('#goi-y').textContent = 'Chưa thấy chữ nào để thắp. Bạn gõ một tên hay một câu, bằng chữ cái nhé.'; $('#ten').focus(); return; }
+  const r = doc(vb); if (!r.ds.length) { $('#goi-y').textContent = r.la.length ? 'Chữ này đẹp, nhưng bầu trời ở đây chỉ ghép bằng chữ cái tiếng Việt. Bạn thử viết tên theo cách người Việt gọi nhé.' : 'Chưa thấy chữ nào để thắp. Bạn gõ một tên hay một câu, bằng chữ cái nhé.'; $('#ten').focus(); return; }
   im(); const l = luot; ten = r; nho.cat('ten', vb); bang.hidden = true;
   const o = $('#khuc'), ids = r.ds.map(x => x[0]);
   veKhuc(o, r.ds, true); $('#kq-loi').innerHTML = ''; $('#f-ten').hidden = true; $('#mo-dau').hidden = true; $('#kq').hidden = false;
   if (scrollY > innerHeight * .3) scrollTo({ top: 0 });
   T.xoa(); tamTrai();
   const nhanh = ids.length > 5;
-  if (!nhanh) for (let k = 0; k < ids.length; k++) {
-    T.bay(ids[k], { ms: it ? 0 : k ? 850 : 1500 }); await cho(it ? 80 : k ? 760 : 1350); if (l !== luot) return;
-    T.nhipDap(ids[k]); T.chom(ids.slice(0, k + 1), { khung: false, noi: false }); sang(o, k);
-    noi(ids[k]); await cho(620); if (l !== luot) return;
-  }
-  T.chom(ids); if (!nhanh) await cho(it ? 50 : 1300); if (l !== luot) return;
+  if (nhanh || !troi) { T.chom(ids); await cho(it ? 50 : 900); }
+  else await T.dan(ids, { ms: it ? 0 : 1250, onToi: k => { if (l !== luot) return; sang(o, k); noi(ids[k]); return cho(k === ids.length - 1 ? 800 : 480); } });
+  if (l !== luot) return;
   keTen(r);
   await cau(ids, k => { sang(o, k); T.nhipDap(ids[k]); });
   $$('.am', o).forEach(e => e.classList.remove('dang'));
 }
 function keTen({ ds, la }) {
   const ids = ds.map(x => x[0]), c = [];
-  for (const [t, p] of la) c.push(p.length ? boDau(t) === boDau(p.map(chu).join('')) ? `Bạn gõ “${thoat(t)}” không dấu, tôi đọc là <b>${p.map(j => thoat(chu(j))).join(' ')}</b>. Chưa đúng thì gõ lại có dấu nhé.`
+  for (const [t, p] of la) c.push(p.length ? p.length === 1 && boDau(t) === boDau(chu(p[0])) ? `Bạn gõ “${thoat(t)}” không dấu, tôi đọc là <b>${p.map(j => thoat(chu(j))).join(' ')}</b>. Chưa đúng thì gõ lại có dấu nhé.`
     : `“${thoat(t)}” ghép theo lối khác tiếng Việt nên không có ngôi sao mang đúng tên ấy. Những tiếng gần nhất trên trời là <b>${p.map(j => thoat(chu(j))).join(' ')}</b>.` : `“${thoat(t)}” viết bằng chữ khác, tôi chưa đọc được.`);
   const chuaCo = ids.filter(i => loai(i) === 0);
   if (chuaCo.length) c.push(`Lạ thật: “${thoat(chu(chuaCo[0]))}” không có trong từ điển nào chúng tôi tra, vậy mà ở đây có người gọi.`);
   const d = keDieu(ids); c.push(d[0].toUpperCase() + d.slice(1) + '. Đó là giai điệu khi gọi lên.');
+  const don = PH && ids.find(i => PH.coDon.some(x => x[0] === chu(i)));
+  if (don !== undefined && don) c.push(`“${thoat(chu(don))}” là tiếng một mình: đổi sang thanh nào khác cũng không thành tiếng đang dùng.`);
   if (!la.length) { const h = ids.filter(i => hang(i) > 0).sort((a, b) => hang(b) - hang(a))[0]; if (h !== undefined && ids.length > 1) c.push(`Hiếm nhất ở đây là “${thoat(chu(h))}”, tiếng hay gặp thứ ${so(hang(h))}.`); }
   $('#kq-loi').innerHTML = c.map(x => `<p>${x}</p>`).join('');
 }
@@ -199,7 +201,7 @@ $('#f-ten').onsubmit = e => { e.preventDefault(); $('#ten').blur(); thap($('#ten
 $$('[data-thu]').forEach(b => { b.onclick = () => { $('#ten').value = b.dataset.thu; thap(b.dataset.thu); }; });
 $('#khuc').onclick = e => { const b = e.target.closest('.am'); if (b) { const i = ten.ds[b.dataset.k][0]; im(); sang($('#khuc'), 99); noi(i); T.nhipDap(i); $$('#khuc .am').forEach(x => x.classList.toggle('dang', x === b)); } };
 $('#nghe-lai').onclick = async () => { const ids = ten.ds.map(x => x[0]); im(); T.chom(ids); veKhuc($('#khuc'), ten.ds, true); await cau(ids, k => { sang($('#khuc'), k); T.nhipDap(ids[k]); }); };
-$('#ten-khac').onclick = () => { im(); T.xoa(); T['veNhà'](); $('#kq').hidden = true; $('#f-ten').hidden = false; $('#mo-dau').hidden = false; $('#ten').focus(); $('#ten').select(); };
+$('#ten-khac').onclick = () => { im(); T.xoa(); T.veNha(); $('#kq').hidden = true; $('#f-ten').hidden = false; $('#mo-dau').hidden = false; $('#ten').focus(); $('#ten').select(); };
 $('#ten').value = nho.lay('ten', '');
 
 /* ---------- bay tự do ---------- */
@@ -210,13 +212,13 @@ function kham() {
 function ra() {
   im(); document.body.classList.remove('khoa', 'kham', 'dien'); hud.hidden = true; bang.hidden = true; $('#rap').hidden = true; T.tuongTac(false); T.loc(null); T.xoa(); locNut(-1); tamTrai();
   scrollTo({ top: truocCuon, behavior: 'instant' });
-  if (scrollY < innerHeight * .5) { if (ten && !$('#kq').hidden) T.chom(ten.ds.map(x => x[0])); else T['veNhà'](); }
+  if (scrollY < innerHeight * .5) { if (ten && !$('#kq').hidden) T.chom(ten.ds.map(x => x[0])); else T.veNha(); }
 }
-$('#vao-bay').onclick = kham; $('#ra').onclick = ra;
+$('#vao-bay').onclick = $('#vao-bay-2').onclick = kham; $('#ra').onclick = ra;
 const LOC = [['Tất cả', null], ...THANH.map((t, k) => ['Thanh ' + t, i => thanh(i) === k, MAU[k]]), ['Chưa ra đời', i => loai(i) === 0], ['Đang dùng', i => loai(i) === 2]];
 $('.loc').innerHTML = LOC.map(([t, , m], k) => `<button type="button" data-l="${k}" aria-pressed="${!k}"${m ? ` style="--m:${m}"` : ''}>${t}</button>`).join('');
 const locNut = k => $$('.loc button').forEach((b, j) => b.setAttribute('aria-pressed', j === Math.max(0, k)));
-$('.loc').onclick = e => { const b = e.target.closest('button'); if (b) { locNut(+b.dataset.l); T.loc(LOC[b.dataset.l][1]); if (b.dataset.l > 0) T['veNhà'](); } };
+$('.loc').onclick = e => { const b = e.target.closest('button'); if (b) { locNut(+b.dataset.l); T.loc(LOC[b.dataset.l][1]); if (b.dataset.l > 0) T.veNha(); } };
 $('#f-tim').onsubmit = async e => {
   e.preventDefault(); const { ds } = doc($('#tim').value); if (!ds.length) return; const ids = ds.map(x => x[0]);
   if (hep()) $('#tim').blur();
@@ -226,16 +228,16 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#the').open) { 
 
 /* ---------- tiếng chưa ra đời ---------- */
 const chua = S.map((_, i) => i).filter(i => loai(i) === 0 && !kin.has(i));
-const dep = AM.dep && AM.dep.length ? AM.dep : chua;
+const dep = (PH && PH.moHinh ? PH.moHinh.dangLeDaCo : []).map(x => tim(x[0])).filter(i => i >= 0 && loai(i) === 0 && !kin.has(i));  // những tiếng nghe như đã có từ lâu
 let moi = -1;
 function datMoi(i, doc = true) {
   moi = i; const o = $('#moi'); o.style.setProperty('--m', MAU[thanh(i)]);
   o.innerHTML = `<div class="to">${thoat(chu(i))}</div><svg viewBox="0 0 100 60" aria-hidden="true"><path d="${net(i)}"/></svg>`;
   $('#moi-gan').innerHTML = veGan(i, true); $$('.chu-moi').forEach(e => { e.textContent = chu(i); }); $('#nghia-bao').textContent = '';
-  if (trenMan.has('chua-ra-doi') || doc) { T.xoa(); T.bay(i, { ms: it ? 0 : 1400, zoom: undefined }); T.nhipDap(i); }
+  if (trenMan.has('chua-ra-doi') || doc) { T.xoa(); T.bay(i, { ms: it ? 0 : 1400 }); T.chom([i], { khung: false, mo: .35 }); }
   if (doc) { im(); noi(i); }
 }
-const boc = () => { let i, n = 0; do i = dep[Math.floor(Math.random() * dep.length)]; while ((i === moi || veGan(i).length < 200) && n++ < 40); return i; };
+const boc = () => { let i, n = 0; const ro = dep.length && Math.random() < .8 ? dep : chua; do i = ro[Math.floor(Math.random() * ro.length)]; while ((i === moi || veGan(i).length < 200) && n++ < 40); return i; };
 $('#moi-khac').onclick = () => datMoi(boc());
 $('#moi-nghe').onclick = () => { im(); T.nhipDap(moi); noi(moi); };
 let soTay = nho.lay('sotay', []).filter(x => x && typeof x.t === 'string' && typeof x.n === 'string');
@@ -273,7 +275,7 @@ const but = (c, W, H) => { const d = Math.min(2, devicePixelRatio || 1); c.width
 if (KIEU) {
   const L = KIEU.lines, X = KIEU.idx, N = Math.ceil(L.length / 2), c = $('#det');
   let cot = 6, cw = 5, ch = 7, bang_ = 1, cao = 0, cap = 0, bt = false, nen;
-  const BT = ['#F4E4B8', '#C2412F'];
+  const BT = ['#FFF4DE', '#D8402A'];
   const mauO = i => i < 0 || i == null ? '#4a3a3a' : bt ? BT[thanh(i) > 1 ? 1 : 0] : MAU[thanh(i)];
   const oCao = () => 14 * ch + 3;
   const ve = W => {
@@ -289,7 +291,7 @@ if (KIEU) {
   const cauHtml = k => [0, 1].map(h => `<span class="${h ? 'bat' : 'luc'}">${thoat(L[2 * k + h] || '')}</span>`).join('');
   const den = (k, cuon) => { cap = Math.max(0, Math.min(N - 1, k)); $('#cap').innerHTML = cauHtml(cap) + `<small>Câu ${so(2 * cap + 1)} và ${so(2 * cap + 2)}</small>`; c.setAttribute('aria-valuenow', cap + 1); c.setAttribute('aria-valuetext', `Câu ${2 * cap + 1}: ${L[2 * cap]} ${L[2 * cap + 1] || ''}`); nen && to();
     if (cuon) { const r = c.getBoundingClientRect(), y = r.top + Math.floor(cap / cot) * cao; if (y < 260 || y > innerHeight - 140) scrollBy({ top: y - innerHeight * .6 }); } };
-  c.setAttribute('aria-valuemax', N); $('#r-truot').max = N - 1;
+  window.denCau = k => den(k >> 1); c.setAttribute('aria-valuemax', N); $('#r-truot').max = N - 1;
   const lay = e => { const r = c.getBoundingClientRect(), k = Math.floor((e.clientY - r.top) / cao) * cot + Math.floor((e.clientX - r.left) / cw); if (k >= 0 && k < N && k !== cap) den(k); };
   c.onpointermove = lay; c.onpointerdown = lay;
   c.onclick = () => { im(); const l = [...(X[2 * cap] || []), ...(X[2 * cap + 1] || [])].filter(i => i >= 0); cau(l); };
@@ -306,7 +308,8 @@ if (KIEU) {
     cuoi = hop.find(k => k > cuoi) ?? hop[0]; den(cuoi >> 1); $('#cau-bao').textContent = `Có ${so(hop.length)} câu. Đang ở câu ${so(cuoi + 1)}. Bấm Tìm lần nữa để sang câu sau.`;
   };
   // rạp: đọc giữa trời sao
-  let chay = false, phien = 0;
+  let chay = false, phien = 0, hat = true;
+  $('#r-hat').onclick = e => { hat = !hat; e.target.textContent = hat ? 'Đọc thường' : 'Ngâm nga'; if (chay) { im(); dien(cap); } };
   const veRap = k => { let n = 0; $('#rap-cau').innerHTML = [0, 1].map(h => `<span class="${h ? 'bat' : 'luc'}">${(L[2 * k + h] || '').split(/\s+/).map(w => { const co = /\p{L}/u.test(w), i = co ? tim((w.match(/[\p{L}\p{M}]+/u) || [''])[0]) : -1; return `<i${co ? ` data-n="${n++}" style="--m:${i < 0 ? '#fff' : MAU[thanh(i)]}"` : ''}>${thoat(w)}</i>`; }).join(' ')}</span>`).join(''); $('#r-truot').value = k; };
   async function dien(k, mot) {
     const p = ++phien; chay = true; $('#r-dung').textContent = 'Dừng'; T.dung(false);
@@ -315,7 +318,7 @@ if (KIEU) {
       for (let h = 0; h < 2 && p === phien; h++) {
         const ds = X[2 * k + h] || [], ok = ds.filter(i => i >= 0), goc = ds.map((i, j) => [i, j]).filter(x => x[0] >= 0).map(x => x[1]);
         T.xoa(); T.chom(ok); await cho(it ? 200 : h ? 650 : 900); if (p !== phien) return;
-        await cau(ok, j => { T.nhipDap(ok[j]); const e = $(`#rap-cau [data-n="${n + goc[j]}"]`); e && e.classList.add('da'); }, .95);
+        await cau(ok, j => { T.nhipDap(ok[j]); const e = $(`#rap-cau [data-n="${n + goc[j]}"]`); e && e.classList.add('da'); }, .95, hat);
         n += ds.length; if (p !== phien) return; await cho(350);
       }
       await cho(700); if (mot) break;
@@ -333,6 +336,81 @@ if (KIEU) {
   addEventListener('keydown', e => { if (e.key === 'Escape' && chay) nghi(); });
 } else $('#kieu').hidden = true;
 
+/* ---------- bản đồ cho thấy gì ---------- */
+const tam = (id, tieu, dan, hinh, chuThich) => `<div class="ph" id="${id}"><div class="rong"><h2>${tieu}</h2><p class="dan">${dan}</p></div>${hinh}${chuThich ? `<div class="rong"><p class="chu-thich">${chuThich}</p></div>` : ''}</div>`;
+const pt = (a, b) => so(Math.round(100 * a / b)) + '%';
+if (PH) {
+  const G = PH.giaDinh, P = PH.phuSong, Y = PH.lay.Viet74K, K = PH.khoangTrong, tt = PH.chuaRaDoi.theoThanh;
+  const GHEP = new Set('cấp cao,cấp cứu,cấp kỳ,cập cách,cập kỳ,lập luận,chấp chính,chấp chưởng,chấp chiếm,chấp chiếu,chấp chứa,hấp hơi,chập chồng,lập lại,tập tành,thấp thua'.split(',')); // từ ghép lẫn trong danh sách đếm máy
+  const onW = s => AM.on[s[1]].w, vanCuoi = s => AM.rimes[s[2]].w;
+  const TRONG = [['Cả bảng', null], ['r mà tròn môi', s => onW(s) === 'r' && !!AM.rimes[s[2]].g, `Ta có hoa, loan, khoe, tuy, nhưng trên ${so(K.r_oa.o)} chỗ kiểu <b>roa, roan, roe</b> thì ${K.r_oa.song ? so(K.r_oa.song) : 'không'} có tiếng nào đang dùng. Vài từ mượn như (cu) roa, ruy (băng) có trong danh sách, nhưng hiếm.`],
+    ['kh mang dấu ngã', s => onW(s) === 'kh' && s[3] === 3, `Âm <b>kh</b> gần như chỉ đi với giọng cao. Mang dấu ngã thì chỉ có ${PH.khNga.map(x => `<b>${thoat(x)}</b>`).join(' và ')} là đang dùng. Người ta xem đây là dấu vết của thời thanh điệu mới hình thành.`],
+    ['môi khép hai lần', s => ['b', 'm', 'ph', 'v'].includes(onW(s)) && /[mp]$/.test(vanCuoi(s)), `Mở đầu bằng môi (b, m, ph, v) rồi lại khép bằng môi (m, p) thì miệng hơi ngại: ${so(K.moi_moi.song)} tiếng đang dùng trên ${so(K.moi_moi.o)} chỗ, như ${K.moi_moi.vd.slice(0, 4).map(thoat).join(', ')}.`]];
+  const don = PH.coDon.map(x => tim(x[0])).filter(i => i >= 0 && !kin.has(i)).slice(0, 12);
+  const duNha = G.duSau.map(w => tim(w)).filter(i => i >= 0 && [0, 1, 2, 3, 4, 5].every(t => !kin.has(theoKhoa.get(khoa(S[i][1], S[i][2], t)))));
+  $('#ban-do').innerHTML =
+    tam('ph-bang', 'Khoảng một nửa tấm bảng còn trống', `Trải bầu trời ra thành một tấm bảng: mỗi cột là một vần, mỗi hàng là một âm đầu, sáu tầng là sáu thanh. Ô sáng là tiếng đang dùng, ô mờ là tiếng hiếm gặp, ô tối là tiếng chưa ra đời.`,
+      `<canvas class="hinh" id="v-bang" aria-label="Bảng ghép âm đầu, vần và thanh"></canvas><div class="rong"><p class="doc-o" id="o-bang" aria-live="polite">Rê tay lên bảng để xem từng tiếng, bấm để nghe.</p><div class="hang" id="nut-trong">${TRONG.map((x, k) => `<button type="button" data-k="${k}" aria-pressed="${!k}">${x[0]}</button>`).join('')}</div></div>`,
+      `Tầng thanh ngã vắng nhất: chỉ ${so(tt[3][2])} tiếng đang dùng, còn tầng thanh ngang có ${so(tt[0][2])}. Tỉ lệ trống dao động từ ${so(100 * PH.chuaRaDoi.tiLe)}% đến ${so(100 * PH.chuaRaDoi.chiTuDienVaKieu)}% tuỳ ta tin những danh sách nào.`) +
+    tam('ph-nua', `${so(P.tabidots['50'])} tiếng này gánh nửa lời ta nói`, `Đếm trong một kho báo chí và phụ đề phim, cứ hai tiếng thì một tiếng nằm trong đám dưới đây. Càng hay gặp, chữ càng to. Bấm vào để nghe.`,
+      `<div class="rong"><div class="hinh" id="v-nua">${P.dungDau.map((w, k) => { const i = tim(w); return i < 0 || kin.has(i) ? '' : tu(i).replace('style="', `style="font-size:${(20 + 92 * Math.pow(1 / (1 + k * .16), .72)).toFixed(0)}px;`); }).join(' ')}</div></div>`,
+      `Để gặp 90% số lượt cần ${so(P.tabidots['90'])} tiếng, 99% thì ${so(P.tabidots['99'])}. Đếm lại bằng một bảng tần suất khác, một nửa là ${so(P.wordfreq['50'])} tiếng. Ngôn ngữ nào cũng vậy: ít tiếng gánh phần lớn lời nói.`) +
+    tam('ph-nha', `${so(G.duSau.length)} gia đình đủ mặt sáu thanh`, `Giữ nguyên âm đầu và vần, chỉ đổi thanh, ta được một nhà sáu anh em. Có ${so(G.tong)} nhà như thế, nhưng rất ít nhà mà cả sáu tiếng đều đang được dùng. Chọn một nhà rồi nghe cả sáu.`,
+      `<div class="rong"><div class="hinh" id="v-nha"></div><div class="hang nut"><button type="button" class="chinh" id="nha-nghe">Nghe cả nhà</button></div><div class="ds-nha">${duNha.map(i => `<button type="button" class="tu" data-nha="${i}">${thoat(chu(i))}</button>`).join('')}</div>
+      <h3 class="tieu-nho">Còn “tên” thì không có anh em</h3><p>Tền, tển, tễn, tến, tện đều không có trong danh sách nào. Đây là vài tiếng một mình như vậy, bấm để nghe năm chỗ trống bên cạnh.</p><div class="ds-nha">${don.map(i => `<button type="button" class="tu" data-nha="${i}">${thoat(chu(i))}</button>`).join('')}</div></div>`,
+      `Có ${so(Object.values(G.thieuMot).reduce((a, b) => a + b))} nhà chỉ thiếu đúng một thanh, trong đó ${so(G.thieuMot['ngã'])} nhà thiếu thanh ngã.${duNha.length < G.duSau.length ? ` Có ${so(G.duSau.length - duNha.length)} nhà lẫn tiếng tục nên không bày ra đây.` : ''}`) +
+    tam('ph-ap', 'Vần “âp” cứ chập chờn', `Vần “âp” rất hay mở đầu từ láy. Đọc liền một hơi, bạn thử xem có thấy chúng cùng tả một kiểu: lúc có lúc không, lúc lên lúc xuống.`,
+      `<div class="hinh" id="v-ap">${Y.viDuAp.filter(x => !GHEP.has(x) && !x.split(' ').some(t => tim(t) < 0 || kin.has(tim(t)))).slice(0, 84).map((x, k) => `<button type="button" class="tu" data-ap="${thoat(x)}" style="--k:${k * 37 % 23};--m:${MAU[thanh(tim(x.split(' ')[1]))]}">${thoat(x)}</button>`).join('')}</div>`,
+      `So với từ ghép thường, vần này đứng đầu từ láy nhiều gấp ${so(Y.van[0].lan, 1)} lần. Phép đếm chỉ nói được đến đó, còn cái nghĩa “chập chờn” là do người nghe nhận ra. Hai tiếng của từ láy cũng hay cùng một bậc giọng, cao đi với cao, thấp đi với thấp: ${pt(Y.cungBac, 1)}, so với ${pt(Y.cungBacKhacPhuAm, 1)} ở các cặp khác âm đầu.`);
+  // bảng ghép
+  const c = $('#v-bang'), hOn = AM.on.length, rOn = AM.rimes.length;
+  let b = null, chonLoc = 0, tro = -1;
+  const veBang = W => {
+    const doc = W < 700, cot = doc ? hOn * 6 : rOn, hg = doc ? rOn : hOn * 6, ke = doc ? 5 : 9, w = (W - (doc ? ke * 5 : 0)) / cot, h = doc ? 5.2 : Math.max(3.6, Math.min(5, W / 330)), H = hg * h + (doc ? 0 : ke * 5), g = but(c, W, H);
+    b = { doc, w, h, ke, o: s => { const k = s[3] * hOn + s[1]; return doc ? [k * w + s[3] * ke, s[2] * h] : [s[2] * w, k * h + s[3] * ke]; } };
+    const f = TRONG[chonLoc][1];
+    for (const s of S) { const [x, y] = b.o(s), ngoai = f && !f(s); g.globalAlpha = ngoai ? (s[5] ? .13 : .04) : s[5] === 2 ? 1 : s[5] ? .42 : f ? .3 : .11; g.fillStyle = MAU[s[3]]; g.fillRect(x, y, Math.max(1, w - (doc ? .4 : .9)), Math.max(1, h - .8)); }
+    if (tro >= 0) { const [x, y] = b.o(S[tro]); g.globalAlpha = 1; g.strokeStyle = '#fff'; g.lineWidth = 2; g.strokeRect(x - 2, y - 2, w + 3, h + 3); }
+  };
+  const lamLai = tamVe(c, veBang);
+  const timO = e => {
+    const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, tang = (v, d) => { const cao = hOn * d, t = Math.min(5, Math.max(0, Math.floor(v / (cao + b.ke)))); return [t, Math.min(hOn - 1, Math.max(0, Math.floor((v - t * (cao + b.ke)) / d)))]; };
+    const [t, o] = b.doc ? tang(x, b.w) : tang(y, b.h), v = Math.floor(b.doc ? y / b.h : x / b.w); return theoKhoa.get(khoa(o, v, t)) ?? -1;
+  };
+  const xemO = i => { if (i === tro || i < 0) return; tro = i; lamLai(); $('#o-bang').innerHTML = `<b class="to-o" style="--m:${MAU[thanh(i)]}">${thoat(chu(i))}</b> ${coi(i)}`; };
+  c.onpointermove = e => xemO(timO(e)); c.onclick = e => { const i = timO(e); xemO(i); if (i >= 0) { im(); noi(i); } };
+  $('#nut-trong').onclick = e => { const k = e.target.dataset.k; if (k === undefined) return; chonLoc = +k; tro = -1; lamLai(); $$('#nut-trong button').forEach((x, j) => x.setAttribute('aria-pressed', j === chonLoc)); $('#o-bang').innerHTML = TRONG[chonLoc][2] || 'Rê tay lên bảng để xem từng tiếng, bấm để nghe.'; };
+  // một nhà sáu anh em
+  let nha = [];
+  const veNhaSau = i => { nha = [0, 1, 2, 3, 4, 5].map(t => theoKhoa.get(khoa(S[i][1], S[i][2], t))).filter(j => j !== undefined);
+    $('#v-nha').innerHTML = nha.map(j => `<button type="button" data-i="${j}"${loai(j) === 2 ? '' : ' class="vang"'} style="--m:${MAU[thanh(j)]}"><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="${net(j)}"/></svg><b>${thoat(chu(j))}</b><span>${THANH[thanh(j)]}</span></button>`).join('');
+    $$('.ds-nha button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.nha === i)); };
+  const ngheNha = () => { im(); const n = nha; cau(n, k => $$('#v-nha button').forEach((x, j) => x.classList.toggle('dang', j === k)), .8).then(() => n === nha && $$('#v-nha button').forEach(x => x.classList.remove('dang'))); };
+  if (duNha.length) veNhaSau(duNha.find(i => chu(i) === 'la') ?? duNha[0]);
+  $$('.ds-nha').forEach(d => { d.onclick = e => { if (e.target.dataset.nha) { veNhaSau(+e.target.dataset.nha); ngheNha(); const y = $('#v-nha').getBoundingClientRect(); if (y.top < 0) scrollBy({ top: y.top - 80 }); } }; }); $('#nha-nghe').onclick = ngheNha;
+  $('#v-ap').onclick = e => { if (e.target.dataset.ap) { im(); cau(e.target.dataset.ap.split(' ').map(tim)); } };
+  // dưới tấm dệt
+  if (KIEU) {
+    const LB = PH.lucBat, V = PH.kieuVon, vt = LB.tracTheoViTri, cotVe = a => a.map((p, k) => `<li class="${k % 2 ? 'khoa-l' : ''}"><i style="height:${(100 * p).toFixed(1)}%"></i><span>${so(100 * p)}%</span><b>${k + 1}</b></li>`).join('');
+    $('#kieu-sau').innerHTML =
+      tam('ph-luat', 'Chỗ nào chặt, chỗ nào lơi', `Phần đỏ là tỉ lệ tiếng trắc (hỏi, ngã, sắc, nặng) ở từng chỗ trong câu, đếm trên cả ${so(KIEU.lines.length)} câu. Tiếng thứ hai, tư, sáu, tám gần như bị khoá cứng: bằng, trắc, bằng, bằng. Những chỗ còn lại thì thả tự do, bằng trắc ngang ngửa.`,
+        `<div class="rong"><div class="hinh cot-luat"><ol style="--n:6" aria-label="Câu sáu">${cotVe(vt[6])}</ol><ol style="--n:8" aria-label="Câu tám">${cotVe(vt[8])}</ol></div><h3 class="tieu-nho">${so(LB.phaLuat.length)} câu bước ra khỏi khuôn</h3><p>Tất cả đều là câu sáu, và đều ngắt làm đôi, ba tiếng rồi ba tiếng. Bấm để nghe.</p><ul id="ds-pha">${LB.phaLuat.map(([n, t]) => `<li><button type="button" class="tu" data-cau="${n}">${thoat(t)}</button> <span class="nho">câu ${so(n)}</span></li>`).join('')}</ul></div>`, '') +
+      tam('ph-vang', 'Những tiếng Kiều không nói', `Bản Kiều dùng ở đây dài ${so(V.luot)} tiếng mà không có lấy một lần <b>nếu</b>, <b>bị</b>, <b>hiểu</b> hay <b>đúng</b>. Đây là những tiếng hôm nay ta dùng luôn miệng mà không gặp trong truyện.`,
+        `<div class="rong"><div class="hinh" id="v-vang">${V.nayHayDungMaKieuKhongCo.map(w => { const i = tim(w); return i < 0 || kin.has(i) ? '' : tu(i); }).join(' ')}</div></div>`, `Cả truyện dùng ${so(V.khacNhau)} tiếng khác nhau, ${so(V.motLan)} tiếng trong đó chỉ xuất hiện đúng một lần. Gặp nhiều nhất là ${V.hayGap.slice(0, 5).map(x => `“${thoat(x[0])}” (${so(x[1])} lần)`).join(', ')}. Bản Kiều khác có thể khác.`);
+    $('#ds-pha').onclick = e => { const n = e.target.dataset.cau; if (n) { im(); cau(KIEU.idx[n - 1].filter(i => i >= 0)); } };
+  }
+} else $('#ban-do').hidden = true;
+
+/* ---------- cách làm ---------- */
+$('#cach').innerHTML = [
+  ['Ghép ra bầu trời', `Chúng tôi viết lại luật ghép âm của tiếng Việt thành chương trình rồi cho ghép hết. Mỗi ngôi sao là một âm: “lý” và “lí” là một, còn tr với ch, s với x, r với d với gi vẫn tách riêng theo chính tả. Trên trời, sáu nhánh là sáu thanh. Đi từ tâm ra rìa là đi qua các vần, đi ngang nhánh là đi qua các âm đầu.`],
+  ['Thế nào là chưa ra đời', `Là không có trong danh sách nào chúng tôi tra. Không có nghĩa là chưa ai từng nói. Có thể ở đâu đó một vùng quê vẫn gọi, một đứa bé vẫn bập bẹ tiếng ấy. Đổi danh sách thì con số cũng đổi, nên xin chỉ nói là khoảng một nửa.`],
+  ['Giọng đọc', `Không có bản thu nào. Mỗi tiếng được tính ra từ đầu ngay trong trình duyệt: dây thanh rung, luồng hơi đi qua khoang miệng, cao độ uốn theo thanh. Giọng theo chuẩn Bắc, sáu thanh. Nghe còn ra máy, mong bạn rộng lượng.`],
+  ['Bản Kiều', `Ghép từ hai bản số hoá trên mạng, sửa một số lỗi in. Hai bản nhiều khả năng chung một gốc nên đối chiếu chéo không mạnh, và câu 308 đến 400 chỉ có ở một bản. Nếu bạn thuộc một bản khác, vài chữ sẽ khác.`],
+  ['Nguồn', `Danh sách từ của Hồ Ngọc Đức (qua duyet/vietnamese-wordlist), vietnameselanguage/syllable, hunspell-vi, tần suất tabidots/vn-freqs (Leipzig Corpora và OpenSubtitles 2016) và wordfreq. Văn bản Kiều từ 1ec5/hunspell-vi và duyet/truyenkieu-word2vec. Mọi con số trên trang do các chương trình trong thư mục nghien-cuu đếm ra và chạy lại được.`],
+  ['Riêng tư', `Tên bạn gõ và những từ bạn đặt nghĩa chỉ nằm trong trình duyệt này.`]
+].map(([t, d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join('');
+
 /* ---------- trên màn hình đang có gì ---------- */
 var trenMan = new Set();
 const mat = new IntersectionObserver(es => {
@@ -344,8 +422,8 @@ $$('main>section').forEach(s => mat.observe(s));
 let canh = 'mo';
 const giua = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting && !document.body.classList.contains('khoa')) {
   const id = e.target.id; if (id === canh) continue; canh = id;
-  if (id === 'chua-ra-doi') { bang.hidden = true; T.xoa(); tamTrai(); T.bay(moi, { ms: it ? 0 : 1600 }); }
-  if (id === 'mo') { tamTrai(); if (ten && !$('#kq').hidden) T.chom(ten.ds.map(x => x[0])); else { T.xoa(); T['veNhà'](); } }
+  if (id === 'chua-ra-doi') { bang.hidden = true; T.xoa(); tamTrai(); T.bay(moi, { ms: it ? 0 : 1600 }); T.chom([moi], { khung: false, mo: .35 }); }
+  if (id === 'mo') { tamTrai(); if (ten && !$('#kq').hidden) T.chom(ten.ds.map(x => x[0])); else { T.xoa(); T.veNha(); } }
 } }, { rootMargin: '-49% 0px -49% 0px' });
 $$('main>section').forEach(s => giua.observe(s));
 datMoi(boc(), false);

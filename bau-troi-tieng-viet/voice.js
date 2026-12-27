@@ -186,7 +186,8 @@ function vietAm(B, S, t0, C) {
   if (S.g) L[1] = O.c === 'moi' || O.c === 'hong' || O.c === 'mac' ? Math.min(L[1], 800) : 0.6 * L[1] + 0.4 * 800;
   var nP = 0.55 + 0.45 * n, dO = O.ms * ms * nP * NUM.oDai, tr = t0 + dO, vong = tr;     // tr: release; vong: voicing starts
   // --- onset
-  B.gay.giu(t0); B.kin.giu(t0); B.mui.giu(t0);
+  B.gay.giu(t0).den(t0 + 0.012, 0); B.kin.giu(t0); B.ah.giu(t0); if (O.k !== 'mui') B.mui.giu(t0).den(t0 + 0.018, 0);
+  if (O.k !== 'xat' && O.k !== 'rung') B.af.giu(t0).den(t0 + 0.004, 0);
   function xatDat(ten, t) { B.xat.push([t, ten === 'mac' ? xatMac(V0) : ON_XAT[ten]]); }
   if (O.k === 'tac') {
     B.av.den(t0 + 0.004, 0); B.kin.den(t0 + 0.005, 0); dat(B, t0 + dO * 0.7, L); giuF(B, tr);
@@ -218,7 +219,7 @@ function vietAm(B, S, t0, C) {
   } else if (O.k === 'mui' || O.k === 'ben') {
     var F = O.F.slice(); if (O.k === 'mui') F[1] = 0.7 * F[1] + 0.3 * L[1]; else F[1] += 0.15 * (V0[1] - 1300);
     dat(B, t0 + 0.022, F); giuF(B, tr - 0.007);
-    if (O.k === 'mui') { B.khong.den(t0, O.z); B.mui.den(t0 + 0.014, 1).giu(tr - 0.004).den(tr + 0.03, 0.12).den(tr + 0.06, 0); }
+    if (O.k === 'mui') { B.khong.den(t0, O.z); B.mui.giu(t0).den(t0 + 0.014, 1).giu(tr - 0.004).den(tr + 0.03, 0.12).den(tr + 0.06, 0); }
     B.av.den(t0 + 0.024, O.k === 'mui' ? NUM.murO : 0.55).giu(tr - 0.008).den(tr + 0.012, 0.97);
   } else { // bare vowel: soft glottal onset
     dat(B, t0 + 0.004, V0); giuF(B, tr); vong = t0 + 0.004;
