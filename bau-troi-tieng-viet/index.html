@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bầu trời tiếng Việt</title>
+<meta name="claude:search" content="Bản đồ sao của tiếng Việt: mỗi âm tiết đọc được là một ngôi sao, xếp thành thiên hà sáu nhánh theo sáu thanh. Người xem gõ tên mình để thấy tên thành chòm sao và nghe giai điệu của nó, chạm vào sao để nghe giọng đọc tổng hợp ngay trong trình duyệt, đặt nghĩa cho những tiếng chưa có trong từ điển, và xem cả Truyện Kiều như một tấm dệt màu theo thanh. An interactive galaxy map of Vietnamese syllables with a synthetic voice, a playground for words not yet born, and the Tale of Kiều as a woven tapestry of tones.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#160D12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap&subset=vietnamese">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<canvas id="troi" aria-hidden="true"></canvas>
+<div id="nhan" aria-hidden="true"></div>
+
+<div class="goc">
+  <button id="tieng" type="button" aria-pressed="true">Tắt tiếng</button>
+</div>
+
+<main id="trang">
+<section id="mo" class="thoang">
+  <div class="khoi">
+    <div id="mo-dau">
+      <h1>Bầu trời tiếng Việt</h1>
+      <p class="dan">Mỗi ngôi sao là một tiếng mà miệng người Việt đọc được. Sao sáng là tiếng ta vẫn dùng. Sao mờ là tiếng chưa từ điển nào ghi nghĩa.</p>
+    </div>
+    <form id="f-ten" autocomplete="off">
+      <label for="ten">Gõ tên bạn</label>
+      <div class="hang">
+        <input id="ten" name="ten" type="text" maxlength="90" spellcheck="false" autocapitalize="words" enterkeyhint="go">
+        <button class="chinh" type="submit">Thắp sao</button>
+      </div>
+      <p class="nho" id="goi-y">Hoặc một câu bạn thích, có dấu. Chưa biết gõ gì thì thử <button type="button" class="chu" data-thu="Hồ Xuân Hương">Hồ Xuân Hương</button> hay <button type="button" class="chu" data-thu="Trời xanh mây trắng nắng vàng">một câu có đủ trời mây</button>.</p>
+    </form>
+    <div id="kq" hidden>
+      <div id="khuc" class="khuc"></div>
+      <div id="kq-loi" aria-live="polite"></div>
+      <div class="hang nut">
+        <button type="button" class="chinh" id="nghe-lai">Nghe lại</button>
+        <button type="button" id="ten-khac">Gõ tên khác</button>
+        <button type="button" id="vao-bay">Bay giữa các sao</button>
+      </div>
+    </div>
+  </div>
+  <a class="xuong" href="#chua-ra-doi">Xuống dưới, có một tiếng đang chờ bạn đặt nghĩa</a>
+</section>
+
+<section id="chua-ra-doi" class="thoang">
+  <div class="khoi">
+    <h2>Những tiếng chưa ra đời</h2>
+    <p class="dan">Tiếng Việt ghép từ phụ âm đầu, vần và thanh. Ghép hết các mảnh ấy ta được <b data-so="tong"></b> tiếng, nhưng từ điển và sách báo mới dùng <b data-so="dung"></b>. Phần còn lại đọc lên nghe rất Việt, chỉ là chưa ai cho chúng một nghĩa.</p>
+    <div id="moi" aria-live="polite"></div>
+    <div class="hang nut">
+      <button type="button" class="chinh" id="moi-nghe">Nghe</button>
+      <button type="button" id="moi-khac">Tiếng khác</button>
+    </div>
+    <div id="moi-gan"></div>
+    <form id="f-nghia" autocomplete="off">
+      <label for="nghia">Theo bạn, “<span class="chu-moi"></span>” nghĩa là gì?</label>
+      <textarea id="nghia" rows="2" maxlength="160" placeholder="ví dụ: cái im lặng dễ chịu giữa hai người thân"></textarea>
+      <div class="hang">
+        <label class="an" for="loai">Từ loại</label>
+        <select id="loai"><option>danh từ</option><option>động từ</option><option>tính từ</option><option>thán từ</option><option>từ tượng thanh</option></select>
+        <button class="chinh" type="submit">Khai sinh</button>
+      </div>
+      <p class="nho" id="nghia-bao" role="status"></p>
+    </form>
+  </div>
+  <div id="so-tay" hidden>
+    <h3>Từ điển của riêng bạn</h3>
+    <p class="nho">Chỉ nằm trong trình duyệt này, không gửi đi đâu.</p>
+    <ul></ul>
+  </div>
+</section>
+
+<section id="ban-do"></section>
+
+<section id="kieu">
+  <div class="rong">
+    <h2>Cả Truyện Kiều trên một tấm dệt</h2>
+    <p class="dan">Mỗi ô là một tiếng, màu là thanh của tiếng ấy. Đọc từ trên xuống là một cặp lục bát, sáu tiếng rồi tám tiếng. Đi từ trái sang phải là đi hết <b data-so="kieu"></b> câu thơ. Lướt tay trên tấm dệt để đọc.</p>
+  </div>
+  <div id="doc-kieu">
+    <div class="rong">
+      <p id="cap" aria-live="off"></p>
+      <div class="hang nut">
+        <button type="button" class="chinh" id="k-doc">Nghe từ đây</button>
+        <button type="button" id="k-boi">Bói một quẻ Kiều</button>
+        <button type="button" id="k-bt" aria-pressed="false">Chỉ xem bằng và trắc</button>
+      </div>
+    </div>
+  </div>
+  <canvas id="det" tabindex="0" role="slider" aria-label="Tấm dệt Truyện Kiều, dùng phím mũi tên để đi từng cặp câu" aria-valuemin="1" aria-valuemax="1627" aria-valuenow="1"></canvas>
+  <div class="rong">
+    <div id="chu-giai"></div>
+    <form id="f-cau" autocomplete="off">
+      <label for="cau">Tìm một chữ trong Kiều</label>
+      <div class="hang"><input id="cau" type="text" maxlength="60" spellcheck="false" placeholder="ví dụ: trăng"><button type="submit">Tìm</button></div>
+      <p class="nho" id="cau-bao" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section id="cach-lam">
+  <div class="rong">
+    <h2>Cách làm</h2>
+    <div id="cach"></div>
+  </div>
+</section>
+</main>
+
+<aside id="sao" hidden aria-label="Tiếng đang chọn"></aside>
+
+<div id="hud" hidden>
+  <form id="f-tim" autocomplete="off">
+    <label class="an" for="tim">Tìm một tiếng</label>
+    <input id="tim" type="text" maxlength="60" spellcheck="false" placeholder="Tìm một tiếng, một câu">
+    <button type="submit">Tìm</button>
+  </form>
+  <div class="loc" role="group" aria-label="Lọc sao"></div>
+  <button type="button" id="ra">Về trang</button>
+</div>
+
+<div id="rap" hidden role="region" aria-label="Đọc Kiều giữa trời sao">
+  <p id="rap-cau"></p>
+  <div class="hang nut">
+    <button type="button" id="r-lui">Lùi</button>
+    <button type="button" class="chinh" id="r-dung">Dừng</button>
+    <button type="button" id="r-toi">Tới</button>
+    <button type="button" id="r-ra">Về trang</button>
+  </div>
+  <label class="an" for="r-truot">Vị trí trong Truyện Kiều</label>
+  <input id="r-truot" type="range" min="0" max="1626" value="0">
+</div>
+
+<dialog id="the" aria-label="Thẻ từ mới"><div id="the-trong"></div></dialog>
+
+<script src="data/am.js"></script>
+<script src="data/kieu.js"></script>
+<script src="data/phathien.js"></script>
+<script src="voice.js"></script>
+<script src="sky.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
