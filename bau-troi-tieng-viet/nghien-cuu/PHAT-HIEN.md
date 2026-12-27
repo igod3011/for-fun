@@ -37,7 +37,7 @@ Kiểm tra lại với Viet22K: gấp 3,8 lần. Phép thử chỉ chứng minh 
 Kiểm tra lại: ở những chữ được tự do, Kiều dùng 51,7% thanh trắc, sát với tiếng Việt ngày nay (53,0%; wordfreq 55,2%). Luật thơ thì cổ điển; phép đếm là của chúng tôi, trên văn bản này. Nhịp 3/3 do chúng tôi đọc từng câu, không phải máy nhận. (`lucBat`)
 
 **12. Kiều không có chữ "nếu", cũng không có chữ "bị".** Cả "đúng" và "hiểu" cũng không. Truyện dùng 2.364 tiếng khác nhau trong 22.778 lượt; 182 tiếng chiếm nửa truyện. Một mẫu tiếng Việt ngày nay dài bằng thế chỉ có khoảng 2.120 đến 2.190 tiếng.
-Kiểm tra lại trên hai bản gốc chưa sửa: cả bốn chữ đều 0 lần. Bản Kiều khác có thể khác. Mẫu ngày nay là bốc ngẫu nhiên từ bảng tần số, không phải một tác phẩm. (`kieuVon`)
+Kiểm tra lại trên hai bản gốc chưa sửa: cả bốn chữ đều 0 lần. Bản Kiều khác có thể khác. Danh sách tiếng vắng mặt do máy lập còn lẫn tiếng khác cách đọc: “toàn” vắng nhưng truyện có “tuyền” (vẹn tuyền, câu 599, 2545), nên trang đã bỏ. Mẫu ngày nay là bốc ngẫu nhiên từ bảng tần số, không phải một tác phẩm. (`kieuVon`)
 
 ## Hai câu thơ đáng dừng lại
 
@@ -55,6 +55,12 @@ Kiểm tra lại trên hai bản gốc chưa sửa: cả bốn chữ đều 0 l�
 - 3.253 cặp vần trong Kiều đều là vần bằng; 1.940 cặp (60%) khớp hẳn, còn lại là vần thông. (`gieoVan`)
 - 5 câu sáu có đủ sáu thanh, ví dụ câu 1193 "Tẻ vui cũng một kiếp người". (`sauThanh`)
 - Tiếng chưa có nhưng nghe như đã có, theo mô hình: bâm, cại, đấp, cợ, cừng, hần. Mô hình phân biệt đúng 85% cặp có/chưa có. (`moHinh.dangLeDaCo`)
+
+## Sửa sau khi soát lại
+
+- “Nhừa” (giọng nhừa nhựa) là tiếng thật mà danh sách bỏ sót, nên “nhựa” không được kể là tiếng một mình.
+- Tiếng mời người đọc đặt nghĩa không lấy từ `moHinh.dangLeDaCo` nữa: danh sách ấy lẫn nhiều từ địa phương (lước, cại, tẹ, đải). Trang dùng danh sách chọn tay trong `page.js`.
+- Thứ hạng của họ như “nguyễn” không đáng tin, vì kho chữ gộp tên riêng.
 
 ## Cách làm
 

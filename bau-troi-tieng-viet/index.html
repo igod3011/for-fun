@@ -24,7 +24,7 @@
   <div class="khoi">
     <div id="mo-dau">
       <h1>Bầu trời tiếng Việt</h1>
-      <p class="dan">Mỗi ngôi sao là một tiếng mà miệng người Việt đọc được. Sao sáng là tiếng ta vẫn dùng. Sao mờ là tiếng chưa từ điển nào ghi nghĩa.</p>
+      <p class="dan">Mỗi ngôi sao là một tiếng mà miệng người Việt đọc được. Sao sáng là tiếng ta vẫn dùng. Sao mờ là tiếng đọc lên nghe rất Việt mà chúng tôi chưa thấy ai ghi nghĩa.</p>
     </div>
     <form id="f-ten" autocomplete="off">
       <label for="ten">Gõ tên bạn</label>
@@ -34,27 +34,30 @@
       </div>
       <p class="nho" id="goi-y">Hoặc một câu bạn thích, có dấu. Chưa biết gõ gì thì thử <button type="button" class="chu" data-thu="Hồ Xuân Hương">Hồ Xuân Hương</button> hay <button type="button" class="chu" data-thu="Trời xanh mây trắng nắng vàng">một câu có đủ trời mây</button>.</p>
     </form>
-    <div id="kq" hidden>
+    <div id="kq" role="group" tabindex="-1" hidden>
       <div id="khuc" class="khuc"></div>
-      <div id="kq-loi" aria-live="polite"></div>
+      <div id="kq-loi"></div>
       <div class="hang nut">
         <button type="button" class="chinh" id="nghe-lai">Nghe lại</button>
-        <button type="button" id="ten-khac">Gõ tên khác</button>
+        <button type="button" id="giu-anh">Lấy ảnh</button>
+        <button type="button" id="ten-khac">Tên khác</button>
       </div>
     </div>
   </div>
-  <p class="xuong"><a href="#chua-ra-doi">Một tiếng đang chờ bạn đặt nghĩa</a> <button type="button" class="chu" id="vao-bay">Bay giữa các sao</button></p>
+  <p class="xuong"><a href="#chua-ra-doi">Đặt nghĩa cho một tiếng mới</a> <button type="button" class="chu" id="vao-bay">Bay giữa các sao</button></p>
 </section>
 
 <section id="chua-ra-doi" class="thoang">
   <div class="khoi">
     <h2>Những tiếng chưa ra đời</h2>
-    <p class="dan">Tiếng Việt ghép từ phụ âm đầu, vần và thanh. Ghép hết các mảnh ấy ta được <b data-so="tong"></b> tiếng, nhưng tra mọi danh sách có trong tay mới thấy <b data-so="dung"></b>, kể cả những tiếng rất hiếm. Phần còn lại đọc lên nghe rất Việt, chỉ là chưa ai cho chúng một nghĩa.</p>
+    <p class="dan">Mỗi tiếng Việt ghép từ âm đầu, vần và thanh. Ghép hết các mảnh ấy ta được <b data-so="tong"></b> tiếng, nhưng tra hết những danh sách có trong tay chỉ thấy <b data-so="dung"></b>, kể cả những tiếng rất hiếm. Phần còn lại vẫn đọc được, vẫn viết được, chỉ là chúng tôi chưa thấy ai ghi nghĩa. Có thể bạn biết một tiếng mà chúng tôi bỏ sót.</p>
     <div id="moi" aria-live="polite"></div>
     <div class="hang nut">
       <button type="button" class="chinh" id="moi-nghe">Nghe</button>
       <button type="button" id="moi-khac">Tiếng khác</button>
+      <button type="button" id="moi-co">Quê tôi có tiếng này</button>
     </div>
+    <p class="nho" id="moi-bao" role="status"></p>
     <div id="moi-gan"></div>
     <form id="f-nghia" autocomplete="off">
       <label for="nghia">Theo bạn, “<span class="chu-moi"></span>” nghĩa là gì?</label>
@@ -86,9 +89,10 @@
     <div class="rong">
       <p id="cap" aria-live="off"></p>
       <div class="hang nut">
+        <button type="button" id="k-lui" aria-label="Cặp câu trước">‹</button>
+        <button type="button" id="k-toi" aria-label="Cặp câu sau">›</button>
         <button type="button" class="chinh" id="k-doc">Nghe từ đây</button>
-        <button type="button" id="k-boi">Bói một quẻ Kiều</button>
-        <button type="button" id="k-bt" aria-pressed="false">Chỉ xem bằng và trắc</button>
+        <button type="button" id="k-boi">Bói Kiều</button>
       </div>
     </div>
   </div>
@@ -96,6 +100,7 @@
   </div>
   <div class="rong">
     <div id="chu-giai"></div>
+    <div class="hang nut"><button type="button" id="k-bt" aria-pressed="false">Chỉ xem bằng và trắc</button></div>
     <form id="f-cau" autocomplete="off">
       <label for="cau">Tìm một chữ trong Kiều</label>
       <div class="hang"><input id="cau" type="text" maxlength="60" spellcheck="false" placeholder="ví dụ: trăng"><button type="submit">Tìm</button></div>

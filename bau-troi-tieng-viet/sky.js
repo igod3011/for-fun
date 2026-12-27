@@ -437,7 +437,7 @@ function mo(canvas, AM, opts) {
       var g = p.seg[j]; if (g <= 0) continue; var A = pt[j - 1], B = pt[j], dx = B[0] - A[0], dy = B[1] - A[1], d = Math.hypot(dx, dy); if (d < 2) continue;
       var gap = Math.min(9, d * .2) / d, e = 1 - Math.pow(1 - g, 2.2), s0 = gap, s1 = mix(gap, 1 - gap, e), x0 = A[0] + dx * s0, y0 = A[1] + dy * s0, x1 = A[0] + dx * s1, y1 = A[1] + dy * s1;
       var gr = octx.createLinearGradient(A[0], A[1], B[0], B[1]); gr.addColorStop(0, rgba(pale(COL[L.T[ids[j - 1]]], .35), 1)); gr.addColorStop(1, rgba(pale(COL[L.T[ids[j]]], .35), 1)); octx.strokeStyle = gr;
-      octx.globalAlpha = a * .10; octx.lineWidth = 7; octx.beginPath(); octx.moveTo(x0, y0); octx.lineTo(x1, y1); octx.stroke(); octx.globalAlpha = a * .78; octx.lineWidth = 1.15; octx.stroke();
+      var beo = ids.length < 7 ? 1.9 : 1.3; octx.globalAlpha = a * .13; octx.lineWidth = 9; octx.beginPath(); octx.moveTo(x0, y0); octx.lineTo(x1, y1); octx.stroke(); octx.globalAlpha = a * .85; octx.lineWidth = beo; octx.stroke();
       if (g < 1) { octx.globalAlpha = a; var h = glow(L.T[ids[j]]); octx.drawImage(h, x1 - 17, y1 - 17, 34, 34); }
     }
     if (p.at >= ids.length - 1 && p.seg[ids.length - 1] >= 1 && ids.length > 1 && !still()) { // a light keeps walking the figure
@@ -447,8 +447,8 @@ function mo(canvas, AM, opts) {
     var done = new Set(), taken = [];
     for (j = 0; j < ids.length; j++) {
       var i = ids[j], on = p.seg[j] >= 1; if (done.has(i)) continue; if (on || p.auto === false) done.add(i); else continue;
-      var c = pt[j], r = (on ? 15 : 7) + starPx(i) * 1.6; octx.globalAlpha = a * (on ? 1 : .35); octx.drawImage(glow(L.T[i]), c[0] - r, c[1] - r, r * 2, r * 2);
-      if (p.nhan && on) tag(i, c, a, taken, ids.length > 8 ? 17 : 23);
+      var c = pt[j], r = (on ? ids.length < 7 ? 24 : 16 : 7) + starPx(i) * 1.6; octx.globalAlpha = a * (on ? 1 : .35); octx.drawImage(glow(L.T[i]), c[0] - r, c[1] - r, r * 2, r * 2);
+      if (p.nhan && on) tag(i, c, a, taken, ids.length > 8 ? 17 : ids.length > 4 ? 23 : 29);
     }
     octx.globalAlpha = 1;
   }
@@ -589,8 +589,8 @@ function mo(canvas, AM, opts) {
   function doiThanh(i, t) { var s = AM.s[i], j = L.index.get((s[1] * 512 + s[2]) * 8 + t); return j == null ? -1 : j; }
   // fly from star to star, lighting each, then step back to show the whole figure. onToi(k,i) may return a promise (e.g. the voice).
   async function dan(ids, o) {
-    o = o || {}; ids = ids.filter(function (i) { return i >= 0; }); if (!ids.length) return false; var c = chom(ids, { tay: true, khung: false, mo: .8 }), me = path, k;
-    for (k = 0; k < ids.length; k++) { var ok = await bay(ids[k], { ms: o.ms, zoom: o.zoom || 7 }); if (path !== me) return false; if (!ok && o.dungKhiCham) return false; c.buoc(k); if (k) me.seg[k] = 1, arrive(me, k); if (o.onToi) await o.onToi(k, ids[k]); if (path !== me) return false; }
+    o = o || {}; ids = ids.filter(function (i) { return i >= 0; }); if (!ids.length) return false; var c = chom(ids, { tay: true, khung: false, mo: o.mo != null ? o.mo : .3, ms: (o.ms || 1250) / .72 }), me = path, k;
+    for (k = 0; k < ids.length; k++) { if (k && !still()) step(me, k); var ok = await bay(ids[k], { ms: o.ms, zoom: o.zoom || 4.2 }); /* the line follows the camera */ if (path !== me) return false; if (!ok && o.dungKhiCham) return false; c.buoc(k); if (k) me.seg[k] = 1, arrive(me, k); if (o.onToi) await o.onToi(k, ids[k]); if (path !== me) return false; }
     if (o.khung !== false) await khung(ids, { ms: o.msKhung }); return true;
   }
   rend = null; if (canGL) try { rend = glRenderer(); } catch (e) { if (window.console) console.warn(e); } if (!rend) {

@@ -10,7 +10,7 @@
 var SR = 24000, HOP = 48;                      // 2 ms control frames
 /* global knobs; values were tuned by nghien-cuu/giong/chinh.py against an offline recogniser */
 var NUM = { sang: 0.9, bw: 0.775, xat: 0.95, hoi: 1, muiBw: 160, murO: 0.77, murC: 0.77, vDai: 1.4, cDai: 1.05, oDai: 0.95, chuyen: 1.5, rd: 0.125,
-  hutA: 0.62, vot: 1, nhip: 0.62, chan: 1.12, f1: 1.05, f2: 1.08, ton: 0.68, noA: 0.6, rungX: 1, rungV: 0.75, xuong: 0.5, muiV: 0.125, tinh: 1 };
+  hutA: 0.62, vot: 1, nhip: 0.62, chan: 1.12, f1: 1.05, f2: 1.08, ton: 0.68, noA: 0.6, rungX: 1, rungV: 0.75, xuong: 0.5, muiV: 0.125, kp: 0.45, ch: 0.55, luot: 0.8, luotF: 380, tatNg: 26, nga: 1, dot: 0 };
 
 /* ---------- 1. Spelling -> phonemes ---------- */
 var DAU = { '\u0300': 1, '\u0309': 2, '\u0303': 3, '\u0301': 4, '\u0323': 5 };
@@ -179,8 +179,11 @@ function mucTieu(S) {
   if (v === 'iə') return [['i', 0.45], ['A', 0.55]];
   if (v === 'ɯə') return [['ɯ', 0.42], ['Ʌ', 0.58]];
   if (v === 'uə') return [['u', 0.45], ['O', 0.55]];
-  if (c === 'ŋm' || c === 'kp') return v === 'ɔ' ? [['aw', 0.45], ['W', 0.55]] : v === 'o' ? [['əw', 0.5], ['W', 0.5]] : [['uw', 0.5], ['u', 0.5]];
-  if (c === 'ɲ' || c === 'c') return v === 'ɛ̆' ? [['ɛ̆', 0.55], ['I', 0.45]] : v === 'e' ? [['e', 0.6], ['I', 0.4]] : [[v, 1]];
+  if (c === 'ŋm' || c === 'kp') {
+    var kp = c === 'kp' ? NUM.kp : 0.45;
+    return v === 'ɔ' ? [['aw', kp], ['W', 1 - kp]] : v === 'o' ? [['əw', kp + 0.05], ['W', 0.95 - kp]] : [['uw', 0.5], ['u', 0.5]];
+  }
+  if (c === 'ɲ' || c === 'c') return v === 'ɛ̆' ? [['ɛ̆', NUM.ch], ['I', 1 - NUM.ch]] : v === 'e' ? [['e', 0.6], ['I', 0.4]] : [[v, 1]];
   return [[v, 1]];
 }
 
@@ -264,7 +267,7 @@ function vietAm(B, S, t0, C) {
       B.mui.giu(tEnd);
     }
   } else if (S.c) {
-    var G = S.c === 'j' ? [340, 2150, 2850] : [380, 800, 2400];
+    var G = S.c === 'j' ? [340, 2150, 2850] : [NUM.luotF, 800, 2400];
     if (S.c === 'j' && Vc[1] < 1000) G = [340, 2050, 2700];
     dat(B, ve + dC * 0.62, G); giuF(B, tEnd);
   } else giuF(B, tEnd);
@@ -292,13 +295,13 @@ function vietAm(B, S, t0, C) {
   }
   if (T.day && !hat) B.gay.den(a + len * (T.day[0] - 0.14), 0).den(a + len * T.day[0], T.day[1]).den(a + len * (T.day[0] + 0.2), 0);
   if (tac) {
-    B.av.giu(ve - 0.022).den(ve + 0.004, 0); tEnd = ve + 0.004;
+    B.av.giu(ve - NUM.tatNg * 0.001 + 0.004).den(ve + 0.004, 0); tEnd = ve + 0.004;
     B.kin.giu(tEnd); if (!C.cuoi) tEnd += 0.052 * nP; B.av.giu(tEnd);
   } else if (T.tac && !hat) {
     B.gay.den(a + len * 0.52, 0).den(a + len * 0.78, 1).giu(b);
     B.av.giu(a + len * 0.55).den(a + len * 0.86, 0.42).den(b, 0); tEnd = b; if (!C.cuoi) tEnd += 0.03 * nP; B.av.giu(tEnd);
   } else {
-    var mCuoi = Ac ? NUM.murC : S.c ? 0.8 : 0.92;
+    var mCuoi = Ac ? NUM.murC : S.c ? NUM.luot : 0.92;
     if (Ac) B.av.giu(ve - 0.012).den(ve + 0.02, mCuoi); else B.av.giu(a + len * 0.45).den(b - (C.cuoi ? 0.09 : 0.03), mCuoi);
     if (C.cuoi) B.av.giu(b - 0.085).den(b, 0); else B.av.den(b, mCuoi * 0.8);
   }
