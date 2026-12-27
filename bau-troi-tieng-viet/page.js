@@ -65,17 +65,19 @@ $('#tieng').onclick = e => {
 };
 
 /* ---------- trời ---------- */
-let troi = null; const T = {};
-for (const k of ['bay', 'chom', 'dan', 'xoa', 'loc', 'viTri', 'veNha', 'nhipDap', 'tuongTac', 'tam', 'dung', 'khung'])
+let canh = 'mo', troi = null; const T = {};
+for (const k of ['bay', 'chom', 'dan', 'xoa', 'loc', 'viTri', 'veNha', 'nhipDap', 'tuongTac', 'tam', 'dung', 'khung', 'chua'])
   T[k] = (...a) => { try { const r = troi && troi[k] ? troi[k](...a) : undefined; r && r.catch && r.catch(() => {}); return r; } catch (e) { console.warn(k, e); } };
 const hep = () => innerWidth <= 820;
-const tamTrai = () => T.tam(hep() ? { x: .5, y: .3 } : { x: .69, y: .47 });
+const tamTrai = () => T.tam(hep() ? canh === 'chua-ra-doi' ? { x: .28, y: .06 } : { x: .5, y: Math.max(.15, Math.min(.32, $('#mo .khoi').offsetTop / innerHeight * ($('#kq').hidden ? .62 : .5))) } : { x: .69, y: .47 });
 if (Troi) try {
   troi = Troi.mo($('#troi'), AM, { phongSao: '"Alegreya Sans","Noto Sans",system-ui,sans-serif', phongTen: 'Alegreya,"Noto Serif",Georgia,serif' });
   troi.tim({ onPick: i => i >= 0 && chon(i, true) });
 } catch (e) { console.warn(e); }
-tamTrai();
-addEventListener('resize', () => { if (!document.body.classList.contains('kham')) tamTrai(); });
+// tên các nhánh sao tránh khối chữ
+const tranh = () => { const kh = document.body.classList.contains('khoa'); T.chua({ o: kh || canh !== 'mo' ? [] : $$('#mo-dau:not([hidden]),#f-ten:not([hidden]),#kq:not([hidden])').map(e => e.getBoundingClientRect()) }); };
+tamTrai(); tranh(); if (document.fonts) document.fonts.ready.then(tranh);
+addEventListener('resize', () => { if (!document.body.classList.contains('kham')) tamTrai(); tranh(); });
 
 /* ---------- câu nói về một tiếng ---------- */
 const tu = (i, them = '') => `<button type="button" class="tu${loai(i) ? '' : ' mo'}" data-i="${i}" style="--m:${MAU[thanh(i)]}"${them}>${thoat(chu(i))}</button>`;
@@ -105,7 +107,7 @@ function chon(i, moBang) {
   bang.innerHTML = `<button type="button" class="dong">Đóng</button><div class="to">${thoat(chu(i))}</div><p>Thanh ${THANH[thanh(i)]}. ${coi(i)}</p>
   <div class="hang nut"><button type="button" class="chinh" data-nghe="${i}">Nghe</button>${loai(i) ? '' : `<button type="button" data-dat="${i}">Đặt nghĩa</button>`}</div>${veGan(i)}`;
   bang.hidden = false;
-  if (document.body.classList.contains('kham')) T.bay(i, { ms: 800, chon: true });
+  if (document.body.classList.contains('kham')) { T.bay(i, { ms: 800 }); T.chom([i], { khung: false, mo: .25 }); }
 }
 bang.onclick = e => {
   const t = e.target;
@@ -176,13 +178,14 @@ async function thap(vb) {
   const o = $('#khuc'), ids = r.ds.map(x => x[0]);
   veKhuc(o, r.ds, true); $('#kq-loi').innerHTML = ''; $('#f-ten').hidden = true; $('#mo-dau').hidden = true; $('#kq').hidden = false;
   if (scrollY > innerHeight * .3) scrollTo({ top: 0 });
-  T.xoa(); tamTrai();
+  T.xoa(); tamTrai(); tranh();
   const nhanh = ids.length > 5;
-  if (nhanh || !troi) { T.chom(ids); await cho(it ? 50 : 900); }
+  let hinh = null;
+  if (nhanh || !troi) { hinh = T.chom(ids, { tay: true }); await cho(it ? 50 : 1100); }
   else await T.dan(ids, { ms: it ? 0 : 1250, onToi: k => { if (l !== luot) return; sang(o, k); noi(ids[k]); return cho(k === ids.length - 1 ? 800 : 480); } });
   if (l !== luot) return;
   keTen(r);
-  await cau(ids, k => { sang(o, k); T.nhipDap(ids[k]); });
+  await cau(ids, k => { sang(o, k); hinh ? hinh.buoc(k) : T.nhipDap(ids[k]); });
   $$('.am', o).forEach(e => e.classList.remove('dang'));
 }
 function keTen({ ds, la }) {
@@ -200,29 +203,30 @@ function keTen({ ds, la }) {
 $('#f-ten').onsubmit = e => { e.preventDefault(); $('#ten').blur(); thap($('#ten').value); };
 $$('[data-thu]').forEach(b => { b.onclick = () => { $('#ten').value = b.dataset.thu; thap(b.dataset.thu); }; });
 $('#khuc').onclick = e => { const b = e.target.closest('.am'); if (b) { const i = ten.ds[b.dataset.k][0]; im(); sang($('#khuc'), 99); noi(i); T.nhipDap(i); $$('#khuc .am').forEach(x => x.classList.toggle('dang', x === b)); } };
-$('#nghe-lai').onclick = async () => { const ids = ten.ds.map(x => x[0]); im(); T.chom(ids); veKhuc($('#khuc'), ten.ds, true); await cau(ids, k => { sang($('#khuc'), k); T.nhipDap(ids[k]); }); };
-$('#ten-khac').onclick = () => { im(); T.xoa(); T.veNha(); $('#kq').hidden = true; $('#f-ten').hidden = false; $('#mo-dau').hidden = false; $('#ten').focus(); $('#ten').select(); };
+$('#nghe-lai').onclick = async () => { const ids = ten.ds.map(x => x[0]); im(); T.xoa(); const hinh = T.chom(ids, { tay: true }); veKhuc($('#khuc'), ten.ds, true); await cau(ids, k => { sang($('#khuc'), k); hinh && hinh.buoc(k); }); $$('#khuc .am').forEach(e => e.classList.remove('dang')); };
+$('#ten-khac').onclick = () => { im(); T.xoa(); T.veNha(); $('#kq').hidden = true; $('#f-ten').hidden = false; $('#mo-dau').hidden = false; tamTrai(); tranh(); $('#ten').focus(); $('#ten').select(); };
 $('#ten').value = nho.lay('ten', '');
 
 /* ---------- bay tự do ---------- */
 const hud = $('#hud'); let truocCuon = 0;
 function kham() {
-  im(); truocCuon = scrollY; document.body.classList.add('khoa', 'kham'); hud.hidden = false; T.dung(false); T.tam({ x: .5, y: hep() ? .36 : .5 }); T.tuongTac(true); $('#tim').focus({ preventScroll: true });
+  im(); truocCuon = scrollY; document.body.classList.add('khoa', 'kham'); hud.hidden = false; tranh(); T.dung(false); T.tam({ x: .5, y: hep() ? .36 : .5 }); T.tuongTac(true); $('#tim').focus({ preventScroll: true });
 }
 function ra() {
-  im(); document.body.classList.remove('khoa', 'kham', 'dien'); hud.hidden = true; bang.hidden = true; $('#rap').hidden = true; T.tuongTac(false); T.loc(null); T.xoa(); locNut(-1); tamTrai();
+  im(); document.body.classList.remove('khoa', 'kham', 'dien'); hud.hidden = true; bang.hidden = true; $('#rap').hidden = true; T.tuongTac(false); T.loc(null); T.xoa(); locNut(-1); tamTrai(); tranh(); T.dung(!(trenMan.has('mo') || trenMan.has('chua-ra-doi')));
   scrollTo({ top: truocCuon, behavior: 'instant' });
-  if (scrollY < innerHeight * .5) { if (ten && !$('#kq').hidden) T.chom(ten.ds.map(x => x[0])); else T.veNha(); }
+  if (canh === 'chua-ra-doi') { T.bay(moi, { ms: 900 }); T.chom([moi], { khung: false, mo: .35 }); }
+  else if (scrollY < innerHeight * .5) { if (ten && !$('#kq').hidden) T.chom(ten.ds.map(x => x[0])); else T.veNha(); }
 }
-$('#vao-bay').onclick = $('#vao-bay-2').onclick = kham; $('#ra').onclick = ra;
+$('#vao-bay').onclick = kham; $('#ra').onclick = ra;
 const LOC = [['Tất cả', null], ...THANH.map((t, k) => ['Thanh ' + t, i => thanh(i) === k, MAU[k]]), ['Chưa ra đời', i => loai(i) === 0], ['Đang dùng', i => loai(i) === 2]];
 $('.loc').innerHTML = LOC.map(([t, , m], k) => `<button type="button" data-l="${k}" aria-pressed="${!k}"${m ? ` style="--m:${m}"` : ''}>${t}</button>`).join('');
 const locNut = k => $$('.loc button').forEach((b, j) => b.setAttribute('aria-pressed', j === Math.max(0, k)));
-$('.loc').onclick = e => { const b = e.target.closest('button'); if (b) { locNut(+b.dataset.l); T.loc(LOC[b.dataset.l][1]); if (b.dataset.l > 0) T.veNha(); } };
+$('.loc').onclick = e => { const b = e.target.closest('button'); if (b) { locNut(+b.dataset.l); T.xoa(); bang.hidden = true; T.loc(LOC[b.dataset.l][1]); if (b.dataset.l > 0) T.veNha(); } };
 $('#f-tim').onsubmit = async e => {
   e.preventDefault(); const { ds } = doc($('#tim').value); if (!ds.length) return; const ids = ds.map(x => x[0]);
   if (hep()) $('#tim').blur();
-  if (ids.length === 1) { T.xoa(); chon(ids[0], true); } else { im(); bang.hidden = true; T.chom(ids); await cho(900); cau(ids, k => T.nhipDap(ids[k])); }
+  if (ids.length === 1) { T.xoa(); chon(ids[0], true); } else { im(); bang.hidden = true; T.xoa(); const hinh = T.chom(ids, { tay: true }); await cho(900); cau(ids, k => hinh && hinh.buoc(k)); }
 };
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#the').open) { if (!bang.hidden) bang.hidden = true; else if (document.body.classList.contains('khoa')) ra(); } });
 
@@ -286,7 +290,7 @@ if (KIEU) {
       for (let h = 0; h < 2; h++) (X[2 * k + h] || []).forEach((i, j) => { if (j > 7) return; g.fillStyle = mauO(i); g.fillRect(x, y + (h ? 6 * ch + 3 : 0) + j * ch, cw - (cw > 4.4 ? .7 : .4), ch - .7); }); }
     to();
   };
-  const to = () => { const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.drawImage(nen, 0, 0); const d = c.width / c.clientWidth; g.scale(d, d);
+  const to = () => { const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, c.width, c.height); g.drawImage(nen, 0, 0); const d = c.width / c.clientWidth; g.scale(d, d);
     const x = (cap % cot) * cw, y = Math.floor(cap / cot) * cao; g.strokeStyle = '#fff'; g.lineWidth = 2.5; g.strokeRect(x - 2.5, y - 2.5, cw + 4.5, oCao() + 4); };
   const cauHtml = k => [0, 1].map(h => `<span class="${h ? 'bat' : 'luc'}">${thoat(L[2 * k + h] || '')}</span>`).join('');
   const den = (k, cuon) => { cap = Math.max(0, Math.min(N - 1, k)); $('#cap').innerHTML = cauHtml(cap) + `<small>Câu ${so(2 * cap + 1)} và ${so(2 * cap + 2)}</small>`; c.setAttribute('aria-valuenow', cap + 1); c.setAttribute('aria-valuetext', `Câu ${2 * cap + 1}: ${L[2 * cap]} ${L[2 * cap + 1] || ''}`); nen && to();
@@ -317,8 +321,8 @@ if (KIEU) {
       den(k); veRap(k); let n = 0;
       for (let h = 0; h < 2 && p === phien; h++) {
         const ds = X[2 * k + h] || [], ok = ds.filter(i => i >= 0), goc = ds.map((i, j) => [i, j]).filter(x => x[0] >= 0).map(x => x[1]);
-        T.xoa(); T.chom(ok); await cho(it ? 200 : h ? 650 : 900); if (p !== phien) return;
-        await cau(ok, j => { T.nhipDap(ok[j]); const e = $(`#rap-cau [data-n="${n + goc[j]}"]`); e && e.classList.add('da'); }, .95, hat);
+        T.xoa(); const hinh = T.chom(ok, { tay: true }); await cho(it ? 200 : h ? 650 : 900); if (p !== phien) return;
+        await cau(ok, j => { hinh && hinh.buoc(j); const e = $(`#rap-cau [data-n="${n + goc[j]}"]`); e && e.classList.add('da'); }, .95, hat);
         n += ds.length; if (p !== phien) return; await cho(350);
       }
       await cho(700); if (mot) break;
@@ -353,7 +357,7 @@ if (PH) {
       `<canvas class="hinh" id="v-bang" aria-label="Bảng ghép âm đầu, vần và thanh"></canvas><div class="rong"><p class="doc-o" id="o-bang" aria-live="polite">Rê tay lên bảng để xem từng tiếng, bấm để nghe.</p><div class="hang" id="nut-trong">${TRONG.map((x, k) => `<button type="button" data-k="${k}" aria-pressed="${!k}">${x[0]}</button>`).join('')}</div></div>`,
       `Tầng thanh ngã vắng nhất: chỉ ${so(tt[3][2])} tiếng đang dùng, còn tầng thanh ngang có ${so(tt[0][2])}. Tỉ lệ trống dao động từ ${so(100 * PH.chuaRaDoi.tiLe)}% đến ${so(100 * PH.chuaRaDoi.chiTuDienVaKieu)}% tuỳ ta tin những danh sách nào.`) +
     tam('ph-nua', `${so(P.tabidots['50'])} tiếng này gánh nửa lời ta nói`, `Đếm trong một kho báo chí và phụ đề phim, cứ hai tiếng thì một tiếng nằm trong đám dưới đây. Càng hay gặp, chữ càng to. Bấm vào để nghe.`,
-      `<div class="rong"><div class="hinh" id="v-nua">${P.dungDau.map((w, k) => { const i = tim(w); return i < 0 || kin.has(i) ? '' : tu(i).replace('style="', `style="font-size:${(20 + 92 * Math.pow(1 / (1 + k * .16), .72)).toFixed(0)}px;`); }).join(' ')}</div></div>`,
+      `<div class="rong"><div class="hinh" id="v-nua">${P.dungDau.map((w, k) => { const i = tim(w); return i < 0 || kin.has(i) ? '' : tu(i).replace('style="', `style="font-size:calc(var(--co,1)*${(20 + 92 * Math.pow(1 / (1 + k * .16), .72)).toFixed(0)}px + var(--cong,0px));`); }).join(' ')}</div></div>`,
       `Để gặp 90% số lượt cần ${so(P.tabidots['90'])} tiếng, 99% thì ${so(P.tabidots['99'])}. Đếm lại bằng một bảng tần suất khác, một nửa là ${so(P.wordfreq['50'])} tiếng. Ngôn ngữ nào cũng vậy: ít tiếng gánh phần lớn lời nói.`) +
     tam('ph-nha', `${so(G.duSau.length)} gia đình đủ mặt sáu thanh`, `Giữ nguyên âm đầu và vần, chỉ đổi thanh, ta được một nhà sáu anh em. Có ${so(G.tong)} nhà như thế, nhưng rất ít nhà mà cả sáu tiếng đều đang được dùng. Chọn một nhà rồi nghe cả sáu.`,
       `<div class="rong"><div class="hinh" id="v-nha"></div><div class="hang nut"><button type="button" class="chinh" id="nha-nghe">Nghe cả nhà</button></div><div class="ds-nha">${duNha.map(i => `<button type="button" class="tu" data-nha="${i}">${thoat(chu(i))}</button>`).join('')}</div>
@@ -419,13 +423,13 @@ const mat = new IntersectionObserver(es => {
   T.dung(!(trenMan.has('mo') || trenMan.has('chua-ra-doi')));
 }, { rootMargin: '0px' });
 $$('main>section').forEach(s => mat.observe(s));
-let canh = 'mo';
 const giua = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting && !document.body.classList.contains('khoa')) {
   const id = e.target.id; if (id === canh) continue; canh = id;
   if (id === 'chua-ra-doi') { bang.hidden = true; T.xoa(); tamTrai(); T.bay(moi, { ms: it ? 0 : 1600 }); T.chom([moi], { khung: false, mo: .35 }); }
+  tranh();
   if (id === 'mo') { tamTrai(); if (ten && !$('#kq').hidden) T.chom(ten.ds.map(x => x[0])); else { T.xoa(); T.veNha(); } }
 } }, { rootMargin: '-49% 0px -49% 0px' });
 $$('main>section').forEach(s => giua.observe(s));
 datMoi(boc(), false);
-window.TRANG = { S, MAU, THANH, SO, so, thoat, tu, tamVe, but, theoKhoa, khoa, phoBien, thanh, loai, hang, chu, kin, noi, im, cau, $, $$ };
+window.TRANG = { troi, S, MAU, THANH, SO, so, thoat, tu, tamVe, but, theoKhoa, khoa, phoBien, thanh, loai, hang, chu, kin, noi, im, cau, $, $$ };
 }

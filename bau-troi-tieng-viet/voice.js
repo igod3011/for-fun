@@ -9,8 +9,8 @@
 'use strict';
 var SR = 24000, HOP = 48;                      // 2 ms control frames
 /* global knobs; values were tuned by nghien-cuu/giong/chinh.py against an offline recogniser */
-var NUM = { sang: 0.6, bw: 0.85, xat: 0.7, hoi: 1, muiBw: 160, murO: 0.62, murC: 0.62, vDai: 1.25, cDai: 0.9, oDai: 1.1, chuyen: 1, rd: 0,
-  hutA: 0.62, vot: 1, nhip: 0.62, chan: 1.12, f1: 1, f2: 1, ton: 0.86, noA: 1, rungX: 1, rungV: 1, xuong: 1, muiV: 0.4, tinh: 1 };
+var NUM = { sang: 0.9, bw: 0.775, xat: 0.95, hoi: 1, muiBw: 160, murO: 0.77, murC: 0.77, vDai: 1.4, cDai: 1.05, oDai: 0.95, chuyen: 1.5, rd: 0.125,
+  hutA: 0.62, vot: 1, nhip: 0.62, chan: 1.12, f1: 1.05, f2: 1.08, ton: 0.68, noA: 0.6, rungX: 1, rungV: 0.75, xuong: 0.5, muiV: 0.125, tinh: 1 };
 
 /* ---------- 1. Spelling -> phonemes ---------- */
 var DAU = { '\u0300': 1, '\u0309': 2, '\u0303': 3, '\u0301': 4, '\u0323': 5 };
@@ -48,7 +48,7 @@ function phanTich(chu) {
   if (q && !van) { van = 'u'; q = false; }
   var m = /^([aăâeêioôơuưy]+)(ng|nh|ch|m|n|p|t|c|k)?$/.exec(van);
   if (!m) return null;
-  var key = m[1], c = m[2] ? CUOI[m[2]] : '', p = VAN[key];
+  var key = m[1], c = m[2] ? CUOI[m[2]] : '', p = VAN[key] || (q ? VAN['u' + key] : 0);   // quyu: the rime is uyu
   if (!p) return null;
   p = p.split(',');
   if (p[2] && c) return null;
@@ -63,11 +63,11 @@ function phanTich(chu) {
 
 /* ---------- 2. Phonetic tables (adult male tract; scaled by voice) ---------- */
 var NGUYEN_AM = {
-  'i': [290, 2280, 3000], 'e': [400, 2080, 2700], 'ɛ': [610, 1850, 2580], 'aː': [820, 1380, 2560], 'a': [770, 1430, 2560],
+  'i': [290, 2280, 3000], 'e': [400, 2080, 2700], 'ɛ': [660, 1820, 2560], 'aː': [820, 1380, 2560], 'a': [770, 1430, 2560],
   'ɤ': [460, 1200, 2520], 'ə': [600, 1260, 2520], 'ɯ': [320, 1380, 2380], 'u': [320, 720, 2350], 'o': [430, 780, 2420],
   'ɔ': [610, 940, 2480], 'ɔː': [610, 940, 2480], 'oː': [430, 780, 2420],
   'A': [470, 1500, 2520], 'Ʌ': [480, 1300, 2500], 'O': [460, 1000, 2450],   // second halves of iə, ɯə, uə
-  'ɛ̆': [680, 1720, 2560], 'I': [360, 2200, 2850], 'W': [360, 780, 2380], 'aw': [700, 1080, 2500], 'əw': [540, 960, 2450], 'uw': [370, 740, 2380]
+  'ɛ̆': [730, 1640, 2540], 'I': [400, 2120, 2800], 'W': [360, 780, 2380], 'aw': [700, 1080, 2500], 'əw': [540, 960, 2450], 'uw': [370, 740, 2380]
 };
 var NGAN = { 'a': 1, 'ə': 1, 'ɛ̆': 1 };
 // place of articulation: F1 at closure, [F2 locus, slope], [F3 locus, slope], transition ms
@@ -123,6 +123,8 @@ var GIONG = {
   nam:  { f0: 118, k: 1.0, hoi: 0.012, rd: -0.05 }
 };
 
+/* corrections to the tables above, found by nghien-cuu/giong/chinh.py (path -> value) */
+var CHINH = {};
 /* ---------- 3. Phonemes -> control tracks ---------- */
 function Vet(v0, muot) { this.t = [0]; this.v = [v0]; this.m = muot; }
 Vet.prototype.den = function (t, v) { // append a point; time never runs backwards
@@ -167,6 +169,9 @@ var CUOI_AM = {
   'ɲ': { c: 'ngac', F: [260, 2100, 2900], z: 2500 }, 'ŋ': { c: 'mac', F: [260, 1250, 2350], z: 3200 }, 'ŋm': { c: 'moi', F: [250, 800, 2200], z: 1050 },
   p: { c: 'moi' }, t: { c: 'rang' }, c: { c: 'ngac' }, k: { c: 'mac' }, kp: { c: 'moi' }
 };
+
+var BANG = { NA: NGUYEN_AM, XAT: ON_XAT, DAU: DAU_AM, CUOI: CUOI_AM, CHO: CHO, THANH: THANH, TAC: THANH_TAC, GIONG: GIONG };
+Object.keys(CHINH).forEach(function (k) { var p = k.split('.'), o = BANG, i; for (i = 0; i < p.length - 1; i++) o = o[p[i]]; o[p[i]] = CHINH[k]; });
 
 /* nucleus + coda -> list of vowel targets with shares of the vowel's time */
 function mucTieu(S) {
@@ -339,7 +344,7 @@ function tongHop(B, dai, G, hat) {
   var A = new Float64Array(NR), Bb = new Float64Array(NR), Cc = new Float64Array(NR), y1 = new Float64Array(NR), y2 = new Float64Array(NR);
   var dA = new Float64Array(NR), dB = new Float64Array(NR), dC = new Float64Array(NR), F = new Float64Array(NR), W = new Float64Array(NR);
   var za = 1, zb = 0, zc = 0, x1 = 0, x2 = 0, qa = 1, qb = 0, qc = 0, u1 = 0, u2 = 0, pa = 1, pb = 0, pc = 0, p1 = 0, p2 = 0;
-  var fb = [0, 0, 0].map(function () { return { b: 0, a1: 0, a2: 0, x1: 0, x2: 0, y1: 0, y2: 0, z1: 0, z2: 0 }; }), xi = 0;
+  var fb = [0, 0, 0].map(function () { return { b: 0, c: 0, a1: 0, a2: 0, x1: 0, x2: 0, y1: 0, y2: 0, z1: 0, z2: 0 }; }), xi = 0;
   var pha = 1, buoc = 0.007, bien = 0, tab = LF[7].w, te = 0.6, dem = 0, pav = 0, pah = 0, paf = 0, lp = 0, hp = 0, hpx = 0, chop = 0, kinY = 0, tr1 = 0;
   var fix = [[3500, 190], [4450, 260], [5500, 380], [6600, 550], [7900, 800]];
   for (var f = 0; f < nf - 1; f++) {
@@ -358,7 +363,7 @@ function tongHop(B, dai, G, hat) {
     // side-cavity zero at the place of the nasal, with a wide pole at the same spot
     r = Math.exp(-pi * (420 - (420 - NUM.muiBw) * m) / SR); qc = -r * r; qb = 2 * r * Math.cos(2 * pi * kh[f] * k / SR); qa = 1 / (1 - qb - qc); qb *= -qa; qc *= -qa;
     r = Math.exp(-pi * 420 / SR); pc = -r * r; pb = 2 * r * Math.cos(2 * pi * kh[f] * k / SR); pa = 1 - pb - pc;
-    while (xi < B.xat.length && B.xat[xi][0] <= s0 / SR) {
+    while (xi < B.xat.length && B.xat[xi][0] <= s1 / SR) {
       var X = B.xat[xi++][1];
       for (i = 0; i < 3; i++) { var w0 = 2 * pi * Math.min(X[i][0] * (0.4 + 0.6 * k), 10800) / SR, al = Math.sin(w0) * Math.min(1.6, X[i][1] / X[i][0] / 1.1), d = 1 + al; fb[i].b = al / d * X[i][2]; fb[i].c = al / d; fb[i].a1 = 2 * Math.cos(w0) / d; fb[i].a2 = -(1 - al) / d; }
     }
@@ -530,7 +535,7 @@ function caoDo(i, n) {
   return r;
 }
 
-var Tieng = { NUM: NUM, noi: noi, cau: cau, tat: tat, caoDo: caoDo, mo: mo, render: render, renderCau: renderCau, phanTich: phanTich, tach: tach, SR: SR, GIONG: GIONG,
+var Tieng = { NUM: NUM, bang: BANG, noi: noi, cau: cau, tat: tat, caoDo: caoDo, mo: mo, render: render, renderCau: renderCau, phanTich: phanTich, tach: tach, SR: SR, GIONG: GIONG,
   giaiDieu: function (v) { var d = []; tach(v).forEach(function (c, j) { giaiDieu(c.map(function (a) { return a.S; }), j).forEach(function (m) { d.push(m.not); }); }); return d; } };
 if (typeof module !== 'undefined' && module.exports) module.exports = Tieng;
 root.Tieng = Tieng;
