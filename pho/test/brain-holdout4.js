@@ -1,0 +1,16 @@
+/* Lô cuối cùng: không sửa luật sau khi đo. */
+const D = (m, d, y) => (y || 2026) + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+module.exports = [
+  ['ăn trưa với hội phòng kinh doanh', 'an'], ['tối làm nồi lẩu gà lá é', 'an|viecnha'], ['cà phê sáng một mình ở Cầu Gỗ', 'caphe', { key: 'ca-phe', who: [] }], ['bún chả Hàng Mành 60k', 'an', { key: 'bun-cha', amt: 60000, who: [] }],
+  ['đi làm bằng xe bus', 'lam|di'], ['tập ngực vai tay sau', 'tap', { key: 'gym' }], ['chạy bộ sáng sớm được 7km', 'tap', { key: 'chay-bo' }], ['trận cầu lông với sếp Long', 'tap', { key: 'cau-long', who: ['sếp Long'] }],
+  ['gửi báo giá cho khách xong nhẹ cả người', 'lam'], ['cả ngày họp online mỏi mắt', 'lam', { key: 'hop' }], ['sửa brd lần thứ 5', 'lam'], ['khách ký rồi!!!', 'lam', { mood: 1 }], ['hôm nay cúp điện công ty cho về sớm', 'viecnha|lam'],
+  ['xem lại tập cũ friends', 'choi'], ['chơi mèo cả tối', 'viecnha', { prop: 'meo' }], ['nghe nhạc trịnh lúc mưa', 'choi', { prop: 'mua' }], ['đi triển lãm tranh với chị Vân', 'choi', { who: ['chị Vân'] }], ['đánh bài với cả nhà', 'choi', { key: 'boardgame' }],
+  ['tối qua đi ăn ốc với Trang hết 420k', 'an', { day: D(12, 27), key: 'oc', who: ['Trang'], amt: 420000 }], ['thứ 4 tuần trước đi khám da liễu', 'khoe', { day: D(12, 23), key: 'kham-benh' }], ['hôm 1/12 nhận việc ở công ty mới', 'lam', { day: D(12, 1) }], ['5 hôm trước cắt tóc', 'khoe', { day: D(12, 23), key: 'cat-toc' }], ['2 tháng trước đi Thái', 'di', { day: D(10, 28) }],
+  ['mua tặng bố cái áo len 450k', 'mua', { amt: 450000, who: ['bố'] }], ['mua thuốc cho con', 'khoe|mua'], ['ship 2 cốc trà sữa về nhà', 'caphe', { key: 'tra-sua' }], ['trả tiền điện 1tr1', 'mua', { amt: 1100000 }], ['đổi nhớt xe', 'di', { key: 'sua-xe' }],
+  ['bị viêm họng mất giọng', 'khoe', { mood: -1 }], ['đi massage chân với Quân', 'khoe', { key: 'spa', who: ['Quân'] }], ['chăm bà trong viện', 'khoe|giadinh', { mood: -1 }], ['đám giỗ cụ ở quê', 'giadinh'], ['cậu mất đột ngột', 'giadinh', { mood: -2 }],
+  ['bị sếp dí deadline tới khuya', 'lam', { mood: -1 }], ['nói chuyện với người yêu tới 1h', 'yeu', { who: ['người yêu'] }], ['ny giận không nói gì', 'yeu', { mood: -1 }], ['dắt con ra công viên thả diều', 'choi|giadinh'], ['dạy con đi xe đạp', 'giadinh|tap'],
+  ['lau cửa kính với thay rèm', 'viecnha'], ['hút bụi giặt ga giường', 'viecnha'], ['cây trầu bà ra lá mới', 'viecnha', { prop: 'cay' }], ['ra phường xin dấu', 'viecnha', { key: 'giay-to' }], ['ngồi thẫn thờ ở hồ', 'khac|nghi|di'],
+  ['mat dien nong khong ngu duoc', 'viecnha|nghi', { mood: -1 }], ['hom qua di xem phim voi em gai', 'choi', { day: D(12, 27), who: ['em gái'] }], ['an pho xong di hop', 'an+lam'], ['toi nau lau moi ban den nha', 'viecnha|an|ban'], ['cat toc goi dau 120k', 'khoe', { key: 'cat-toc', amt: 120000 }],
+  ['sang chay bo, toi hoc tieng anh', 'tap+hoc'], ['moi mua dien thoai 12tr', 'mua', { amt: 12000000 }], ['sáng họp với khách hàng rồi trưa đi ăn cơm niêu, tối xem đá bóng', 'lam+an+choi'], ['chẳng có gì để kể', 'khac'],
+  ['hôm nay trời xanh thật', 'khac'], ['quên sinh nhật mẹ', 'ban|giadinh'], ['tiễn Hoàng ra sân bay', 'di|ban', { who: ['Hoàng'] }], ['Đức mới có bạn gái', 'ban|yeu|khac'], ['học nấu phở cuốn', 'an|viecnha|hoc'], ['làm thẻ thư viện', 'viecnha|hoc'], ['ngủ gật trong cuộc họp', 'lam|nghi'], ['thắp nến ngồi viết nhật ký', 'tao'],
+];

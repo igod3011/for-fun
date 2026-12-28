@@ -5,6 +5,8 @@
   const el = { t: $('t'), say: $('say'), big: $('big'), small: $('small'), acts: $('acts'), chips: $('chips'), where: $('where'), sheet: $('sheet') };
   const snd = (fn, ...a) => { try { return Sound[fn] && Sound[fn](...a); } catch (e) { console.warn(e); } };
   const cap = async name => { try { return window.claude && claude.use ? await claude.use(name) : null; } catch { return null; } };
+  // before 4 am it is still 'today' for someone who is up late
+  const NOW = () => { const d = new Date(); if (d.getHours() < 4) { d.setDate(d.getDate() - 1); d.setHours(23, 59, 30, 0); } return +d; };
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
   let sample = null, tts = null, lots = [], demo = null, building = 0, dirty = false, over = false, hour = null, sayTimer = 0, sayMode = null, touched = false;
@@ -36,7 +38,7 @@
   function rebuild(keep = true) {
     if (building) { dirty = true; return; }
     dirty = false;
-    lots = Brain.lots(all(), Date.now());
+    lots = Brain.lots(all(), NOW());
     street.setLots(lots, { keepFocus: keep });
   }
   const todayIndex = () => lots.length - 1;
@@ -69,7 +71,7 @@
   function edit(e) { hush(); editing = e; el.t.value = e.text; el.t.focus(); el.t.select(); }
   async function remove(e) {
     await store.remove(e.id); snd('play', 'gach'); rebuild();
-    say('Đã phá: ' + (e.sign || e.text), { quiet: true, ms: 7000, acts: [['Xây lại', async () => { hush(); await store.restore(e); await raise([e]); }, 'hot']] });
+    say('Đã phá: ' + (e.sign || e.text), { quiet: true, ms: 7000, acts: [['Xây lại', async () => { hush(); building++; store.restore(e); await wait(0); building--; await raise([e]); }, 'hot']] });
   }
 
   /* ---------- telling and asking ---------- */
@@ -77,7 +79,7 @@
     building++;
     try {
       for (const e of entries) {
-        lots = Brain.lots(all(), Date.now());
+        lots = Brain.lots(all(), NOW());
         const later = entries.slice(entries.indexOf(e) + 1).map(x => x.id);
         const now = lots.map(l => l.entries && l.entries.some(x => later.includes(x.id)) ? { ...l, entries: l.entries.filter(x => !later.includes(x.id)) } : l);
         const i = now.findIndex(l => l.entries && l.entries.some(x => x.id === e.id));
@@ -92,20 +94,23 @@
   async function tell(text) {
     if (demo) leaveDemo();
     if (over) { street.overview(false); await wait(500); }
-    const now = Date.now(), ctx = { now, recent: store.entries.slice(-20), habits: Brain.rhythms(store.entries, now) };
-    const local = Brain.localUnderstand(text, ctx);
+    const now = NOW(), ctx = { now, recent: store.entries.slice(-20), habits: Brain.rhythms(store.entries, now) };
+    const asks = Brain.isQuestion(text), found = asks ? [] : Brain.localUnderstand(text, ctx);
     if (editing) {
       const old = editing; editing = null;
-      if (local.intent === 'log' && local.entries.length) {
-        const { id, ...n } = local.entries[0];
+      if (found.length) {
+        const { id, ...n } = found[0];
         await store.update(old.id, { ...n, text, day: old.day, at: old.at }); rebuild();
         refine([{ ...old, ...n, text, day: old.day, at: old.at }], text);
       }
       return;
     }
-    if (local.intent === 'ask') return ask(text);
+    if (asks) return ask(text);
+    if (!found.length) return say('Phố chưa hiểu câu này, kể lại nhé.', { quiet: true, ms: 4000 });
     hush();
-    const added = await store.add(local.entries);
+    building++;                                          // hold redraws until the floor drops
+    let added; try { added = store.add(found); await wait(0); } finally { building--; }
+    if (!added.length) return;
     navigator.vibrate && navigator.vibrate(12);
     const better = refine(added, text);
     await raise(added);
@@ -114,7 +119,7 @@
     const past = last.day !== Pho.today() ? ' · ' + dayName(last.day) : '';
     say(last.sign || 'Đã xây', { small: (added.length > 1 ? added.length + ' tầng mới' : 'Tầng mới') + past, ms: 6000, acts: [['Hoàn tác', async () => { hush(); for (const e of added) await store.remove(e.id); rebuild(); }]] });
   }
-  Pho.today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  Pho.today = () => { const d = new Date(NOW()); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   async function refine(entries, text) {
     if (!sample) return;
     try {
@@ -128,7 +133,7 @@
     const my = ++askNo; document.body.classList.add('busy'); snd('play', 'den');
     if (over) { street.overview(false); await wait(400); }
     street.spotlight([]);
-    let a; try { a = await Brain.ask(text, all(), { now: Date.now(), sample: demo ? null : sample }); } catch (e) { console.warn(e); a = { say: 'Phố chưa nghe rõ câu này.', ids: [] }; }
+    let a; try { a = await Brain.ask(text, all(), { now: NOW(), sample: demo ? null : sample }); } catch (e) { console.warn(e); a = { say: 'Phố chưa nghe rõ câu này.', ids: [] }; }
     document.body.classList.remove('busy'); if (my !== askNo) return;
     const hits = [...new Set(a.ids.map(lotOf).filter(i => i >= 0))];
     if (!hits.length) { street.spotlight(null); return say(a.say, { acts: [X], ms: 6000 }); }
@@ -146,7 +151,7 @@
   /* ---------- chips: the way back, habits that are due, examples ---------- */
   let chipKey = '';
   function chips() {
-    const list = [], now = Date.now(), away = lots.length && street.focusIndex() < todayIndex();
+    const list = [], now = NOW(), away = lots.length && street.focusIndex() < todayIndex();
     if (demo) list.push(['Về phố của tôi', '', leaveDemo, 'due']);
     else if (away) list.push(['Về hôm nay', '', () => { hush(); street.focus(todayIndex(), { animate: true }); }]);
     if (demo) for (const q of ['Lần cuối cắt tóc khi nào?', 'Tháng này ăn phở mấy lần?', 'Tiêu bao nhiêu cho cà phê?']) list.push([q, '', () => ask(q)]);
@@ -163,14 +168,15 @@
   async function loa() {
     if (loaOn) return hush();
     loaOn = true; $('loa').classList.add('on');
-    const b = Brain.bulletin(all(), Date.now(), { streetName: street.name || pname() });
+    const b = Brain.bulletin(all(), NOW(), pname());
     say(b.text, { quiet: true, acts: [X], mode: 'loa' });
-    snd('play', 'loa'); snd('duck', 12000);
-    await wait(1700); if (!loaOn) return;
+    snd('play', 'loa'); snd('duck', 20000);
+    await wait(2400); if (!loaOn) return;
+    snd('play', 'loa_nen');
     if (tts && !store.settings.muted) { try { await tts.speak(b.text, { language: 'vi', rate: .95 }); } catch { await wait(7000); } } else await wait(9000);
     if (loaOn) hush();
   }
-  function stopLoa() { loaOn = false; $('loa').classList.remove('on'); try { tts && tts.stop(); } catch {} snd('play', 'loa_nen_stop'); }
+  function stopLoa() { loaOn = false; $('loa').classList.remove('on'); try { tts && tts.stop(); } catch {} snd('play', 'loa_nen_stop'); snd('duck', 0); }
   $('loa').onclick = loa;
 
   /* ---------- city, sheet ---------- */
@@ -179,13 +185,13 @@
   function applySettings() { $('pname').textContent = pname(); snd('setMuted', !!store.settings.muted); $('ssound').setAttribute('aria-checked', !store.settings.muted); }
   $('plate').onclick = () => { hush(); $('sname').value = store.settings.street || ''; $('smode').textContent = store.mode === 'db' ? 'Nhật ký lưu trong tài khoản Claude của bạn.' : 'Đang lưu tạm trên máy này.'; el.sheet.showModal(); document.activeElement.blur(); };
   el.sheet.onclick = e => { if (e.target === el.sheet) el.sheet.close(); };
-  el.sheet.onclose = () => { const v = $('sname').value.trim().toUpperCase(); if (v !== (store.settings.street || '')) store.setSettings({ street: v }).then(applySettings); };
+  el.sheet.onclose = () => { const v = $('sname').value.trim().toUpperCase(); if (v !== (store.settings.street || '')) Promise.resolve(store.setSettings({ street: v })).then(applySettings); };
   $('ssound').onclick = async () => { await store.setSettings({ muted: !store.settings.muted }); applySettings(); };
   $('ssky').onclick = e => { const b = e.target.closest('button'); if (!b) return; for (const x of $('ssky').children) x.setAttribute('aria-pressed', x === b); hour = b.dataset.h ? +b.dataset.h : null; street.setHour(hour); };
   $('scopy').onclick = async e => { try { await navigator.clipboard.writeText(store.exportJSON()); e.target.textContent = 'Đã chép'; } catch { e.target.textContent = 'Không chép được'; } setTimeout(() => e.target.textContent = 'Chép toàn bộ nhật ký', 1800); };
   $('sdemo').onclick = () => { el.sheet.close(); enterDemo(); };
   cap('downloads').then(d => { if (!d) return; $('sphoto').hidden = false; $('sphoto').onclick = async () => { el.sheet.close(); try { await d.save({ filename: 'pho.png', data: await street.snapshot(1080, 1920) }); } catch (e) { console.warn(e); } }; });
-  function enterDemo() { hush(); demo = Pho.demo(Date.now()); applySettings(); rebuild(false); street.focus(todayIndex(), { animate: false }); say('Đây là phố mẫu, dữ liệu bịa.', { small: 'Vuốt đi, hoặc bấm một câu hỏi bên dưới.', quiet: true, ms: 5000 }); chips(); label(focusedLot()); }
+  function enterDemo() { hush(); demo = Pho.demo(NOW()); applySettings(); rebuild(false); street.focus(todayIndex(), { animate: false }); say('Đây là phố mẫu, dữ liệu bịa.', { small: 'Vuốt đi, hoặc bấm một câu hỏi bên dưới.', quiet: true, ms: 5000 }); chips(); label(focusedLot()); }
   function leaveDemo() { hush(); demo = null; applySettings(); street.spotlight(null); rebuild(false); street.focus(todayIndex(), { animate: false }); chips(); label(focusedLot()); }
 
   /* ---------- typing, speaking ---------- */
@@ -204,7 +210,7 @@
 
   /* ---------- go ---------- */
   store.onChange(() => { applySettings(); if (!demo) { rebuild(); chips(); } });
-  let day = Pho.today(); setInterval(() => { if (Pho.today() !== day) { day = Pho.today(); if (!demo) rebuild(); } }, 30000);
+  var day = Pho.today(); setInterval(() => { if (Pho.today() !== day) { day = Pho.today(); if (!demo) rebuild(); } }, 30000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && Pho.today() !== day) { day = Pho.today(); rebuild(false); } });
   applySettings(); rebuild(false); street.focus(todayIndex(), { animate: false }); label(focusedLot()); chips();
   await wait(350); $('boot').classList.add('off');
