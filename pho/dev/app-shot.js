@@ -19,8 +19,20 @@ const srv = http.createServer((q, r) => { const f = path.join(root, decodeURICom
   if (h) await p.evaluate(h => Pho.street.setHour(h), +h);
   const type = async s => { await p.fill('#t', s); await p.press('#t', 'Enter'); };
   await go(async function empty() { await p.waitForTimeout(3500); await shot('empty'); });
-  await go(async function first() { await type('trưa ăn bún chả với Hùng 60k'); await p.waitForTimeout(2600); await shot('build1'); await p.waitForTimeout(9000); await shot('built'); });
+  await go(async function first() { await type('trưa ăn bún chả với Hùng 60k'); await p.waitForTimeout(2600); await shot('build1'); await p.waitForSelector('#say:not([hidden])',{timeout:40000}); await shot('built'); });
   await go(async function multi() { await type('chiều họp khách, tối đi bia hơi với hội bạn cũ'); await p.waitForTimeout(22000); await shot('multi'); console.log(await p.evaluate(() => JSON.stringify(Pho.store.entries.map(e => [e.day, e.type, e.sign, e.text])))); });
+  if (only.includes('crud')) await go(async function crud() {
+    const st = () => p.evaluate(() => Pho.store.entries.slice(-3).map(e => e.day + ' ' + e.type + ' ' + e.sign + ' | ' + e.text).join('\n') + '\nn=' + Pho.store.entries.length + ' pending=' + Pho.store.pending + ' mode=' + Pho.store.mode);
+    const tap = async t => { await p.waitForSelector(`#acts button:text-is("${t}")`, { timeout: 30000 }); await p.click(`#acts button:text-is("${t}")`); await p.waitForTimeout(700); };
+    await type('hôm qua cắt tóc 80k'); await p.waitForSelector('#say.toast:not([hidden])', { timeout: 30000 }); console.log('1 past day\n' + await st());
+    await tap('Hoàn tác'); console.log('2 undone\n' + await st());
+    await type('gọi mẹ'); await p.waitForSelector('#say.toast:not([hidden])', { timeout: 30000 });
+    await p.waitForTimeout(1500); await p.touchscreen.tap(195, 560); await p.waitForTimeout(900); console.log('3 card:', await p.textContent('#say'));
+    await tap('Phá tầng này'); console.log('4 removed\n' + await st());
+    await tap('Xây lại'); await p.waitForTimeout(6000); console.log('5 restored\n' + await st());
+    await p.touchscreen.tap(195, 560); await p.waitForTimeout(900); await tap('Sửa'); await type('gọi mẹ nói chuyện nửa tiếng'); await p.waitForTimeout(2500); console.log('6 edited\n' + await st());
+    await type('hôm qua tôi làm gì?'); await p.waitForFunction(() => /Trước|×/.test(document.getElementById('acts').textContent)); console.log('7 ask:', await p.textContent('#say')); await shot('crud');
+  });
   await go(async function walk() { for (let i = 0; i < 3; i++) { await p.evaluate(i => Pho.street.focus(Pho.street.focusIndex() - (i ? 3 : 1)), i); await p.waitForTimeout(6000); await shot('walk' + i); } });
   await go(async function sheet() { await p.click('#plate'); await p.waitForTimeout(700); await shot('sheet'); await p.keyboard.press('Escape'); });
   await go(async function demo() { await p.click('#plate'); await p.click('#sdemo'); await p.waitForTimeout(9000); await shot('demo'); });

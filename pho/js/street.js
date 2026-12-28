@@ -321,10 +321,11 @@
             vec3 r;
             if(mirror>.5){vec2 q=vR.xy/vR.w;q+=wob*vec2(.006,.02)*rough+rp*vec2(.012,.022);
               r=vec3(0.);float ws=0.;for(int i=-3;i<=3;i++){float f=float(i);float w=1.-abs(f)*.2;float j=(h21(gl_FragCoord.xy+f)-.5);r+=min(texture2D(tRefl,q+vec2((f*.0012+wob.y*.002)*rough,(f+j)*mix(.0045,.017,rough))).rgb,vec3(3.))*w;ws+=w;}r/=ws;
-            }else{vec3 s=mix(hor,mid,.55)*(.55-.2*night)*(1.-dark*.7);vec4 g2=texture2D(tGlow,vec2((x/LOT+wob.x*.09+rp.x*.05-gBase+.5)/${GN}.,.5));
-              float col=.35+.65*smoothstep(.5,.18,abs(fract(x/LOT+.5+wob.x*.12+rp.x*.08)-.5));
-              float band=.55+.45*sin((z-3.)*2.3+wob.y*5.+x*.2);r=s*.7+g2.rgb*col*band*6.5*night*exp(-(z-3.)*.1);
-              r+=vec3(1.,.62,.3)*lamp*exp(-pow(per(x,2.)*1.5+wob.x*1.4,2.))*3.2*(.6+.4*wob.y);}
+            }else{vec3 s=mix(hor,mid,.55)*(.55-.2*night)*(1.-dark*.7);float wx=(vn(vec2(x*1.3,z*2.2))-.5)*.16+rp.x*.06;  // cheap version: long soft streaks below every shop
+              vec4 g2=texture2D(tGlow,vec2((x/LOT+wx-gBase+.5)/${GN}.,.5));
+              float col=.3+.7*smoothstep(.5,.2,abs(fract(x/LOT+.5+wx)-.5));float str=.55+.9*vn(vec2(x*4.5,z*.22));
+              r=s*.7+g2.rgb*col*str*2.7*night*exp(-(z-3.)*.13);
+              r+=vec3(1.,.62,.3)*lamp*exp(-pow((per(x,2.)+wx*3.)*1.6,2.))*1.5*str;}
             float k=gloss*wet*mix(.55,1.,clamp(pd*2.,0.,1.))*(.28+fr*1.25);
             c=mix(c,c*.6,k*.6)+r*k*1.15*mix(vec3(1.),al*2.+.35,.35);
             c+=(vec3(.5,.55,.65)*day+vec3(.25,.25,.35)*night)*rain*max(rp.x+rp.y,0.)*.12*(1.-dark*.6);
@@ -730,7 +731,7 @@
           float wv=vn(vec2(w.x*.35,w.z*1.7+time*.5))*.6+vn(vec2(w.x*.9+7.,w.z*4.-time*.7))*.4;
           vec3 riv=mix(hor,mid,.35+.5*wv)*(.62-.2*night)*(1.-dark*.7);float toShore=(1.-lk)*lake.w;
           riv+=vec3(1.,.58,.25)*lamp*(1.-dark)*exp(-max(toShore,0.)*.09)*smoothstep(.35,.9,wv)*(.3+.7*pow(.5+.5*sin(w.x*.571+wv*1.2),4.))*step(lk,1.)*1.1;
-          c3=mix(riv,c3,min(wtr,smoothstep(.985,1.,lk)));
+          riv*=mix(vec3(1.),vec3(.62,.8,1.15),night*.8);c3=mix(riv,c3,min(wtr,smoothstep(.985,1.,lk)));
           float fg=clamp((f-fogN)/(fogF-fogN),0.,1.);gl_FragColor=vec4(mix(c3,fogC*(1.-dark*.7),fg*fg*(3.-2.*fg)),1.);}`,
     });
     const cityGround = new T.Mesh(new T.PlaneGeometry(5200, 9000), cityGroundMat); cityGround.rotation.x = -Math.PI / 2; city.add(cityGround);
@@ -748,7 +749,7 @@
       const a = new T.InstancedBufferAttribute(new Float32Array(OUTN * 4), 4), c = new T.InstancedBufferAttribute(new Float32Array(OUTN * 4), 4); g.setAttribute('iB', a); g.setAttribute('iC', c); g.instanceCount = 0;
       const m = new T.Mesh(g, new T.ShaderMaterial({ uniforms: Object.assign(uni('hs', 'hg', 'sunC', 'sunD', 'fogC', 'dark', 'night'), cityFog),
         vertexShader: 'attribute vec4 iB,iC;varying vec3 vC,vN,vP;varying float f,sd;void main(){vN=normal;vC=iC.rgb;sd=iC.w;vec3 p=position*vec3(iB.z,iB.w,iB.z*(.8+sd*.6));vP=p;p.xz+=iB.xy;vec4 mv=viewMatrix*vec4(p,1.);f=-mv.z;gl_Position=projectionMatrix*mv;}',
-        fragmentShader: `varying vec3 vC,vN,vP;varying float f,sd;uniform vec3 hs,hg,sunC,sunD,fogC;uniform float fogN,fogF,dark,night;${NOISE}void main(){vec3 L=mix(hg,hs,vN.y*.5+.5)+sunC*max(dot(vN,sunD),0.);vec3 c=vC*L*.3*(1.-dark*.72)*(vN.y>.5?1.:.62+.03*vP.y);if(vN.y<.5){vec2 q=vec2(vN.z>.5?vP.x:vP.z,vP.y)/vec2(2.2,3.2);vec2 id=floor(q),g=fract(q);float w=max(fwidth(q.x),fwidth(q.y));float k=smoothstep(.22,.3,g.x)*smoothstep(.8,.7,g.x)*smoothstep(.25,.35,g.y)*smoothstep(.8,.7,g.y);float r=h21(id+floor(sd*97.));k=mix(k,.25,smoothstep(.35,1.,w));c+=mix(vec3(1.,.62,.28),vec3(.75,.85,1.),step(.8,fract(r*17.)))*k*step(r,.26)*night*(1.-dark)*.7;}float g=clamp((f-fogN)/(fogF-fogN),0.,1.);gl_FragColor=vec4(mix(c,fogC*(1.-dark*.7),g*g*(3.-2.*g)),1.);}` }));
+        fragmentShader: `varying vec3 vC,vN,vP;varying float f,sd;uniform vec3 hs,hg,sunC,sunD,fogC;uniform float fogN,fogF,dark,night;${NOISE}void main(){vec3 L=mix(hg,hs,vN.y*.5+.5)+sunC*max(dot(vN,sunD),0.);vec3 c=vC*L*.3*(1.-dark*.72)*(vN.y>.5?1.:.62+.03*vP.y);if(vN.y<.5){vec2 q=vec2(vN.z>.5?vP.x:vP.z,vP.y)/vec2(2.2,3.2);vec2 id=floor(q),g=fract(q);float w=max(fwidth(q.x),fwidth(q.y));float k=smoothstep(.22,.3,g.x)*smoothstep(.8,.7,g.x)*smoothstep(.25,.35,g.y)*smoothstep(.8,.7,g.y);float r=h21(id+floor(sd*97.));k=mix(k,.25,smoothstep(.35,1.,w));c+=mix(vec3(1.,.62,.28),vec3(.75,.85,1.),step(.8,fract(r*17.)))*k*step(r,.33)*night*(1.-dark)*.7;}float g=clamp((f-fogN)/(fogF-fogN),0.,1.);gl_FragColor=vec4(mix(c,fogC*(1.-dark*.7),g*g*(3.-2.*g)),1.);}` }));
       m.frustumCulled = false; m.userData = { a, c }; city.add(m); return m;
     })();
     // a small three-storey tower on an islet in the lake
@@ -777,7 +778,7 @@
         const facade = r => zTop + CITY.rowP * r + 8.7, taken = new Set(); m.x = ox + (col + .5) * CITY.cw; m.z = zTop + CITY.rowP * 3 + CITY.lab * .26;
         m.a.forEach(i => {
           const l = lots[i], day = +l.day.slice(8, 10) - 1, r = Math.min(2, Math.floor(day / 10)), c = day - r * 10, x = x0 + (c + .5) * LOT, z = facade(r), hit = S.spot && S.spot.has(l.id); taken.add(r * 20 + c);
-          const h = l.entries.length ? cityLod.house(x, 0, z, l, S.spot ? (hit ? 1.5 : 0) : 1) : 0; CITY.spots[i] = { x, z, h: Math.max(3, h) }; if (!l.entries.length) trees.push([x, z - 4, .8 + R() * .3]); if (hit && nb < cityBeams.userData.n) ba.setXYZW(nb++, x, 0, z + .4, 1.5);
+          const h = l.entries.length ? cityLod.house(x, 0, z, l, S.spot ? (hit ? 1.5 : 0) : 1) : 0; CITY.spots[i] = { x, z, h: Math.max(3, h), front: zTop + CITY.cd }; if (!l.entries.length) trees.push([x, z - 4, .8 + R() * .3]); if (hit && nb < cityBeams.userData.n) ba.setXYZW(nb++, x, 0, z + .4, 1.5);
         });
         for (let r = 0; r < 3; r++) {
           for (let c = 0; c < 11; c++) if (!taken.has(r * 20 + c)) { const n = 1 + Math.floor(R() * 2.4); for (let j = 0; j < n; j++) trees.push([x0 + (c + .2 + R() * .6) * LOT, facade(r) - 1.5 - R() * 6, .6 + R() * .5]); }
@@ -794,7 +795,7 @@
       for (let k = 0; k < 90; k++) { const an = Math.PI * (1 + (R() < .75 ? R() : 1 + R())), q = 1.05 + R() * .05; const x = lake.x + Math.cos(an) * lake.z * q, z = lake.y + Math.sin(an) * lake.w * q; if (z > 11 || Math.abs(x) > hw - 6) trees.push([x, z, .8 + R() * .7]); }
       for (let k = 0; k < 190; k++) trees.push([(R() < .5 ? -1 : 1) * (hw + 2 + R() * 9), 6 - R() * (back + 30), .8 + R() * .7]);
       tower.setMatrixAt(0, M.makeTranslation(port ? 9 : 26, 0, 23)); tower.instanceMatrix.needsUpdate = true; for (const [x, y] of [[-3, 3], [0, 3], [3, 3], [0, 6.2]]) dots.push([(port ? 9 : 26) + x, y, 25.6, 1.9, 0, 0, 0]);
-      const oa = outskirts.userData.a, oc = outskirts.userData.c, cols5 = ['#8f8676', '#7c8488', '#9a8468', '#8c5a48', '#80887a', '#a09684'].map(C); let no = 0;
+      const oa = outskirts.userData.a, oc = outskirts.userData.c, cols5 = ['#8f8676', '#7c8488', '#9a8468', '#8c5a48', '#80887a', '#a09684'].map(h => C(h).offsetHSL(0, -.09, .02)); let no = 0;
       for (let tries = 0; tries < 14000 && no < OUTN; tries++) { const z = 130 - Math.pow(R(), 1.35) * (back + 900), x = (R() < .5 ? -1 : 1) * (z < -back - 8 ? R() * (hw + 330) : hw + 12 + (port ? 300 : 480) * Math.pow(R(), 1.35)), w = 6 + R() * 9; if (Math.abs(x) < hw + 13 + w / 2 && z > -back - 8 || Math.abs(x - rivAt(z)) < 24 + w || Math.hypot((x - lake.x) / (lake.z + 14), (z - lake.y) / (lake.w + 14)) < 1 || z > 40) continue;
         const far = -z > back + 60 || Math.abs(x) > hw + 130, h = 5 + R() * 9 + (R() < .12 ? 10 + R() * (far ? 46 : 14) : 0), c = cols5[Math.floor(R() * 6)]; oa.setXYZW(no, x, z, w, h); oc.setXYZW(no++, c.r, c.g, c.b, R()); }
       outskirts.geometry.instanceCount = no; oa.needsUpdate = oc.needsUpdate = true;
@@ -804,8 +805,8 @@
       if (cityLabels) { city.remove(cityLabels); cityLabels.geometry.dispose(); cityLabels.material.uniforms.map.value.dispose(); cityLabels.material.dispose(); }
       const n = months.length, ac = n > 24 ? 2 : 1, ar = Math.max(1, Math.ceil(n / ac)), ch = Math.min(96, Math.floor(2048 / ar)), cwid = ac === 2 ? 512 : 768;
       const cc = canvas(cwid * ac, ch * ar, g => { g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillStyle = '#fff'; g.font = `800 ${Math.floor(ch * .72)}px ${FONT}`; months.forEach((m, k) => { const [y, mo] = m.k.split('-'); g.fillText('Tháng ' + (+mo) + ', ' + y, (k % ac) * cwid + 8, (Math.floor(k / ac) + .52) * ch, cwid - 16); }); });
-      const g = new T.BufferGeometry(), p = [], uv = [], ix = [], hh = clamp(CITY.fit * .046, 2.7, 6.4), ww = hh * cwid / ch;
-      months.forEach((m, k) => { const u0 = (k % ac) / ac, u1 = u0 + 1 / ac, v1 = 1 - Math.floor(k / ac) / ar, v0 = v1 - 1 / ar, x0 = few ? Math.max(m.x - 11 * LOT / 2, mid - need / 2 + 1.5) : m.x - 11 * LOT / 2, z = m.z + hh * .75; p.push(x0, .1, z, x0 + ww, .1, z, x0 + ww, .1 + hh * .62, z - hh * .8, x0, .1 + hh * .62, z - hh * .8); uv.push(u0, v0, u1, v0, u1, v1, u0, v1); ix.push(k * 4, k * 4 + 1, k * 4 + 2, k * 4, k * 4 + 2, k * 4 + 3); });
+      const g = new T.BufferGeometry(), p = [], uv = [], ix = [], hh = few ? clamp(CITY.fit * .036, 2, 5.4) : 6.4, ww = hh * cwid / ch;
+      months.forEach((m, k) => { const u0 = (k % ac) / ac, u1 = u0 + 1 / ac, v1 = 1 - Math.floor(k / ac) / ar, v0 = v1 - 1 / ar, x0 = few ? Math.max(m.x - 11 * LOT / 2, mid - need / 2 + 1.5) : m.x - 11 * LOT / 2, z = m.z + hh * .75 - (few ? 6.5 : 0); p.push(x0, .1, z, x0 + ww, .1, z, x0 + ww, .1 + hh * .62, z - hh * .8, x0, .1 + hh * .62, z - hh * .8); uv.push(u0, v0, u1, v0, u1, v1, u0, v1); ix.push(k * 4, k * 4 + 1, k * 4 + 2, k * 4, k * 4 + 2, k * 4 + 3); });
       g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(ix);
       cityLabels = new T.Mesh(g, new T.ShaderMaterial({ uniforms: Object.assign({ map: { value: tex(cc) } }, cityFog), transparent: true, depthWrite: false, depthTest: false,   // never hidden by roofs or trees, melts away with distance
         vertexShader: 'varying vec2 u;varying float f;void main(){u=uv;vec4 mv=viewMatrix*vec4(position,1.);f=-mv.z;gl_Position=projectionMatrix*mv;}', fragmentShader: 'uniform sampler2D map;uniform float fogN;varying vec2 u;varying float f;void main(){float a=texture2D(map,u).a*(1.-smoothstep(fogN*.75,fogN*1.35,f));gl_FragColor=vec4(1.,.76,.42,a);}' })); cityLabels.renderOrder = 12; cityLabels.frustumCulled = false; city.add(cityLabels);
@@ -839,7 +840,7 @@
       const a = (hourNow - 12) / 6.4, el = Math.cos(clamp(a, -1, 1) * 1.35); if (sky.night > .8) U.sunD.value.set(.45, .75, .6); else U.sunD.value.set(-a * 1.05 - .18, Math.max(.18, el), .72); U.sunD.value.normalize();
       const lights = 1 - dk * .74; hemi.color.copy(U.hs.value); hemi.groundColor.copy(U.hg.value); hemi.intensity = lights; sun.color.copy(U.sunC.value); sun.intensity = lights; V.copy(U.sunD.value).multiplyScalar(40); sun.position.set(S.x + V.x, V.y, V.z); sun.target.position.set(S.x, 0, 0); sun.target.updateMatrixWorld();
       U.night.value = S.night; U.rain.value = r; U.dark.value = dk; U.sunny.value = S.sunny * (1 - U.tet.value); U.glow.value = sky.glow; U.mist.value = sky.mist; U.camX.value = S.x; U.wet.value = clamp(Math.max(r, .1 + S.night * .52), 0, 1); U.lit.value = 1 - dk * .96; U.lamp.value = ss(.35, .75, S.night) * (1 - dk);
-      const s = Math.round((S.x - spanX(0, 2)) / SPAN); lampL.forEach((l, i) => { const o = i ? (S.x > spanX(s, 2) ? 1 : -1) : 0; l.position.set(spanX(s + o, 2), 4.6, 2.75); l.intensity = U.lamp.value * 16; });
+      const s = Math.round((S.x - spanX(0, 2)) / SPAN); lampL.forEach((l, i) => { const o = i ? (S.x > spanX(s, 2) ? 1 : -1) : 0; l.position.set(spanX(s + o, 2), 4.9, 3.9); l.intensity = U.lamp.value * 10; });
       if (dk > .01 && S.spot && lots[S.focus] && S.spot.has(lots[S.focus].id)) { lampL[0].position.set(S.focus * LOT, 5, 4.5); lampL[0].intensity = dk * 26; }
       finU.expo.value = sky.exp; finU.bloom.value = QUAL[S.q].bloom ? lerp(.2, .72, S.night) : 0; downM.uniforms.th.value = lerp(1.15, .82, S.night);
       finU.veilC.value.copy(sky.fog).lerp(sky.hor, .22).multiplyScalar(1 - dk * .55);
@@ -903,7 +904,9 @@
         finU.b1.value = A.texture; finU.b2.value = B.texture;
       } else finU.b1.value = finU.b2.value = black;
       finU.t.value = rt.main.texture; finU.veil.value = S.veil; fsPass(finM, null);
+      if (!S.warm && S.frame > 4) { S.warm = 1; warmUp(scene, cam); } else if (S.warm === 1 && S.frame > 50 && !S.fly && !S.building) { S.warm = 2; warmUp(city, ccam); }
     }
+    function warmUp(sc, c) { try { const v = [dust, brickMesh, rope, rainMesh, petalMesh, beams, cityBeams].map(m => [m, m.visible]); v.forEach(a => { a[0].visible = true; }); renderer.setRenderTarget(rt.main); renderer.compile(sc, c); v.forEach(a => { a[0].visible = a[1]; }); renderer.setRenderTarget(null); } catch (e) { } } // no shader hitch at the first brick or the first overview
     function step(dt) {
       S.t += dt; U.time.value = S.t; S.frame++;
       stepBuild(dt); stepTrans(dt); environment(dt);
@@ -986,7 +989,7 @@
       if (u < h) { const k = u / h, e = easeIO(k); S.veil = ss(.25, 1, k); if (reduce) { } else if (a.to === 'city') S.lift = e; else { CITY.d = lerp(a.d0, CITY.fit * .3, e); CITY.x = lerp(a.x0, a.sp.x, e); CITY.z = lerp(a.z0, a.sp.z - 2, e); } }
       else {
         if (!a.done) {
-          a.done = 1; if (a.to === 'city') { S.mode = 'city'; buildCity(); a.sp = CITY.spots[S.focus] || { x: 0, z: CITY.maxZ }; a.z1 = clamp(a.sp.z - CITY.fit * .1, CITY.minZ, CITY.maxZ); a.x1 = CITY.mid; CITY.dT = CITY.fit; CITY.vx = CITY.vz = 0; }
+          a.done = 1; if (a.to === 'city') { S.mode = 'city'; buildCity(); a.sp = CITY.spots[S.focus] || { x: 0, z: CITY.maxZ }; a.z1 = clamp((a.sp.front || 0) - 8, CITY.minZ, CITY.maxZ); a.x1 = CITY.mid; CITY.dT = CITY.fit; CITY.vx = CITY.vz = 0; }
           else { S.mode = 'street'; S.x = S.focus * LOT; S.vx = 0; S.snapTo = S.focus; S.pxInit = false; spanAt = 1e9; lodDirty = true; S.lift = reduce ? 0 : 1; environment(0, true); } emit('mode', S.mode);
         }
         const k = clamp((u - h) / (1 - h), 0, 1), e = easeO(k); S.veil = 1 - ss(0, .6, k);

@@ -22,7 +22,7 @@
     onTap(lot, entryId) { if (over) return; const e = entryId && lot.entries.find(x => x.id === entryId); snd('play', 'chon'); e ? showEntry(e) : lot.today && !demo ? el.t.focus() : showLot(lot); }
   });
   Pho.street = street; Pho.store = store;
-  const insets = () => { const wide = innerWidth >= 900; street.setInsets && street.setInsets({ top: wide ? 40 : 104, bottom: wide ? 110 : sayMode === 'ask' ? 150 + el.say.offsetHeight : 138 }); };
+  const insets = () => { const wide = innerWidth >= 900; street.setInsets && street.setInsets({ top: wide ? 40 : 104, bottom: wide ? 110 : (sayMode === 'ask' || sayMode === 'loa') ? 150 + el.say.offsetHeight : 138 }); };
   insets(); addEventListener('resize', () => { insets(); street.resize(); });
   street.on('build', p => snd('play', p));
   street.on('tick', i => i && snd('ambience', i));
@@ -49,7 +49,7 @@
   /* ---------- the little card ---------- */
   function say(big, { small = '', acts = [], quiet = false, ms = 0, mode = 'say' } = {}) {
     clearTimeout(sayTimer); sayMode = mode;
-    el.big.textContent = big; el.small.textContent = small; el.say.classList.toggle('quiet', quiet);
+    el.big.textContent = big; el.small.textContent = small; el.say.classList.toggle('quiet', quiet); el.say.classList.toggle('toast', mode === 'toast');
     el.acts.replaceChildren(...acts.map(([txt, fn, cls]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = txt; if (cls) b.className = cls; if (cls === 'x') b.setAttribute('aria-label', 'Đóng'); b.onclick = fn; return b; }));
     el.say.hidden = true; void el.say.offsetWidth; el.say.hidden = false; insets();
     if (ms) sayTimer = setTimeout(hush, ms);
@@ -72,11 +72,13 @@
   function edit(e) { hush(); editing = e; el.t.value = e.text; el.t.focus(); el.t.select(); }
   async function remove(e) {
     await store.remove(e.id); snd('play', 'gach'); rebuild();
-    say('Đã phá: ' + (e.sign || e.text), { quiet: true, ms: 7000, acts: [['Xây lại', async () => { hush(); building++; store.restore(e); await wait(0); building--; await raise([e]); }, 'hot']] });
+    say('Đã phá: ' + (e.sign || e.text), { quiet: true, ms: 7000, mode: 'toast', acts: [['Xây lại', async () => { hush(); building++; store.restore(e); await wait(0); building--; await raise([e]); }, 'hot']] });
   }
 
   /* ---------- telling and asking ---------- */
-  async function raise(entries) {                       // the new floors go up, one at a time
+  let site = Promise.resolve();                         // one building site at a time
+  const raise = entries => site = site.catch(() => {}).then(() => raiseNow(entries));
+  async function raiseNow(entries) {                       // the new floors go up, one at a time
     building++;
     try {
       for (const e of entries) {
@@ -92,14 +94,13 @@
     } finally { building--; }
     if (dirty || !building) rebuild();
   }
-  async function tell(text) {
-    if (Brain.isQuestion(text) && !editing) return ask(text);
+  async function tell(text, old) {
+    if (Brain.isQuestion(text) && !old) return ask(text);
     if (demo) leaveDemo();
     if (over) { street.overview(false); await wait(500); }
     const now = NOW(), ctx = { now, recent: store.entries.slice(-20), habits: Brain.rhythms(store.entries, now) };
     const found = Brain.localUnderstand(text, ctx);
-    if (editing) {
-      const old = editing; editing = null;
+    if (old) {
       if (found.length) {
         const { id, ...n } = found[0];
         await store.update(old.id, { ...n, text, day: old.day, at: old.at }); rebuild();
@@ -116,9 +117,10 @@
     const better = refine(added, text);
     await raise(added);
     await Promise.race([better, wait(2500)]);
+    if (sayMode === 'ask') return;
     const last = store.entries.find(e => e.id === added[added.length - 1].id) || added[added.length - 1];
     const past = last.day !== Pho.today() ? ' · ' + dayName(last.day) : '';
-    say(last.sign || 'Đã xây', { small: (added.length > 1 ? added.length + ' tầng mới' : 'Tầng mới') + past, ms: 6000, acts: [['Hoàn tác', async () => { hush(); for (const e of added) await store.remove(e.id); rebuild(); }]] });
+    say(last.sign || 'Đã xây', { small: (added.length > 1 ? added.length + ' tầng mới' : 'Tầng mới') + past, ms: 5000, mode: 'toast', acts: [['Hoàn tác', async () => { hush(); for (const e of added) await store.remove(e.id); rebuild(); }]] });
   }
   Pho.today = () => { const d = new Date(NOW()); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   async function refine(entries, text) {
@@ -131,7 +133,7 @@
   }
   let askNo = 0;
   async function ask(text) {
-    const my = ++askNo; document.body.classList.add('busy'); snd('play', 'den');
+    const my = ++askNo; document.body.classList.add('busy'); sayMode = 'ask'; await site.catch(() => {}); if (my !== askNo) return; snd('play', 'den');
     if (over) { street.overview(false); await wait(400); }
     street.spotlight([]);
     let a; try { a = await Brain.ask(text, all(), { now: NOW(), sample: demo ? null : sample }); } catch (e) { console.warn(e); a = { say: 'Phố chưa nghe rõ câu này.', ids: [] }; }
@@ -186,7 +188,7 @@
   /* ---------- city, sheet ---------- */
   $('city').onclick = () => { hush(); over = !over; $('city').setAttribute('aria-pressed', over); street.overview(over); label(focusedLot()); };
   const pname = () => demo ? 'MẪU' : (store.settings.street || 'CỦA TÔI');
-  function applySettings() { $('pname').textContent = pname(); snd('setMuted', !!store.settings.muted); $('ssound').setAttribute('aria-checked', !store.settings.muted); }
+  function applySettings() { $('pname').textContent = pname(); street.setName && street.setName(pname()); snd('setMuted', !!store.settings.muted); $('ssound').setAttribute('aria-checked', !store.settings.muted); }
   $('plate').onclick = () => { hush(); $('sname').value = store.settings.street || ''; $('smode').textContent = store.mode === 'db' ? 'Nhật ký lưu trong tài khoản Claude của bạn.' : 'Đang lưu tạm trên máy này.'; el.sheet.showModal(); document.activeElement.blur(); };
   el.sheet.onclick = e => { if (e.target === el.sheet) el.sheet.close(); };
   el.sheet.onclose = () => { const v = $('sname').value.trim().toUpperCase(); if (v !== (store.settings.street || '')) Promise.resolve(store.setSettings({ street: v })).then(applySettings); };
@@ -199,7 +201,7 @@
   function leaveDemo() { hush(); demo = null; applySettings(); street.spotlight(null); rebuild(false); street.focus(todayIndex(), { animate: false }); chips(); label(focusedLot()); }
 
   /* ---------- typing, speaking ---------- */
-  $('f').onsubmit = e => { e.preventDefault(); const v = el.t.value.trim(); snd('unlock'); if (!v) { el.t.focus(); return; } el.t.value = ''; el.t.blur(); tell(v).catch(err => { console.error(err); el.t.value = v; say('Chưa xây được, thử lại nhé.', { quiet: true, ms: 4000 }); }); };
+  $('f').onsubmit = e => { e.preventDefault(); const v = el.t.value.trim(); snd('unlock'); if (!v) { el.t.focus(); return; } const old = editing; editing = null; el.t.value = ''; el.t.blur(); tell(v, old).catch(err => { console.error(err); el.t.value = v; editing = old; say('Chưa xây được, thử lại nhé.', { quiet: true, ms: 4000 }); }); };
   el.t.onfocus = () => { document.body.classList.add('typing'); if (sayMode && sayMode !== 'ask') hush(); };
   el.t.onblur = () => { document.body.classList.remove('typing'); if (editing && !el.t.value) editing = null; };
   if (window.visualViewport) { const kb = () => document.documentElement.style.setProperty('--kb', Math.max(0, innerHeight - visualViewport.height - visualViewport.offsetTop) + 'px'); visualViewport.addEventListener('resize', kb); visualViewport.addEventListener('scroll', kb); }
