@@ -1,0 +1,40 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pho.House – bàn thử</title><link rel="stylesheet" href="../fonts/fonts.css">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#222}canvas{display:block}</style>
+<script src="../vendor/three.min.js"></script><script src="../js/types.js"></script><script src="../js/house.js"></script>
+<body><script>
+const SIGNS = { an:['PHỞ GÀ NGUYỄN THƯỢNG HIỀN','BÚN CHẢ HÙNG','BÁNH MÌ CÔ BA'], caphe:['CÀ PHÊ TRỨNG GIẢNG','NÂU ĐÁ VỈA HÈ'], tap:['CẦU LÔNG TỐI','CHẠY BỘ HỒ TÂY'], hoc:['HỌC TIẾNG NHẬT','ĐỌC SÁCH'], lam:['HỌP KẾ HOẠCH QUÝ','GỬI BÁO CÁO'], yeu:['HẸN HÒ HỒ GƯƠM','XEM PHIM VỚI EM'], giadinh:['CƠM NHÀ MẸ NẤU','GỌI VỀ QUÊ'], di:['XE ĐI SA PA','GRAB RA SÂN BAY'], mua:['MUA ÁO KHOÁC','SIÊU THỊ'], khoe:['KHÁM RĂNG','UỐNG THUỐC'], nghi:['NGỦ NƯỚNG','NẰM NGHE MƯA'], choi:['KARAOKE ƯỚT ÁO','ĐÁ PES'], tao:['SỬA CÁI ĐÈN','VIẾT CODE'], viecnha:['GIẶT CHĂN','RỬA BÁT'], ban:['BIA HƠI TẠ HIỆN','GẶP LẠI ĐỨC'], khac:['CẮT TÓC ANH TUẤN','CHUYỆN LINH TINH'] };
+const T = Object.keys(Pho.TYPES); let uid = 0;
+const E = (type, mood, props, sign) => ({ id: 'e' + (uid++), day: '2026-12-28', at: 0, text: '', type, mood: mood || 0, sign: sign || SIGNS[type][uid % SIGNS[type].length], props: props || [], key: null, keyLabel: null, who: [], amount: null });
+const lot = (id, kind, entries, x) => Object.assign({ id, kind, day: '2026-12-' + String(1 + (uid * 7) % 28).padStart(2, '0'), label: 'T2', entries: entries || [] }, x);
+const SETS = {
+  row: () => [
+    lot('a1', 'house', [E('an', 1, ['xemay']), E('caphe', 0, ['cay']), E('lam', 0, ['dieu_hoa'])]), lot('a2', 'house', [E('caphe', 0, ['meo'])]), lot('a3', 'house', [E('ban', 2, ['bia', 'den_long']), E('hoc', 0, ['sach']), E('yeu', 2, ['hoa', 'bong_bay']), E('nghi', -1, []), E('giadinh', 1, ['den_long'])]),
+    lot('g1', 'gap', [], { days: 12 }), lot('a4', 'house', [E('khoe', 0, []), E('tap', 1, ['vot'])]), lot('a5', 'house', [E('mua', 1, ['qua']), E('choi', 2, ['loa']), E('tao', 1, ['may_tinh', 'meo']), E('viecnha', 0, ['quan_ao']), E('di', 0, []), E('lam', -2, []), E('an', 0, []), E('giadinh', 1, ['long_chim'])]),
+    lot('a6', 'house', [E('giadinh', 0, ['cho']), E('viecnha', -1, ['quan_ao'])]), lot('g2', 'gap', [], { days: 3 }), lot('a7', 'house', [E('di', 1, ['xe_dap']), E('mua', 0, ['qua']), E('khac', 0, ['may_anh'])]), lot('a8', 'house', [E('nghi', -2, []), E('lam', -2, ['mua'])]),
+    lot('a9', 'house', [E('tao', 0, ['may_tinh']), E('an', 1, ['banh_sinh_nhat']), E('caphe', 1, ['long_chim']), E('ban', 1, ['bia'])]), lot('a10', 'house', [E('hoc', 0, ['xe_dap']), E('khoe', 0, ['cay'])]), lot('a11', 'house', [E('choi', 1, ['loa']), E('yeu', 1, ['hoa']), E('khac', 0, [])], { today: true }), lot('e1', 'empty', [], { today: true }) ],
+  ground1: () => T.slice(0, 8).map((t, i) => lot('t' + i, 'house', [E(t, i % 3)])), ground2: () => T.slice(8).map((t, i) => lot('u' + i, 'house', [E(t, i % 3)])),
+  upper1: () => [0, 1, 2, 3].map(i => lot('v' + i, 'house', [E('khac')].concat(T.slice(i * 4, i * 4 + 4).map((t, k) => E(t, k % 3 - (k === 3 ? 1 : 0)))))),
+  props: () => Pho.PROPS.reduce((a, p, i) => { (a[i / 4 | 0] = a[i / 4 | 0] || []).push(E(T[i % 16], 0, [p])); return a; }, []).map((es, i) => lot('p' + i, 'house', es)),
+  props2: () => Pho.PROPS.slice(0, 10).map((p, i) => lot('q' + i, 'house', [E(T[(i * 3 + 2) % 16], 0, [p])])), props3: () => Pho.PROPS.slice(10).map((p, i) => lot('w' + i, 'house', [E(T[(i * 5 + 1) % 16], 0, [p])])),
+  edge: () => [lot('x1', 'house', [E('an', 0, [], 'PHỞ GÀ NGUYỄN THƯỢNG HIỀN')]), lot('x8', 'house', Array.from({ length: 8 }, (_, i) => E(T[i], 0))), lot('x12', 'house', Array.from({ length: 12 }, (_, i) => E(T[15 - i], i % 5 - 2))), lot('xs', 'house', [E('caphe', 0, [], 'Ế'), E('nghi', 0, [], 'NGỦ')]), lot('xt', 'house', [E('giadinh', 1)], { today: true })],
+  gaps: () => [1, 2, 3, 4, 5].map(i => lot('gg' + i, 'gap', [], { days: i * 7 })).concat([lot('e2', 'empty', [], { today: true })]),
+  mood: () => [-2, -1, 0, 1, 2].map(m => lot('same', 'house', [E('caphe', m, [], 'CÀ PHÊ TRỨNG'), E('lam', m, [], 'HỌP NHÓM')])),
+};
+const R3 = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); document.body.appendChild(R3.domElement); R3.toneMapping = THREE.ACESFilmicToneMapping; R3.toneMappingExposure = 1.1; R3.info.autoReset = false;
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(38, 1, .3, 400); const hemi = new THREE.HemisphereLight(), sun = new THREE.DirectionalLight(); sun.position.set(-6, 10, 9); scene.add(hemi, sun);
+const flat = (w, d, x, y, z, c) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshLambertMaterial({ color: c })); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); scene.add(m); return m; };
+flat(400, 60, 0, -.02, -20, '#4a463f'); flat(400, 3, 0, .16, 1.5, '#a39a8c'); flat(400, 40, 0, 0, 23, '#4d4f55'); const kerb = new THREE.Mesh(new THREE.BoxGeometry(400, .16, .2), new THREE.MeshLambertMaterial({ color: '#8d877c' })); kerb.position.set(0, .08, 3.05); scene.add(kerb);
+let houses = [], night = 0;
+function show(name) { houses.forEach(h => h.dispose()); houses = []; const ms = []; (typeof name === 'string' ? SETS[name]() : name).forEach((l, i) => { const h = Pho.House.build(l); ms.push(h.ms); h.group.position.x = i * Pho.DIM.LOT; h.setNight(night); scene.add(h.group); houses.push(h); }); return ms; }
+function setNight(n) { night = n; houses.forEach(h => h.setNight(n)); const m = (a, b) => new THREE.Color(a).lerp(new THREE.Color(b), n); hemi.color.copy(m('#cfe2f2', '#3a4a86')); hemi.groundColor.copy(m('#a08a6a', '#2a2036')); hemi.intensity = 1.9 * (1 - n) + 1.0 * n; sun.color.copy(m('#ffe6bf', '#7f8fd0')); sun.intensity = 2.5 * (1 - n) + .35 * n; scene.background = m('#bcd3dd', '#141a3a'); scene.fog = new THREE.Fog(scene.background, 35, 130); }
+function view(x, y, z, tx, ty, tz, fov) { cam.fov = fov || 38; cam.position.set(x, y, z); cam.lookAt(tx, ty, tz === undefined ? 0 : tz); }
+function draw(t) { const w = innerWidth, h = innerHeight; R3.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); houses.forEach(q => q.update(t || 3)); R3.info.reset(); R3.render(scene, cam); return { calls: R3.info.render.calls, tris: R3.info.render.triangles, geo: R3.info.memory.geometries, tex: R3.info.memory.textures, prog: R3.info.programs.length }; }
+// every sign style x every lettering face, with the nastiest stacked marks; returns how many letterings touch the edge of their board
+function signSheet() {
+  const words = ['THỂ THAO', 'NGHỈ', 'BẠN BÈ', 'PHỞ GÀ NGUYỄN THƯỢNG HIỀN', 'ỄNH ƯƠNG ẨM ƯỚT', 'CHỮ ỔN ẬP ỄỘ', 'GỖ MẪU ĐỖ QUYÊN', 'Ế'], S = Pho.House._signs, faces = [...new Set(Object.values(S.FACE).flat())], c = document.createElement('canvas'); c.width = 1640; c.height = 1330; const g = c.getContext('2d'); g.fillStyle = '#777'; g.fillRect(0, 0, 1640, 1330); let n = 0;
+  for (let st = 0; st < 6; st++) for (let f = 0; f < 5; f++) for (let k = 0; k < 2; k++) { const w = 400, h = k ? 84 : 66, x = (n % 4) * 408 + 4, y = (n >> 2) * 88 + 2; g.save(); g.translate(x, y); g.beginPath(); g.rect(0, 0, w, h); g.clip(); g.textBaseline = 'middle'; Pho.House._drawSign(g, w, h, { text: words[(n + f) % words.length], type: ['an', 'caphe', 'tap', 'yeu', 'nghi', 'ban'][n % 6], style: st, face: faces[f], sub: k && st !== 1 ? 'Học đi kẻo muộn' : null, icon: n % 3 === 0 }); g.restore(); n++; }
+  R3.domElement.style.display = 'none'; c.id = 'sheet'; document.body.appendChild(c);
+}
+const boot = Pho.House.warm().then(() => { setNight(0); show('row'); view(8, 5, 26, 10, 5); draw(); if (!navigator.webdriver) { let t0 = 0; setNight(1); addEventListener('mousemove', e => view(e.clientX / innerWidth * 57, 6, 24 - e.clientY / innerHeight * 12, e.clientX / innerWidth * 57, 5)); addEventListener('click', () => setNight(night ? 0 : 1)); (function f(t) { draw(t / 1000); requestAnimationFrame(f); })(0); } });
+</script></body></html>
