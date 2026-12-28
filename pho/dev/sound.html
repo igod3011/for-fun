@@ -1,0 +1,20 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phố – âm thanh</title>
+<style>body{font:16px/1.4 system-ui;background:#1b1613;color:#f3e6cf;margin:0;padding:16px;max-width:520px}button{font:inherit;color:inherit;background:#3a2c22;border:1px solid #6b513b;border-radius:10px;padding:10px 14px;margin:3px}label{display:flex;gap:10px;align-items:center;margin:8px 0}label b{width:96px;font-weight:500}input{flex:1}pre{font-size:12px;opacity:.75;white-space:pre-wrap}h3{margin:18px 0 6px;font-size:15px}</style>
+<div id="one"></div><h3>Ngoài phố</h3><div id="ev"></div><h3>Không khí</h3>
+<label><b>Giờ <span id="ho">18</span></b><input id="hour" type="range" min="0" max="23.9" step=".1" value="18"></label>
+<label><b>Tháng <span id="mo">7</span></b><input id="month" type="range" min="1" max="12" value="7"></label>
+<label><b>Mưa</b><input id="rain" type="range" min="0" max="1" step=".01" value="0"></label>
+<label><b>Lướt</b><input id="speed" type="range" min="0" max="1" step=".01" value="0"></label>
+<label><b>Lặng</b><input id="hush" type="range" min="0" max="1" step=".01" value="0"></label>
+<div id="ctl"></div><pre id="st"></pre>
+<script src="../js/sound.js"></script><script>
+var S = Pho.Sound, $ = function (i) { return document.getElementById(i); }; S.debug = true;
+function b(p, t, f) { var e = document.createElement('button'); e.textContent = t; e.onclick = function () { S.unlock(); f(); }; $(p).appendChild(e); }
+['chon', 'go', 'gach', 'roi', 'xong', 'loa', 'chuong', 'coi', 'den', 'den_len', 'chim'].forEach(function (n) { b('one', n, function () { S.play(n, { fall: 0.5 }); }); });
+var on = false; b('one', 'loa_nen', function () { on = !on; S.play('loa_nen', { on: on }); });
+['bike', 'horn', 'glass', 'vendor', 'train', 'gecko', 'birds', 'thunder'].forEach(function (n) { b('ev', n, function () { S._event(n); }); });
+b('ctl', 'Tắt / bật tiếng', function () { S.setMuted(!S.isMuted()); }); b('ctl', 'duck 3 s', function () { S.duck(3000); });
+b('ctl', 'gach → roi → xong', function () { S.play('gach'); setTimeout(function () { S.play('roi', { fall: 0.5 }); }, 900); setTimeout(function () { S.play('xong'); }, 2000); });
+(function f() { var v = {}; ['hour', 'month', 'rain', 'speed', 'hush'].forEach(function (k) { v[k] = +$(k).value; }); $('ho').textContent = v.hour; $('mo').textContent = v.month; S.ambience(v); requestAnimationFrame(f); })();
+setInterval(function () { $('st').textContent = JSON.stringify(S.stats(), null, 1); }, 500);
+</script></html>
