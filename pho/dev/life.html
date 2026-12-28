@@ -1,0 +1,32 @@
+<!doctype html><meta charset=utf-8><title>life harness</title><style>html,body{margin:0;height:100%;overflow:hidden;background:#222}canvas{display:block}</style>
+<canvas id=c></canvas><script src=../vendor/three.min.js></script><script src=../js/types.js></script><script src=../js/life.js></script>
+<script>if(/house=1/.test(location.search))document.write('<script src=../js/house.js><\/script>')</script>
+<script>
+/* ?h=18&rain=0&tet=0&q=high&seed=1   window.H drives it from life-shot.js */
+const Q=Object.fromEntries(new URLSearchParams(location.search)),num=(k,d)=>Q[k]===undefined?d:+Q[k];
+const r=new THREE.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(num('dpr',1));r.setSize(innerWidth,innerHeight);r.toneMapping=THREE.ACESFilmicToneMapping;
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,innerWidth/innerHeight,.1,300),hemi=new THREE.HemisphereLight(),sun=new THREE.DirectionalLight();sc.add(hemi,sun,sun.target);sc.fog=new THREE.Fog(0,30,90);
+const lots=new THREE.Group();sc.add(lots);const K=Object.keys(Pho.TYPES),win=new THREE.MeshBasicMaterial({color:'#ffc46b'});
+for(let i=-14;i<=14;i++){const R=Pho.rng(i),t=Pho.TYPES[K[Math.floor(R()*K.length)]],n=1+Math.floor(R()*4),h=3.7+n*3.15,m=new THREE.Mesh(new THREE.BoxGeometry(4.3,h,9),new THREE.MeshLambertMaterial({color:t.wall}));m.position.set(i*4.4,h/2,-4.5);lots.add(m);
+ const d=new THREE.Mesh(new THREE.PlaneGeometry(3,2.4),new THREE.MeshLambertMaterial({color:t.trim}));d.position.set(i*4.4,1.36,.02);lots.add(d);const s=new THREE.Mesh(new THREE.BoxGeometry(4,.8,.1),new THREE.MeshLambertMaterial({color:t.sign,emissive:t.sign}));s.position.set(i*4.4,3.1,.05);s.material.emissiveIntensity=0;lots.add(s);s.userData.sign=1;
+ for(let f=0;f<n;f++)if(R()<.7){const w=new THREE.Mesh(new THREE.PlaneGeometry(1.6,1.5),win);w.position.set(i*4.4,3.7+f*3.15+1.6,.02);lots.add(w);}}
+const pl=(w,d,z,y,col)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,.3,d),new THREE.MeshLambertMaterial({color:col}));m.position.set(0,y-.15,z);sc.add(m);return m};
+const walk=pl(400,3,1.5,.16,'#a79c8d'),road=pl(400,60,33,0,'#55565c');
+const life=Pho.Life.create(THREE,sc,{quality:Q.q||'high',seed:num('seed',1)});
+const env={camX:0,night:0,rain:0,hour:12,minX:-1000,maxX:1000,tet:false};let T=0;
+function setHour(h){env.hour=h;const n=h<5||h>=19?1:h<6.5?1-(h-5)/1.5:h>17?(h-17)/2:0;env.night=n;const k=1-n,sky=new THREE.Color('#a9c9dc').lerp(new THREE.Color('#121630'),n);if(n>.05&&n<.95)sky.lerp(new THREE.Color('#e88a5a'),.45);if(env.rain)sky.lerp(new THREE.Color(n>.5?'#0d1220':'#8d979c'),.7);
+ sc.background=sky;sc.fog.color.copy(sky);hemi.color.set('#dcebff').lerp(new THREE.Color('#3b4a86'),n);hemi.groundColor.set('#a08a70').lerp(new THREE.Color('#3a2a30'),n);hemi.intensity=1.5*k+.9*n;sun.color.set('#ffe9c4').lerp(new THREE.Color('#7f90d0'),n);sun.intensity=(env.rain?.8:2.6)*k+.5*n;sun.position.set(6,12,11);win.color.set(n>.3?'#ffc46b':'#5d6c74');lots.children.forEach(m=>{if(m.userData.sign)m.material.emissiveIntensity=n*.8})}
+let view={type:'street',d:20,y:3,ty:2.6};
+function place(){const p=innerWidth<innerHeight;if(view.type==='street'){cam.fov=view.fov||(p?46:32);cam.position.set(env.camX,view.y,view.d);cam.lookAt(env.camX,view.ty,0)}cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+window.H={env,life,cam,r,sc,THREE,view,setHour,step(sec,dt=1/30){for(let t=0;t<sec;t+=dt){T+=dt;life.update(dt,T,env)}},
+ render(){place();r.info.autoReset=true;r.render(sc,cam);return {...r.info.render,life:{...life.stats}}},
+ // contact sheet of models: rows of {key,mask,yaw,colors,...}
+ sheet(list,o={}){lots.visible=false;walk.visible=false;const cols=o.cols||4,w=o.w||2.6,hh=o.hh||2.9,rows=Math.ceil(list.length/cols);const S=life._S();life._begin();T=o.t||T;life._U.uT.value=T;
+  list.forEach((m,i)=>{const x=(i%cols-(cols-1)/2)*w,z=-Math.floor(i/cols)*(o.dz||0),y=0;life._put(m.key,x,y+(rows-1-Math.floor(i/cols))*hh,0,m.yaw||0,0,m.sc||1,m.dist||0,m.sp===undefined?.6:m.sp,m.seed||0,m.mask||0,m.ph||0,m.fly||0,1,m.amp||0,...(m.c||[0xc8281e,0x7fb2e0,0xf3f0e6,0x33405c]))});
+  life._end();road.visible=false;view.type='x';const W=cols*w,Hh=rows*hh,f=20*Math.PI/180;const asp=innerWidth/innerHeight,d=Math.max(Hh/2,W/2/asp)/Math.tan(f/2)*1.04;cam.fov=20;const xx=0;cam.position.set(d*Math.sin(o.a||0),Hh/2-.1+d*.12,d*Math.cos(o.a||0));cam.lookAt(0,Hh/2-.15,0);place();r.render(sc,cam)},
+};
+env.rain=num('rain',0);env.tet=!!num('tet',0);env.camX=num('x',0);setHour(num('h',12));
+// ?house=1: the real houses instead of boxes
+if(Q.house&&Pho.House){window.HOUSES=[];window.ready=(async()=>{if(Pho.House.warm)await Pho.House.warm();lots.clear();for(let i=-5;i<=9;i++){const R=Pho.rng('t'+i),n=1+Math.floor(R()*4),es=[];for(let f=0;f<n;f++){const t=K[Math.floor(R()*16)],T=Pho.TYPES[t];es.push({id:i+'-'+f,day:'2026-01-20',at:0,text:T.ten,type:t,mood:0,sign:T.ten.toUpperCase(),props:[Pho.PROPS[Math.floor(R()*20)],Pho.PROPS[Math.floor(R()*20)]],key:null,keyLabel:null,who:[],amount:null})}const h=Pho.House.build({id:'l'+i,kind:'house',day:'2026-01-20',label:'T3 20/1',entries:es},{});h.group.position.x=i*4.4;h.setNight(env.night);h.setLit(1);lots.add(h.group);HOUSES.push(h)}})()}
+if(!Q.still){let l=0,drag=null;const loop=n=>{const dt=Math.min(.05,(n-l)/1000);l=n;T+=dt;life.update(dt,T,env);H.render();requestAnimationFrame(loop)};requestAnimationFrame(loop);onpointerdown=e=>drag=[e.clientX,env.camX];onpointermove=e=>{if(drag)env.camX=drag[1]-(e.clientX-drag[0])*.04};onpointerup=()=>drag=null}
+</script>
