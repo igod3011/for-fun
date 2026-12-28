@@ -28,7 +28,7 @@ nav{display:flex;gap:10px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.acts:empty{display:none}
 .acts button,.done{min-height:44px;padding:0 16px;border-radius:12px;background:rgba(255,255,255,.13);font-weight:600;font-size:15px}
 .acts button.hot{background:var(--yel);color:#1b1608}
-.acts button.x{margin-left:auto;width:44px;padding:0;display:grid;place-items:center}
+.acts button.x{font-size:24px;font-weight:400;margin-left:auto;width:44px;padding:0;display:grid;place-items:center}
 footer{position:absolute;left:0;right:0;bottom:var(--kb);padding:0 14px 16px;z-index:4;pointer-events:none}
 footer>*{pointer-events:auto}
 #chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:520px;margin:0 auto 10px}
@@ -44,7 +44,7 @@ footer>*{pointer-events:auto}
 #go:active{transform:scale(.9)}
 #mic{background:none;box-shadow:none;color:#15131a;flex:none}#mic.on{background:var(--yel)}
 body.busy #go{animation:pulse 1s infinite alternate}@keyframes pulse{to{background:#8f2114}}
-body.typing #where,body.typing #chips{opacity:0;pointer-events:none}
+body.over #chips,body.typing #where,body.typing #chips{opacity:0;pointer-events:none}
 dialog{border:0;border-radius:22px;background:#1c2238;color:#fff;width:min(420px,calc(100vw - 28px));padding:20px;box-shadow:0 20px 70px rgba(0,0,0,.6)}
 dialog::backdrop{background:rgba(8,10,20,.55)}
 dialog form{display:grid;gap:16px}

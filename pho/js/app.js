@@ -22,15 +22,16 @@
     onTap(lot, entryId) { if (over) return; const e = entryId && lot.entries.find(x => x.id === entryId); snd('play', 'chon'); e ? showEntry(e) : lot.today && !demo ? el.t.focus() : showLot(lot); }
   });
   Pho.street = street; Pho.store = store;
-  const insets = () => { const wide = innerWidth >= 900; street.setInsets && street.setInsets({ top: wide ? 40 : 104, bottom: wide ? 110 : 138 }); };
+  const insets = () => { const wide = innerWidth >= 900; street.setInsets && street.setInsets({ top: wide ? 40 : 104, bottom: wide ? 110 : sayMode === 'ask' ? 150 + el.say.offsetHeight : 138 }); };
   insets(); addEventListener('resize', () => { insets(); street.resize(); });
   street.on('build', p => snd('play', p));
   street.on('tick', i => i && snd('ambience', i));
-  street.on('overview', on => { over = on; $('city').setAttribute('aria-pressed', on); });
+  street.on('overview', on => { over = on; $('city').setAttribute('aria-pressed', on); if (lots.length) label(focusedLot()); });
 
   const WD = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
   const dayName = day => { const [y, m, d] = day.split('-').map(Number); const t = new Date(y, m - 1, d); return WD[t.getDay()] + ' ' + d + '/' + m + (y === new Date().getFullYear() ? '' : '/' + y); };
   function label(lot) {
+    document.body.classList.toggle('over', over);
     if (!lot || over) { el.where.textContent = ''; return; }
     el.where.textContent = lot.kind === 'gap' ? (lot.days || 1) + ' ngày vắng' : lot.today ? 'Hôm nay, ' + dayName(lot.day).toLowerCase() : dayName(lot.day);
     chips();
@@ -50,10 +51,10 @@
     clearTimeout(sayTimer); sayMode = mode;
     el.big.textContent = big; el.small.textContent = small; el.say.classList.toggle('quiet', quiet);
     el.acts.replaceChildren(...acts.map(([txt, fn, cls]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = txt; if (cls) b.className = cls; if (cls === 'x') b.setAttribute('aria-label', 'Đóng'); b.onclick = fn; return b; }));
-    el.say.hidden = true; void el.say.offsetWidth; el.say.hidden = false;
+    el.say.hidden = true; void el.say.offsetWidth; el.say.hidden = false; insets();
     if (ms) sayTimer = setTimeout(hush, ms);
   }
-  function hush() { clearTimeout(sayTimer); el.say.hidden = true; if (sayMode === 'ask') { street.spotlight(null); snd('play', 'den_len'); } if (sayMode === 'loa') stopLoa(); sayMode = null; }
+  function hush() { clearTimeout(sayTimer); el.say.hidden = true; if (sayMode === 'ask') { street.spotlight(null); snd('play', 'den_len'); } if (sayMode === 'loa') stopLoa(); sayMode = null; insets(); }
   const X = ['×', () => hush(), 'x'];
 
   const clock = ms => { const d = new Date(ms); return d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); };
@@ -92,10 +93,11 @@
     if (dirty || !building) rebuild();
   }
   async function tell(text) {
+    if (Brain.isQuestion(text) && !editing) return ask(text);
     if (demo) leaveDemo();
     if (over) { street.overview(false); await wait(500); }
     const now = NOW(), ctx = { now, recent: store.entries.slice(-20), habits: Brain.rhythms(store.entries, now) };
-    const asks = Brain.isQuestion(text), found = asks ? [] : Brain.localUnderstand(text, ctx);
+    const found = Brain.localUnderstand(text, ctx);
     if (editing) {
       const old = editing; editing = null;
       if (found.length) {
@@ -105,7 +107,6 @@
       }
       return;
     }
-    if (asks) return ask(text);
     if (!found.length) return say('Phố chưa hiểu câu này, kể lại nhé.', { quiet: true, ms: 4000 });
     hush();
     building++;                                          // hold redraws until the floor drops
@@ -142,7 +143,10 @@
     const show = () => {
       street.focus(hits[k], { animate: true });
       const e = all().find(x => x.id === a.ids.find(id => lotOf(id) === hits[k]));
-      const acts = hits.length > 1 ? [['Trước đó', () => { k = Math.min(hits.length - 1, k + 1); show(); }], ['Gần hơn', () => { k = Math.max(0, k - 1); show(); }], X] : [X];
+      const acts = [];
+      if (k < hits.length - 1) acts.push(['Trước đó', () => { k++; show(); }]);
+      if (k > 0) acts.push(['Gần hơn', () => { k--; show(); }]);
+      acts.push(X);
       say(a.say, { small: (e ? '“' + e.text + '” · ' + dayName(e.day) : '') + (hits.length > 1 ? ' · ' + (k + 1) + '/' + hits.length : ''), acts, mode: 'ask' });
     };
     show();
@@ -157,7 +161,7 @@
     if (demo) for (const q of ['Lần cuối cắt tóc khi nào?', 'Tháng này ăn phở mấy lần?', 'Tiêu bao nhiêu cho cà phê?']) list.push([q, '', () => ask(q)]);
     else {
       for (const h of Brain.rhythms(store.entries, now).filter(h => h.due && h.due !== 'som').slice(0, 3)) list.push([h.label, h.daysSince + ' ngày', () => tell(h.label), 'due']);
-      if (list.length < 3) for (const s of Brain.suggestions(store.entries, now).slice(0, 3)) list.push([s, '', () => { el.t.focus(); el.t.placeholder = s; }]);
+      if (list.length < 3) for (const s of Brain.suggestions(store.entries, now).slice(0, 3)) list.push([s, '', () => /^(lần cuối|hôm qua)/.test(s) ? ask(s) : (el.t.focus(), el.t.placeholder = s)]);
     }
     const key = JSON.stringify(list.map(l => l.slice(0, 2))); if (key === chipKey) return; chipKey = key;
     el.chips.replaceChildren(...list.map(([txt, sm, fn, cls]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = txt; if (sm) { const s = document.createElement('small'); s.textContent = sm; b.append(s); } if (cls) b.className = cls; b.onclick = fn; return b; }));
@@ -207,6 +211,8 @@
   });
   addEventListener('pointerdown', () => { if (!touched) { touched = true; } snd('unlock'); }, { capture: true });
   addEventListener('keydown', e => { if (e.key === 'Escape') hush(); });
+
+  try { const hot = window.claude && claude.hot; if (hot) { hot.snapshot(() => ({ t: el.t.value })); hot.ready && hot.ready(d => { if (d && d.t) el.t.value = d.t; }); } } catch {}
 
   /* ---------- go ---------- */
   store.onChange(() => { applySettings(); if (!demo) { rebuild(); chips(); } });

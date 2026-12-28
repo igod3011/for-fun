@@ -10,12 +10,18 @@ const srv = http.createServer((q, r) => { const f = path.join(root, decodeURICom
   p.on('console', m => { if (['error', 'warning'].includes(m.type()) && !/GPU stall|GL Driver/.test(m.text())) console.log(m.type(), m.text().slice(0, 300)); }); p.on('pageerror', e => console.log('PAGEERROR', e.stack));
   const shot = async n => { await p.screenshot({ path: path.join(out, n + '.png'), timeout: 60000 }); console.log('shot', n); };
   const h = process.env.HOUR; const go = async f => { if (!only.length || only.includes(f.name)) { console.log('>>', f.name); try { await f(); } catch (e) { console.log('FAIL', f.name, e.message.slice(0, 400)); } } };
+  if (process.env.SEED) { // pretend to be inside Claude: a database with documents, and a Claude that rewrites the sign
+    const lib = fs.readFileSync(path.join(root, 'test/fake-db.js'), 'utf8');
+    await p.addInitScript({ content: '{const exports={};' + lib + ';const D=exports.makeDb({docs:' + fs.readFileSync(process.env.SEED, 'utf8') + '});const sample=async()=>({text:"[]"});sample.json=async()=>{await new Promise(r=>setTimeout(r,700));return null};window.claude={use:async n=>n==="db"?D.api:n==="sample"?sample:null}}' });
+  }
+  if (process.env.NOW) await p.clock.setFixedTime(new Date(process.env.NOW));
   await p.goto(url); await p.waitForFunction(() => document.getElementById('boot').classList.contains('off'), null, { timeout: 90000 });
   if (h) await p.evaluate(h => Pho.street.setHour(h), +h);
   const type = async s => { await p.fill('#t', s); await p.press('#t', 'Enter'); };
   await go(async function empty() { await p.waitForTimeout(3500); await shot('empty'); });
   await go(async function first() { await type('trưa ăn bún chả với Hùng 60k'); await p.waitForTimeout(2600); await shot('build1'); await p.waitForTimeout(9000); await shot('built'); });
   await go(async function multi() { await type('chiều họp khách, tối đi bia hơi với hội bạn cũ'); await p.waitForTimeout(22000); await shot('multi'); console.log(await p.evaluate(() => JSON.stringify(Pho.store.entries.map(e => [e.day, e.type, e.sign, e.text])))); });
+  await go(async function walk() { for (let i = 0; i < 3; i++) { await p.evaluate(i => Pho.street.focus(Pho.street.focusIndex() - (i ? 3 : 1)), i); await p.waitForTimeout(6000); await shot('walk' + i); } });
   await go(async function sheet() { await p.click('#plate'); await p.waitForTimeout(700); await shot('sheet'); await p.keyboard.press('Escape'); });
   await go(async function demo() { await p.click('#plate'); await p.click('#sdemo'); await p.waitForTimeout(9000); await shot('demo'); });
   await go(async function ask() { await type('Lần cuối cắt tóc khi nào?'); await p.waitForTimeout(12000); await shot('ask'); await p.click('#acts button'); await p.waitForTimeout(9000); await shot('ask2'); await p.click('#acts .x'); });

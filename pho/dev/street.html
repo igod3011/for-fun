@@ -1,0 +1,15 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Phố – thử con phố</title>
+<style>html,body{margin:0;height:100%;background:#07091a;overflow:hidden}canvas{position:fixed;inset:0;width:100%;height:100%;display:block}#b{position:fixed;left:8px;right:8px;bottom:8px;display:flex;gap:6px;flex-wrap:wrap}#b button{font:12px system-ui;padding:6px 9px;border:0;border-radius:9px;background:#0008;color:#fff}#s{position:fixed;left:8px;top:8px;color:#fff;font:11px monospace;text-shadow:0 1px 2px #000}</style>
+<canvas id="c"></canvas><div id="s"></div><div id="b"></div>
+<script src="../vendor/three.min.js"></script><script src="../js/types.js"></script>
+<script>const P=new URLSearchParams(location.search);const add=s=>document.write('<script src="'+s+'"><\/script>');if(!P.has('mock'))add('../js/house.js');if(!P.has('nolife'))add('../js/life.js');add('street-mock.js');add('../js/street.js');</script>
+<script>
+window.onload=async()=>{try{await Promise.race([Pho.House.warm&&Pho.House.warm(),new Promise(r=>setTimeout(r,3000))])}catch(e){console.error(e)}
+ const man=P.has('manual');if(man){b.remove();s.remove()}
+ window.lots=Pho.sampleLots(+P.get('n')||40,P.has('empty'));window.log=[];
+ window.street=Pho.Street.create(c,{quality:P.get('q')||'auto',manual:man,dpr:+P.get('dpr')||undefined,onFocus:(l,i)=>log.push('focus '+i),onTap:(l,e)=>log.push('tap '+l.id+' '+e)});
+ if(P.has('h'))street.setHour(+P.get('h'));if(P.has('rain'))street.setRain(+P.get('rain'));if(P.has('tet'))street.setTet(1);street.setLots(lots);street.on('build',p=>log.push('build '+p));
+ window.grow=()=>{const i=street.focusIndex(),l=JSON.parse(JSON.stringify(lots[i])),e=JSON.parse(JSON.stringify(lots.find(q=>q.entries.length).entries[0]));e.id='moi'+l.entries.length+Math.random();e.type=Object.keys(Pho.TYPES)[l.entries.length*3%16];e.sign='BÚN CHẢ HÙNG';l.kind='house';l.entries.push(e);lots[i]=l;street.setLots(lots,{keepFocus:true,building:e.id});return street.build(l,e.id)};
+ if(!man){const B=(t,f)=>{const x=document.createElement('button');x.textContent=t;x.onclick=f;b.append(x)};let sp=0,h=18;B('Xây',grow);B('Toàn cảnh',()=>street.overview(!street.isOverview()));B('Tìm',()=>{sp=!sp;street.spotlight(sp?lots.filter((l,i)=>i%9==3).map(l=>l.id):null);if(sp)street.focus(lots[3].id)});B('Giờ',()=>{h=(h+2)%24;street.setHour(h)});B('Mưa',()=>street.setRain(street.env().rain>.5?null:1));B('Ảnh',async()=>open(URL.createObjectURL(await street.snapshot(1080,1920))));setInterval(()=>{s.textContent=JSON.stringify(street.stats())},500)}
+ window.ready=1};
+</script></html>
