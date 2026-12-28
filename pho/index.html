@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Phố</title>
+<meta name="claude:search" content="Nhật ký một câu mỗi ngày, hiện thành một con phố Hà Nội 3D. Mỗi ngày là một căn nhà ống, mỗi câu bạn gõ xây thêm một tầng. Vuốt để đi dọc phố, hỏi 'lần cuối cắt tóc khi nào' thì cả phố tắt đèn, chỉ căn nhà có câu trả lời còn sáng. Có loa phường đọc bản tin ngắn, mưa theo tâm trạng, và góc nhìn cả thành phố. A one-line daily journal, habit memory and life log shown as a Hanoi street of tube houses.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#141a2e">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-label="Con phố của bạn" tabindex="0"></canvas>
+
+<header>
+  <button id="plate" aria-label="Tên phố và cài đặt"><span>PHỐ</span><b id="pname">CỦA TÔI</b></button>
+  <nav>
+    <button class="ic" id="loa" aria-label="Nghe loa phường"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3l8 4.5V5L7 9.5zM18 9.2a4 4 0 0 1 0 5.6M20.4 6.6a7.6 7.6 0 0 1 0 10.8"/></svg></button>
+    <button class="ic" id="city" aria-label="Nhìn cả phố từ trên cao" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3.5 20.5v-9h5v9M8.5 20.500v-16h6v16M14.5 20.500v-11h6v11M2.5 20.500h19M11 8h1M11 12h1M11 16h1M17 13h1M17 17h1M6 15h0"/></svg></button>
+  </nav>
+</header>
+
+<p id="where" aria-live="polite"></p>
+
+<section id="say" hidden aria-live="polite">
+  <p id="big"></p>
+  <p id="small"></p>
+  <div class="acts" id="acts"></div>
+</section>
+
+<footer>
+  <div id="chips"></div>
+  <form id="f" autocomplete="off">
+    <label class="vh" for="t">Kể một câu, hoặc hỏi con phố</label>
+    <input id="t" maxlength="280" enterkeyhint="send" autocapitalize="sentences" spellcheck="false" placeholder="Hôm nay có gì?">
+    <button type="button" id="mic" class="ic" hidden aria-label="Nói"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.500V21"/></svg></button>
+    <button id="go" aria-label="Xây"><svg viewBox="0 0 24 24"><path d="M12 19.500v-14M5.5 11.500l6.5-6.5 6.5 6.5"/></svg></button>
+  </form>
+</footer>
+
+<dialog id="sheet">
+  <form method="dialog" id="sf">
+    <label for="sname">Tên phố</label>
+    <input id="sname" maxlength="18" autocapitalize="characters">
+    <div class="row"><span>Âm thanh</span><button type="button" class="sw" id="ssound" role="switch" aria-checked="true"></button></div>
+    <div class="row"><span>Trời</span><div class="seg" id="ssky"><button type="button" data-h="" aria-pressed="true">Theo giờ</button><button type="button" data-h="10" aria-pressed="false">Ngày</button><button type="button" data-h="18" aria-pressed="false">Chiều</button><button type="button" data-h="22" aria-pressed="false">Đêm</button></div></div>
+    <div class="acts"><button type="button" id="sdemo">Xem phố mẫu một năm</button><button type="button" id="sphoto" hidden>Chụp phố</button><button type="button" id="scopy">Chép toàn bộ nhật ký</button></div>
+    <p id="smode"></p>
+    <button class="done">Xong</button>
+  </form>
+</dialog>
+
+<div id="boot"><b>PHỐ</b><i><u id="bar"></u></i></div>
+
+<script src="js/boot.js"></script>
+</body>
+</html>
