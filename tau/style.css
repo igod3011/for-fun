@@ -21,7 +21,7 @@ footer{position:absolute;left:0;right:0;bottom:0;padding:0 14px 16px;z-index:3}f
 #len{background:var(--do);color:#fff;border-radius:10px;padding:0 18px;font:800 19px/1 "Phudu","Be Vietnam Pro",sans-serif;min-height:50px;flex:none}#len:active{transform:scale(.97)}
 #toi{font-size:14px;text-align:center;color:#544c38}
 /* under way */
-#chay{text-align:center}#dong{display:block;width:100%;padding:4px 0 8px;text-shadow:0 1px 8px rgba(0,0,0,.75)}#con{display:block;font:700 44px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}#lam{display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#chay{text-align:center;position:relative}#chay::before{content:"";position:absolute;inset:-34px -40px -20px;background:linear-gradient(#0000,rgba(16,14,12,.82) 38%);opacity:0;transition:opacity .4s;pointer-events:none}#chay:has(#nut:not([hidden]))::before{opacity:1}#chay>*{position:relative}#dong{display:block;width:100%;padding:4px 0 8px;text-shadow:0 1px 8px rgba(0,0,0,.75)}#con{display:block;font:700 44px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}#lam{display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ray{height:3px;border-radius:2px;background:rgba(255,247,227,.28);overflow:hidden}.ray i{display:block;height:100%;width:0;background:#ffd34d}
 .nut{display:flex;gap:9px;margin-top:12px}.nut button{flex:1;min-height:48px;border-radius:12px;background:var(--kinh);box-shadow:inset 0 0 0 1px var(--vien);font-weight:600}
 .chinh,.nut .chinh{background:var(--do);color:#fff;box-shadow:none;font-weight:700;border-radius:12px;min-height:48px}

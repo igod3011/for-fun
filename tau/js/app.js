@@ -65,7 +65,7 @@
     if (state === 'chay' && trip) {
       $('con').textContent = mm(trip.phut * 60000 - T.elapsed(trip, now())); $('da').style.width = 100 * T.part(trip, now()) + '%';
       const km = world.km(), n = Tau.stationAfter(km), txt = trip.tamdung ? 'Tàu đang dừng' : Tau.segmentAt(km).ten; if (txt !== shown) { shown = txt; $('noi').textContent = txt; } $('noi').title = 'Ga lớn tiếp theo: ' + n.ten;
-      if (now() - touched > 6000 && !document.querySelector('dialog[open]')) { document.body.classList.add('yen'); if (!$('nut').hidden && now() - touched > 9000) $('nut').hidden = true; }
+      if (trip.tamdung) { document.body.classList.remove('yen'); $('tam').textContent = 'Chạy tiếp'; $('nut').hidden = false; } else if (now() - touched > 6000 && !document.querySelector('dialog[open]')) { document.body.classList.add('yen'); if (!$('nut').hidden && now() - touched > 9000) $('nut').hidden = true; }
       const hi = Tau.stationBefore(km + .001); if (hi.qua && hi.km > trip.tu && !gifts.has(hi.qua)) gift(hi);
     } else {
       const t = 'Ga ' + stop(world.km()).ten; if (t !== shown) { shown = t; $('noi').textContent = t; }

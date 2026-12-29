@@ -329,7 +329,7 @@
     const tint = (r, g, b, k) => { G.c[0] = lerp(G.c[0], r, k); G.c[1] = lerp(G.c[1], g, k); G.c[2] = lerp(G.c[2], b, k); };
     function ground(s, z) { // the finished ground -> G (shared object, copy what you keep)
       const zz = z < -ZEND + 10 ? -ZEND + 10 : z; bioGround(s, zz); const d = -z;
-      if (d > ZEND && G.wet <= .5) G.h *= Math.exp(-(d - ZEND) / 900);
+      if (d > ZEND && !(G.wet > .5 && G.h < G.w)) G.h *= G.h > 0 ? Math.exp(-(d - ZEND) / 130) : 1; // beyond the last strip only the ridge lines rise
       const st = nearSt(s, 200); if (st) { const k = (1 - smooth(125, 190, Math.abs(s - st.s))) * (1 - smooth(26, 40, d)); if (k > 0) { G.h = lerp(G.h, -.32, k); if (k > .5) G.wet = 0; const m = noise2(s, z, 3, 5) * .03; tint(.52 + m, .49 + m, .44 + m, k * .85); } }
       const lp = loopNear(s, 480); if (lp && d < 12) { const k = (1 - smooth(380, 470, Math.abs(s - lp))) * (1 - smooth(7, 10, d)); G.h = lerp(G.h, -.3, k); if (k > .3) G.wet = 0; const m = noise2(s, z, .9, 5) * .05; tint(.46 + m, .42 + m, .39 + m, k * .9); }
       const xr = xingNear(s, 9); if (xr && d < 140) { const e = Math.abs(s - xr), k = (1 - smooth(3.1, 4.2, e)) * (1 - smooth(110, 140, d)); if (k > 0) { G.h = lerp(G.h, Math.max(-.25 - Math.min(1, d / 40) * .5, G.wet > .5 ? G.w + .3 : -9), k); if (k > .4) G.wet = 0; tint(.44, .42, .42, k * .9); } }

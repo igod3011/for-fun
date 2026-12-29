@@ -17,6 +17,13 @@ const srv = http.createServer((q, r) => { const f = path.join(root, decodeURICom
   await go(async function ga() { await p.waitForTimeout(2500); await shot('ga'); });
   await go(async function len() { await p.fill('#viec', 'Sửa BRD cho khách'); await p.click('#len'); await p.waitForTimeout(5000); await shot('len'); await skip(2); await shot('phut2'); });
   await go(async function giua() { await skip(10); await shot('giua'); await p.click('#dong', { force: true }); await p.waitForTimeout(900); await shot('nut'); await p.click('#tam'); await p.waitForTimeout(1500); console.log('paused', await p.textContent('#con')); await skip(5); console.log('after 5 min paused', await p.textContent('#con')); await p.click('#tam'); });
+  if (only.includes('reload')) await go(async function reload() {
+    const st = () => p.evaluate(() => JSON.stringify({ con: document.getElementById('con').textContent, body: document.body.className, km: +Tau.app.world.km().toFixed(1), cur: !!Tau.app.store.current(), n: Tau.app.store.trips().length, last: (Tau.app.store.trips().slice(-1)[0] || {}).den }));
+    await skip(6); console.log('6 min', await st());
+    const left = await p.evaluate(() => window.__skip); await p.addInitScript(l => { window.__skip = l + 60000; }, left); await p.reload(); await p.waitForFunction(() => document.getElementById('boot').classList.contains('off'), null, { timeout: 40000 }); await p.waitForTimeout(1500); console.log('reloaded a minute later', await st());
+    await p.mouse.click(200, 300); await p.click('#dong', { force: true }); await p.click('#xuong'); console.log(await p.textContent('#xuong')); await p.click('#xuong'); await p.waitForTimeout(1500); console.log('left early', await st(), await p.textContent('#toi'));
+    await p.click('#len'); await skip(300); console.log('came back 5 h later', await st(), await p.textContent('#dh'));
+  });
   await go(async function den() { await skip(60); await p.waitForTimeout(4000); await shot('den'); await p.click('#nghi'); await p.waitForTimeout(600); console.log(await p.textContent('#nghi')); });
   await go(async function so() { if (await p.isVisible('#thoi')) await p.click('#thoi'); await p.waitForTimeout(800); await p.click('#bso'); await p.waitForTimeout(700); await shot('so'); await p.click('#dso .chinh'); await p.click('#bam'); await p.waitForTimeout(500); await shot('dat'); await p.click('#dcd .chinh'); });
   console.log(JSON.stringify(await p.evaluate(() => Tau.app.world.stats()))); await b.close(); srv.close();
