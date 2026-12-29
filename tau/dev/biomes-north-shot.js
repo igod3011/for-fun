@@ -1,0 +1,38 @@
+/* Screenshots for biomes-north.js.
+   node dev/biomes-north-shot.js protos out.png [night] [cols=N] name,name|all    contact sheet of single protos (all variants)
+   node dev/biomes-north-shot.js moments -                                        km list of rare sights
+   node dev/biomes-north-shot.js shot outdir|sheet.png WxH km:hour[:rain[:month[:tag[:cloud]]]] ...  frames from the real engine (js/world.js) */
+const { chromium } = require('playwright'), path = require('path'), fs = require('fs'), R = path.join(__dirname, '..');
+const ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
+(async () => {
+  let [mode, out, ...a] = process.argv.slice(2); const b = await chromium.launch({ args: ARGS });
+  if (mode === 'protos') {
+    let night = false, cols = 0; a = a.filter(x => x === 'night' ? (night = true, false) : x.startsWith('cols=') ? (cols = +x.slice(5), false) : true);
+    const p = await b.newPage({ viewport: { width: 1500, height: 1050 } }); p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => m.type() === 'error' && console.log(m.text()));
+    await p.setContent('<body style="margin:0;background:#888">'); for (const f of ['vendor/three.min.js', 'js/route.js', 'js/biomes-north.js']) await p.addScriptTag({ path: path.join(R, f) });
+    const info = await p.evaluate(([names, night, cols]) => {
+      const T = THREE, P = Tau._northProtos, N = names[0] === 'all' ? Object.keys(P) : names, W = 1500, H = 1050, info = []; cols = cols || Math.ceil(Math.sqrt(N.length * 1.2)); const rows = Math.ceil(N.length / cols);
+      const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.outputColorSpace = T.LinearSRGBColorSpace; r.setSize(W, H); document.body.appendChild(r.domElement); r.setScissorTest(true);
+      const mat = new T.ShaderMaterial({ uniforms: { n: { value: night ? 1 : 0 } }, vertexShader: 'attribute vec3 color;attribute float glow;varying vec3 c;varying vec3 nn;varying float g;void main(){c=color;g=glow;nn=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform float n;varying vec3 c;varying vec3 nn;varying float g;void main(){vec3 N=normalize(nn);float l=max(0.,dot(N,normalize(vec3(-.5,.8,.6))));vec3 a=c*(vec3(.46,.5,.56)+vec3(.72,.63,.48)*l);a=mix(a,a*vec3(.1,.13,.22)+c*g*1.1,n);gl_FragColor=vec4(a,1.);}' });
+      N.forEach((name, k) => {
+        const pr = P[name], sc = new T.Scene(); sc.background = new T.Color(night ? '#0d1524' : '#c5d6dc'); let x = 0, h = 0, lo = 0, tr = [];
+        for (let v = 0; v < pr.variants; v++) { const g = pr.build(T, Tau.rng(name + v)); g.computeBoundingBox(); const bb = g.boundingBox, m = new T.Mesh(g, mat); m.position.x = x - bb.min.x; x += (bb.max.x - bb.min.x) * 1.06; h = Math.max(h, bb.max.y); lo = Math.min(lo, bb.min.y); const n = g.attributes.position.array; for (let i = 0; i < n.length; i++) if (!isFinite(n[i])) { tr.push('NaN'); break; } tr.push(g.attributes.position.count / 3); sc.add(m); }
+        info.push(name + ' ' + tr.join('/')); const w = W / cols, hh = H / rows, i = k % cols, j = Math.floor(k / cols), as = w / hh, half = Math.max((h - lo) * .56, x / 2 / as * 1.04), cam = new T.OrthographicCamera(-half * as, half * as, half, -half, -900, 900); cam.position.set(x / 2, (h + lo) * .5, 0); cam.rotation.set(-.16, -.14, 0, 'YXZ');
+        r.setViewport(i * w, H - (j + 1) * hh, w, hh); r.setScissor(i * w, H - (j + 1) * hh, w, hh); r.render(sc, cam); const d = document.createElement('div'); d.textContent = name; d.style.cssText = `position:absolute;left:${i * w + 3}px;top:${j * hh}px;font:11px sans-serif;color:${night ? '#fff' : '#000'}`; document.body.appendChild(d);
+      }); return info;
+    }, [a[0].split(','), night, cols]); console.log(info.join(' | ')); await p.screenshot({ path: out });
+  }
+  if (mode === 'moments') { // where the rare sights and the churches stand (km)
+    const p = await b.newPage(); await p.setContent('<body>'); for (const f of ['vendor/three.min.js', 'js/route.js', 'js/world.js', 'js/biomes-north.js']) await p.addScriptTag({ path: path.join(R, f) });
+    console.log(await p.evaluate(() => { const o = []; for (const g of Tau.SEGMENTS) { const b = Tau.Biomes[g.id]; if (!b || g.from >= 784) continue; (b.moments || []).forEach((M, m) => { const L = M.every * 1000, l = []; for (let q = Math.floor(g.from * 1000 / L) - 1; q * L < g.to * 1000; q++) { const s = (q + Tau.Kit.hash1(q, 700 + m * 13 + g.id.length)) * L; if (s > g.from * 1000 && s < g.to * 1000 - 1500 && l.length < 5) l.push((s / 1000).toFixed(2)); } o.push(g.id + '#' + m + ' ' + l.join(' ')); }); const seen = {}; const c = { len: 40 }; for (let i = g.from * 25; i < g.to * 25; i++) { c.s0 = i * 40; c.i = i; c.km = (c.s0 + 20) / 1000; c.k = 1; c.rng = Tau.rng(g.id + i); try { b.scatter(c, { ground: () => ({ h: 0, wet: 0, w: 0, c: [0, 0, 0] }), put: (n, s, z) => { const q = seen[n] = seen[n] || []; if (z > -190) q.push((s / 1000).toFixed(2) + '@' + Math.round(-z)); } }); } catch (e) { o.push(g.id + ' ' + e.message); break; } } for (const n of ['nhatho', 'logach', 'cancau', 'gao', 'dinh', 'ngomon', 'nharuong', 'ro', 'choi', 'nhasan', 'quancho', 'gheda', 'conglang']) if (seen[n]) o.push(g.id + ' ' + n + ' ' + seen[n].slice(2, 8).join(' ')); } return o.join('\n'); }));
+  }
+  if (mode === 'shot') { // several shots on one contact sheet when out ends with .png
+    const size = a.shift().split('x').map(Number), sheet = /\.png$/.test(out), pics = [], pages = {}; if (!sheet) fs.mkdirSync(out, { recursive: true }); let bad = 0;
+    for (const q of a) { const [km, h, rain, th, tag, cloud] = q.split(':'), key = th || ''; let p = pages[key];
+      if (!p) { p = pages[key] = await b.newPage({ viewport: { width: size[0], height: size[1] } }); p.on('pageerror', e => bad++ < 5 && console.log('PAGE', e.message)); p.on('console', m => /error|warning/.test(m.type()) && !/GPU stall|deprecated|Scripts "build/.test(m.text()) && bad++ < 5 && console.log(m.text().slice(0, 500))); if (th) await p.addInitScript(t => { window.Tau = { thang: t }; }, +th); await p.goto('file://' + path.join(R, 'dev/world.html') + '?manual=1&q=high&km=' + km); await p.waitForFunction('window.ready', null, { timeout: 25000 }); }
+      const st = await p.evaluate(([km, h, rain, cloud]) => { world.setHour(h); world.setWeather({ rain, cloud: cloud === undefined ? (rain ? .9 : .25) : cloud, fog: 0 }, { now: true }); world.setSpeed(km < 6 ? .3 : 1, { now: true }); world.setKm(km); world.advance(500, 15); return world.stats(); }, [+km, +h, +rain || 0, cloud ? +cloud : undefined]);
+      const name = (tag || km) + '_' + h + (rain && +rain ? '_mua' : ''); if (sheet) pics.push([name + ' km' + km, (await p.screenshot({ type: 'jpeg', quality: 90 })).toString('base64')]); else await p.screenshot({ path: path.join(out, name + '.png') }); console.log(name, 'calls', st.calls, 'tris', Math.round(st.tris / 1000) + 'k', 'inst', st.instances, 'setKm', st.setKmMs, 'build', st.buildMs); }
+    if (sheet) { const cols = +process.env.COLS || (size[0] < size[1] ? 6 : 3), w = Math.floor(1560 / cols), p = await b.newPage({ viewport: { width: w * cols, height: 300 } }); await p.setContent('<body style="margin:0;background:#111;display:flex;flex-wrap:wrap;font:12px sans-serif;color:#fff">' + pics.map(q => `<div style="position:relative;width:${w}px"><img style="width:100%;display:block" src="data:image/jpeg;base64,${q[1]}"><b style="position:absolute;left:4px;top:2px;text-shadow:0 0 3px #000">${q[0]}</b></div>`).join('')); await p.waitForTimeout(150); await p.screenshot({ path: out, fullPage: true }); }
+  }
+  await b.close();
+})().catch(e => { console.log(e); process.exit(1); });

@@ -1,0 +1,19 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tàu – âm thanh</title>
+<style>body{font:16px/1.4 system-ui;background:#12171c;color:#eadfc8;margin:0;padding:16px;max-width:560px}button,select{font:inherit;color:inherit;background:#24303a;border:1px solid #4b5f6d;border-radius:10px;padding:10px 14px;margin:3px}label{display:flex;gap:10px;align-items:center;margin:8px 0}label b{width:120px;font-weight:500}input{flex:1}pre{font-size:12px;opacity:.75;white-space:pre-wrap}h3{margin:18px 0 6px;font-size:15px}</style>
+<div id="ctl"></div><h3>Nơi chốn</h3><div id="go"></div><h3>Hiệu lệnh, đồ vật</h3><div id="cue"></div><h3>Gặp dọc đường</h3><div id="ev"></div><h3>Chuyến tàu</h3>
+<label><b>Tốc độ</b><input id="speed" type="range" min="0" max="1.4" step=".01" value="1"></label><label><b>Giờ <span id="ho"></span></b><input id="hour" type="range" min="0" max="23.9" step=".1" value="22"></label>
+<label><b>Mưa</b><input id="rain" type="range" min="0" max="1" step=".01" value="0"></label><label><b>Gió</b><input id="wind" type="range" min="0" max="1" step=".01" value=".3"></label>
+<h3>Âm lượng</h3><label><b>Tàu</b><input id="tau" type="range" min="0" max="1.5" step=".01" value="1"></label><label><b>Mưa</b><input id="mua" type="range" min="0" max="1.5" step=".01" value="1"></label><label><b>Bên ngoài</b><input id="ngoai" type="range" min="0" max="1.5" step=".01" value="1"></label><pre id="st"></pre>
+<script src="../js/route.js"></script><script src="../js/sound.js"></script><script>
+var S = Tau.Sound, $ = function (i) { return document.getElementById(i); }, pos = 30000, sp = 0, last = performance.now(), halt = 0, fpsSkip = 0; S.debug = true;
+function b(p, t, f) { var e = document.createElement('button'); e.textContent = t; e.onclick = function () { S.unlock(); f(); }; $(p).appendChild(e); }
+b('ctl', 'Bật tiếng', function () {}); b('ctl', 'Tắt / mở', function () { S.setMuted(!S.isMuted()); }); b('ctl', 'Ngủ sau 1 phút', function () { S.sleepFade(1); }); b('ctl', 'Thôi ngủ', function () { S.sleepFade(0); }); b('ctl', 'Nhỏ lại 3 s', function () { S.duck(3000); });
+[['Đồng lúa', 40], ['Cầu sắt', 324.8], ['Cầu bê tông', 519.9], ['Hầm', 761.8], ['Hải Vân, biển', 777], ['Đại Lãnh', 1262], ['Rừng', 430], ['Ga Vinh (đỗ)', 319, 1], ['Hà Nội', 2], ['Làng đạo, 18 h', 90, 0, 18]].forEach(function (g) { b('go', g[0], function () { pos = g[1] * 1000; halt = g[2] || 0; if (g[3]) $('hour').value = g[3]; if (halt) $('speed').value = 0; else if (+$('speed').value < .1) $('speed').value = 1; }); });
+['coi', 'chuyenbanh', 'phanh', 'loa', 'loa_noi', 'bam', 'dat', 'tra', 'giay', 'cham', 'sanga', 'sanga_tat', 'hanhtrinhxong'].forEach(function (n) { b('cue', n, function () { S.play(n); }); });
+['tau_nguoc', 'duongngang', 'sam', 'chuong'].forEach(function (n) { b('ev', n, function () { S.event(n); }); });
+(function f(now) { now = now || last; var dt = Math.min(.5, (now - last) / 1000); last = now; var want = +$('speed').value, h = +$('hour').value; sp += Math.max(-dt * .05, Math.min(dt * .05, want - sp)); pos += sp * 14 * dt; $('ho').textContent = h;
+  var e = { km: pos / 1000, S: pos, speed: sp, hour: h, night: h < 5.5 || h > 18.5 ? 1 : 0, rain: +$('rain').value, wind: +$('wind').value, tunnel: 0, bridge: 0, iron: false, station: halt && sp < .3 ? 1 : 0, segment: Tau.segmentAt(pos / 1000).id };
+  Tau.FEATURES.forEach(function (q) { var d = Math.min(pos - q.km * 1000, q.km * 1000 + q.len - pos), k = Math.max(0, Math.min(1, d / 6 + .5)); if (k > 0) { if (q.kind === 'ham') e.tunnel = k; else { e.bridge = k; e.iron = !!q.iron; } } });
+  S.update(e); S.setMix({ tau: +$('tau').value, mua: +$('mua').value, ngoai: +$('ngoai').value }); requestAnimationFrame(f); })();
+setInterval(function () { $('st').textContent = JSON.stringify(S.stats(), null, 1); }, 500);
+</script></html>

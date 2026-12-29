@@ -1,0 +1,10 @@
+// node dev/cabin-shot.js [outDir] [name...]   name[@query] ; L… = 1280x800, others 390x844
+const { chromium } = require('playwright'), path = require('path'); const out = process.argv[2] || '/tmp', only = process.argv.slice(3);
+const shots = { day: 'h=9&km=118&n=3', day0: 'h=11&km=30&n=0', day14: 'h=8&km=1000&n=14', set: 'h=17.6&km=740&n=3', set14: 'h=17.8&km=1240&n=14', dawn: 'h=5.9&km=60&n=1', night: 'h=20.5&km=700&n=3', night14: 'h=21&km=20&n=14', rain: 'h=15&km=480&n=3&rain=1', nrain: 'h=20&km=800&n=3&rain=.9', tun: 'h=14&km=762.2&n=3&lamp=0', bridge: 'h=8&km=1196.5&n=5', all: 'h=9&km=1500&n=24' };
+for (const k of Object.keys(shots)) shots['L' + k] = shots[k];
+(async () => { const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files'] });
+  for (const a of only.length ? only : Object.keys(shots)) { const [n, ex] = a.split('@'), q = [shots[n] || '', ex || ''].join('&'), L = n[0] === 'L', dpr = +(process.env.DPR || 1), p = await b.newPage({ viewport: L ? { width: 1280, height: 800 } : { width: 390, height: 844 }, deviceScaleFactor: dpr });
+    p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => { if (/error|warn/.test(m.type()) && !/GPU stall|ReadPixels/.test(m.text())) console.log(m.text().slice(0, 1200)); });
+    await p.goto('file://' + path.join(__dirname, 'cabin.html') + '?manual=1&date=2026-12-20&' + q); await p.evaluate(() => document.fonts.load("700 20px 'Barlow Condensed'", 'ệ').then(() => new Promise(r => setTimeout(r, 200))));
+    const info = await p.evaluate(ev => { for (let i = 0; i < 6; i++) { for (let k = 0; k < 29; k++) { world._ ? 0 : 0; } world.advance(1000, 14); } if (ev) (0, eval)(ev); const s = cabin.stats(); return { calls: s.calls, tris: s.tris, world: world.stats().calls, wt: world.stats().tris, env: [world.env.hor, world.env.sunColor, world.env.sun].map(c => (c.toArray ? c.toArray() : []).map(v => +v.toFixed(2))) }; }, process.env.EV || ''); console.log(n, JSON.stringify(info)); await p.screenshot({ path: path.join(out, n + '.png') }); await p.close(); }
+  await b.close(); })();

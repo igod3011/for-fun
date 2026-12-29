@@ -1,0 +1,9 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>world</title>
+<style>html,body{margin:0;height:100%;background:#0a0d18;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style><canvas id="c"></canvas>
+<script src="../vendor/three.min.js"></script><script src="../js/route.js"></script><script src="../js/world.js"></script><script src="world-fallback.js"></script><script src="../js/biomes-north.js"></script><script src="../js/biomes-south.js"></script>
+<script>/* ?km=&h=&rain=&cloud=&fog=&speed=&q=low|medium|high&manual=1&blur=0&date=2026-06-15&only=<biome id> (that biome everywhere) &fb=1 (fallback biomes everywhere) */
+window.errors = []; addEventListener('error', e => errors.push(e.message)); const Q = new URLSearchParams(location.search), n = k => Q.has(k) ? +Q.get(k) : undefined;
+if (Q.get('fb')) for (const k in Tau.Biomes) delete Tau.Biomes[k]; if (Q.get('only')) { const b = Tau.Biomes[Q.get('only')]; Tau.SEGMENTS.forEach(s => { Tau.Biomes[s.id] = b; }); }
+const world = window.world = Tau.World.create(document.getElementById('c'), { quality: Q.get('q') || (Q.has('manual') ? 'high' : 'auto'), manual: Q.has('manual'), km: n('km') || 0, hour: n('h'), biomes: Tau.Fallback, blur: Q.get('blur') === '0' ? false : undefined, date: Q.get('date') || undefined });
+if (Q.has('rain') || Q.has('cloud') || Q.has('fog')) world.setWeather({ rain: n('rain'), cloud: n('cloud'), fog: n('fog') }, { now: true }); if (Q.has('speed')) world.setSpeed(n('speed'), { now: true }); if (!Q.get('ga')) world.setStops([]); /* ga=1 keeps the empty station yards */ world.start(); window.ready = true;
+addEventListener('keydown', e => { const k = world.km(); if (e.key === 'ArrowRight') world.setKm(k + 5); if (e.key === 'ArrowLeft') world.setKm(k - 5); });</script></html>

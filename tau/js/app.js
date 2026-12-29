@@ -8,9 +8,9 @@
   Tau.app = { store, world, cabin, station };
 
   let state = 'ga', trip = null, phut = 25, sky = null, rain = null, shown = null, nghiDen = 0, touched = 0, cues = {}, lamp = null;
-  const ACC = 26, BRK = 14, CRUISE = 14;                 // seconds to gather speed and to stop; metres per second at speed 1
+  const CRUISE = 14, city = km => km < 6 || km > 1712;   // metres per second at speed 1; trains crawl through Hà Nội and Sài Gòn
   // where the train is after t seconds of a trip: it starts gently and stops exactly at the station
-  function along(tr, t) { const L = tr.phut * 60, D = (tr.den - tr.tu) * 1000, a = Math.min(ACC, L * .3), b = Math.min(BRK, L * .2), v = D / (L - (a + b) / 2); if (t <= 0) return { d: 0, v: 0 }; if (t >= L) return { d: D, v: 0 }; if (t < a) return { d: v * t * t / (2 * a), v: v * t / a }; if (t > L - b) { const r = L - t; return { d: D - v * r * r / (2 * b), v: v * r / b }; } return { d: v * (t - a / 2), v }; }
+  function along(tr, t) { const L = tr.phut * 60, D = (tr.den - tr.tu) * 1000, a = Math.min(city(tr.tu) ? 200 : 50, L * .3), b = Math.min(city(tr.den) ? 130 : 40, L * .2), v = D / (L - (a + b) / 2); if (t <= 0) return { d: 0, v: 0 }; if (t >= L) return { d: D, v: 0 }; if (t < a) return { d: v * t * t / (2 * a), v: v * t / a }; if (t > L - b) { const r = L - t; return { d: D - v * r * r / (2 * b), v: v * r / b }; } return { d: v * (t - a / 2), v }; }
 
   /* ---------- layout ---------- */
   const layout = () => { const f = document.querySelector('footer').offsetHeight; world.setInsets && world.setInsets({ top: 66, bottom: state === 'chay' ? 96 : f + 6 }); };
@@ -29,7 +29,8 @@
     if ($('cu').dataset.k !== key) { $('cu').dataset.k = key; $('cu').replaceChildren(...seen.map(v => { const b = el('button', v); b.type = 'button'; b.onclick = () => { $('viec').value = v; snd('play', 'giay'); }; return b; })); layout(); }
   }
   function ticket(t) { cabin && cabin.setTicket && cabin.setTicket(t ? { viec: t.viec || 'Ngồi yên một lúc', phut: t.phut, tu: stop(t.tu).ten, den: stop(t.den).ten, so: String(store.trips().length + 1).padStart(4, '0') } : null); }
-  function atStation(km) { world.setKm(km); world.setSpeed(0); shown = null; station && station.prepare(stop(km), km * 1000); }
+  const halts = (...k) => world.setStops && world.setStops(k.map(x => x * 1000));
+  function atStation(km) { halts(km, trip ? trip.den : km); world.setKm(km); world.setSpeed(0); shown = null; station && station.prepare(stop(km), km * 1000); }
 
   $('ve').onsubmit = e => {
     e.preventDefault(); $('viec').blur(); snd('unlock'); if (state !== 'ga') return;
@@ -38,7 +39,7 @@
   function board(t, fresh) {
     trip = t; cues = {}; ticket(t); $('lam').textContent = t.viec; show('chay'); awake();
     if (fresh) { atStation(t.tu); snd('play', 'sanga_tat'); snd('play', 'coi'); setTimeout(() => snd('play', 'chuyenbanh'), 1800); }
-    else { const p = along(t, T.elapsed(t, now()) / 1000); world.setKm(t.tu + p.d / 1000); }
+    else { halts(t.tu, t.den); const p = along(t, T.elapsed(t, now()) / 1000); world.setKm(t.tu + p.d / 1000); }
     if (!fresh && station) station.prepare(stop(t.den), t.den * 1000);
     cues.next = !fresh; keepAwake();
   }
@@ -53,13 +54,13 @@
       world.setSpeed(trip.tamdung ? 0 : Math.max(0, Math.min(1.6, (p.v + (Math.abs(err) > 1.5 || p.v < 3 ? err / 3 : 0)) / CRUISE)));
       const left = trip.phut * 60 - s;
       if (!cues.next && p.d > 900) { cues.next = 1; station && station.prepare(stop(trip.den), trip.den * 1000); }
-      if (left < BRK + 1 && !cues.brk) { cues.brk = 1; snd('play', 'phanh'); }
+      if (left < 11 && !cues.brk) { cues.brk = 1; snd('play', 'phanh'); }
       if (left <= 0) arrive();
     }
     env.station = state === 'chay' ? 0 : 1; env.segment = Tau.segmentAt(env.km).id; snd('update', env);
     if ((clock += dt) > .25) { clock = 0; second(); }
   });
-  world.on('feature', f => { if (f && f.kind === 'cau') cues.iron = f.on ? !!f.iron : false; });
+  
   function second() {
     if (state === 'chay' && trip) {
       $('con').textContent = mm(trip.phut * 60000 - T.elapsed(trip, now())); $('da').style.width = 100 * T.part(trip, now()) + '%';

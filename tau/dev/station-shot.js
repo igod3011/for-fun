@@ -1,0 +1,10 @@
+// node dev/station-shot.js [outDir] [name...]   L… = landscape; off = metres before the stop
+const { chromium } = require('playwright'), path = require('path'); const out = process.argv[2] || '/tmp', only = process.argv.slice(3);
+const shots = { halt: 'stop=26&h=9', halt2: 'stop=161&h=17', haltn: 'stop=26&h=20', nb: 'stop=115&h=8.5', hue: 'stop=688&h=16.5', huen: 'stop=688&h=19.6', nt: 'stop=1315&h=7', sg: 'stop=1726&h=10', dn: 'stop=791&h=20&rain=.8', late: 'stop=87&h=2', slide: 'stop=26&h=9&off=-14&speed=.5' };
+for (const k of Object.keys(shots)) shots['L' + k] = shots[k];
+(async () => { const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files'] });
+  for (const a of only.length ? only : Object.keys(shots)) { const [n, ex] = a.split('@'), q = [shots[n] || '', ex || ''].join('&'), L = n[0] === 'L', dpr = +(process.env.DPR || 1), p = await b.newPage({ viewport: L ? { width: 1280, height: 800 } : { width: 390, height: 844 }, deviceScaleFactor: dpr });
+    p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => { if (/error|warn/.test(m.type()) && !/GPU stall|ReadPixels/.test(m.text())) console.log(m.text().slice(0, 1200)); });
+    await p.goto('file://' + path.join(__dirname, 'cabin.html') + '?manual=1&date=2026-12-20&' + q); await p.evaluate(() => document.fonts.load("700 20px 'Barlow Condensed'", 'ệ').then(() => new Promise(r => setTimeout(r, 200))));
+    const info = await p.evaluate(ev => { for (let i = 0; i < 6; i++) { for (let k = 0; k < 29; k++) { world._ ? 0 : 0; } world.advance(1000, 14); } if (ev) (0, eval)(ev); const s = cabin.stats(); return { station: station.stats(), calls: s.calls, tris: s.tris, world: world.stats().calls, wt: world.stats().tris, env: [world.env.hor, world.env.sunColor, world.env.sun].map(c => (c.toArray ? c.toArray() : []).map(v => +v.toFixed(2))) }; }, process.env.EV || ''); console.log(n, JSON.stringify(info)); await p.screenshot({ path: path.join(out, n + '.png') }); await p.close(); }
+  await b.close(); })();
