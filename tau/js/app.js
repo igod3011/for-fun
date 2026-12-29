@@ -39,7 +39,7 @@
     trip = t; cues = {}; ticket(t); $('lam').textContent = t.viec; show('chay'); awake();
     if (fresh) { atStation(t.tu); snd('play', 'sanga_tat'); snd('play', 'coi'); setTimeout(() => snd('play', 'chuyenbanh'), 1800); }
     else { const p = along(t, T.elapsed(t, now()) / 1000); world.setKm(t.tu + p.d / 1000); }
-    station && station.prepare(stop(t.den), t.den * 1000 === t.tu * 1000 ? t.tu * 1000 : fresh ? t.tu * 1000 : t.den * 1000);
+    if (!fresh && station) station.prepare(stop(t.den), t.den * 1000);
     cues.next = !fresh; keepAwake();
   }
 
