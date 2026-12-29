@@ -24,6 +24,10 @@ const srv = http.createServer((q, r) => { const f = path.join(root, decodeURICom
     await p.mouse.click(200, 300); await p.click('#dong', { force: true }); await p.click('#xuong'); console.log(await p.textContent('#xuong')); await p.click('#xuong'); await p.waitForTimeout(1500); console.log('left early', await st(), await p.textContent('#toi'));
     await p.click('#len'); await skip(300); console.log('came back 5 h later', await st(), await p.textContent('#dh'));
   });
+  if (only.includes('chang')) await go(async function chang() { // CH=km@hour,km@hour : the same seat at many places
+    await p.fill('#viec', 'Dựng video'); await p.click('#len'); await p.waitForTimeout(800);
+    for (const c of (process.env.CH || '130@6.3').split(',')) { const [k, h] = c.split('@').map(Number); await p.evaluate(([k, h]) => { const w = Tau.app.world, c = Tau.app.store.current(); w.setQuality('high'); w.setHour(h); Tau.Trip.elapsed = () => 60000 * 12; Object.assign(c, {}); Tau.app.force = k; const f = w.__set = w.__set || w.setKm; w.setKm = f; f(k); w.setKm = () => {}; }, [k, h]); await p.waitForTimeout(3500); await shot('k' + k); }
+  });
   await go(async function den() { await skip(60); await p.waitForTimeout(4000); await shot('den'); await p.click('#nghi'); await p.waitForTimeout(600); console.log(await p.textContent('#nghi')); });
   await go(async function so() { if (await p.isVisible('#thoi')) await p.click('#thoi'); await p.waitForTimeout(800); await p.click('#bso'); await p.waitForTimeout(700); await shot('so'); await p.click('#dso .chinh'); await p.click('#bam'); await p.waitForTimeout(500); await shot('dat'); await p.click('#dcd .chinh'); });
   console.log(JSON.stringify(await p.evaluate(() => Tau.app.world.stats()))); await b.close(); srv.close();

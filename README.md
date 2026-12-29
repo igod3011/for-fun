@@ -21,3 +21,8 @@ Sau đó mở bằng Expo Go hoặc Android/iOS simulator.
 Nhật ký một câu, hiện thành con phố Hà Nội 3D: mỗi ngày một căn nhà, mỗi câu một tầng.
 Mở `pho/index.html` qua một web server tĩnh bất kỳ; thêm `#mau` để xem phố mẫu.
 Kiểm tra: `cd pho && node --test test/*.test.js`. Thiết kế module: `pho/dev/CONTRACT.md`.
+
+## Ghế cửa sổ (`tau/`)
+
+Hẹn giờ tập trung là một chuyến tàu Bắc Nam: làm bao lâu, tàu chạy bấy lâu, ngoài cửa sổ là cảnh từng vùng theo km.
+Mở `tau/index.html` qua một web server tĩnh. Kiểm tra: `cd tau && node --test test/*.test.js`. Thiết kế module: `tau/dev/CONTRACT.md`.

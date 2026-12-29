@@ -222,8 +222,12 @@
       vec3 c=lightIt(B,n,v,soft,1.);c+=B*greenSun(B)*soft*.14;
       float hi=max(vC.r,max(vC.g,vC.b));vec3 E=pow(max(vC,0.)/max(hi,.05),vec3(2.2))*vec3(1.25,.92,.68);c+=E*vG*(.42+.5*night);
       vec3 o=airy(c,vW);o+=E*vG*.38*exp(-vD*haze*.5);gl_FragColor=vec4(o,smearV(vD,vV));}`;
-  const TERR_V = `attribute vec4 a;attribute vec4 c;attribute vec3 n;varying vec3 vC,vN,vW;varying float vDep,vD,vSea,vM;varying vec4 vR;uniform float uScroll,uH;uniform mat4 reflM;${WRAP}
-    void main(){vec3 p=vec3(wrapX(a.x,a.z),a.y,a.z);vW=p;vC=c.rgb;vSea=c.w;vDep=a.w;vN=n;vR=reflM*vec4(p,1.);vec4 mv=viewMatrix*vec4(p,1.);vD=-mv.z;gl_Position=projectionMatrix*mv;}`;
+  const TERR_V = `attribute vec4 a;attribute vec4 c;attribute vec3 n;varying vec3 vC,vN,vW;varying float vDep,vD,vSea,vM;varying vec4 vR;uniform float uScroll,uScrollR,uH;uniform mat4 reflM;${WRAP}
+    void main(){vec3 p=vec3(wrapX(a.x,a.z),a.y,a.z);
+#ifdef FARSTRIP
+p.x=mod(a.x-uScrollR+${(PR / 2).toFixed(1)},${PR.toFixed(1)})-${(PR / 2).toFixed(1)}+uH*a.z;
+#endif
+vW=p;vC=c.rgb;vSea=c.w;vDep=a.w;vN=n;vR=reflM*vec4(p,1.);vec4 mv=viewMatrix*vec4(p,1.);vD=-mv.z;gl_Position=projectionMatrix*mv;}`;
   const TERR_F = `varying vec3 vC,vN,vW;varying float vDep,vD,vSea;varying vec4 vR;uniform sampler2D tR;uniform float hasR;${HASH}${COMMON}${LIGHT}
     void main(){if(mirror>.5&&vW.y<clipY)discard;vec3 e=vW-cameraPosition,v=normalize(e);vec2 g=vec2(vW.x+uScroll-uH*vW.z,vW.z-max(vW.y+1.,0.)*.9);vec3 B=pow(max(vC,0.),vec3(2.2)),n=normalize(vN),c;
       vec4 t1=texture2D(tN,g/64.),t2=texture2D(tN,g/vec2(16.,8.)),t3=texture2D(tN,g/vec2(4.,2.));float near=1.-smoothstep(25.,110.,vD);
@@ -300,7 +304,7 @@
     const U = { zen: u(col0()), mid: u(col0()), hor: u(col0()), sunC: u(col0()), sunD: u(new T.Vector3(0, 1, 0)), sunT: u(new T.Vector3(0, 1, 0)), hs: u(col0()), hg: u(col0()), hazeC: u(col0()), cityC: u(col0()), flashC: u(col0()), time: u(0), night: u(0), rain: u(0), cloud: u(0), haze: u(.0009), mist: u(0), speed: u(14), uScroll: u(0), uScrollR: u(0), uH: u(0), shut: u(.02), mirror: u(0), clipY: u(-99), sunUp: u(1), tunnel: u(0), tN: u(noiseTexture()), wind: u(.4), uLit: u(0), moonD: u(new T.Vector3(0, .3, -1)), moonP: u(.5), moonK: u(0), tSky: u(0), shK: u(.5), tR: u(blk), hasR: u(0), reflM: u(new T.Matrix4()), tC: u(cloudTexture()), softK: u(new T.Vector3()) };
     const mat = (vs, fs, o) => { const m = new T.ShaderMaterial(Object.assign({ uniforms: U, vertexShader: vs, fragmentShader: fs }, o)); return m; };
     const soft = { transparent: true, depthWrite: false, blending: T.CustomBlending, blendEquation: T.AddEquation, blendSrc: T.SrcAlphaFactor, blendDst: T.OneMinusSrcAlphaFactor, blendSrcAlpha: T.ZeroFactor, blendDstAlpha: T.OneFactor }; // never touches alpha: alpha carries the motion blur
-    const instM = mat(INST_V, INST_F, { vertexColors: true, side: T.DoubleSide }), terrM = mat(TERR_V, TERR_F, { side: T.DoubleSide }), ridgeM = mat(RIDGE_V, RIDGE_F, { side: T.DoubleSide }), shadM = mat(SHAD_V, SHAD_F, Object.assign({ side: T.DoubleSide }, soft)), softM = mat(SOFT_V, SOFT_F, Object.assign({ side: T.DoubleSide }, soft)), cloudM = mat(CLOUD_V, CLOUD_F, Object.assign({ side: T.DoubleSide }, soft)), skyM = mat('varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.);gl_Position=p.xyww;}', SKY_F, { side: T.BackSide, depthWrite: false });
+    const instM = mat(INST_V, INST_F, { vertexColors: true, side: T.DoubleSide }), terrM = mat(TERR_V, TERR_F, { side: T.DoubleSide }), farM = mat(TERR_V, TERR_F, { side: T.DoubleSide, defines: { FARSTRIP: 1 } }), ridgeM = mat(RIDGE_V, RIDGE_F, { side: T.DoubleSide }), shadM = mat(SHAD_V, SHAD_F, Object.assign({ side: T.DoubleSide }, soft)), softM = mat(SOFT_V, SOFT_F, Object.assign({ side: T.DoubleSide }, soft)), cloudM = mat(CLOUD_V, CLOUD_F, Object.assign({ side: T.DoubleSide }, soft)), skyM = mat('varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.);gl_Position=p.xyww;}', SKY_F, { side: T.BackSide, depthWrite: false });
     const add = (g, m, order, mir, parent) => { const o = new T.Mesh(g, m); o.frustumCulled = false; o.renderOrder = order; o.matrixAutoUpdate = false; if (mir) o.layers.enable(2); (parent || outside).add(o); return o; };
     const skyMesh = add(new T.SphereGeometry(10, 32, 20), skyM, 50, true); skyMesh.matrixAutoUpdate = true;
     const hemi = new T.HemisphereLight(0xffffff, 0x888888, 1), sun = new T.DirectionalLight(0xffffff, 1); scene.add(hemi, sun, sun.target);
@@ -361,7 +365,7 @@
         this.ib.needsUpdate = true; const per = (this.R - 1) * 6; this.mesh.geometry.setDrawRange(mod(c0, N) * per, (N - 1) * per);
       }
       fill(c, k) {
-        const s = c * this.ds, R = this.R, D = this.data, x = mod(s, P); let w = 0, ws = 0, lw = S.waterY;
+        const s = c * this.ds, R = this.R, D = this.data, x = mod(s, this.P || P); let w = 0, ws = 0, lw = S.waterY;
         for (let r = 0; r < R; r++) { const z = this.z[r]; let h, dep, y; ground(s, z); if (r === R - 1 && this.next) { const s0 = Math.floor(s / this.next + 1e-6) * this.next, t = (s - s0) / this.next, r0 = G.c[0], g0 = G.c[1], b0 = G.c[2], sea = G.sea; ground(s0, z); const y0 = G.wet > .5 ? Math.max(G.h, G.w) : G.h, d0 = G.wet > .5 ? G.w - G.h : -99; ground(s0 + this.next, z); const y1 = G.wet > .5 ? Math.max(G.h, G.w) : G.h, d1 = G.wet > .5 ? G.w - G.h : -99; y = lerp(y0, y1, t); dep = lerp(Math.max(d0, -.3), Math.max(d1, -.3), t); h = y; G.c[0] = r0; G.c[1] = g0; G.c[2] = b0; G.sea = sea; }
           else { h = G.h; if (G.wet > .5) { lw = G.w; dep = G.w - h; y = Math.max(h, G.w); if (dep > 0) { w++; ws += G.w; } } else { dep = -clamp(h - lw, .06, 3); y = h; } }
           if (dep < -.5) dep = -.5; const o = (k * R + r) * 11; this.hh[k * R + r] = y; D[o] = x; D[o + 1] = y; D[o + 2] = z; D[o + 3] = dep; D[o + 4] = clamp(G.c[0], 0, 1); D[o + 5] = clamp(G.c[1], 0, 1); D[o + 6] = clamp(G.c[2], 0, 1); D[o + 7] = G.sea; }
@@ -373,7 +377,7 @@
       clear() { this.col.fill(-1e12); this.c0 = null; }
     }
     const rows = (a, b, n) => Array.from({ length: n }, (_, i) => -a * Math.pow(b / a, i / (n - 1))), half = z => () => S.tan * z + 6;
-    const strips = [new Strip({ ds: .8, next: 1.6, z: [-1.5, ...rows(3.4, 14, 12)], half: half(14), mat: terrM, order: 9 }), new Strip({ ds: 1.6, next: 6.4, z: rows(14, 74, 34), half: half(74), mat: terrM, order: 8 }), new Strip({ ds: 6.4, next: 25.6, z: rows(74, 280, 26), half: half(280), mat: terrM, order: 7 }), new Strip({ ds: 25.6, next: 204.8, z: rows(280, ZEND, 14), half: half(ZEND), mat: terrM, order: 6 }), new Strip({ ds: 204.8, z: rows(ZEND, 9000, 9), half: half(9000), mat: terrM, order: 5 })];
+    const strips = [new Strip({ ds: .8, next: 1.6, z: [-1.5, ...rows(3.4, 14, 12)], half: half(14), mat: terrM, order: 9 }), new Strip({ ds: 1.6, next: 6.4, z: rows(14, 74, 34), half: half(74), mat: terrM, order: 8 }), new Strip({ ds: 6.4, next: 25.6, z: rows(74, 280, 26), half: half(280), mat: terrM, order: 7 }), new Strip({ ds: 25.6, next: 204.8, z: rows(280, ZEND, 14), half: half(ZEND), mat: terrM, order: 6 }), new Strip({ ds: 204.8, z: rows(ZEND, 9000, 9), half: half(9000), mat: farM, order: 5, P: PR })];
 
     /* ---- far relief: up to three ridge lines ---- */
     class Ridge {
