@@ -565,7 +565,7 @@
 
     /* ---- wheels */
     function throats(x0, x1, fn) {                       // points between two places
-      var T = Tau.STATIONS || []; for (var i = 0; i < T.length; i++) { var s = T[i].km * 1000; if (x1 < s - 420 || x0 > s + 420) continue; for (var k = 0; k < 6; k++) for (var j = 0; j < POINTS.length; j++) { var x = s + THROATS[k] + POINTS[j][0]; if (x > x0 && x <= x1) fn(x, POINTS[j][1] * (0.7 + 0.3 * hash(i * 7 + k, 3))); } }
+      var T = Tau.STOPS || Tau.STATIONS || []; for (var i = 0; i < T.length; i++) { var s = T[i].km * 1000; if (x1 < s - 420 || x0 > s + 420) continue; for (var k = T === Tau.STATIONS || s === 0 || hash(i, 8) < 0.3 ? 0 : 2; k < (hash(i, 9) < 0.4 ? 6 : 5); k++) for (var j = 0; j < POINTS.length; j++) { var x = s + THROATS[k] + POINTS[j][0]; if (x > x0 && x <= x1) fn(x, POINTS[j][1] * (0.7 + 0.3 * hash(i * 7 + k, 3))); } }
     }
     var jv = 0, onIron = 0;
     function strike(ax, x, t, kind, str) {
@@ -690,7 +690,7 @@
       bells(now, free ? 2.6 : 0.6, seg);
       // our own horn, far ahead: before a station or some crossings, never more than every few km
       if (sp > 0.3 && op > 0.9 && want('coi')) {
-        var ns = Tau.stationAfter ? Tau.stationAfter(e.km) : null, dS = ns ? ns.km - e.km : 99, cell = Math.floor(e.km), cx = crossing(cell, seg), nx = cx ? cx / 1000 - e.km : 9;
+        var ns = Tau.STOPS && Tau.stopBefore ? Tau.stopBefore(e.km + 0.75) : Tau.stationAfter ? Tau.stationAfter(e.km) : null, dS = ns ? ns.km - e.km : 99, cell = Math.floor(e.km), cx = crossing(cell, seg), nx = cx ? cx / 1000 - e.km : 9;
         if (Math.abs(e.km - hornKm) > 3.2 && ((dS < 0.75 && dS > 0.45) || (nx > 0.2 && nx < 0.34 && hash(cell, 31) < 0.45 - 0.2 * night))) { hornKm = e.km; horn(now + 0.1, 0.015 * (0.4 + 0.6 * Math.min(1, sp)) * (1 - 0.4 * night), 620, bus.ngoai, 0.94 + 0.02 * r()); }
       }
       // another train: every 40 minutes or so

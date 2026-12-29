@@ -17,7 +17,7 @@
   addEventListener('resize', () => { world.resize(); layout(); });
   const show = s => { state = s; document.body.className = s; $('ve').hidden = s !== 'ga'; $('chay').hidden = s !== 'chay'; $('den').hidden = s !== 'den'; $('nut').hidden = true; layout(); };
   const mm = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-  const gio = m => m < 60 ? Math.round(m) + ' phút' : Math.floor(m / 60) + ' giờ' + (Math.round(m % 60) ? ' ' + Math.round(m % 60) : '');
+  const gio = m => m < 60 ? Math.round(m) + ' phút' : Math.floor(m / 60) + ' giờ' + (Math.round(m % 60) ? ' ' + Math.round(m % 60) + ' phút' : '');
   const here = () => T.where(store.trips()), stop = km => Tau.stopAt(km);
 
   /* ---------- the ticket ---------- */
@@ -30,7 +30,7 @@
   }
   function ticket(t) { cabin && cabin.setTicket && cabin.setTicket(t ? { viec: t.viec || 'Ngồi yên một lúc', phut: t.phut, tu: stop(t.tu).ten, den: stop(t.den).ten, so: String(store.trips().length + 1).padStart(4, '0') } : null); }
   const halts = (...k) => world.setStops && world.setStops(k.map(x => x * 1000));
-  function atStation(km) { halts(km, trip ? trip.den : km); world.setKm(km); world.setSpeed(0); shown = null; station && station.prepare(stop(km), km * 1000); }
+  function atStation(km) { halts(km, trip ? trip.den : km); world.setSpeed(0, { now: true }); world.setKm(km); shown = null; station && station.prepare(stop(km), km * 1000); }
 
   $('ve').onsubmit = e => {
     e.preventDefault(); $('viec').blur(); snd('unlock'); if (state !== 'ga') return;
@@ -84,7 +84,7 @@
     show('den'); nghiDen = 0; $('nghi').textContent = 'Nghỉ 5 phút';
     $('dh').textContent = whole ? 'Sài Gòn! Bạn đã đi hết nước.' : 'Tới ga ' + stop(f.den).ten; $('dp').textContent = gio(f.phut) + (f.viec ? ' cho “' + f.viec + '”' : '') + '. Tuần này ' + gio(T.week(store.trips(), now()).sum) + '.';
     const s = Tau.STATIONS.find(x => x.km === f.den && x.qua); if (s && !gifts.has(s.qua)) gift(s);
-    snd('play', whole ? 'hanhtrinhxong' : 'loa'); setTimeout(() => { snd('play', 'loa_noi'); snd('play', 'sanga'); }, 2600); setTimeout(() => { cabin && cabin.punch && cabin.punch(); snd('play', 'bam'); }, 1500);
+    snd('play', whole ? 'hanhtrinhxong' : 'loa'); setTimeout(() => { snd('play', 'loa_noi'); snd('play', 'sanga'); }, 2600); setTimeout(() => { cabin && cabin.punch && cabin.punch(); setTimeout(() => snd('play', 'bam'), 790); }, 1500);
     navigator.vibrate && navigator.vibrate([60, 80, 60]); layout();
   }
   function home() { trip = null; const km = here(); if (Math.abs(world.km() - km) > .05) atStation(km); ticket(null); show('ga'); $('viec').value = ''; form(); table(); layout(); }
@@ -104,15 +104,24 @@
   let lock = null; async function keepAwake() { try { lock = await navigator.wakeLock.request('screen'); } catch {} }
   document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (state === 'chay') { keepAwake(); if (trip) { const p = along(trip, T.elapsed(trip, now()) / 1000); world.setKm(trip.tu + p.d / 1000); if (T.part(trip, now()) >= 1) arrive(); } } });
   // a computer keeps the tab in the background: no frames there, so a slow clock announces the arrival
-  setInterval(() => { if (document.hidden && state === 'chay' && trip && T.part(trip, now()) >= 1) arrive(); }, 1000);
+  setInterval(() => {
+    if (!document.hidden) return; let v = 0, km = world.km();
+    if (state === 'chay' && trip) { const t = T.elapsed(trip, now()) / 1000, p = along(trip, t); km = trip.tu + p.d / 1000; v = trip.tamdung ? 0 : p.v / CRUISE; if (trip.phut * 60 - t < 11 && !cues.brk) { cues.brk = 1; snd('play', 'phanh'); } if (T.part(trip, now()) >= 1) { arrive(); v = 0; } }
+    snd('update', { ...world.env, km, S: km * 1000, speed: v, station: state === 'chay' ? 0 : 1, segment: Tau.segmentAt(km).id });
+    if (nghiDen && now() > nghiDen) { nghiDen = 0; snd('play', 'loa'); }
+  }, 1000);
+  world.on('feature', f => { if (!f || f.on === false) return; const e = { tauNguoc: 'tau_nguoc', chan: 'duongngang', sam: 'sam' }[f.kind]; if (e) setTimeout(() => snd('event', e), 1000 * (f.delay || 0)); });
 
   /* ---------- sheets ---------- */
   let toastT = 0; function say(txt, undo) { const t = $('toast'); t.firstElementChild.textContent = txt; t.lastElementChild.hidden = !undo; t.lastElementChild.onclick = () => { undo(); t.hidden = true; }; t.style.bottom = document.querySelector('dialog[open]') ? '20px' : document.querySelector('footer').offsetHeight + 12 + 'px'; (document.querySelector('dialog[open]') || document.body).append(t); t.style.position = t.parentNode === document.body ? 'absolute' : 'sticky'; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, undo ? 6000 : 3000); }
   const press = (box, f) => { for (const b of box.children) b.setAttribute('aria-pressed', f(b)); };
-  function settings() { const s = store.settings(); $('mtau').value = s.mix.tau * 100; $('mmua').value = s.mix.mua * 100; $('mngoai').value = s.mix.ngoai * 100; $('tieng').setAttribute('aria-checked', !s.tat); $('denban').setAttribute('aria-checked', !!lamp); press($('troi'), b => b.dataset.h === (sky == null ? '' : String(sky))); press($('mua'), b => b.dataset.r === (rain == null ? '' : String(rain))); snd('setMix', s.mix); snd('setMuted', !!s.tat); }
+  function settings() { const s = store.settings(); $('mtau').value = s.mix.tau * 100; $('mmua').value = s.mix.mua * 100; $('mngoai').value = s.mix.ngoai * 100; $('tieng').setAttribute('aria-checked', !s.tat); $('denban').setAttribute('aria-checked', !!lamp); press($('troi'), b => b.dataset.h === (sky == null ? '' : String(sky))); press($('ngu'), b => +b.dataset.p === ngu); $('imlang').setAttribute('aria-checked', !!s.vankeu); press($('mua'), b => b.dataset.r === (rain == null ? '' : String(rain))); snd('setMix', s.mix); snd('setMuted', !!s.tat); }
   $('bam').onclick = () => { settings(); $('dcd').showModal(); };
   for (const [id, k] of [['mtau', 'tau'], ['mmua', 'mua'], ['mngoai', 'ngoai']]) { $(id).oninput = () => snd('setMix', { ...store.settings().mix, [k]: $(id).value / 100 }); $(id).onchange = () => store.set({ mix: { ...store.settings().mix, [k]: $(id).value / 100 } }); }
   $('tieng').onclick = () => { store.set({ tat: !store.settings().tat }); settings(); };
+  let ngu = 0; $('ngu').onclick = e => { const b = e.target.closest('button'); if (!b) return; ngu = +b.dataset.p; snd('sleepFade', ngu); settings(); };
+  $('imlang').onclick = () => { store.set({ vankeu: !store.settings().vankeu }); session(); settings(); };
+  function session() { if (Tau.Sound) Tau.Sound.session = store.settings().vankeu ? 'playback' : 'ambient'; try { if (navigator.audioSession) navigator.audioSession.type = Tau.Sound.session; } catch {} }
   $('denban').onclick = () => { store.set({ den: !lamp }); second(); settings(); };
   $('troi').onclick = e => { const b = e.target.closest('button'); if (!b) return; sky = b.dataset.h === '' ? null : +b.dataset.h; world.setHour(sky); second(); settings(); };
   $('mua').onclick = e => { const b = e.target.closest('button'); if (!b) return; rain = b.dataset.r === '' ? null : +b.dataset.r; world.setWeather(rain == null ? null : { rain, cloud: rain ? .9 : .3, fog: rain ? .3 : .1 }); settings(); };
@@ -129,7 +138,7 @@
 
   /* ---------- go ---------- */
   store.onChange(() => { const c = store.current(); if (state === 'ga') { if (c && !trip && T.part(c, now()) < 1) return board(c, false); form(); if (Math.abs(world.km() - here()) > .05) home(); } else if (state === 'chay' && trip && !c && store.mode === 'db' && store.trips().some(t => t.id === trip.id)) home(); else if (state === 'chay' && c && trip && c.id === trip.id && (c.tamdung !== trip.tamdung || c.dung !== trip.dung)) trip = c; if (state !== 'chay') table(); });
-  phut = store.settings().phut || 25; settings();
+  phut = store.settings().phut || 25; session(); settings();
   const cur = store.current(); atStation(here()); form(); table();
   try { const hot = window.claude && claude.hot; if (hot) { hot.snapshot(() => ({ v: $('viec').value })); hot.ready && hot.ready(d => { if (d && d.v) $('viec').value = d.v; }); } } catch {}
   show('ga'); if (cur) { board(cur, false); if (T.part(cur, now()) >= 1) arrive(); } second(); world.start();

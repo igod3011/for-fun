@@ -417,6 +417,8 @@
   PR.nhamay = P(1, 10, (m, r) => { const c = '#b8b9b4'; m.cyl(0, 0, 0, 8, 7, 55, 9, c, { cap: true }); for (const [x, h, w] of [[-22, 30, 18], [-46, 42, 14], [20, 38, 14], [40, 22, 24]]) m.box(x, 0, 0, w, h, 14, mix(c, '#8f958f', r() * .6)); for (let i = 0; i < 3; i++) m.cyl(58 + i * 17, 0, 0, 7.5, 7.5, 34, 8, mul(c, 1.05), { cap: true }); m.cyl(-60, 0, 0, 3, 2, 86, 7, '#c4c1b8'); m.cyl(-60, 74, 0, 2.3, 2.2, 6, 7, '#b8503f'); m.line([-22, 30, 2], [0, 50, 2], 2.4, '#8d928f'); m.line([20, 38, 2], [58, 34, 2], 2, '#8d928f'); m.withGlow(1, () => { for (let i = 0; i < 9; i++) m.box(rr(r, -50, 60), rr(r, 10, 36), 9, 1.3, 1.3, 1, '#ffdf9c', { ao: 0 }); m.box(-60, 86, 0, 1.6, 1.6, 1.6, '#ff4a35', { ao: 0 }); }); });
   PR.khoi = P(1, 60, (m, r) => { for (let i = 0; i < 9; i++) { const u = i / 8, s = .7 + u * 3.4; m.blob(u * u * 26 + rr(r, -.6, .6), 1 + 13 * Math.pow(u, .8), rr(r, -1, 1), s * 1.7, s * .75, s, mix('#a9a7a2', '#cfcfcb', u), { seg: 8, rings: 5, noise: .1, ao: .1, cj: .02, up: 0, sway: .06 }); } }); // straw smoke leaning on the wind
   PR.may = P(2, 60, (m, r, v) => { for (let i = 0; i < 5; i++) { const u = (i - 2) / 2.6, s = (1 - u * u * .8) * rr(r, 6, 8); m.blob(u * 34, s * .1 * (i & 1), (i & 1) * 2, s * 2.5, s * .5, s, '#dfe5e4', { seg: 10, rings: 5, noise: .07, ao: .12, cj: .02, up: .8, sway: .02 }); } }); // a scarf of cloud
+  // soft puffs drawn by the engine: cloud caught on a peak, straw smoke, spray under the fall
+  PR.maymu = { soft: 'may', max: 24 }; PR.khoi = { soft: 'khoi', max: 14 }; PR.suong = { soft: 'suong', max: 6 };
   for (const k of ['rung', 'rungxa', 'khoi', 'daycap', 'denlong', 'daynoel', 'dieu', 'cobay', 'nosao', 'lua', 'cot', 'thac', 'hoagiay']) PR[k].shadow = false;
 
   // ================================================================ 3 · land and life
@@ -475,6 +477,8 @@
   const LAND = {}; 'nhalang nhangoi nharuong nhasan tre chuoi cau cay caynho philao bachdan thong rung dua gao dinh mo rom buoi tieu xom caylung conglang quancho xuong nhacao logach nhatho tuong langtam ngomon thapchua ngo bikes'.split(' ').forEach(k => { LAND[k] = 1; });
   const wrap = f => (c, api) => { const q = { ground: api.ground, put: (n, s, z, o) => { if (LAND[n] && !(o && o.y !== undefined)) { const g = api.ground(s, z); if (g.wet > .5 && g.h < g.w + .06) return false; } return api.put(n, s, z, o); } }; f(c, q); };
   const B = (id, b) => { b.scatter = wrap(b.scatter); Tau.Biomes[id] = Object.assign({ id }, b); };
+  // sparse cloud wreaths: own random stream, so nothing else in the province moves
+  const wreaths = (b, fn) => { const old = b.scatter; b.protos.maymu = PR.maymu; b.scatter = function (c, api) { old(c, api); fn(c, api, Tau.rng('maymu' + c.i)); }; return b; };
   const use = (...n) => { const o = {}; for (const k of n) { if (!PR[k]) throw new Error('proto ' + k); o[k] = PR[k]; } return o; };
   Tau.Biomes = Tau.Biomes || {};
 
@@ -620,7 +624,7 @@
   const qk = s => sm(400300, 403000, s) * (1 - sm(494000, 497200, s)), qw = s => -1.4 - 11 * qk(s);
   function qbH(s, z) { const d = -z, D = QR(s), W = 22, op = qOpen(s), V = qw(s) - .6; const far = d - D; if (far < W) { const t = sm(D - W - 8, 8, d); return lerp(V - 1.2, -.8, Math.pow(t, 2.1)) + (n2(s / 26, d / 15, 122) - .3) * 5 * sm(9, 24, d) * sm(W + 2, W + 26, -far); } const u = far - W, wall = (n2(s / 260, d / 210, 123) * .62 + n2(s / 95, d / 70, 124) * .38), H = lerp(210, 95, op) * (.25 + 1.25 * wall); return V - .5 + H * (sm(0, 330, u) * .72 + sm(0, 70, u) * .16) + (n2(s / 34, d / 26, 125) - .4) * 11 * sm(6, 40, u); }
   B('nuiquangbinh', {
-    protos: use('rung', 'rungxa', 'cay', 'caynho', 'tre', 'chuoi', 'nhasan', 'thac', 'thuyen', 'da', 'nui', 'co', 'lau', 'cau', 'ngo', 'trau', 'cobay'),
+    protos: use('rung', 'rungxa', 'cay', 'caynho', 'tre', 'chuoi', 'nhasan', 'thac', 'suong', 'thuyen', 'da', 'nui', 'co', 'lau', 'cau', 'ngo', 'trau', 'cobay'),
     ground(s, z, o) { const d = -z, D = QR(s), W0 = qw(s), g = n2(s / 22, d / 15, 126); o.h = qbH(s, z); put3(o.c, hx('#34452c'), .75 + .45 * g); const g2 = n2(s / 90, d / 60, 127); mix3(o.c, hx('#4d5f34'), .6 * sm(.5, .8, g2)); if (d < 40) mix3(o.c, hx('#46562f'), .7 * (1 - sm(14, 40, d))); const e = abs(d - D); o.wet = 1; o.w = W0; if (e < 24) { const bar = sm(.5, .62, n1(s / 70, 128)) * sm(8, 17, e); o.h = lerp(W0 - 1.6, max(W0 + .2, min(o.h, W0 + .6)), max(bar, sm(17, 22, e))); if (o.h < W0 + .05) put3(o.c, hx('#2f7566'), 1); else put3(o.c, hx('#b9ac88'), 1); } else if (e < 30) mix3(o.c, hx('#a3967a'), .6 * (1 - (e - 24) / 6)); verge(s, z, o, 1); },
     scatter(c, api) { const r = c.rng, m = c.s0 + 20, D = QR(m), W = rhythm(m, 340, 129), vil = rhythm(m, 620, 130); weeds(c, api, r, 7);
       if (W > .42) { for (let i = 0; i < 3; i++) if (r() < .6) api.put(pick(r, ['caynho', 'lau', 'chuoi', 'caynho', 'tre']), at(c, r), zz(r, 9, 19), { scale: rr(r, .6, 1), rot: r() * 6, tint: T(r, .12) }); } // foreground screen opens and closes on the valley
@@ -631,7 +635,7 @@
       if (r() < .1) api.put('thuyen', at(c, r), -(D + rr(r, -8, 8)), { y: qw(m), variant: floor(r() * 4), v: .7, lamp: 1 }); if (r() < .3) api.put('da', at(c, r), -(D + rr(r, -20, 20)), { y: qw(m) - .1, scale: rr(r, .7, 1.5) });   if (r() < .05) api.put('cobay', at(c, r), -D, { y: rr(r, -7, 2), v: 5 }); const n = n1(m / 5000, 131); if (n > .55 && r() < .22) api.put('nui', at(c, r), zz(r, 250, 520), { scale: rr(r, 1.1, 1.9), sy: 1.3, rot: rr(r, -.5, .5), tint: [.86, .95, .84] }); },
     far: { relief: [{ z: -1200, color: '#456b48', rough: 1.4, height: s => 130 + 230 * ridge(s, 760, 133) }, { z: -2500, color: '#557b7c', rough: 1.3, height: s => 280 + 430 * ridge(s, 1500, 134) }, { z: -4700, color: '#7090a2', rough: 1.2, height: s => 520 + 640 * ridge(s, 2900, 135) }] },
     sky: { tint: [.94, 1.01, 1.01], haze: .5 }, weather: { rain: .36, cloud: .55 }, night: { glow: [.5, .6, .8], strength: .02 },
-    moments: [{ every: 6, run(s, api) { const z = -(QR(s) + 44); api.put('nui', s + 3, z - 14, { y: -14, variant: 1, scale: .95, sy: .92, tint: [.86, .95, .84] }); api.put('thac', s, z + 5, { y: -12.5, scale: 1.12, tint: [1, 1, 1] }); } }]
+    moments: [{ every: 6, run(s, api) { const z = -(QR(s) + 44); api.put('nui', s + 3, z - 14, { y: -14, variant: 1, scale: .95, sy: .92, tint: [.86, .95, .84] }); api.put('thac', s, z + 5, { y: -12.5, scale: 1.12, tint: [1, 1, 1] }); api.put('suong', s, z + 9, { y: -11.5, scale: 1 }); } }]
   });
 
   // ---------------------------------------------------------------- 500–596 cồn cát trắng
@@ -709,5 +713,8 @@
     sky: { tint: [.96, 1.0, 1.03], haze: .26 }, weather: { rain: .3, cloud: .42 }, night: { glow: [.5, .65, .9], strength: .05 },
     moments: [{ every: 3, run(s, api, r) { for (let i = 0; i < 7; i++) api.put('tauca', s + i * 34 + r() * 20, -(520 + r() * 340), { y: lvl(s), scale: 1.5, lamp: 1, rot: r() < .5 ? .2 : 3.3 }); } }, { every: 5, run(s, api) { api.put('tauhang', s, -870, { y: lvl(s), scale: 1.3, lamp: 1, variant: 1 }); } }]
   });
+  wreaths(Tau.Biomes.nuidavoi, (c, api, r) => { if (r() < .13) api.put('maymu', at(c, r), -rr(r, 190, 330), { y: rr(r, 24, 46), scale: rr(r, .7, 1.2) }); if (r() < .12) api.put('maymu', at(c, r), -870, { y: rr(r, 60, 105), scale: rr(r, 1.8, 2.8) }); });
+  wreaths(Tau.Biomes.nuiquangbinh, (c, api, r) => { if (r() < .16) { const s = at(c, r), z = -rr(r, 190, 420); api.put('maymu', s, z, { y: api.ground(s, z).h + rr(r, 12, 30), scale: rr(r, .7, 1.3) }); } if (r() < .16) api.put('maymu', at(c, r), -880, { y: rr(r, 95, 190), scale: rr(r, 2, 3.2) }); });
+  wreaths(Tau.Biomes.haivan, (c, api, r) => { const s = at(c, r); if (cape(s) > .42 && r() < .22) { const z = -hvShore(s) * rr(r, .55, .85); api.put('maymu', s, z, { y: api.ground(s, z).h + rr(r, 7, 14), scale: rr(r, .4, .65) }); } if (r() < .1) api.put('maymu', at(c, r), -880, { y: rr(r, 20, 95), scale: rr(r, 1.8, 2.8) }); });
   Tau._northProtos = PR;
 })();
