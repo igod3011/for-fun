@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ghế cửa sổ</title>
+<meta name="claude:search" content="Hẹn giờ tập trung là một chuyến tàu Bắc Nam: ghi việc sắp làm, chọn 25, 50 hay 90 phút, tàu rời ga và ngoài cửa sổ là đất nước trôi qua đúng thứ tự từ Hà Nội tới Sài Gòn, đúng giờ thật trong ngày. Tới ga thì vé được bấm lỗ, đặc sản của ga nằm lại trên chiếc bàn cạnh cửa sổ. Có tiếng bánh ray, mưa trên kính, sổ đi đường. A 3D train window focus timer, Pomodoro, ambient train sound, Vietnam railway.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1d2420">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ga">
+<canvas id="gl" aria-label="Cửa sổ toa tàu"></canvas>
+
+<header>
+  <p id="noi" aria-live="polite"></p>
+  <nav>
+    <button class="ic" id="bam" aria-label="Âm thanh và cài đặt"><svg viewBox="0 0 24 24"><path d="M5 20v-7M5 9V4M12 20v-9M12 7V4M19 20v-5M19 11V4M2.5 13h5M9.5 7h5M16.5 15h5"/></svg></button>
+    <button class="ic" id="bso" aria-label="Sổ đi đường"><svg viewBox="0 0 24 24"><path d="M5 4.5h11.5a2.5 2.5 0 0 1 2.5 2.500v12.500H7.500A2.5 2.5 0 0 1 5 17zM5 17a2.5 2.5 0 0 1 2.5-2.500H19M9 8.500h6"/></svg></button>
+  </nav>
+</header>
+
+<footer>
+  <form id="ve" autocomplete="off">
+    <label class="vh" for="viec">Chuyến này làm gì?</label>
+    <input id="viec" maxlength="80" enterkeyhint="done" autocapitalize="sentences" spellcheck="false" placeholder="Chuyến này làm gì?">
+    <div id="cu"></div>
+    <div class="hang"><div class="seg" id="phut" role="group" aria-label="Bao lâu"></div><button id="len">Lên tàu</button></div>
+    <p id="toi"></p>
+  </form>
+  <section id="chay" hidden>
+    <button id="dong" aria-label="Hiện nút điều khiển"><b id="con"></b><span id="lam"></span></button>
+    <div class="ray"><i id="da"></i></div>
+    <div class="nut" id="nut" hidden><button id="tam">Dừng tàu</button><button id="xuong">Xuống tàu</button></div>
+  </section>
+  <section id="den" hidden>
+    <h2 id="dh"></h2><p id="dp"></p>
+    <div class="nut"><button id="tiep" class="chinh">Đi tiếp</button><button id="nghi">Nghỉ 5 phút</button><button id="thoi">Xuống tàu</button></div>
+  </section>
+</footer>
+
+<dialog id="dcd"><form method="dialog">
+  <h2>Trong toa</h2>
+  <label>Tiếng tàu<input type="range" id="mtau" min="0" max="150"></label>
+  <label>Tiếng mưa<input type="range" id="mmua" min="0" max="150"></label>
+  <label>Tiếng ngoài cửa sổ<input type="range" id="mngoai" min="0" max="150"></label>
+  <div class="dong"><span>Âm thanh</span><button type="button" class="sw" id="tieng" role="switch"></button></div>
+  <div class="dong"><span>Đèn bàn</span><button type="button" class="sw" id="denban" role="switch"></button></div>
+  <div class="dong"><span>Trời</span><div class="seg nho" id="troi"><button type="button" data-h="">Theo giờ</button><button type="button" data-h="6">Sớm</button><button type="button" data-h="17.5">Chiều</button><button type="button" data-h="22">Đêm</button></div></div>
+  <div class="dong"><span>Mưa</span><div class="seg nho" id="mua"><button type="button" data-r="">Tự nhiên</button><button type="button" data-r="0">Tạnh</button><button type="button" data-r="1">Mưa</button></div></div>
+  <button class="chinh">Xong</button>
+</form></dialog>
+
+<dialog id="dso"><form method="dialog">
+  <h2>Sổ đi đường</h2>
+  <p class="lon" id="stuan"></p>
+  <div id="sviec"></div>
+  <div class="tuyen" id="stuyen"></div>
+  <h3>Cuống vé</h3>
+  <div id="scuong"></div>
+  <p class="mo" id="smode"></p>
+  <button class="chinh">Xong</button>
+</form></dialog>
+
+<div id="toast" hidden role="status"><span></span><button type="button">Hoàn tác</button></div>
+<div id="boot"><b>Ghế cửa sổ</b><i><u id="bar"></u></i></div>
+<script src="js/boot.js"></script>
+</body>
+</html>
