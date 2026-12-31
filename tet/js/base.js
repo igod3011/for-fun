@@ -1,0 +1,27 @@
+/* Shared vocabulary and the Vietnamese lunar calendar (Hồ Ngọc Đức's method, UTC+7). Browser (window.Tet) and Node. */
+(function (root) {
+  const T = root.Tet = root.Tet || {}, PI = Math.PI, INT = Math.floor;
+  const jd = (d, m, y) => { const a = INT((14 - m) / 12), yy = y + 4800 - a, mm = m + 12 * a - 3; return d + INT((153 * mm + 2) / 5) + 365 * yy + INT(yy / 4) - INT(yy / 100) + INT(yy / 400) - 32045; };
+  const fromJd = j => { const a = j + 32044, b = INT((4 * a + 3) / 146097), c = a - INT(b * 146097 / 4), d = INT((4 * c + 3) / 1461), e = c - INT(1461 * d / 4), m = INT((5 * e + 2) / 153); return { d: e - INT((153 * m + 2) / 5) + 1, m: m + 3 - 12 * INT(m / 10), y: b * 100 + d - 4800 + INT(m / 10) }; };
+  function moon(k) { const t = k / 1236.85, t2 = t * t, t3 = t2 * t, r = PI / 180; let j = 2415020.75933 + 29.53058868 * k + .0001178 * t2 - .000000155 * t3 + .00033 * Math.sin((166.56 + 132.87 * t - .009173 * t2) * r); const M = 359.2242 + 29.10535608 * k - .0000333 * t2 - .00000347 * t3, N = 306.0253 + 385.81691806 * k + .0107306 * t2 + .00001236 * t3, F = 21.2964 + 390.67050646 * k - .0016528 * t2 - .00000239 * t3; const c = (.1734 - .000393 * t) * Math.sin(M * r) + .0021 * Math.sin(2 * r * M) - .4068 * Math.sin(N * r) + .0161 * Math.sin(r * 2 * N) - .0004 * Math.sin(r * 3 * N) + .0104 * Math.sin(r * 2 * F) - .0051 * Math.sin(r * (M + N)) - .0074 * Math.sin(r * (M - N)) + .0004 * Math.sin(r * (2 * F + M)) - .0004 * Math.sin(r * (2 * F - M)) - .0006 * Math.sin(r * (2 * F + N)) + .001 * Math.sin(r * (2 * F - N)) + .0005 * Math.sin(r * (2 * N + M)); const dt = t < -11 ? .001 + .000839 * t + .0002261 * t2 - .00000845 * t3 - .000000081 * t * t3 : -.000278 + .000265 * t + .000262 * t2; return INT(j + c - dt + .5 + 7 / 24); }
+  function sun(j) { const t = (j - 2451545.5 - 7 / 24) / 36525, t2 = t * t, r = PI / 180, M = 357.5291 + 35999.0503 * t - .0001559 * t2 - .00000048 * t * t2, L0 = 280.46645 + 36000.76983 * t + .0003032 * t2; let L = (L0 + (1.9146 - .004817 * t - .000014 * t2) * Math.sin(r * M) + (.019993 - .000101 * t) * Math.sin(r * 2 * M) + .00029 * Math.sin(r * 3 * M)) * r; L -= PI * 2 * INT(L / (PI * 2)); return INT(L / PI * 6); }
+  const m11 = y => { const off = jd(31, 12, y) - 2415021, k = INT(off / 29.530588853); let n = moon(k); if (sun(n) >= 9) n = moon(k - 1); return n; };
+  const leap = a => { const k = INT((a - 2415021.076998695) / 29.530588853 + .5); let last = 0, i = 1, arc = sun(moon(k + i)); do { last = arc; i++; arc = sun(moon(k + i)); } while (arc !== last && i < 14); return i - 1; };
+  T.lunar = (d, m, y) => { const n = jd(d, m, y), k = INT((n - 2415021.076998695) / 29.530588853); let s = moon(k + 1); if (s > n) s = moon(k); let a = m11(y), b = a, ly; if (a >= s) { ly = y; a = m11(y - 1); } else { ly = y + 1; b = m11(y + 1); } const ld = n - s + 1, diff = INT((s - a) / 29); let lm = diff + 11, lp = 0; if (b - a > 365) { const q = leap(a); if (diff >= q) { lm = diff + 10; if (diff === q) lp = 1; } } if (lm > 12) lm -= 12; if (lm >= 11 && diff < 4) ly -= 1; return { d: ld, m: lm, y: ly, leap: !!lp }; };
+  T.jd = jd; T.fromJd = fromJd;
+  const CAN = ['Canh', 'Tân', 'Nhâm', 'Quý', 'Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ'], CHI = ['Thân', 'Dậu', 'Tuất', 'Hợi', 'Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi'];
+  T.canchi = y => CAN[y % 10] + ' ' + CHI[y % 12];
+  // first day of the lunar year that begins in solar year y -> {d,m,y}
+  T.tet = y => { for (let n = jd(18, 1, y); ; n++) { const s = fromJd(n), l = T.lunar(s.d, s.m, s.y); if (l.d === 1 && l.m === 1) return s; } };
+  T.rng = function (seed) { let h = 1779033703; const s = String(seed); for (let i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } return () => { h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; }; };
+  /* every change the house can show; a finished chore switches one on. id: [name, what is seen] */
+  T.CANH = {
+    quetnha: 'sàn hết bụi, mạng nhện biến mất', laucua: 'cửa kính trong, nắng vào', giatrem: 'rèm mới phẳng phiu', bantho: 'bàn thờ sáng bóng, bát hương, đèn', donbep: 'bếp gọn, nồi niêu sáng', suadien: 'đèn hết chập chờn', vutdo: 'đống đồ cũ biến mất',
+    ongtao: 'mâm cúng ông Công ông Táo, ba con cá chép bơi trong chậu', dao: 'cành hoặc cây đào', quat: 'cây quất', mai: 'chậu mai vàng', hoa: 'lọ lay ơn, thược dược, violet', cauđoi: 'câu đối đỏ hai bên', denlong: 'đèn lồng, dây đèn', liễn: 'chữ Phúc trên cửa',
+    banhchung: 'gói bánh chưng rồi nồi bánh sôi trên bếp củi ngoài sân', gioche: 'giò chả treo, thịt đông', duahanh: 'hũ dưa hành', mutTet: 'khay mứt, hạt dưa', ngũquả: 'mâm ngũ quả trên bàn thờ', bia: 'két bia, nước ngọt', daohoa: '',
+    aomoi: 'quần áo mới treo, giày mới', cattoc: 'cả nhà tóc mới', lixi: 'khay bao lì xì đỏ', quabieu: 'giỏ quà thắt nơ xếp cạnh cửa', ruaxe: 'xe máy bóng loáng', veque: 'vali, người thân về tới cửa', tatnien: 'mâm cỗ tất niên, cả nhà ngồi quanh', giaothua: 'mâm cúng giao thừa ngoài sân, pháo hoa ngoài cửa sổ', xongdat: 'khách xông đất bước vào', chuc: 'ông bà ngồi ghế, con cháu chúc Tết', hoavang: 'hoá vàng, tiễn ông bà'
+  };
+  delete T.CANH.daohoa;
+  const fix = { 'cauđoi': 'caudoi', 'liễn': 'phuc', 'ngũquả': 'nguqua', 'mutTet': 'mut' }; for (const k in fix) { T.CANH[fix[k]] = T.CANH[k]; delete T.CANH[k]; }
+  if (typeof module !== 'undefined') module.exports = T;
+})(typeof window !== 'undefined' ? window : globalThis);
