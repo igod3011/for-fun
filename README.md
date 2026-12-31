@@ -26,3 +26,7 @@ Kiểm tra: `cd pho && node --test test/*.test.js`. Thiết kế module: `pho/de
 
 Hẹn giờ tập trung là một chuyến tàu Bắc Nam: làm bao lâu, tàu chạy bấy lâu, ngoài cửa sổ là cảnh từng vùng theo km.
 Mở `tau/index.html` qua một web server tĩnh. Kiểm tra: `cd tau && node --test test/*.test.js`. Thiết kế module: `tau/dev/CONTRACT.md`.
+
+## Hồng Kông 5N4Đ (`hk/`)
+
+Kế hoạch đi Hồng Kông trên sa bàn 3D đồ chơi. Khảo sát ở `hk/research/`, dựng dữ liệu bằng `node hk/dev/build-data.js`, kiểm tra bằng `cd hk && node --test test/*.test.js`.

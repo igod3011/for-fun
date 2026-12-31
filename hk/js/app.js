@@ -13,7 +13,7 @@
   let st = P.clean(box.st), viec = box.viec || {}, mode = 'local', ref = null, saving = false, dirty = !!box.dirty, am = box.am !== false;
   const snap = () => ({ st, viec, am });
   function local() { try { localStorage.setItem(KEY, JSON.stringify({ ...snap(), dirty })); } catch {} }
-  async function push() { if (!ref || saving || !dirty) return; saving = true; dirty = false; const body = JSON.stringify(snap()); try { await ref.set({ body }); } catch (e) { dirty = true; if (e && e.code !== 'not_granted') setTimeout(push, 8000); } saving = false; local(); if (dirty) push(); }
+  async function push() { if (!ref || saving || !dirty) return; saving = true; dirty = false; const body = JSON.stringify(snap()); try { await ref.set({ body }); } catch (e) { dirty = true; if ((push.n = (push.n || 0) + 1) < 6) setTimeout(push, 4000 * push.n); } saving = false; local(); if (dirty) push(); }
   function save() { dirty = true; local(); clearTimeout(save.t); save.t = setTimeout(push, 400); }
   (async () => { let db = null; try { db = window.claude && claude.use ? await claude.use('db') : null; } catch {} if (!db) return; mode = 'db'; ref = db.collection('kehoach').doc('chinh');
     ref.onSnapshot(s => { if (s.exists && !dirty && !saving) { try { const v = JSON.parse(s.data().body); const t = JSON.stringify(v); if (t !== JSON.stringify(snap())) { st = P.clean(v.st); viec = v.viec || {}; am = v.am !== false; local(); if (window.Hk.ready) { plan(); draw(); } } } catch {} } else if (dirty) push(); }, () => { ref = null; mode = 'local'; }); })();
@@ -26,6 +26,7 @@
   addEventListener('resize', () => { map.resize(); insets(); });
   map.on('tick', (dt, t) => { try { ride && ride.update(dt, t); } catch (e) { if (!map.err) { map.err = 1; console.error(e); } } });
   map.on('tap', id => { if (chay || !D.DIEM[id]) return; snd('play', 'pop'); map.pop(id); const k = days[nay].stops.findIndex(s => s.id === id); if (tab === 'lich' && k >= 0) { mo = k; draw(); show(k); } else about(id); });
+  map.on('gag', (id, text) => { if (text === 'phao') snd('play', 'fireworks'); });
   const plan = () => { days = P.days(st); };
   function pins() { const d = days[nay]; map.mark(d.stops.map((s, k) => ({ id: s.id, n: k + 1, state: xong.has(k) ? 'xong' : tai === k ? 'dang' : 'toi' })).filter((m, i, a) => a.findIndex(x => x.id === m.id) === i)); map.route([d.tu, ...d.stops.map(s => s.id), d.ve.length ? d.ve[d.ve.length - 1].toi : null].filter(x => x && x !== 'hanoi')); }
   function sky(clock) { const h = dem == null ? clock : dem ? 21 : 11; map.setHour(h, { ms: 900 }); $('bdem').setAttribute('aria-pressed', h >= 18.7 || h < 6); }

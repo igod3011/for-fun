@@ -6,3 +6,4 @@ test('money', () => { const s = P.start(), c = P.cost(s); console.log(c); A.ok(c
 test('windows are real weekdays', () => { for (const c of D.CUA) { const a = P.add(c.tu, 0), b = P.add(c.den, 0); A.equal((b - a) / 864e5, 4); A.ok(a.getDay() === 3 || a.getDay() === 4); } });
 test('clean survives rubbish', () => { for (const x of [null, 5, {}, { cua: 'x', muc: [9], ngay: [1, 2, 3, 4, 5] }, { ngay: [['xx', 'peak', 'peak'], [], [], [], []] }]) { const s = P.clean(x); A.equal(s.ngay.length, 5); P.days(s); P.cost(s); } A.deepEqual(P.clean({ ngay: [['xx', 'peak', 'peak'], [], [], [], []] }).ngay[0], ['peak']); });
 test('English itinerary for the visa', () => { const t = P.english(P.start()); A.match(t, /Day 2, Thursday 15 April 2027/); A.match(t, /Disneyland/); console.log(t); });
+test('Disneyland is dearer from Friday to Sunday', () => { const s = P.start(); A.equal(P.day(s, 1).stops[0].gia, 669); s.cua = '2027-05-06'; A.equal(P.day(s, 1).stops[0].gia, 759); });

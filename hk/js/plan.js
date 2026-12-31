@@ -30,7 +30,7 @@
   function day(st, i) {
     const d = D(), n = d.NGAY[i], date = add(st.cua, i), wk = weekend(date), lv = st.muc[3], stops = []; let t = mins(n.gio), at = n.tu;
     const list = st.ngay[i]; const go = to => { const l = legs(at, to, lv, wk); for (const x of l) { x.di = clock(t); t += x.phut; if (x.bang === 'maybay') t += x.toi === 'hkg' ? 60 : -60; x.den = clock(t); } at = to; return l; };
-    list.forEach((id, k) => { const l = go(id), p = d.DIEM[id]; let stay = p.phut; if (i === 0 && id === 'hkg') stay = 60; if (id === 'tungchung' && list[k + 1] === 'mongkok') stay = 5; if ((id === 'bencentral' || id === 'bentst') && k > 5) stay = id === 'bentst' ? 30 : 10; if (i === 4 && id === 'tst') stay = 30; if (i === 4 && id === 'hkg') stay = Math.max(75, 1015 - t); const s = { id, k, chang: l, den: clock(t), denPhut: t, o: stay, gia: p.gia[lv] }; t += stay; s.roi = clock(t); stops.push(s); });
+    list.forEach((id, k) => { const l = go(id), p = d.DIEM[id]; let stay = p.phut; if (i === 0 && id === 'hkg') stay = 60; if (id === 'tungchung' && list[k + 1] === 'mongkok') stay = 5; if ((id === 'bencentral' || id === 'bentst') && k > 5) stay = id === 'bentst' ? 30 : 10; if (i === 4 && id === 'tst') stay = 30; if (i === 4 && id === 'hkg') stay = Math.max(75, 1015 - t); const s = { id, k, chang: l, den: clock(t), denPhut: t, o: stay, gia: id === 'disney' && lv < 2 ? p.gia[[0, 5, 6].includes(date.getDay()) ? 1 : 0] : p.gia[lv] }; t += stay; s.roi = clock(t); stops.push(s); });
     const ve = go(n.ve); return { i, date, iso: isoOf(date), wk, ten: n.ten, y: n.y, mua: n.mua, tu: n.tu, gio: n.gio, stops, ve, xong: clock(t), xongPhut: t };
   }
   const days = st => D().NGAY.map((_, i) => day(st, i));
