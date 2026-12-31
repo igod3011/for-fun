@@ -182,5 +182,5 @@
   function newDay() { const o = off(); if (o === day) return false; const midnight = o === 0 && day === -1; day = o; draw(); if (!midnight || document.hidden) return false; tua = 1; document.body.classList.add('xem'); $('thoi').hidden = false; inset(); hop.open && close(); house.setDay({ chap: 0, hour: 0 }); house.fireworks && house.fireworks(true); snd('scene', 'giaothua'); snd('music', true); F('gather', 'giaothua'); return true; }
   setInterval(() => { if (!document.hidden && !tua) newDay(); }, 1000); setInterval(() => { if (!tua && !document.hidden && !dang) mood(); }, 60000);
   window.App = { house, folk, store, height, xemThu, veNay }; await wait(60); $('boot').classList.add('off'); setTimeout(() => $('boot').remove(), 700); window.ready = true;
-  setTimeout(() => { if (!nguoi() && !Object.keys(shown).length) F('say', ho().some(x => x.vai === 'me') ? 'me' : ho()[0].id, 'Còn có ' + Math.max(0, -off()) + ' ngày thôi đấy nhé!', 3800); }, 1200);
+  setTimeout(() => { if (!tua && !nguoi() && !Object.keys(shown).length) F('say', ho().some(x => x.vai === 'me') ? 'me' : ho()[0].id, 'Còn có ' + Math.max(0, -off()) + ' ngày thôi đấy nhé!', 3800); }, 1200);
 })().catch(e => { console.error(e); const b = document.getElementById('boot'); if (b) b.querySelector('p').textContent = 'Máy này chưa mở được cảnh 3D. Hãy thử tải lại trang.'; });
