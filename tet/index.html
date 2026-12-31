@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Nhà có Tết</title>
+<meta name="claude:search" content="Chuẩn bị Tết Đinh Mùi 2027 bằng một ngôi nhà búp bê 3D: xong việc nào, nhà đổi thật việc đó, từ bụi bặm tới giao thừa có pháo hoa. Có lịch việc theo ngày âm, danh sách lì xì và số tờ tiền cần đổi, quà biếu, lịch chúc Tết mồng 1 tới mồng 5, mâm cỗ ba miền kèm danh sách đi chợ, tổng tiền Tết, lời chúc, câu trả lời khéo. Vietnamese Lunar New Year family planner, chores, red envelopes, feast menu, shopping list.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-label="Ngôi nhà, kéo để ngó quanh, chụm hai ngón để tới gần, chạm vào đồ vật để xem"></canvas>
+<header><button id="lich" aria-label="Xem thử giao thừa"><b id="con">0</b><span id="contu">ngày nữa<br>là Tết</span></button><nav>
+<button class="tron" id="btieng" aria-label="Âm thanh" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h4l5 4v-13l-5 4zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg></button>
+<button class="tron" id="bnha" aria-label="Người trong nhà"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.5-4 3-6 6.500-6s6 2 6.500 6"/><circle cx="17.500" cy="10" r="2.500"/><path d="M18 15c2.200.2 3.500 1.700 4 4.500"/></svg></button></nav></header>
+<button id="thoi" hidden>Về hôm nay</button>
+<section id="to" aria-label="Sổ Tết">
+  <button id="keo" aria-label="Kéo sổ lên hoặc xuống"><i></i></button>
+  <div id="muc" role="tablist" aria-label="Các phần"></div>
+  <div id="nd" tabindex="-1"></div>
+</section>
+<dialog id="hop"><div id="hopnd"></div></dialog>
+<div id="toast" role="status" hidden><span></span><button type="button">Hoàn tác</button></div>
+<div id="boot"><b>Nhà có Tết</b><p>Đang mở cửa, bụi quá</p><i><u id="bar"></u></i></div>
+<script src="js/boot.js"></script>
+</body>
+</html>
