@@ -1,0 +1,24 @@
+/* node dev/folk-test.js [quick]   pure checks of the lines, then every act, tableau and family on the plain stage and in the real house */
+const { chromium } = require('playwright'), path = require('path'); let bad = 0, n = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('FAIL', m); } };
+(async () => {
+  const br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files'] });
+  const open = async q => { const pg = await br.newPage({ viewport: { width: 120, height: 160 } }); pg.net = []; pg.on('request', r => { if (/^https?:/.test(r.url())) pg.net.push(r.url()); }); pg.logs = []; pg.on('console', m => { if (/error|warn/.test(m.type()) && !/GPU stall|deprecated|Scripts "build|ReadPixels|fallback/.test(m.text())) pg.logs.push(m.text().slice(0, 400)); }); pg.on('pageerror', e => pg.logs.push(e.message)); await pg.goto('file://' + path.join(__dirname, 'folk.html') + '?manual=1&' + q); await pg.waitForFunction('window.ready || errors.length', null, { timeout: 25000 }); return pg; };
+  const run = async (q, name) => {
+    const pg = await open(q), r = await pg.evaluate(async () => {
+      const out = [], said = [], T = Tet.Folk; const flat = o => typeof o === 'string' ? [o] : Object.values(o).flatMap(flat); const L = flat(T.LINES); out.push(['lines ' + L.length, L.length >= 150]); out.push(['longest line ' + Math.max(...L.map(s => s.length)), L.every(s => s.length <= 42)]); out.push(['no doubles', new Set(L).size === L.length]);
+      out.push(['an act for every change', Object.keys(Tet.CANH).every(k => folk.ids().includes(k))]); const src = Object.values(folk._.ACTS).map(String).join('\n'), q = [...src.matchAll(/'((?:[^'\\]|\\.){6,})'/g)].map(m => m[1]).filter(s => /[ăâđêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/i.test(s)); window.actLines = q; out.push(['act lines ' + q.length + ', longest ' + Math.max(...q.map(s => s.length)), q.every(s => s.length <= 42)]);
+      const fin = () => { const B = folk._.B; for (let i = 0; i < B.length; i++) if (!isFinite(B[i])) return false; return true; };
+      for (const id of folk.ids()) { let done = 0; const p = folk.scene(id).then(() => { done = 1; }); const A = folk._.act, d = A.dur; for (let i = 0; i < 6; i++) { house.advance(d * 1000 / 6, 24); if (!fin()) { out.push([id + ' NaN', false]); break; } } house.advance(200, 4); await p; out.push([id + ' ends', !!done && !folk.busy() && d <= 6.3]); const loose = []; for (const n in folk._.props) for (const x of folk._.props[n]) if (x.on && !x.gath && !(x.who && x.who.actv) && !x.own) loose.push(n); }
+      for (const g of ['tatnien', 'chuc', 'giaothua', null]) { folk.gather(g); house.advance(2500, 40); out.push(['gather ' + g, fin()]); }
+      // interruption, undo, changing family, taps
+      folk.scene('dao'); house.advance(600, 12); const p2 = folk.scene('mut'); house.advance(300, 6); folk.skip(); await p2; folk.scene('mut', { on: false }); for (const f of [[], [{ id: 1, vai: 'ba' }], [{ id: 'a', vai: 'khach' }, { id: 'b', vai: 'khach' }, { id: 'c', vai: 'la gi' }], ['ong', 'ba', 'bo', 'me', 'anh', 'chi', 'em', 'chau', 'khach', 'khach'].map((v, i) => ({ id: 'p' + i, vai: v }))]) { folk.setFamily(f); for (const id of ['tatnien', 'xongdat', 'banhchung', 'chuc', 'aomoi']) { const p = folk.scene(id); house.advance(6700, 160); await p; } out.push(['family of ' + f.length, fin()]); }
+      folk.setState({ aomoi: true, cattoc: true, giaothua: true }); folk.idle(1); house.advance(4000, 60); out.push(['everyone in new clothes', folk._.people.filter(p => !p.ghost).every(p => p.wear.moi && p.wear.toc)]); out.push(['the goat came', folk._.animals.goat.vis > 0]);
+      house.advance(90000, 1500); out.push(['idle 90 s', fin()]); const s = folk.stats(); out.push(['10 people: ' + s.tris + ' triangles', s.tris <= 60000]); out.push(['draw calls ' + s.calls, s.calls <= 14]);
+      let t = 0; for (let k = 0; k < 5; k++) { const a = performance.now(); for (let i = 0; i < 400; i++) folk.update(1 / 60, 1e6 + k * 400 + i); t = Math.min(t || 1e9, (performance.now() - a) / 400); } out.push(['update ' + t.toFixed(3) + ' ms', t < 1]);
+      folk.dispose(); house.advance(100, 2); out.push(['disposed', !document.querySelector('.tet-bubble')]); return { out, err: errors };
+    });
+    for (const [m, c] of r.out) { ok(c, name + ': ' + m); if (/triangles|calls|ms$|lines|longest/.test(m)) console.log(name, m); } ok(!r.err.length, name + ' errors ' + r.err[0]); ok(!pg.logs.length, name + ' console ' + pg.logs[0]); ok(!pg.net.length, name + ' network ' + pg.net[0]); await pg.close();
+  };
+  if (process.argv[2] !== 'house') await run('mute=1', 'stage'); if (process.argv[2] !== 'quick') await run('mute=1&real=1&q=low', 'house');
+  console.log(n - bad + '/' + n + ' ok'); await br.close(); process.exit(bad ? 1 : 0);
+})();

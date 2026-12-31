@@ -11,7 +11,7 @@ const mime = { js: 'text/javascript', css: 'text/css', html: 'text/html', woff2:
   for (const s of steps) { try {
     if (s === 'nha') { await shot(s); } else if (s === 'tick') { await p.click('[data-tick="v03"],[data-tick="v05"]'); await p.waitForTimeout(1500); await shot('tick1'); await p.waitForTimeout(5000); await shot('tick2'); }
     else if (s === 'mo') { await p.locator('[data-mo]').first().click(); await p.waitForTimeout(300); await shot(s); } else if (s === 'nguoi') { await p.click('#bnha'); await p.waitForTimeout(300); await shot(s); await p.click('#hop [type=submit]'); }
-    else if (s === 'xem') { await p.click('#lich'); await p.waitForTimeout(4000); await shot('xem1'); await p.waitForTimeout(9000); await shot('xem2'); await p.click('#thoi'); await p.waitForTimeout(2500); await shot('xem3'); }
+    else if (s === 'xem') { await p.click('#lich'); await p.waitForTimeout(4000); await shot('xem1'); await p.waitForTimeout(9000); await shot('xem2'); await p.click('#thoi'); await p.waitForTimeout(+(process.env.VE || 2500)); await shot('xem3'); }
     else if (s === 'them') { await p.click(`[data-t=lixi]`); for (const [t, n, k] of [['Bin', '50k', '1'], ['Các cháu nhà bác', '100', '3']]) { await p.click('[data-do=lixi]'); await p.fill('#hop [name=ten]', t); await p.fill('#hop [name=tien]', n); await p.fill('#hop [name=so]', k); await p.click('#hop [type=submit]'); } await p.waitForTimeout(200); await shot(s); }
     else { await p.click(`[data-t=${s}]`); await p.evaluate(() => App.height(84)); await p.waitForTimeout(500); await over(s); await shot(s); }
     if (s === 'viec') await over(s);
