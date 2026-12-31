@@ -1,0 +1,3676 @@
+{
+ "meta": {
+  "ngayLap": "2027-01-01",
+  "cachDoc": "Các trang báo Việt Nam không mở trực tiếp được từ phiên này (mạng bị chặn). Dữ kiện lấy từ bản tóm tắt và trích đoạn của công cụ tìm kiếm, URL là trang có trong kết quả đó. Trước khi chốt các mốc quan trọng nên mở link kiểm lại.",
+  "tinCay": {
+   "official": "theo văn bản, cơ quan nhà nước (qua báo đăng lại)",
+   "reported": "báo hoặc trang web đưa",
+   "custom": "phong tục, tuỳ nhà",
+   "estimate": "ước tính"
+  }
+ },
+ "ngay": {
+  "moc": [
+   {
+    "id": "cong",
+    "ten": "Ông Công ông Táo",
+    "giaTri": "Thứ Bảy 30/1/2027 (23 Chạp)",
+    "url": [
+     "https://lichviet.app/ong-cong-ong-tao-2027"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "offset": -7
+   },
+   {
+    "id": "28chap",
+    "ten": "Ngày nghỉ đầu tiên",
+    "giaTri": "Thứ Năm 4/2/2027 (28 Chạp)",
+    "url": [
+     "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/lich-nghi-tet-nguyen-dan-2027-nguoi-lao-dong-theo-thong-bao-11483tb-bnv-23796.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "official",
+    "offset": -2
+   },
+   {
+    "id": "giaothua",
+    "ten": "Giao thừa",
+    "giaTri": "Đêm thứ Sáu 5/2/2027 (29 Chạp), không có 30 Tết",
+    "url": [
+     "https://tetcotruyen.vn/bai-viet/tet-2027-ngay-nao/"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "offset": -1
+   },
+   {
+    "id": "mong1",
+    "ten": "Mồng 1 Tết Đinh Mùi",
+    "giaTri": "Thứ Bảy 6/2/2027",
+    "url": [
+     "https://tetcotruyen.vn/bai-viet/tet-2027-ngay-nao/"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "offset": 0
+   },
+   {
+    "id": "mong5",
+    "ten": "Ngày nghỉ cuối",
+    "giaTri": "Thứ Tư 10/2/2027 (mồng 5)",
+    "url": [
+     "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/lich-nghi-tet-nguyen-dan-2027-nguoi-lao-dong-theo-thong-bao-11483tb-bnv-23796.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "official",
+    "offset": 4
+   },
+   {
+    "id": "khaiha",
+    "ten": "Khai hạ, hạ cây nêu",
+    "giaTri": "Thứ Sáu 12/2/2027 (mồng 7)",
+    "url": [
+     "https://navilife.vn/lich-tet-dinh-mui-2027-cac-moc-ngay/"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom",
+    "offset": 6
+   },
+   {
+    "id": "thantai",
+    "ten": "Vía Thần Tài",
+    "giaTri": "Thứ Hai 15/2/2027 (mồng 10)",
+    "url": [
+     "https://viettelstore.vn/tin-tuc/hoa-vang-tet-2027-ngay-nao-dep"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom",
+    "offset": 9
+   },
+   {
+    "id": "ramgieng",
+    "ten": "Rằm tháng Giêng",
+    "giaTri": "Thứ Bảy 20/2/2027",
+    "url": [
+     "https://thayphongvu.com/tet-2027/lich-tet-dinh-mui-2027-tu-23-thang-chap-den-ram-thang-gieng/"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "offset": 14
+   }
+  ],
+  "nghi": [
+   {
+    "id": "congchuc",
+    "ten": "Công chức, viên chức",
+    "giaTri": "Nghỉ 7 ngày liền: thứ Năm 4/2 đến hết thứ Tư 10/2/2027 (5 ngày Tết + 2 ngày nghỉ bù). Không hoán đổi ngày làm.",
+    "url": [
+     "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/lich-nghi-tet-nguyen-dan-2027-nguoi-lao-dong-theo-thong-bao-11483tb-bnv-23796.html",
+     "https://hatinh.gov.vn/vi/bai-viet/tet-nguyen-dan-2027-cong-chuc-vien-chuc-duoc-nghi-7-ngay-lien-tuc"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "official",
+    "ghiChu": "Thông báo 11483/TB-BNV ngày 9/10/2026; \"không hoán đổi\" do báo nêu, chưa đọc văn bản gốc.",
+    "tu": "2027-02-04",
+    "den": "2027-02-10"
+   },
+   {
+    "id": "laodong",
+    "ten": "Người lao động ở doanh nghiệp",
+    "giaTri": "Công ty chọn 1 trong 3 cách: 1 ngày trước Tết + 4 ngày sau, 2 + 3, hoặc 3 + 2. Phải báo trước ít nhất 30 ngày; khuyến khích nghỉ như công chức.",
+    "url": [
+     "https://luatvietnam.vn/linh-vuc-khac/lich-nghi-tet-nguyen-dan-2027-duoc-chot-the-nao-tai-thong-bao-11483-tb-bnv-883-113717-article.html",
+     "https://hatinh.gov.vn/vi/bai-viet/tet-nguyen-dan-2027-cong-chuc-vien-chuc-duoc-nghi-7-ngay-lien-tuc"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "official",
+    "ghiChu": "Nếu nghỉ từ 4/2 thì hạn báo là khoảng 5/1/2027. Hỏi công ty cho chắc."
+   },
+   {
+    "id": "hocsinhhn",
+    "ten": "Học sinh Hà Nội",
+    "giaTri": "4/2 đến hết 10/2/2027, đi học lại thứ Năm 11/2",
+    "url": [
+     "https://luatvietnam.vn/tin-van-ban-moi/hoc-sinh-ha-noi-duoc-nghi-tet-nguyen-dan-2027-keo-dai-7-ngay-lien-tuc-186-117781-article.html",
+     "https://congluan.vn/hoc-sinh-ha-noi-nghi-tet-nguyen-dan-2027-tu-28-thang-chap-it-hon-nam-truoc-2-ngay-post371987.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "official",
+    "ghiChu": "Công văn 7308/SGDĐT-VP ngày 21/12/2026.",
+    "tu": "2027-02-04",
+    "den": "2027-02-10"
+   },
+   {
+    "id": "hocsinhhcm",
+    "ten": "Học sinh TP.HCM",
+    "giaTri": "Hiệu trưởng được điều chỉnh lịch, miễn đủ 35 tuần học; hỏi trường",
+    "url": [
+     "https://lifestyle.zingnews.vn/lich-nghi-tet-nguyen-dan-cua-hoc-sinh-cac-tinh-it-nhat-7-ngay-post1707033.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported"
+   },
+   {
+    "id": "nganhang",
+    "ten": "Ngân hàng",
+    "giaTri": "Chưa thấy lịch Tết Âm chính thức của từng ngân hàng. Dự kiến theo khung 4/2 đến 10/2; tính đi quầy thì xong trước thứ Tư 3/2.",
+    "url": [
+     "https://ngan-hang.com/kien-thuc/lich-nghi-tet-nguyen-dan-2027-cua-cac-ngan-hang/",
+     "https://bnews.vn/cap-nhat-lich-nghi-tet-2027-cua-loat-ngan-hang/468997.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "estimate"
+   },
+   {
+    "id": "chungkhoan",
+    "ten": "Chứng khoán HOSE, HNX",
+    "giaTri": "Chưa thấy lịch Tết Âm chính thức; các trang dự kiến theo lịch nghỉ nhà nước",
+    "url": [
+     "https://reviewchungkhoan.com/lich-nghi-le-chung-khoan/"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "estimate"
+   }
+  ],
+  "ve": [
+   {
+    "id": "tau_moban",
+    "ten": "Vé tàu Tết: ngày mở bán",
+    "giaTri": "Khách lẻ mua từ 8h ngày 5/9/2026 (tập thể từ 10h ngày 30/8). Tàu Tết chạy 23/1 đến 25/2/2027.",
+    "url": [
+     "https://voh.com.vn/giao-thong/mo-ban-300000-ve-tau-tet-dinh-mui-2027-tu-ngay-59-684544.html",
+     "https://dantri.com.vn/thoi-su/mo-ban-ve-tau-tet-dinh-mui-2027-sinh-vien-duoc-giam-20-20260905104850048.htm"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported"
+   },
+   {
+    "id": "tau_con",
+    "ten": "Vé tàu còn hay hết",
+    "giaTri": "Chiều Sài Gòn ra Bắc 27/1 đến 3/2 và chiều vào Nam 9 đến 13/2 cơ bản đã hết. Bổ sung 27.000 chỗ từ 22/12.",
+    "url": [
+     "https://www.vietnam.vn/duong-sat-bo-sung-27-000-cho-dip-cao-diem-tet",
+     "https://dttc.sggp.org.vn/duong-sat-bo-sung-27000-cho-dip-cao-diem-tet-post140292.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported"
+   },
+   {
+    "id": "tau_tra",
+    "ten": "Trả vé tàu ngày cao điểm",
+    "giaTri": "Phí 30% giá vé",
+    "url": [
+     "https://voh.com.vn/giao-thong/mo-ban-300000-ve-tau-tet-dinh-mui-2027-tu-ngay-59-684544.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Kiểm tra lại trên dsvn.vn."
+   },
+   {
+    "id": "xe_moban",
+    "ten": "Vé xe khách",
+    "giaTri": "Nhiều nhà xe đã mở bán, còn chỗ. Bến Hà Nội dự kiến tăng 600 xe: Giáp Bát 200, Gia Lâm 150, Mỹ Đình 250. Chưa có đơn vị nào ở Giáp Bát, Mỹ Đình xin tăng giá.",
+    "url": [
+     "https://www.vietnamplus.vn/chay-ve-bay-mot-so-chang-tau-hoa-tang-chuyen-dip-tet-nguyen-dan-2027-post1156531.vnp",
+     "https://anninhthudo.vn/400-xe-khach-san-sang-phuc-vu-cao-diem-tet-duong-lich-tai-ha-noi-post682223.antd"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Không có một ngày mở bán chung."
+   },
+   {
+    "id": "xe_lua",
+    "ten": "Cảnh báo lừa vé xe",
+    "giaTri": "Có fanpage giả và video AI giả nhà xe. Mua tại bến hoặc kênh đã xác minh.",
+    "url": [
+     "https://anninhthudo.vn/canh-giac-chieu-tro-dung-ai-gia-mao-nha-xe-lua-ban-ve-tet-dinh-mui-2027-post681806.antd"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported"
+   },
+   {
+    "id": "bay_moban",
+    "ten": "Vé máy bay",
+    "giaTri": "Vietnam Airlines bán từ 25/8/2026, cao điểm 22/1 đến 20/2/2027; Vietjet từ cuối tháng 8; Vietravel từ tháng 9",
+    "url": [
+     "https://www.ast.com.vn/tin-tuc/tin-tuc-noi-bat/vietnam-airlines-chinh-thuc-mo-ban-3-7-trieu-ve-may-bay-nhan-dip-tet-nguyen-dan-2027",
+     "https://tuoitre.vn/hang-khong-bat-dau-ban-ve-tet-2027-100260820084900551.htm"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported"
+   },
+   {
+    "id": "chuyenphat",
+    "ten": "Chuyển phát",
+    "giaTri": "Viettel Post được dự đoán ngừng giao từ 29 Chạp (5/2) đến hết mồng 4. Đặt hàng online xong trước khoảng 25/1 cho yên tâm.",
+    "url": [
+     "https://viettelstore.vn/tin-tuc/shipper-ngay-may-nghi-tet-2027",
+     "https://cafef.vn/thong-bao-thoi-gian-ngung-hoat-dong-cua-viettel-post-giaohangnhanh-jt-express-chu-shop-hoi-mua-hang-lo-so-do-tet-mac-ket-188260206082632745.chn"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "estimate",
+    "ghiChu": "Các trang dự đoán lệch nhau. Tết 2026 Viettel Post ngừng từ 28 Tết đến mồng 4."
+   }
+  ],
+  "choHoa": [
+   {
+    "id": "hoihoaxuan",
+    "ten": "Hội Hoa Xuân, vườn hoa Lý Thái Tổ (Hà Nội)",
+    "giaTri": "30/1 đến 11/2/2027",
+    "url": [
+     "https://nguoihanoi.vn/ha-noi-hoi-hoa-xuan-dinh-mui-dien-ra-tai-vuon-hoa-ly-thai-to-tu-ngay-30-01-den-11-02-2027-103713.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "official",
+    "ghiChu": "Công văn 6911/UBND-KGVX ngày 10/12/2026.",
+    "tu": "2027-01-30",
+    "den": "2027-02-11"
+   },
+   {
+    "id": "phuthuong",
+    "ten": "Chợ hoa Xuân Phú Thượng, chân cầu Nhật Tân",
+    "giaTri": "18/1 đến 5/2/2027",
+    "url": [
+     "https://anninhthudo.vn/phuong-phu-thuong-to-chuc-cho-hoa-xuan-tet-dinh-mui-nam-2027-post680890.antd",
+     "https://hanoimoi.vn/nha-vuon-quat-canh-don-khach-mua-som-thi-truong-tet-khoi-dong-1773205.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "official",
+    "tu": "2027-01-18",
+    "den": "2027-02-05"
+   },
+   {
+    "id": "hangluoc",
+    "ten": "Chợ hoa Hàng Lược (Chợ hoa Xuân Phố cổ)",
+    "giaTri": "Chưa có lịch 2027. Mẫu Tết 2026: 12 đến 29 Chạp, 8h đến 22h, ngày cuối đóng 20h. Tính theo lịch âm thì năm nay là khoảng 19/1 đến 5/2/2027.",
+    "url": [
+     "https://hanoimoi.vn/ron-rang-cho-hoa-xuan-pho-co-2026-2581207343.htm",
+     "https://vietmaptravel.vn/cho-hoa-hang-luoc.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "estimate",
+    "ghiChu": "Trải trên Hàng Lược, Hàng Khoai, Hàng Rươi, Hàng Mã, Phùng Hưng. Có trang khác đoán từ 22/1.",
+    "tu": "2027-01-19",
+    "den": "2027-02-05",
+    "mau2026": true
+   },
+   {
+    "id": "quangan",
+    "ten": "Chợ hoa Quảng An (người Hà Nội hay gọi Quảng Bá)",
+    "giaTri": "Chợ đầu mối họp đêm quanh năm, đông nhất khoảng 2h đến 4h sáng; cận Tết họp suốt đêm. Chưa có lịch Tết 2027 riêng.",
+    "url": [
+     "https://tienphong.vn/ha-noi-cho-hoa-quang-an-khong-ngu-dip-tet-post1820601.tpo",
+     "https://cityguide.vn/vn/hanoi/dia-diem/cho-hoa-quang-an"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "mau2026": true
+   },
+   {
+    "id": "benbinhdong",
+    "ten": "Chợ hoa \"Trên bến dưới thuyền\", Bến Bình Đông (TP.HCM)",
+    "giaTri": "22/1 đến hết 4/2/2027",
+    "url": [
+     "https://daibieunhandan.vn/tp-ho-chi-minh-to-chuc-duong-hoa-nguyen-hue-va-cho-hoa-xuan-tren-ben-duoi-thuyen-tet-dinh-mui-2027-10448578.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "official",
+    "tu": "2027-01-22",
+    "den": "2027-02-04"
+   },
+   {
+    "id": "nguyenhue",
+    "ten": "Đường hoa Nguyễn Huệ (TP.HCM)",
+    "giaTri": "19h ngày 2/2 đến 21h ngày 10/2/2027",
+    "url": [
+     "https://thanhnien.vn/duong-hoa-nguyen-hue-tet-dinh-mui-2027-mo-cua-tu-ngay-222027-185261215084306328.htm"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "official",
+    "ghiChu": "Một báo ghi khai mạc 1/2; đa số ghi 2/2.",
+    "tu": "2027-02-02",
+    "den": "2027-02-10"
+   }
+  ],
+  "phaoHoa": [
+   {
+    "id": "hn2027",
+    "ten": "Hà Nội, giao thừa Đinh Mùi",
+    "giaTri": "Chưa công bố số điểm. Bộ Tư lệnh Thủ đô đã đề nghị 126 xã, phường đề xuất điểm bắn (hạn 7/12/2026).",
+    "url": [
+     "https://laodong.vn/ban-doc/4-dia-diem-ban-phao-hoa-tet-duong-lich-2027-o-ha-noi-1810910.ldo"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "URL là trang gần nhất trong cụm kết quả; chưa mở được để xác nhận câu này."
+   },
+   {
+    "id": "hn2026",
+    "ten": "Hà Nội, mẫu giao thừa 2026",
+    "giaTri": "33 điểm, 34 trận địa (11 tầm cao, 23 tầm thấp), 0h đến 0h15. Tầm cao có: hồ Hoàn Kiếm (trước báo Hà Nội Mới, trước Bưu điện), công viên Thống Nhất, khu đường đua F1, vườn hoa Lạc Long Quân, công viên Gia Lâm.",
+    "url": [
+     "https://dantri.com.vn/thoi-su/dem-giao-thua-ha-noi-ban-phao-hoa-tai-33-diem-voi-34-tran-dia-20260206142131331.htm",
+     "https://pbgdpl.hanoi.gov.vn/pho-bien-giao-duc/-/asset_publisher/sxBNLsQSLyY8/content/ha-noi-to-chuc-33-iem-ban-phao-hoa-em-giao-thua-tet-nguyen-an-2026"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "official",
+    "mau2026": true
+   },
+   {
+    "id": "hcm2027",
+    "ten": "TP.HCM, giao thừa Đinh Mùi",
+    "giaTri": "Dự kiến 7 điểm; danh sách điểm chưa tra được",
+    "url": [
+     "https://1thegioi.vn/tp-hcm-du-kien-to-chuc-7-diem-ban-phao-hoa-dem-giao-thua-mo-cua-duong-hoa-nguyen-hue-9-ngay-263094.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Đừng nhầm với 8 điểm của đêm Tết Dương lịch."
+   },
+   {
+    "id": "tudot",
+    "ten": "Nhà tự đốt pháo",
+    "giaTri": "Chỉ được đốt pháo hoa không tiếng nổ mua đúng nơi bán (Nghị định 137/2020). Đốt pháo nổ trái phép bị phạt 20 đến 40 triệu đồng.",
+    "url": [
+     "https://thuvienphapluat.vn/phap-luat/su-dung-phao-hoa-dip-tet-2027-can-dap-ung-nhung-dieu-kien-gi-va-phan-biet-phao-hoa-no-nhu-the-nao-307034.html",
+     "https://luatkimhai.com/cam-nang/dot-phao-tet-2027-loai-nao-duoc-dung-muc-phat-dieu-172-173-blhs-2026"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported"
+   }
+  ],
+  "racSieuThi": [
+   {
+    "id": "rac",
+    "ten": "Thu gom rác ở Hà Nội",
+    "giaTri": "Chưa có giờ chốt cho Tết 2027. Mẫu 2026: ngày 29 Tết URENCO huy động toàn lực, gom hết rác rồi mới nghỉ. Nên đổ rác xong trước chiều 29 Chạp (5/2).",
+    "url": [
+     "https://hanoimoi.vn/urenco-hoan-thanh-su-menh-giu-sach-duong-pho-dip-tet-binh-ngo-2026-258734658.htm",
+     "https://hanoimoi.vn/giu-moi-truong-thu-do-sach-dep-dip-tet-binh-ngo-258732556.htm"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Lời khuyên \"trước chiều 29\" là suy ra. Hỏi tổ dân phố.",
+    "mau2026": true
+   },
+   {
+    "id": "coop",
+    "ten": "Co.opmart, Co.op Food (TP.HCM), Tết 2027",
+    "giaTri": "18/1 đến 1/2: 7h đến 22h. 26 đến 28 Chạp: 6h đến 23h. 29 Chạp: 6h đến 12h. Nghỉ mồng 1. Mồng 2 đến mồng 5: 8h đến 12h. Mồng 6 bình thường.",
+    "url": [
+     "https://www.sggp.org.vn/keo-dai-gio-ban-hang-nhung-ngay-can-tet-post887274.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported"
+   },
+   {
+    "id": "go",
+    "ten": "GO!, mẫu Tết 2026",
+    "giaTri": "7h đến 23h; 29 Tết 6h đến 12h; nghỉ mồng 1, bán lại mồng 2",
+    "url": [
+     "https://danviet.vn/lich-mo-cua-cac-sieu-thi-dip-tet-nhieu-noi-ban-24-24-mung-1-cung-khong-nghi-d1402595.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Lịch 2027 chưa thấy.",
+    "mau2026": true
+   },
+   {
+    "id": "aeon",
+    "ten": "AEON, mẫu Tết 2026",
+    "giaTri": "Mở cả mồng 1, 11h đến 22h ở đa số siêu thị",
+    "url": [
+     "https://danviet.vn/lich-mo-cua-cac-sieu-thi-dip-tet-nhieu-noi-ban-24-24-mung-1-cung-khong-nghi-d1402595.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Lịch 2027 chưa thấy.",
+    "mau2026": true
+   },
+   {
+    "id": "winmart",
+    "ten": "WinMart dịp Tết 2027",
+    "giaTri": "chưa tra được",
+    "url": [],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": null
+   },
+   {
+    "id": "chodansinh",
+    "ten": "Chợ dân sinh Hà Nội nghỉ và họp lại ngày nào",
+    "giaTri": "chưa tra được",
+    "url": [],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": null,
+    "ghiChu": "Không tìm thấy lịch chung; hỏi hàng quen là chắc nhất."
+   }
+  ],
+  "thoiTiet": [
+   {
+    "id": "binhthuong",
+    "ten": "Hà Nội tháng 2, trung bình nhiều năm",
+    "giaTri": "Khoảng 15 đến 22°C, trung bình khoảng 19°C; 5 đến 12 ngày mưa tuỳ nguồn, mưa ít",
+    "url": [
+     "https://www.travelchinaguide.com/asia/vietnam/hanoi/weather-february.htm",
+     "https://weatherspark.com/y/116009/Average-Weather-in-Hanoi-Vietnam-Year-Round"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Số liệu trang du lịch, các nguồn lệch nhau; chưa có số liệu trạm chính thức.",
+    "min": 15,
+    "max": 22
+   },
+   {
+    "id": "xuhuong",
+    "ten": "Xu hướng mùa này",
+    "giaTri": "Nhiều nguồn nghiêng về ấm hơn trung bình; bản tin Hà Nội vẫn nói tháng 1 và 2 có thể có 1 đến 3 đợt rét đậm, rét hại",
+    "url": [
+     "https://hanoimoi.vn/ha-noi-co-the-xay-ra-1-3-dot-ret-dam-ret-hai-trong-thang-tet-nguyen-dan-1770929.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Dự báo từng ngày chỉ đáng tin khi còn dưới khoảng 2 tuần."
+   }
+  ],
+  "luuY": [
+   {
+    "id": "quacaptren",
+    "ten": "Biếu quà cấp trên",
+    "giaTri": "Chỉ thị 21-CT/TW (17/12/2026): không tổ chức thăm, chúc Tết cấp trên; cấm dùng công quỹ biếu quà lãnh đạo",
+    "url": [
+     "https://vtv.vn/ban-bi-thu-yeu-cau-khong-to-chuc-tham-chuc-tet-cap-tren-va-lanh-dao-cac-cap-100261218201720937.htm"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "official",
+    "ghiChu": "Áp dụng cho khối Đảng, nhà nước."
+   }
+  ]
+ },
+ "gia": {
+  "hoaCay": [
+   {
+    "id": "dao_nho",
+    "ten": "Cành đào nhỏ để bàn thờ",
+    "giaTri": "100.000 đến 120.000đ/cành",
+    "url": [
+     "https://tienphong.vn/ha-noi-cho-hoa-quang-an-khong-ngu-dip-tet-post1820601.tpo"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Đầu mùa có nơi 80.000 đến 100.000đ. Giá lấy từ cụm báo về chợ Quảng An.",
+    "min": 100000,
+    "max": 120000,
+    "donVi": "cành",
+    "ky": "cận Tết 2026"
+   },
+   {
+    "id": "dao_canh",
+    "ten": "Cành đào phổ thông",
+    "giaTri": "150.000 đến 500.000đ/cành",
+    "url": [
+     "https://congluan.vn/thi-truong-cay-canh-hoa-tet-bat-dau-nhon-nhip-post330894.html",
+     "https://congluan.vn/vuon-dao-nhat-tan-quat-tu-lien-nhon-nhip-khach-dip-can-tet-nguyen-dan-2026-post330622.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Báo khác ghi 300.000đ đến 1,5 triệu; đào huyền, dáng đẹp 600.000đ đến 2 triệu.",
+    "min": 150000,
+    "max": 500000,
+    "donVi": "cành",
+    "ky": "Tết 2026"
+   },
+   {
+    "id": "dao_canh_2027",
+    "ten": "Cành đào mua tại vườn Phú Xuyên",
+    "giaTri": "200.000đ/cành",
+    "url": [
+     "https://hanoimoi.vn/nguoi-trong-dao-hoi-ha-tuot-la-canh-hoa-no-dung-dip-tet-dinh-mui-2581772747.htm"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Bình quân tại vườn; đào thế ở đây 1 đến 10 triệu/cây. URL khớp theo tiêu đề, chưa mở được để xác nhận.",
+    "min": 200000,
+    "max": 200000,
+    "donVi": "cành",
+    "ky": "tháng 12/2026"
+   },
+   {
+    "id": "dao_the",
+    "ten": "Cây đào thế, đào gốc (mua)",
+    "giaTri": "800.000 đến 3.000.000đ/cây",
+    "url": [
+     "https://congluan.vn/thi-truong-cay-canh-hoa-tet-bat-dau-nhon-nhip-post330894.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Đào thế đẹp, cổ thụ lên hàng chục triệu.",
+    "min": 800000,
+    "max": 3000000,
+    "donVi": "cây",
+    "ky": "Tết 2026"
+   },
+   {
+    "id": "dao_thue",
+    "ten": "Thuê cây đào lớn, dáng đẹp",
+    "giaTri": "6.000.000 đến 7.000.000đ/cây/mùa Tết",
+    "url": [
+     "https://congluan.vn/vuon-dao-nhat-tan-quat-tu-lien-nhon-nhip-khach-dip-can-tet-nguyen-dan-2026-post330622.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Cây nhỏ có thể rẻ hơn nhiều; hỏi rõ tiền cọc và phí chở.",
+    "min": 6000000,
+    "max": 7000000,
+    "donVi": "cây/mùa Tết",
+    "ky": "Tết 2026"
+   },
+   {
+    "id": "quat_nho",
+    "ten": "Quất chậu nhỏ",
+    "giaTri": "500.000 đến 1.000.000đ/cây",
+    "url": [
+     "https://congluan.vn/vuon-dao-nhat-tan-quat-tu-lien-nhon-nhip-khach-dip-can-tet-nguyen-dan-2026-post330622.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Chủ vườn Tứ Liên nói Tết 2027 giá ít biến động.",
+    "min": 500000,
+    "max": 1000000,
+    "donVi": "cây",
+    "ky": "Tết 2026"
+   },
+   {
+    "id": "quat_vua",
+    "ten": "Quất chậu vừa",
+    "giaTri": "1.500.000 đến 3.000.000đ/cây",
+    "url": [
+     "https://congluan.vn/vuon-dao-nhat-tan-quat-tu-lien-nhon-nhip-khach-dip-can-tet-nguyen-dan-2026-post330622.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Quất thế lớn 5 đến 10 triệu.",
+    "min": 1500000,
+    "max": 3000000,
+    "donVi": "cây",
+    "ky": "Tết 2026"
+   },
+   {
+    "id": "quat_de",
+    "ten": "Quất tạo hình dê, Tứ Liên",
+    "giaTri": "Trên 1 triệu đồng/chậu",
+    "url": [
+     "https://congthuong.vn/thu-phu-quat-canh-tu-lien-nhon-nhip-vao-vu-tet-dinh-mui-2027-487311.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "min": 1000000,
+    "donVi": "chậu",
+    "ky": "dự kiến Tết 2027"
+   },
+   {
+    "id": "mai_thue",
+    "ten": "Thuê chậu mai nhỏ 1,2 đến 1,5 m (TP.HCM)",
+    "giaTri": "3.000.000 đến 5.000.000đ/cây",
+    "url": [
+     "https://gocphoxanh.vn/blogs/news/bang-gia-thue-mai-vang-tet-2027-lua-chon-cay-phu-hop-voi-ngan-sach-va-khong-gian"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Báo giá của bên cho thuê. Chậu vừa 6 đến 9 triệu, lớn 9 đến 18 triệu.",
+    "min": 3000000,
+    "max": 5000000,
+    "donVi": "cây",
+    "ky": "báo giá Tết 2027"
+   },
+   {
+    "id": "mai_mua",
+    "ten": "Mua chậu mai nhỏ (TP.HCM)",
+    "giaTri": "1.200.000 đến 5.000.000đ/chậu",
+    "url": [
+     "https://www.larryalltop.com/group/mercedes-tavern-group/discussion/1e2296b7-1a63-4e09-aa9d-c253bce056f1"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "estimate",
+    "ghiChu": "Nguồn yếu và cũ, chỉ để ước lượng.",
+    "min": 1200000,
+    "max": 5000000,
+    "donVi": "chậu",
+    "ky": "khoảng 2025"
+   },
+   {
+    "id": "layon",
+    "ten": "Hoa lay ơn",
+    "giaTri": "100.000 đến 140.000đ/10 cành",
+    "url": [
+     "https://congthuong.vn/cho-hoa-quang-an-nhon-nhip-nhung-ngay-giap-tet-binh-ngo-2026-442991.html",
+     "https://thanhnien.vn/hoa-tuoi-tang-gia-gap-doi-nguoi-dan-van-chen-nhau-mua-tai-cho-hoa-lon-nhat-ha-noi-185260212084720298.htm"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Đêm 28 rạng 29 Tết có nơi 220.000 đến 250.000đ/bó chục. Ngày thường 30.000 đến 40.000đ.",
+    "min": 100000,
+    "max": 140000,
+    "donVi": "10 cành",
+    "ky": "cận Tết 2026"
+   }
+  ],
+  "anUong": [
+   {
+    "id": "banhchung_cho",
+    "ten": "Bánh chưng, giá thị trường",
+    "giaTri": "50.000 đến 70.000đ/cái",
+    "url": [
+     "https://hanoimoi.vn/thi-truong-hang-hoa-ngay-28-tet-suc-mua-tang-manh-gia-on-dinh-2581218555.htm"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "official",
+    "ghiChu": "Theo báo cáo của Bộ Công Thương.",
+    "min": 50000,
+    "max": 70000,
+    "donVi": "cái",
+    "ky": "28 Tết 2026"
+   },
+   {
+    "id": "banhchung_tiem",
+    "ten": "Bánh chưng tiệm có tiếng, khoảng 1,3 kg",
+    "giaTri": "120.000đ/cái",
+    "url": [
+     "https://banhchungdothi.com/banh-chung-tet-2026/"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "min": 120000,
+    "max": 120000,
+    "donVi": "cái",
+    "ky": "niêm yết, không rõ ngày"
+   },
+   {
+    "id": "banhchung_tugoi",
+    "ten": "Tự gói 10 bánh chưng: nguyên liệu",
+    "giaTri": "560.000 đến 900.000đ/10 cái",
+    "url": [
+     "https://hanoimoi.vn/ha-noi-thu-phu-la-dong-trang-cat-tat-bat-vao-vu-tet-2581220138.htm"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "estimate",
+    "ghiChu": "Gạo 5 kg, đỗ 1,5 đến 2 kg, thịt 1,5 đến 2 kg, 100 lá dong. Chưa gồm lạt, khuôn, gia vị, củi ga. Thịt tính tạm theo giá nạc thăn vì giá ba chỉ chưa tra được.",
+    "min": 560000,
+    "max": 900000,
+    "donVi": "10 cái",
+    "ky": "tính từ giá lẻ 2026"
+   },
+   {
+    "id": "gao_nep",
+    "ten": "Gạo nếp cái hoa vàng",
+    "giaTri": "35.000 đến 40.000đ/kg",
+    "url": [
+     "https://hanoimoi.vn/suc-mua-tet-2027-du-bao-tang-ha-noi-san-sang-nguon-hang-1767588.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "estimate",
+    "ghiChu": "Con số có trong kết quả tìm kiếm nhưng chưa xác định được đúng bài; URL chỉ là bài cùng chủ đề. Có báo nói nguyên liệu vụ này tăng khoảng 40%.",
+    "min": 35000,
+    "max": 40000,
+    "donVi": "kg",
+    "ky": "2026, báo không rõ ngày"
+   },
+   {
+    "id": "do_xanh",
+    "ten": "Đỗ xanh loại 1",
+    "giaTri": "55.000 đến 60.000đ/kg",
+    "url": [
+     "https://hanoimoi.vn/suc-mua-tet-2027-du-bao-tang-ha-noi-san-sang-nguon-hang-1767588.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "estimate",
+    "ghiChu": "Như trên: chưa xác định được đúng bài.",
+    "min": 55000,
+    "max": 60000,
+    "donVi": "kg",
+    "ky": "2026, báo không rõ ngày"
+   },
+   {
+    "id": "thit_than",
+    "ten": "Thịt nạc thăn",
+    "giaTri": "160.000 đến 165.000đ/kg",
+    "url": [
+     "https://hanoimoi.vn/suc-mua-tet-2027-du-bao-tang-ha-noi-san-sang-nguon-hang-1767588.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "estimate",
+    "ghiChu": "Như trên: chưa xác định được đúng bài.",
+    "min": 160000,
+    "max": 165000,
+    "donVi": "kg",
+    "ky": "2026, báo không rõ ngày"
+   },
+   {
+    "id": "thit_bachi",
+    "ten": "Thịt ba chỉ ở chợ Hà Nội",
+    "giaTri": "chưa tra được",
+    "url": [],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": null
+   },
+   {
+    "id": "la_dong",
+    "ten": "Lá dong Tràng Cát",
+    "giaTri": "60.000 đến 250.000đ/100 lá",
+    "url": [
+     "https://hanoimoi.vn/ha-noi-thu-phu-la-dong-trang-cat-tat-bat-vao-vu-tet-2581220138.htm"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Lá nhỏ 60.000 đến 80.000đ; lá to đẹp 130.000 đến 250.000đ.",
+    "min": 60000,
+    "max": 250000,
+    "donVi": "100 lá",
+    "ky": "Tết 2026"
+   },
+   {
+    "id": "gio_lua",
+    "ten": "Giò lụa, giá thị trường",
+    "giaTri": "150.000 đến 180.000đ/kg",
+    "url": [
+     "https://hanoimoi.vn/thi-truong-hang-hoa-ngay-28-tet-suc-mua-tang-manh-gia-on-dinh-2581218555.htm"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "official",
+    "ghiChu": "Tiệm có tiếng khoảng 300.000đ/kg. Giò bò 280.000 đến 300.000đ/kg.",
+    "min": 150000,
+    "max": 180000,
+    "donVi": "kg",
+    "ky": "28 Tết 2026"
+   },
+   {
+    "id": "ga_song",
+    "ten": "Gà sống",
+    "giaTri": "160.000 đến 250.000đ/kg",
+    "url": [
+     "https://dantri.com.vn/doi-song/29-tet-chi-tien-trieu-mua-ga-le-tai-cho-nha-giau-o-ha-noi-20260216091703861.htm"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "min": 160000,
+    "max": 250000,
+    "donVi": "kg",
+    "ky": "29 Tết 2026"
+   },
+   {
+    "id": "ga_le",
+    "ten": "Gà cúng luộc sẵn, chợ Hàng Bè",
+    "giaTri": "800.000 đến 1.300.000đ/con",
+    "url": [
+     "https://dantri.com.vn/doi-song/29-tet-chi-tien-trieu-mua-ga-le-tai-cho-nha-giau-o-ha-noi-20260216091703861.htm"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Báo khác ghi gà ngậm hoa hồng 500.000đ đến 1 triệu. Hàng Bè là chợ đắt.",
+    "min": 800000,
+    "max": 1300000,
+    "donVi": "con",
+    "ky": "29 Tết 2026"
+   },
+   {
+    "id": "nguqua",
+    "ten": "Mâm ngũ quả bày sẵn, quả nội",
+    "giaTri": "400.000 đến 500.000đ/mâm",
+    "url": [
+     "https://giadinh.suckhoedoisong.vn/mam-ngu-qua-gia-tien-trieu-van-chay-hang-dip-can-tet-2026-172260215134019677.htm"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Có quả nhập và hoa: 500.000 đến 800.000đ; cao cấp 4 đến 5 triệu.",
+    "min": 400000,
+    "max": 500000,
+    "donVi": "mâm",
+    "ky": "cận Tết 2026"
+   },
+   {
+    "id": "mut_sen",
+    "ten": "Mứt hạt sen, giá sỉ",
+    "giaTri": "240.000đ/kg",
+    "url": [
+     "https://ann.com.vn/bai-viet/mut-tet-hat-kho-tet-2027-gia-si"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Quy từ hộp 300 g giá sỉ 72.000đ; giá lẻ cao hơn.",
+    "min": 240000,
+    "max": 240000,
+    "donVi": "kg",
+    "ky": "Tết 2027"
+   },
+   {
+    "id": "hat_dua",
+    "ten": "Hạt dưa hộp, giá sỉ",
+    "giaTri": "205.000đ/kg",
+    "url": [
+     "https://ann.com.vn/bai-viet/mut-tet-hat-kho-tet-2027-gia-si"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Quy từ hộp 400 g giá sỉ 82.000đ.",
+    "min": 205000,
+    "max": 205000,
+    "donVi": "kg",
+    "ky": "Tết 2027"
+   },
+   {
+    "id": "hat_dieu",
+    "ten": "Hạt điều hộp, giá sỉ",
+    "giaTri": "246.000đ/kg",
+    "url": [
+     "https://ann.com.vn/bai-viet/mut-tet-hat-kho-tet-2027-gia-si"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Quy từ hộp 500 g giá sỉ 123.000đ.",
+    "min": 246000,
+    "max": 246000,
+    "donVi": "kg",
+    "ky": "Tết 2027"
+   },
+   {
+    "id": "bia_hn",
+    "ten": "Bia Hà Nội, bia Sài Gòn",
+    "giaTri": "280.000đ/thùng 24 lon",
+    "url": [
+     "https://baomoi.com/thi-truong-bia-tet-truoc-thoi-diem-thue-tieu-thu-dac-biet-tang-c56867697.epi"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Tạp hoá ở Tây Mỗ, Hà Nội. Thuế tiêu thụ đặc biệt tăng từ 1/1/2027 nên giá có thể lên.",
+    "min": 280000,
+    "max": 280000,
+    "donVi": "thùng 24 lon",
+    "ky": "cuối tháng 12/2026"
+   },
+   {
+    "id": "bia_tiger",
+    "ten": "Bia Tiger",
+    "giaTri": "340.000đ/thùng 24 lon",
+    "url": [
+     "https://baomoi.com/thi-truong-bia-tet-truoc-thoi-diem-thue-tieu-thu-dac-biet-tang-c56867697.epi"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "min": 340000,
+    "max": 340000,
+    "donVi": "thùng 24 lon",
+    "ky": "cuối tháng 12/2026"
+   },
+   {
+    "id": "bia_ken",
+    "ten": "Bia Heineken",
+    "giaTri": "460.000đ/thùng 24 lon",
+    "url": [
+     "https://baomoi.com/thi-truong-bia-tet-truoc-thoi-diem-thue-tieu-thu-dac-biet-tang-c56867697.epi"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "min": 460000,
+    "max": 460000,
+    "donVi": "thùng 24 lon",
+    "ky": "cuối tháng 12/2026"
+   }
+  ],
+  "quaDichVu": [
+   {
+    "id": "gioqua",
+    "ten": "Giỏ quà phổ thông",
+    "giaTri": "399.000 đến 849.000đ/giỏ",
+    "url": [
+     "https://ann.com.vn/hang-tet-2027"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "min": 399000,
+    "max": 849000,
+    "donVi": "giỏ",
+    "ky": "Tết 2027"
+   },
+   {
+    "id": "gioqua_cao",
+    "ten": "Giỏ quà cao cấp ở Hà Nội",
+    "giaTri": "1.200.000 đến 1.800.000đ/giỏ",
+    "url": [
+     "https://hoatuoi360.vn/gio-qua-tet-cao-cap-ha-noi.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "min": 1200000,
+    "max": 1800000,
+    "donVi": "giỏ",
+    "ky": "Tết 2027"
+   },
+   {
+    "id": "donnha",
+    "ten": "Dọn nhà theo giờ, từ khoảng 20 Chạp",
+    "giaTri": "120.000 đến 150.000đ/giờ",
+    "url": [
+     "https://cafebiz.vn/check-gia-dich-vu-don-nha-tet-tphcm-ha-noi-200000-dong-gio-ngay-cao-diem-tra-1-trieu-ngay-van-khong-co-nguoi-nhan-176260211102502976.chn",
+     "https://tienphong.vn/can-tet-gia-dich-vu-don-nha-theo-gio-tang-gap-3-van-kho-tim-post1818995.tpo"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Ngày thường 60.000 đến 80.000đ/giờ; 26 đến 29 Tết 180.000 đến 200.000đ/giờ. Ứng dụng đòi đặt trước ít nhất 72 giờ.",
+    "min": 120000,
+    "max": 150000,
+    "donVi": "giờ",
+    "ky": "Tết 2026"
+   },
+   {
+    "id": "ruaxemay",
+    "ten": "Rửa xe máy, chiều 29 Tết",
+    "giaTri": "25.000 đến 50.000đ/xe",
+    "url": [
+     "https://xe.baoxaydung.vn/rua-o-to-chieu-29-tet-gia-len-den-500-nghin-dong-192260216030003252.htm"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "min": 25000,
+    "max": 50000,
+    "donVi": "xe",
+    "ky": "Tết 2026"
+   },
+   {
+    "id": "ruaoto",
+    "ten": "Rửa ô tô, chiều 29 Tết",
+    "giaTri": "300.000 đến 400.000đ/xe",
+    "url": [
+     "https://xe.baoxaydung.vn/rua-o-to-chieu-29-tet-gia-len-den-500-nghin-dong-192260216030003252.htm"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Có nơi 500.000đ; ngày thường khoảng 70.000 đến 120.000đ.",
+    "min": 300000,
+    "max": 400000,
+    "donVi": "xe",
+    "ky": "Tết 2026"
+   },
+   {
+    "id": "baolixi",
+    "ten": "Bao lì xì",
+    "giaTri": "3.000 đến 6.000đ/bao",
+    "url": [
+     "https://phapluat.suckhoedoisong.vn/thi-truong-phong-bao-li-xi-tet-2026-co-gi-moi-262525.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "min": 3000,
+    "max": 6000,
+    "donVi": "bao",
+    "ky": "Tết 2026"
+   }
+  ],
+  "diLai": [
+   {
+    "id": "tau_nguoc",
+    "ten": "Tàu Hà Nội – Sài Gòn, chiều vắng: ghế ngồi",
+    "giaTri": "494.000đ/vé",
+    "url": [
+     "https://doanhnghieptiepthi.vn/ve-tau-tet-ha-noi-sai-gon-giam-toi-80-thap-nhat-494000-dong-161261223214307945.htm"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Giường nằm khoang 4: 777.000đ. Rẻ hơn chiều cao điểm khoảng 77 đến 80%, tức chiều đông khoảng 2,1 đến 2,5 triệu ghế ngồi (tự suy ra).",
+    "min": 494000,
+    "max": 494000,
+    "donVi": "vé",
+    "ky": "Tết 2027"
+   },
+   {
+    "id": "bay_sgnhan",
+    "ten": "Máy bay TP.HCM – Hà Nội, 20 đến 29 Chạp",
+    "giaTri": "3.318.181 đến 3.769.181đ/chiều",
+    "url": [
+     "https://vexere.com/vn/ve-may-bay/ve-may-bay-tet.vi"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Vietnam Airlines, gồm thuế phí, giá từ.",
+    "min": 3318181,
+    "max": 3769181,
+    "donVi": "chiều",
+    "ky": "tra ngày 10/12/2026"
+   },
+   {
+    "id": "xe_thanh",
+    "ten": "Xe khách Hà Nội – Thanh Hoá",
+    "giaTri": "210.000 đến 260.000đ/vé",
+    "url": [
+     "https://ivexe.vn/dat-ve-xe-tet-2027/",
+     "https://datvexeonline.com/ve-xe-tet"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Có trang ước tính cao điểm 320.000 đến 450.000đ.",
+    "min": 210000,
+    "max": 260000,
+    "donVi": "vé",
+    "ky": "niêm yết cuối 2026"
+   },
+   {
+    "id": "xe_nghean",
+    "ten": "Xe khách Hà Nội – Nghệ An",
+    "giaTri": "290.000 đến 450.000đ/vé",
+    "url": [
+     "https://ivexe.vn/dat-ve-xe-tet-2027/",
+     "https://datvexeonline.com/ve-xe-tet"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "min": 290000,
+    "max": 450000,
+    "donVi": "vé",
+    "ky": "niêm yết cuối 2026"
+   },
+   {
+    "id": "xe_sgnhn",
+    "ten": "Xe giường nằm TP.HCM – Hà Nội, cao điểm",
+    "giaTri": "950.000 đến 1.300.000đ/vé",
+    "url": [
+     "https://ngaytet.vn/ve-xe-tet-2027/"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "estimate",
+    "ghiChu": "Sở Xây dựng TP.HCM dự kiến tuyến Trung, Bắc tăng không quá 60%; đây không phải giá trần. Có nguồn ghi 3,83 triệu/vé, lệch hẳn.",
+    "min": 950000,
+    "max": 1300000,
+    "donVi": "vé",
+    "ky": "ước tính Tết 2027"
+   }
+  ],
+  "doiTien": [
+   {
+    "id": "duocphep",
+    "ten": "Đổi tiền ngang giá",
+    "giaTri": "Đổi tiền mới, tiền lẻ để lì xì mà không thu phí là hợp pháp. Hỏi ngân hàng hoặc người quen.",
+    "url": [
+     "https://vtv.vn/doi-tien-li-xi-dip-tet-nguoi-dan-can-hieu-dung-de-tranh-vi-pham-phap-luat-100260130181459781.htm"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported"
+   },
+   {
+    "id": "cam",
+    "ten": "Đổi tiền có thu phí",
+    "giaTri": "Đổi tiền ăn chênh lệch là trái quy định. Chợ mạng hay đòi 5 đến 10%, dễ dính lừa, thiếu tiền, tiền giả.",
+    "url": [
+     "https://tuoitre.vn/nld/thu-phi-khi-doi-tien-li-xi-tet-coi-chung-vi-pham-phap-luat-196260110104613081.htm",
+     "https://soha.vn/canh-bao-chieu-tro-lua-dao-doi-tien-moi-tien-le-dip-can-tet-198261227232721498.htm"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported"
+   },
+   {
+    "id": "mucphat",
+    "ten": "Mức phạt",
+    "giaTri": "Mức 20 đến 40 triệu (cá nhân), gấp đôi với tổ chức là theo Nghị định 88/2019. Nghị định này đã được thay bằng Nghị định 340/2025 từ 9/2/2026; mức mới cho hành vi đổi tiền chưa tra được.",
+    "url": [
+     "https://lsvn.vn/doi-tien-le-thu-phi-dip-tet-ca-nhan-co-the-bi-phat-den-40-trieu-dong-a169460.html",
+     "https://thuvienphapluat.vn/van-ban/Tien-te-Ngan-hang/Nghi-dinh-340-2025-ND-CP-quy-dinh-xu-phat-vi-pham-hanh-chinh-trong-linh-vuc-tien-te-va-ngan-hang-632998.aspx"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Trong app chỉ nên ghi \"trái quy định, có thể bị phạt\", đừng ghi số tiền."
+   },
+   {
+    "id": "tienmoi",
+    "ten": "Tiền mới mệnh giá nhỏ",
+    "giaTri": "Nhiều năm nay Ngân hàng Nhà nước không phát hành tiền mới mệnh giá nhỏ dịp Tết. Thông báo riêng cho Tết 2027 chưa tra được.",
+    "url": [
+     "https://nhandan.vn/tin-tuc-xa-hoi/siet-chat-viec-doi-tien-moi-menh-gia-nho-634257/"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported"
+   }
+  ],
+  "lixi": [
+   {
+    "id": "ongba",
+    "ten": "Ông bà, bố mẹ",
+    "giaTri": "200.000 đến 1.000.000đ/người",
+    "url": [
+     "https://tiki.vn/blog/bao-li-xi-bao-nhieu-tien-la-du/",
+     "https://www.dienmayxanh.com/kinh-nghiem-hay/li-xi-la-gi-y-nghia-va-nhung-con-so-li-xi-may-man-1588461"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Bài tư vấn, không phải khảo sát. Các mức gộp từ cụm kết quả, chưa khớp từng con số với từng trang.",
+    "min": 200000,
+    "max": 1000000,
+    "donVi": "người",
+    "ky": "gợi ý Tết 2026"
+   },
+   {
+    "id": "conho",
+    "ten": "Con nhỏ, mầm non và tiểu học",
+    "giaTri": "10.000 đến 50.000đ/người",
+    "url": [
+     "https://tiki.vn/blog/bao-li-xi-bao-nhieu-tien-la-du/",
+     "https://www.dienmayxanh.com/kinh-nghiem-hay/li-xi-la-gi-y-nghia-va-nhung-con-so-li-xi-may-man-1588461"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Bài tư vấn, không phải khảo sát. Các mức gộp từ cụm kết quả, chưa khớp từng con số với từng trang.",
+    "min": 10000,
+    "max": 50000,
+    "donVi": "người",
+    "ky": "gợi ý Tết 2026"
+   },
+   {
+    "id": "conlon",
+    "ten": "Con lớn, tuổi teen",
+    "giaTri": "100.000 đến 500.000đ/người",
+    "url": [
+     "https://tiki.vn/blog/bao-li-xi-bao-nhieu-tien-la-du/",
+     "https://www.dienmayxanh.com/kinh-nghiem-hay/li-xi-la-gi-y-nghia-va-nhung-con-so-li-xi-may-man-1588461"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Bài tư vấn, không phải khảo sát. Các mức gộp từ cụm kết quả, chưa khớp từng con số với từng trang.",
+    "min": 100000,
+    "max": 500000,
+    "donVi": "người",
+    "ky": "gợi ý Tết 2026"
+   },
+   {
+    "id": "chau",
+    "ten": "Cháu họ",
+    "giaTri": "50.000 đến 200.000đ/người",
+    "url": [
+     "https://tiki.vn/blog/bao-li-xi-bao-nhieu-tien-la-du/",
+     "https://www.dienmayxanh.com/kinh-nghiem-hay/li-xi-la-gi-y-nghia-va-nhung-con-so-li-xi-may-man-1588461"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Bài tư vấn, không phải khảo sát. Các mức gộp từ cụm kết quả, chưa khớp từng con số với từng trang.",
+    "min": 50000,
+    "max": 200000,
+    "donVi": "người",
+    "ky": "gợi ý Tết 2026"
+   },
+   {
+    "id": "dongnghiep",
+    "ten": "Bạn bè, đồng nghiệp",
+    "giaTri": "50.000 đến 100.000đ/người",
+    "url": [
+     "https://tiki.vn/blog/bao-li-xi-bao-nhieu-tien-la-du/",
+     "https://www.dienmayxanh.com/kinh-nghiem-hay/li-xi-la-gi-y-nghia-va-nhung-con-so-li-xi-may-man-1588461"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Bài tư vấn, không phải khảo sát. Các mức gộp từ cụm kết quả, chưa khớp từng con số với từng trang.",
+    "min": 50000,
+    "max": 100000,
+    "donVi": "người",
+    "ky": "gợi ý Tết 2026"
+   },
+   {
+    "id": "xagiao",
+    "ten": "Xã giao, con nhà khách",
+    "giaTri": "50.000đ/người",
+    "url": [
+     "https://tiki.vn/blog/bao-li-xi-bao-nhieu-tien-la-du/",
+     "https://www.dienmayxanh.com/kinh-nghiem-hay/li-xi-la-gi-y-nghia-va-nhung-con-so-li-xi-may-man-1588461"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Bài tư vấn, không phải khảo sát. Các mức gộp từ cụm kết quả, chưa khớp từng con số với từng trang.",
+    "min": 50000,
+    "max": 50000,
+    "donVi": "người",
+    "ky": "gợi ý Tết 2026"
+   },
+   {
+    "id": "sep",
+    "ten": "Sếp",
+    "giaTri": "Bài tư vấn khuyên thường không nên lì xì tiền mặt",
+    "url": [
+     "https://tiki.vn/blog/bao-li-xi-bao-nhieu-tien-la-du/",
+     "https://www.dienmayxanh.com/kinh-nghiem-hay/li-xi-la-gi-y-nghia-va-nhung-con-so-li-xi-may-man-1588461"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported"
+   }
+  ]
+ },
+ "tuc": {
+  "ongtao": [
+   {
+    "id": "ngaygio",
+    "ten": "Ngày giờ",
+    "giaTri": "Thứ Bảy 30/1/2027. Nhiều nhà cúng xong trước 12h trưa 23 Chạp; bận thì cúng sớm 21, 22 Chạp.",
+    "url": [
+     "https://replus.com.vn/cung-ong-cong-ong-tao/",
+     "https://cuongduyen.vn/ong-cong-ong-tao-2027"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   },
+   {
+    "id": "gio",
+    "ten": "Giờ hay được đăng",
+    "giaTri": "Mão 5h–7h, Ngọ 11h–13h (nên xong trước 12h). Có trang thêm Mùi, Dậu.",
+    "url": [
+     "https://replus.com.vn/cung-ong-cong-ong-tao/",
+     "https://soul.inti.foundation/cung-ong-cong-ong-tao-2027"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   },
+   {
+    "id": "mam",
+    "ten": "Mâm lễ thường thấy",
+    "giaTri": "Ba bộ mũ áo ông Táo, cá chép, xôi hoặc bánh chưng, gà hoặc thịt luộc, giò, canh, trầu cau, hoa quả, trà, rượu, hương, nến",
+    "url": [
+     "https://vnexpress.net/goi-y-mam-cung-ong-tao-2025-4841198.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom",
+    "ghiChu": "Danh sách theo thói quen phổ biến; nhà có gì bày nấy."
+   },
+   {
+    "id": "bac",
+    "ten": "Miền Bắc",
+    "giaTri": "Cá chép sống hoặc cá giấy; cúng muộn nhất trưa 23",
+    "url": [
+     "https://znews.vn/mam-cung-tet-ong-cong-ong-tao-3-mien-post1179382.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   },
+   {
+    "id": "trung",
+    "ten": "Miền Trung",
+    "giaTri": "Ngựa giấy đủ yên cương thay cá chép; hay cúng đêm 22 rạng sáng 23",
+    "url": [
+     "https://znews.vn/mam-cung-tet-ong-cong-ong-tao-3-mien-post1179382.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   },
+   {
+    "id": "nam",
+    "ten": "Miền Nam",
+    "giaTri": "Bộ giấy \"cò bay, ngựa chạy\", đĩa lạc, kẹo vừng đen; hay cúng tối 23, 20h đến 23h",
+    "url": [
+     "https://znews.vn/mam-cung-tet-ong-cong-ong-tao-3-mien-post1179382.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   },
+   {
+    "id": "thaca",
+    "ten": "Thả cá cho đúng",
+    "giaTri": "Mang cá bằng xô, chậu. Xuống tận mép nước chỗ có bậc chắc, thả nhẹ, không ném từ cầu. Túi nilon, tro, chân hương mang về bỏ thùng rác.",
+    "url": [
+     "https://nhandan.vn/anh-ha-noi-nguoi-dan-tha-ca-chep-tien-ong-cong-ong-tao-ve-troi-theo-cach-van-minh-post857284.html",
+     "https://doisongphapluat.com.vn/tet-ong-cong-ong-tao-nhung-dia-diem-tha-ca-chep-thuan-loi-tai-tphcm-va-ha-noi-a261055.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported"
+   },
+   {
+    "id": "thacho",
+    "ten": "Thả ở đâu tại Hà Nội",
+    "giaTri": "Báo hay gợi ý: sông Hồng, hồ Tây, hồ Thủ Lệ, hồ Bảy Mẫu. Tết 2026, có tin vận động gom cá ở hồ Tây chở ra sông Hồng vì nước hồ không bảo đảm.",
+    "url": [
+     "https://kinhtechungkhoan.vn/nhung-dia-diem-ly-tuong-nhat-tha-ca-chep-ngay-ong-cong-ong-tao-tai-ha-noi-272734.html",
+     "https://digesty.vn/stories/019c45b5-df19-7830-9d9b-f8d23c88edf5"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Xem thông báo của phường năm nay."
+   }
+  ],
+  "tatnien": [
+   {
+    "id": "khinao",
+    "ten": "Làm khi nào",
+    "giaTri": "Thường chiều 29 Chạp (5/2); nhà đông có thể làm sớm vài hôm cho đủ người",
+    "url": [
+     "https://vietnamnet.vn/mam-cung-tat-nien-tet-at-ty-2025-day-du-theo-phong-tuc-co-truyen-2365583.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   },
+   {
+    "id": "mam",
+    "ten": "Mâm tất niên",
+    "giaTri": "Bắc: bánh chưng, gà luộc, giò, nem, canh măng, dưa hành. Trung: bánh tét, thịt luộc, nem chua, tôm chua, dưa món. Nam: bánh tét, thịt kho trứng, khổ qua, củ kiệu.",
+    "url": [
+     "https://vnexpress.net/khac-biet-mam-co-tet-3-mien-4225832.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   }
+  ],
+  "giaothua": [
+   {
+    "id": "thutu",
+    "ten": "Thứ tự",
+    "giaTri": "Cúng ngoài trời trước, trong nhà sau; khoảng 23h đến 1h, nhiều nhà canh đúng 0h",
+    "url": [
+     "https://hoanghamobile.com/tin-tuc/van-khan-giao-thua-ngoai-troi/",
+     "https://baolamdong.vn/cung-giao-thua-huong-dan-mam-cung-va-nghi-le-dung-chuan-411183.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   },
+   {
+    "id": "ngoaitroi",
+    "ten": "Mâm ngoài trời",
+    "giaTri": "Gà trống luộc, xôi gấc hoặc bánh chưng, giò, hoa, quả, trầu cau, gạo muối, trà rượu nước, bánh kẹo, hương nến, vàng mã. Có thể làm chay.",
+    "url": [
+     "https://nongnghiepmoitruong.vn/mam-cung-giao-thua-2024-se-bao-gom-nhung-gi-d376091.html",
+     "https://fptshop.com.vn/tin-tuc/for-gamers/mam-cung-giao-thua-2026-gom-nhung-gi-199542"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   },
+   {
+    "id": "trongnha",
+    "ten": "Mâm trong nhà",
+    "giaTri": "Mâm ngũ quả, hoa, bánh chưng hoặc bánh tét, mâm mặn hay chay tuỳ nhà, bánh mứt, trà rượu",
+    "url": [
+     "https://baolamdong.vn/cung-giao-thua-huong-dan-mam-cung-va-nghi-le-dung-chuan-411183.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   },
+   {
+    "id": "mien",
+    "ten": "Khác nhau theo miền",
+    "giaTri": "Khác chủ yếu ở món: Bắc bánh chưng, giò; Trung và Nam bánh tét; Nam hay thêm thịt kho trứng. Danh sách riêng từng miền chưa tra được.",
+    "url": [
+     "https://fptshop.com.vn/tin-tuc/for-gamers/mam-cung-giao-thua-2026-gom-nhung-gi-199542"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   },
+   {
+    "id": "chungcu",
+    "ten": "Nhà chung cư",
+    "giaTri": "Bày mâm nhỏ ở ban công hoặc gần cửa, chỉ đốt hương, hoá vàng ở chỗ toà nhà cho phép",
+    "url": [
+     "https://fptshop.com.vn/tin-tuc/for-gamers/cung-giao-thua-o-chung-cu-218800"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom",
+    "ghiChu": "Phần an toàn cháy là lời khuyên thêm."
+   }
+  ],
+  "nguqua": [
+   {
+    "id": "bac",
+    "ten": "Miền Bắc",
+    "giaTri": "Nải chuối xanh làm nền, bưởi hoặc phật thủ ở giữa, thêm hồng, quất, cam, thanh long cho đủ màu",
+    "url": [
+     "https://voh.com.vn/van-hoa/y-nghia-mam-ngu-qua-va-tung-loai-qua-chung-tet-trong-van-hoa-3-mien-bac-trung-nam-425218.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   },
+   {
+    "id": "trung",
+    "ten": "Miền Trung",
+    "giaTri": "Có gì cúng nấy: chuối, thanh long, dứa, dừa, mãng cầu, cam, dưa hấu",
+    "url": [
+     "https://voh.com.vn/van-hoa/y-nghia-mam-ngu-qua-va-tung-loai-qua-chung-tet-trong-van-hoa-3-mien-bac-trung-nam-425218.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   },
+   {
+    "id": "nam",
+    "ten": "Miền Nam",
+    "giaTri": "Mãng cầu, sung, dừa, đu đủ, xoài: đọc trại thành \"cầu sung vừa đủ xài\". Hay tránh chuối (nghe như \"chúi\"), cam, quýt.",
+    "url": [
+     "https://voh.com.vn/van-hoa/y-nghia-mam-ngu-qua-va-tung-loai-qua-chung-tet-trong-van-hoa-3-mien-bac-trung-nam-425218.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   }
+  ],
+  "bangay": [
+   {
+    "id": "m1",
+    "ten": "Mồng 1 Tết cha",
+    "giaTri": "Thứ Bảy 6/2: chúc Tết bên nội",
+    "url": [
+     "https://baophapluat.vn/mung-1-tet-cha-mung-2-tet-me-mung-3-tet-thay-post190891.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   },
+   {
+    "id": "m2",
+    "ten": "Mồng 2 Tết mẹ",
+    "giaTri": "Chủ nhật 7/2: sang bên ngoại",
+    "url": [
+     "https://baophapluat.vn/mung-1-tet-cha-mung-2-tet-me-mung-3-tet-thay-post190891.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   },
+   {
+    "id": "m3",
+    "ten": "Mồng 3 Tết thầy",
+    "giaTri": "Thứ Hai 8/2: thăm thầy cô",
+    "url": [
+     "https://znews.vn/vi-sao-goi-mung-3-tet-thay-post1628361.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom",
+    "ghiChu": "Có bài cho rằng vế \"mồng 2\" là thêm vào sau. Nhà nào thứ tự nấy, miễn đủ hai bên."
+   }
+  ],
+  "xongdat": {
+   "chung": {
+    "id": "chung",
+    "ten": "Cảnh báo",
+    "giaTri": "Chuyện vui dân gian, không có căn cứ khoa học. Người vui vẻ, nhà quý là hợp nhất.",
+    "url": [],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   },
+   "hop": [
+    {
+     "id": "ngo",
+     "ten": "Tuổi Ngọ",
+     "giaTri": "Được khuyên nhiều nhất: 1954, 1966, 1978, 1990, 2002",
+     "url": [
+      "https://giaphadaiviet.vn/tin-tuc/tuoi-xong-dat-2027-dinh-mui/",
+      "https://although.vn/xong-dat-2027.html",
+      "https://replus.com.vn/tuoi-xong-nha/"
+     ],
+     "ngayKiemTra": "2027-01-01",
+     "tinCay": "custom",
+     "ghiChu": "Các nguồn nêu đích danh 1954, 1966, 1978, 2002; 1990 cũng là năm Ngọ, thêm theo can chi.",
+     "namSinh": [
+      1954,
+      1966,
+      1978,
+      1990,
+      2002
+     ]
+    },
+    {
+     "id": "homao",
+     "ten": "Tuổi Hợi, Mão",
+     "giaTri": "Nguồn này xếp hợp (tam hợp với Mùi), nguồn kia khuyên cân nhắc vì đang năm tam tai",
+     "url": [
+      "https://www.dienmayxanh.com/kinh-nghiem-hay/tuoi-xong-dat-2027-1604341"
+     ],
+     "ngayKiemTra": "2027-01-01",
+     "tinCay": "custom",
+     "mauThuan": true,
+     "namSinh": [
+      1959,
+      1971,
+      1983,
+      1995,
+      2007,
+      1951,
+      1963,
+      1975,
+      1987,
+      1999,
+      2011
+     ]
+    }
+   ],
+   "tranh": [
+    {
+     "id": "suumui",
+     "ten": "Tuổi Sửu, Mùi",
+     "giaTri": "Hầu hết trang khuyên tránh; có trang thêm Tuất, Tý",
+     "url": [
+      "https://although.vn/xong-dat-2027.html",
+      "https://replus.com.vn/tuoi-xong-nha/"
+     ],
+     "ngayKiemTra": "2027-01-01",
+     "tinCay": "custom",
+     "ghiChu": "Đừng dùng để từ chối khách."
+    }
+   ],
+   "giachu": {
+    "id": "giachu",
+    "ten": "Theo tuổi gia chủ",
+    "giaTri": "Các trang chấm điểm khác nhau, nên cho nhà tự tra, app không phán",
+    "url": [
+     "https://www.xemlicham.com/tuoi-xong-dat/2027"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   }
+  },
+  "xuathanh": [
+   {
+    "id": "m1",
+    "ten": "Mồng 1, 6/2 (Bính Thìn)",
+    "giaTri": "Giờ Dần 3–5h, Thìn 7–9h, Tỵ 9–11h, Thân 15–17h, Dậu 17–19h, Hợi 21–23h. Tài thần chính Đông, Hỷ thần Tây Nam.",
+    "url": [
+     "https://nhanso.net/xuat-hanh-dau-nam-2027/",
+     "https://vansu365.com/ngay-tot-xuat-hanh-tet-2027"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom",
+    "ghiChu": "Có trang ghi Hỷ thần chính Nam."
+   },
+   {
+    "id": "m2",
+    "ten": "Mồng 2, 7/2 (Đinh Tỵ)",
+    "giaTri": "Giờ Thìn 7–9h, Ngọ 11–13h, Mùi 13–15h. Tài thần chính Đông, Hỷ thần chính Nam.",
+    "url": [
+     "https://vansu365.com/ngay-tot-xuat-hanh-tet-2027"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   },
+   {
+    "id": "m3",
+    "ten": "Mồng 3, 8/2 (Mậu Ngọ)",
+    "giaTri": "Tài thần chính Bắc, Hỷ thần Đông Nam. Nhiều trang xếp ngày hắc đạo, hợp thăm thầy cô hơn đi xa.",
+    "url": [
+     "https://nhanso.net/xuat-hanh-dau-nam-2027/",
+     "https://www.saptet.com/tet/mung-3/"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   },
+   {
+    "id": "m4",
+    "ten": "Mồng 4, 9/2 (Kỷ Mùi)",
+    "giaTri": "Ngày hoàng đạo theo nhiều trang. Tài thần chính Nam, Hỷ thần Đông Bắc.",
+    "url": [
+     "https://nhanso.net/xuat-hanh-dau-nam-2027/"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   }
+  ],
+  "kiengky": [
+   {
+    "id": "kk1",
+    "ten": "Quét nhà, đổ rác",
+    "giaTri": "Sợ quét luôn lộc ra cửa. Tin vui cho người lười: có lý do chính đáng nghỉ ba ngày.",
+    "url": [
+     "https://znews.vn/7-dieu-kieng-ky-vao-mung-1-tet-post1628214.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom",
+    "vung": "cả nước"
+   },
+   {
+    "id": "kk2",
+    "ten": "Cho lửa",
+    "giaTri": "Bật lửa để sẵn vài cái, khỏi ai phải đi xin.",
+    "url": [
+     "https://znews.vn/7-dieu-kieng-ky-vao-mung-1-tet-post1628214.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom",
+    "vung": "cả nước"
+   },
+   {
+    "id": "kk3",
+    "ten": "Cho nước",
+    "giaTri": "Nhưng hàng xóm mất nước thì cứ cho nhé, tử tế không bao giờ xui.",
+    "url": [
+     "https://vov.vn/xuan-dat-nuoc/cai-ly-ngay-tet"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom",
+    "vung": "cả nước"
+   },
+   {
+    "id": "kk4",
+    "ten": "Giặt quần áo",
+    "giaTri": "Máy giặt cũng cần ăn Tết.",
+    "url": [
+     "https://znews.vn/7-dieu-kieng-ky-vao-mung-1-tet-post1628214.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom",
+    "vung": "cả nước"
+   },
+   {
+    "id": "kk5",
+    "ten": "Làm vỡ bát đĩa",
+    "giaTri": "Lỡ vỡ thì hô \"vỡ là phát\" rồi quét gọn kẻo đứt chân.",
+    "url": [
+     "https://vov.vn/xuan-dat-nuoc/cai-ly-ngay-tet"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom",
+    "vung": "cả nước"
+   },
+   {
+    "id": "kk6",
+    "ten": "Cãi nhau, nói gở",
+    "giaTri": "Hẹn nhau mồng 6 cãi tiếp.",
+    "url": [
+     "https://vov.vn/xuan-dat-nuoc/cai-ly-ngay-tet"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom",
+    "vung": "cả nước"
+   },
+   {
+    "id": "kk7",
+    "ten": "Vay nợ, đòi nợ",
+    "giaTri": "Người nợ rất ủng hộ tục này.",
+    "url": [
+     "https://vov.vn/xuan-dat-nuoc/cai-ly-ngay-tet"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom",
+    "vung": "cả nước"
+   },
+   {
+    "id": "kk8",
+    "ten": "Tự tiện xông đất",
+    "giaTri": "Hỏi trước một câu, đỡ cả nhà đứng hình.",
+    "url": [
+     "https://vov.vn/xuan-dat-nuoc/cai-ly-ngay-tet"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom",
+    "vung": "cả nước"
+   },
+   {
+    "id": "kk9",
+    "ten": "Ăn món tôm",
+    "giaTri": "Có nơi ngại đi giật lùi như tôm. Bắc và Nam thì vẫn gắp.",
+    "url": [
+     "https://daidoanket.vn/tuc-kieng-ky-ngay-tet-o-3-mien-bac-trung-nam-10179458.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom",
+    "vung": "Trung"
+   },
+   {
+    "id": "kk10",
+    "ten": "Mặc đồ trắng",
+    "giaTri": "Một số nơi kiêng trong tháng Giêng.",
+    "url": [
+     "https://daidoanket.vn/tuc-kieng-ky-ngay-tet-o-3-mien-bac-trung-nam-10179458.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom",
+    "vung": "Trung"
+   },
+   {
+    "id": "kk11",
+    "ten": "Để cối xay gạo trống",
+    "giaTri": "Bỏ vào ít thóc cho năm mới no đủ; giờ thì để thùng gạo đầy.",
+    "url": [
+     "https://daidoanket.vn/tuc-kieng-ky-ngay-tet-o-3-mien-bac-trung-nam-10179458.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom",
+    "vung": "Nam"
+   },
+   {
+    "id": "kk12",
+    "ten": "Bày chuối, cam lên mâm quả",
+    "giaTri": "Nghe giống \"chúi\" và \"cam chịu\". Ra Bắc thì thiếu chuối lại không thành mâm.",
+    "url": [
+     "https://voh.com.vn/van-hoa/y-nghia-mam-ngu-qua-va-tung-loai-qua-chung-tet-trong-van-hoa-3-mien-bac-trung-nam-425218.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom",
+    "vung": "Nam"
+   }
+  ],
+  "hoavang": [
+   {
+    "id": "ngay",
+    "ten": "Hoá vàng",
+    "giaTri": "Phổ biến nhất mồng 3 (thứ Hai 8/2); nhiều nhà làm từ mồng 3 đến mồng 10, đợi con cháu đủ mặt",
+    "url": [
+     "https://vtcnews.vn/cung-hoa-vang-dau-nam-moi-la-gi-ar851134.html",
+     "https://voh.com.vn/thuong-thuc/le-hoa-vang-513164.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   },
+   {
+    "id": "le",
+    "ten": "Lễ vật",
+    "giaTri": "Mâm cỗ nhà, hoa quả, trầu cau, bánh kẹo, vàng mã, đôi cây mía để ông bà \"chống gậy\". Đốt gọn trong thùng sắt, có nước bên cạnh.",
+    "url": [
+     "https://daidoanket.vn/tim-hieu-tuc-hoa-vang-cua-nguoi-viet-10178711.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   }
+  ],
+  "khaixuan": [
+   {
+    "id": "khaibut",
+    "ten": "Khai bút",
+    "giaTri": "Sau giao thừa đến khoảng mồng 5, hay nhất là sáng mồng 1",
+    "url": [
+     "https://fptshop.com.vn/tin-tuc/danh-gia/khai-but-dau-nam-la-gi-175647"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   },
+   {
+    "id": "mohang",
+    "ten": "Mở hàng, khai xuân",
+    "giaTri": "Nhiều người chọn trong mồng 4 đến mồng 10; mồng 4 (9/2) được vài trang ghi ngày đẹp. Ngày đẹp thống nhất chưa tra được.",
+    "url": [
+     "https://nhanso.net/xuat-hanh-dau-nam-2027/"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   },
+   {
+    "id": "khaiha",
+    "ten": "Khai hạ",
+    "giaTri": "Mồng 7, thứ Sáu 12/2",
+    "url": [
+     "https://navilife.vn/lich-tet-dinh-mui-2027-cac-moc-ngay/"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   }
+  ],
+  "vankhan": [
+   {
+    "id": "ongtao",
+    "ten": "Văn khấn ông Công ông Táo",
+    "giaTri": "Mở link",
+    "url": [
+     "https://hoanghamobile.com/tin-tuc/van-khan-ong-cong-ong-tao/"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   },
+   {
+    "id": "giaothua",
+    "ten": "Văn khấn giao thừa trong nhà và ngoài trời",
+    "giaTri": "Mở link; bản đăng năm 2024, nhớ đổi năm",
+    "url": [
+     "https://hatinh.gov.vn/vi/bai-viet/van-khan-dem-giao-thua-trong-nha-va-ngoai-troi-tet-giap-thin-2024-chi-tiet"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   },
+   {
+    "id": "hoavang",
+    "ten": "Văn khấn hoá vàng",
+    "giaTri": "Mở link",
+    "url": [
+     "https://hoanghamobile.com/tin-tuc/van-khan-hoa-vang/"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   },
+   {
+    "id": "tonghop",
+    "ten": "Tổng hợp văn khấn Tết",
+    "giaTri": "Mở link; bản 2026, nhớ đổi năm",
+    "url": [
+     "https://hoatieu.vn/tai-lieu/van-khan-tet-nguyen-dan-204742"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom"
+   }
+  ]
+ },
+ "an": {
+  "menu": [
+   {
+    "mien": "Bắc",
+    "nguoi6": [
+     {
+      "mon": "galuoc"
+     },
+     {
+      "mon": "nemran"
+     },
+     {
+      "mon": "canhmang"
+     },
+     {
+      "mon": "thitdong"
+     },
+     {
+      "mon": "duahanh"
+     },
+     {
+      "mon": "nomsuhao"
+     },
+     {
+      "mon": null,
+      "ten": "Bánh chưng",
+      "mua": "1 cái"
+     },
+     {
+      "mon": null,
+      "ten": "Giò lụa",
+      "mua": "500 g"
+     }
+    ],
+    "nguoi10": {
+     "heSo": 1.7,
+     "them": [
+      {
+       "mon": "canhbong"
+      },
+      {
+       "mon": "xoigac"
+      },
+      {
+       "mon": null,
+       "ten": "Bánh chưng",
+       "mua": "thêm 1 cái"
+      },
+      {
+       "mon": null,
+       "ten": "Chả quế",
+       "mua": "300 g"
+      }
+     ]
+    },
+    "url": [
+     "https://vnexpress.net/khac-biet-mam-co-tet-3-mien-4225832.html",
+     "https://znews.vn/co-tet-ba-mien-post1181819.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom",
+    "ghiChu": "Kiểu cổ là 4 bát 4 đĩa hoặc 6 bát 6 đĩa. 10 người: nhân 1,7 rồi thêm 1 đến 2 món."
+   },
+   {
+    "mien": "Trung",
+    "nguoi6": [
+     {
+      "mon": "galuoc"
+     },
+     {
+      "mon": "thitngammam"
+     },
+     {
+      "mon": "tomrim"
+     },
+     {
+      "mon": "canhmang"
+     },
+     {
+      "mon": "duamon"
+     },
+     {
+      "mon": null,
+      "ten": "Bánh tét",
+      "mua": "1 đòn"
+     },
+     {
+      "mon": null,
+      "ten": "Nem chua, tré",
+      "mua": "12 cái"
+     }
+    ],
+    "nguoi10": {
+     "heSo": 1.7,
+     "them": [
+      {
+       "mon": "nemran"
+      },
+      {
+       "mon": "mienga"
+      },
+      {
+       "mon": null,
+       "ten": "Bánh tét",
+       "mua": "thêm 1 đòn"
+      },
+      {
+       "mon": null,
+       "ten": "Rau sống, bánh tráng cuốn",
+       "mua": "1 kg rau, 40 lá"
+      }
+     ]
+    },
+    "url": [
+     "https://vnexpress.net/khac-biet-mam-co-tet-3-mien-4225832.html",
+     "https://znews.vn/co-tet-ba-mien-post1181819.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom",
+    "ghiChu": "Bày đĩa nhỏ, nhiều món. Gà luộc, bánh tét, nem chua, dưa món là hay gặp."
+   },
+   {
+    "mien": "Nam",
+    "nguoi6": [
+     {
+      "mon": "thitkho"
+     },
+     {
+      "mon": "khoqua"
+     },
+     {
+      "mon": "cukieu"
+     },
+     {
+      "mon": "galuoc"
+     },
+     {
+      "mon": null,
+      "ten": "Bánh tét",
+      "mua": "1 đòn"
+     },
+     {
+      "mon": null,
+      "ten": "Lạp xưởng",
+      "mua": "300 g"
+     },
+     {
+      "mon": null,
+      "ten": "Dưa giá",
+      "mua": "500 g"
+     },
+     {
+      "mon": null,
+      "ten": "Dưa hấu",
+      "mua": "1 quả"
+     }
+    ],
+    "nguoi10": {
+     "heSo": 1.7,
+     "them": [
+      {
+       "mon": "nemran"
+      },
+      {
+       "mon": "tomrim"
+      },
+      {
+       "mon": null,
+       "ten": "Bánh tét",
+       "mua": "thêm 1 đòn"
+      }
+     ]
+    },
+    "url": [
+     "https://vnexpress.net/khac-biet-mam-co-tet-3-mien-4225832.html",
+     "https://znews.vn/co-tet-ba-mien-post1181819.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "custom",
+    "ghiChu": "Gà có thể đổi thành gỏi gà xé phay."
+   }
+  ],
+  "mon": [
+   {
+    "id": "galuoc",
+    "ten": "Gà luộc lá chanh",
+    "mien": "Bắc",
+    "khauPhan": 6,
+    "nguyenLieu": [
+     {
+      "ten": "gà ta làm sẵn",
+      "luong": 1.5,
+      "donVi": "kg"
+     },
+     {
+      "ten": "gừng",
+      "luong": 30,
+      "donVi": "g"
+     },
+     {
+      "ten": "hành khô",
+      "luong": 3,
+      "donVi": "củ"
+     },
+     {
+      "ten": "lá chanh",
+      "luong": 10,
+      "donVi": "lá"
+     },
+     {
+      "ten": "muối",
+      "luong": 2,
+      "donVi": "thìa cà phê"
+     },
+     {
+      "ten": "chanh",
+      "luong": 2,
+      "donVi": "quả"
+     }
+    ],
+    "phutNau": 45,
+    "phutChuanBi": 20,
+    "lamTruocNgay": 0,
+    "lamTruoc": "Làm trong ngày; gà sống mua trước 1 ngày để ngăn mát",
+    "url": [
+     "https://vnexpress.net/doi-song-cooking-luoc-ga-4298413.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "estimate",
+    "ghiChu": "Định lượng ước tính cho 6 người ăn trong mâm nhiều món; link là công thức tham khảo, số lượng có thể khác.",
+    "meo": "Sôi thì hạ lửa liu riu, tắt bếp ngâm thêm. Xiên đùi thấy nước trong là chín."
+   },
+   {
+    "id": "nemran",
+    "ten": "Nem rán",
+    "mien": "Bắc",
+    "khauPhan": 6,
+    "nguyenLieu": [
+     {
+      "ten": "thịt nạc vai xay",
+      "luong": 500,
+      "donVi": "g"
+     },
+     {
+      "ten": "tôm",
+      "luong": 200,
+      "donVi": "g"
+     },
+     {
+      "ten": "miến",
+      "luong": 50,
+      "donVi": "g"
+     },
+     {
+      "ten": "mộc nhĩ khô",
+      "luong": 15,
+      "donVi": "g"
+     },
+     {
+      "ten": "nấm hương khô",
+      "luong": 15,
+      "donVi": "g"
+     },
+     {
+      "ten": "cà rốt",
+      "luong": 150,
+      "donVi": "g"
+     },
+     {
+      "ten": "giá đỗ",
+      "luong": 150,
+      "donVi": "g"
+     },
+     {
+      "ten": "trứng gà",
+      "luong": 2,
+      "donVi": "quả"
+     },
+     {
+      "ten": "bánh đa nem",
+      "luong": 30,
+      "donVi": "lá"
+     },
+     {
+      "ten": "dầu rán",
+      "luong": 500,
+      "donVi": "ml"
+     },
+     {
+      "ten": "rau sống",
+      "luong": 500,
+      "donVi": "g"
+     }
+    ],
+    "phutNau": 40,
+    "phutChuanBi": 60,
+    "lamTruocNgay": 7,
+    "lamTruoc": "Cuốn sẵn, cấp đông nem sống trước tối đa khoảng 1 tuần; rán hai lần, lần hai ngay trước bữa",
+    "url": [
+     "https://vnexpress.net/doi-song-cooking-nem-ran-4419689.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "estimate",
+    "ghiChu": "Định lượng ước tính cho 6 người ăn trong mâm nhiều món; link là công thức tham khảo, số lượng có thể khác.",
+    "meo": "Miến để thật ráo kẻo nem bục."
+   },
+   {
+    "id": "canhmang",
+    "ten": "Canh măng khô chân giò",
+    "mien": "Bắc",
+    "khauPhan": 6,
+    "nguyenLieu": [
+     {
+      "ten": "măng khô",
+      "luong": 200,
+      "donVi": "g"
+     },
+     {
+      "ten": "chân giò",
+      "luong": 1,
+      "donVi": "kg"
+     },
+     {
+      "ten": "hành khô",
+      "luong": 3,
+      "donVi": "củ"
+     },
+     {
+      "ten": "nấm hương khô",
+      "luong": 20,
+      "donVi": "g"
+     },
+     {
+      "ten": "hành lá, mùi",
+      "luong": 100,
+      "donVi": "g"
+     },
+     {
+      "ten": "nước mắm",
+      "luong": 3,
+      "donVi": "thìa canh"
+     }
+    ],
+    "phutNau": 120,
+    "phutChuanBi": 40,
+    "lamTruocNgay": 3,
+    "lamTruoc": "Ngâm măng 3 ngày, thay nước mỗi ngày, luộc kỹ; nấu trước 1 ngày để ngăn mát",
+    "url": [
+     "https://www.dienmayxanh.com/vao-bep/cach-nau-canh-mang-kho-sieu-ngon-00432"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "estimate",
+    "ghiChu": "Định lượng ước tính cho 6 người ăn trong mâm nhiều món; link là công thức tham khảo, số lượng có thể khác."
+   },
+   {
+    "id": "thitdong",
+    "ten": "Thịt đông",
+    "mien": "Bắc",
+    "khauPhan": 6,
+    "nguyenLieu": [
+     {
+      "ten": "thịt chân giò rút xương",
+      "luong": 700,
+      "donVi": "g"
+     },
+     {
+      "ten": "bì lợn",
+      "luong": 150,
+      "donVi": "g"
+     },
+     {
+      "ten": "tai lợn",
+      "luong": 200,
+      "donVi": "g"
+     },
+     {
+      "ten": "mộc nhĩ khô",
+      "luong": 20,
+      "donVi": "g"
+     },
+     {
+      "ten": "nấm hương khô",
+      "luong": 15,
+      "donVi": "g"
+     },
+     {
+      "ten": "hành khô",
+      "luong": 3,
+      "donVi": "củ"
+     },
+     {
+      "ten": "hạt tiêu",
+      "luong": 1,
+      "donVi": "thìa cà phê"
+     },
+     {
+      "ten": "nước mắm",
+      "luong": 3,
+      "donVi": "thìa canh"
+     }
+    ],
+    "phutNau": 120,
+    "phutChuanBi": 40,
+    "lamTruocNgay": 2,
+    "lamTruoc": "Nấu trước 1 đến 2 ngày, để ngăn mát cho đông",
+    "url": [
+     "https://www.dienmayxanh.com/vao-bep/cach-lam-thit-nau-dong-theo-kieu-truyen-thong-mien-bac-cho-23606"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "estimate",
+    "ghiChu": "Định lượng ước tính cho 6 người ăn trong mâm nhiều món; link là công thức tham khảo, số lượng có thể khác.",
+    "meo": "Hớt bọt chăm thì đông mới trong."
+   },
+   {
+    "id": "canhbong",
+    "ten": "Canh bóng thả",
+    "mien": "Bắc",
+    "khauPhan": 6,
+    "nguyenLieu": [
+     {
+      "ten": "bóng bì khô",
+      "luong": 70,
+      "donVi": "g"
+     },
+     {
+      "ten": "giò sống",
+      "luong": 200,
+      "donVi": "g"
+     },
+     {
+      "ten": "tôm nõn khô",
+      "luong": 30,
+      "donVi": "g"
+     },
+     {
+      "ten": "cà rốt",
+      "luong": 150,
+      "donVi": "g"
+     },
+     {
+      "ten": "súp lơ",
+      "luong": 250,
+      "donVi": "g"
+     },
+     {
+      "ten": "đậu Hà Lan",
+      "luong": 100,
+      "donVi": "g"
+     },
+     {
+      "ten": "nấm hương khô",
+      "luong": 15,
+      "donVi": "g"
+     },
+     {
+      "ten": "nước dùng gà",
+      "luong": 1.8,
+      "donVi": "lít"
+     }
+    ],
+    "phutNau": 45,
+    "phutChuanBi": 40,
+    "lamTruocNgay": 1,
+    "lamTruoc": "Ngâm bóng, viên mọc, tỉa rau trước 1 ngày; ghép canh ngay trước bữa",
+    "url": [
+     "https://vnexpress.net/canh-bong-tha-4558365.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "estimate",
+    "ghiChu": "Định lượng ước tính cho 6 người ăn trong mâm nhiều món; link là công thức tham khảo, số lượng có thể khác."
+   },
+   {
+    "id": "mienga",
+    "ten": "Miến gà",
+    "mien": "Bắc",
+    "khauPhan": 6,
+    "nguyenLieu": [
+     {
+      "ten": "miến dong",
+      "luong": 250,
+      "donVi": "g"
+     },
+     {
+      "ten": "thịt gà luộc xé",
+      "luong": 300,
+      "donVi": "g"
+     },
+     {
+      "ten": "lòng mề gà",
+      "luong": 200,
+      "donVi": "g"
+     },
+     {
+      "ten": "nước luộc gà",
+      "luong": 2,
+      "donVi": "lít"
+     },
+     {
+      "ten": "mộc nhĩ, nấm hương khô",
+      "luong": 20,
+      "donVi": "g"
+     },
+     {
+      "ten": "hành lá, mùi, rau răm",
+      "luong": 100,
+      "donVi": "g"
+     }
+    ],
+    "phutNau": 30,
+    "phutChuanBi": 20,
+    "lamTruocNgay": 0,
+    "lamTruoc": "Tận dụng nước luộc gà; trần miến lúc ăn",
+    "url": [],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "estimate",
+    "ghiChu": "Định lượng ước tính cho 6 người ăn trong mâm nhiều món; chưa có công thức nguồn khớp 6 người."
+   },
+   {
+    "id": "xoigac",
+    "ten": "Xôi gấc",
+    "mien": "Bắc",
+    "khauPhan": 6,
+    "nguyenLieu": [
+     {
+      "ten": "gạo nếp",
+      "luong": 700,
+      "donVi": "g"
+     },
+     {
+      "ten": "gấc chín",
+      "luong": 1,
+      "donVi": "quả"
+     },
+     {
+      "ten": "rượu trắng",
+      "luong": 2,
+      "donVi": "thìa canh"
+     },
+     {
+      "ten": "đường",
+      "luong": 70,
+      "donVi": "g"
+     },
+     {
+      "ten": "mỡ gà hoặc dầu",
+      "luong": 2,
+      "donVi": "thìa canh"
+     },
+     {
+      "ten": "muối",
+      "luong": 1,
+      "donVi": "thìa cà phê"
+     }
+    ],
+    "phutNau": 45,
+    "phutChuanBi": 20,
+    "lamTruocNgay": 1,
+    "lamTruoc": "Ngâm gạo từ tối hôm trước; thịt gấc cấp đông được từ trước",
+    "url": [
+     "https://www.dienmayxanh.com/vao-bep/cac-mon-an-ngay-tet-mien-bac-mang-dam-net-truyen-thong-23636"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "estimate",
+    "ghiChu": "Định lượng ước tính cho 6 người ăn trong mâm nhiều món; link là công thức tham khảo, số lượng có thể khác."
+   },
+   {
+    "id": "duahanh",
+    "ten": "Dưa hành",
+    "mien": "Bắc",
+    "khauPhan": 6,
+    "nguyenLieu": [
+     {
+      "ten": "hành củ",
+      "luong": 1,
+      "donVi": "kg"
+     },
+     {
+      "ten": "muối",
+      "luong": 60,
+      "donVi": "g"
+     },
+     {
+      "ten": "đường",
+      "luong": 50,
+      "donVi": "g"
+     },
+     {
+      "ten": "nước",
+      "luong": 1.2,
+      "donVi": "lít"
+     },
+     {
+      "ten": "giấm gạo",
+      "luong": 50,
+      "donVi": "ml"
+     },
+     {
+      "ten": "nước vo gạo",
+      "luong": 1.5,
+      "donVi": "lít"
+     }
+    ],
+    "phutNau": 10,
+    "phutChuanBi": 60,
+    "lamTruocNgay": 10,
+    "lamTruoc": "Muối trước khoảng 7 đến 10 ngày; đủ chua thì cất ngăn mát",
+    "url": [
+     "https://baophapluat.vn/cach-muoi-dua-hanh-ngon-gion-khong-hang-cho-ngay-tet-post237184.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "estimate",
+    "ghiChu": "Định lượng ước tính cho 6 người ăn trong mâm nhiều món; link là công thức tham khảo, số lượng có thể khác.",
+    "meo": "Đừng ăn khi còn cay hăng."
+   },
+   {
+    "id": "nomsuhao",
+    "ten": "Nộm su hào, cà rốt",
+    "mien": "Bắc",
+    "khauPhan": 6,
+    "nguyenLieu": [
+     {
+      "ten": "su hào",
+      "luong": 600,
+      "donVi": "g"
+     },
+     {
+      "ten": "cà rốt",
+      "luong": 200,
+      "donVi": "g"
+     },
+     {
+      "ten": "lạc rang",
+      "luong": 80,
+      "donVi": "g"
+     },
+     {
+      "ten": "chanh",
+      "luong": 2,
+      "donVi": "quả"
+     },
+     {
+      "ten": "đường",
+      "luong": 2,
+      "donVi": "thìa canh"
+     },
+     {
+      "ten": "nước mắm",
+      "luong": 2,
+      "donVi": "thìa canh"
+     },
+     {
+      "ten": "rau thơm",
+      "luong": 50,
+      "donVi": "g"
+     }
+    ],
+    "phutNau": 0,
+    "phutChuanBi": 25,
+    "lamTruocNgay": 0,
+    "lamTruoc": "Nạo sẵn buổi sáng, trộn ngay trước bữa",
+    "url": [],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "estimate",
+    "ghiChu": "Định lượng ước tính cho 6 người ăn trong mâm nhiều món; chưa có công thức nguồn khớp 6 người."
+   },
+   {
+    "id": "thitkho",
+    "ten": "Thịt kho trứng nước dừa",
+    "mien": "Nam",
+    "khauPhan": 6,
+    "nguyenLieu": [
+     {
+      "ten": "thịt ba rọi",
+      "luong": 1,
+      "donVi": "kg"
+     },
+     {
+      "ten": "trứng vịt",
+      "luong": 8,
+      "donVi": "quả"
+     },
+     {
+      "ten": "nước dừa tươi",
+      "luong": 700,
+      "donVi": "ml"
+     },
+     {
+      "ten": "nước lọc",
+      "luong": 600,
+      "donVi": "ml"
+     },
+     {
+      "ten": "hành tím, tỏi",
+      "luong": 60,
+      "donVi": "g"
+     },
+     {
+      "ten": "nước mắm",
+      "luong": 4,
+      "donVi": "thìa canh"
+     },
+     {
+      "ten": "đường",
+      "luong": 2,
+      "donVi": "thìa canh"
+     }
+    ],
+    "phutNau": 100,
+    "phutChuanBi": 30,
+    "lamTruocNgay": 2,
+    "lamTruoc": "Kho trước 1 đến 2 ngày, cất ngăn mát, chỉ hâm phần đủ ăn",
+    "url": [
+     "https://vnexpress.net/thit-kho-trung-nuoc-dua-nam-bo-4843009.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "estimate",
+    "ghiChu": "Định lượng ước tính cho 6 người ăn trong mâm nhiều món; link là công thức tham khảo, số lượng có thể khác."
+   },
+   {
+    "id": "khoqua",
+    "ten": "Canh khổ qua nhồi thịt",
+    "mien": "Nam",
+    "khauPhan": 6,
+    "nguyenLieu": [
+     {
+      "ten": "khổ qua",
+      "luong": 6,
+      "donVi": "trái"
+     },
+     {
+      "ten": "thịt nạc vai xay",
+      "luong": 400,
+      "donVi": "g"
+     },
+     {
+      "ten": "mộc nhĩ khô",
+      "luong": 10,
+      "donVi": "g"
+     },
+     {
+      "ten": "miến",
+      "luong": 30,
+      "donVi": "g"
+     },
+     {
+      "ten": "hành lá, ngò",
+      "luong": 60,
+      "donVi": "g"
+     },
+     {
+      "ten": "nước dùng",
+      "luong": 2,
+      "donVi": "lít"
+     }
+    ],
+    "phutNau": 45,
+    "phutChuanBi": 35,
+    "lamTruocNgay": 1,
+    "lamTruoc": "Nhồi trước 1 ngày để ngăn mát; nấu trong ngày",
+    "url": [
+     "https://www.dienmayxanh.com/vao-bep/cach-lam-kho-qua-nhoi-thit-am-nong-ngay-tet-00537"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "estimate",
+    "ghiChu": "Định lượng ước tính cho 6 người ăn trong mâm nhiều món; link là công thức tham khảo, số lượng có thể khác."
+   },
+   {
+    "id": "cukieu",
+    "ten": "Củ kiệu tôm khô",
+    "mien": "Nam",
+    "khauPhan": 6,
+    "nguyenLieu": [
+     {
+      "ten": "củ kiệu ngâm chua ngọt",
+      "luong": 400,
+      "donVi": "g"
+     },
+     {
+      "ten": "tôm khô",
+      "luong": 100,
+      "donVi": "g"
+     },
+     {
+      "ten": "trứng bắc thảo",
+      "luong": 3,
+      "donVi": "quả"
+     },
+     {
+      "ten": "đường",
+      "luong": 1,
+      "donVi": "thìa canh"
+     }
+    ],
+    "phutNau": 0,
+    "phutChuanBi": 15,
+    "lamTruocNgay": 14,
+    "lamTruoc": "Ngâm kiệu trước khoảng 2 tuần hoặc mua sẵn; trộn lúc ăn",
+    "url": [
+     "https://nhathuoclongchau.com.vn/bai-viet/huong-dan-cach-muoi-cu-kieu-trang-gion-chua-thanh-giai-ngan-ngay-tet-67197.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "estimate",
+    "ghiChu": "Định lượng ước tính cho 6 người ăn trong mâm nhiều món; link là công thức tham khảo, số lượng có thể khác."
+   },
+   {
+    "id": "thitngammam",
+    "ten": "Thịt heo ngâm mắm",
+    "mien": "Trung",
+    "khauPhan": 6,
+    "nguyenLieu": [
+     {
+      "ten": "thịt ba chỉ hoặc bắp heo",
+      "luong": 1,
+      "donVi": "kg"
+     },
+     {
+      "ten": "nước mắm ngon",
+      "luong": 400,
+      "donVi": "ml"
+     },
+     {
+      "ten": "đường",
+      "luong": 350,
+      "donVi": "g"
+     },
+     {
+      "ten": "nước",
+      "luong": 150,
+      "donVi": "ml"
+     },
+     {
+      "ten": "tỏi, ớt, tiêu",
+      "luong": 50,
+      "donVi": "g"
+     }
+    ],
+    "phutNau": 50,
+    "phutChuanBi": 20,
+    "lamTruocNgay": 3,
+    "lamTruoc": "Làm trước 2 đến 3 ngày, ngâm trong ngăn mát",
+    "url": [],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "estimate",
+    "ghiChu": "Định lượng ước tính cho 6 người ăn trong mâm nhiều món; chưa có công thức nguồn khớp 6 người.",
+    "meo": "Thịt luộc chín hẳn, nước mắm nguội hẳn rồi mới ngâm."
+   },
+   {
+    "id": "tomrim",
+    "ten": "Tôm thịt rim",
+    "mien": "Trung",
+    "khauPhan": 6,
+    "nguyenLieu": [
+     {
+      "ten": "tôm",
+      "luong": 500,
+      "donVi": "g"
+     },
+     {
+      "ten": "thịt ba chỉ",
+      "luong": 400,
+      "donVi": "g"
+     },
+     {
+      "ten": "hành tím, tỏi",
+      "luong": 50,
+      "donVi": "g"
+     },
+     {
+      "ten": "nước mắm",
+      "luong": 2,
+      "donVi": "thìa canh"
+     },
+     {
+      "ten": "đường",
+      "luong": 2,
+      "donVi": "thìa canh"
+     },
+     {
+      "ten": "ớt, tiêu",
+      "luong": 10,
+      "donVi": "g"
+     }
+    ],
+    "phutNau": 35,
+    "phutChuanBi": 25,
+    "lamTruocNgay": 1,
+    "lamTruoc": "Rim trước 1 ngày, cất ngăn mát",
+    "url": [],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "estimate",
+    "ghiChu": "Định lượng ước tính cho 6 người ăn trong mâm nhiều món; chưa có công thức nguồn khớp 6 người."
+   },
+   {
+    "id": "duamon",
+    "ten": "Dưa món",
+    "mien": "Trung",
+    "khauPhan": 6,
+    "nguyenLieu": [
+     {
+      "ten": "củ cải trắng",
+      "luong": 500,
+      "donVi": "g"
+     },
+     {
+      "ten": "cà rốt",
+      "luong": 300,
+      "donVi": "g"
+     },
+     {
+      "ten": "đu đủ xanh",
+      "luong": 300,
+      "donVi": "g"
+     },
+     {
+      "ten": "củ kiệu",
+      "luong": 200,
+      "donVi": "g"
+     },
+     {
+      "ten": "nước mắm",
+      "luong": 500,
+      "donVi": "ml"
+     },
+     {
+      "ten": "đường",
+      "luong": 400,
+      "donVi": "g"
+     }
+    ],
+    "phutNau": 15,
+    "phutChuanBi": 60,
+    "lamTruocNgay": 7,
+    "lamTruoc": "Phơi hoặc sấy cho héo rồi ngâm trước khoảng 1 tuần",
+    "url": [],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "estimate",
+    "ghiChu": "Định lượng ước tính cho 6 người ăn trong mâm nhiều món; chưa có công thức nguồn khớp 6 người."
+   }
+  ],
+  "banhchung": {
+   "soCai": 10,
+   "khuon": "15 x 15 cm, cao khoảng 5 cm",
+   "nangMoiCai": "khoảng 1,2 đến 1,4 kg khi chín",
+   "nguyenLieu": [
+    {
+     "ten": "gạo nếp cái hoa vàng",
+     "luong": 4,
+     "luongDen": 5,
+     "donVi": "kg"
+    },
+    {
+     "ten": "đỗ xanh cà vỏ",
+     "luong": 1.5,
+     "luongDen": 2,
+     "donVi": "kg"
+    },
+    {
+     "ten": "thịt ba chỉ",
+     "luong": 1.5,
+     "luongDen": 2,
+     "donVi": "kg"
+    },
+    {
+     "ten": "lá dong",
+     "luong": 60,
+     "luongDen": 100,
+     "donVi": "lá"
+    },
+    {
+     "ten": "lạt giang",
+     "luong": 40,
+     "luongDen": 50,
+     "donVi": "sợi"
+    },
+    {
+     "ten": "muối trộn gạo",
+     "luong": 50,
+     "luongDen": 60,
+     "donVi": "g"
+    },
+    {
+     "ten": "hạt tiêu",
+     "luong": 15,
+     "luongDen": 20,
+     "donVi": "g"
+    },
+    {
+     "ten": "hành khô",
+     "luong": 100,
+     "luongDen": 150,
+     "donVi": "g"
+    }
+   ],
+   "buoc": [
+    {
+     "ten": "Rửa, lau lá; ngâm gạo",
+     "gio": [
+      6,
+      8
+     ],
+     "ghiChu": "hoặc qua đêm; đỗ ngâm khoảng 4 giờ"
+    },
+    {
+     "ten": "Gói",
+     "gio": [
+      2,
+      3
+     ]
+    },
+    {
+     "ten": "Luộc",
+     "gio": [
+      8,
+      10
+     ],
+     "ghiChu": "tính từ lúc sôi; mẻ lớn, bánh to 10 đến 12 giờ. Nước luôn ngập bánh, châm thêm bằng nước sôi."
+    },
+    {
+     "ten": "Rửa, ép",
+     "gio": [
+      6,
+      8
+     ],
+     "ghiChu": "có nơi ép 4 đến 6 giờ"
+    }
+   ],
+   "noi": "Nồi 40 đến 50 lít; nước ngập trên mặt bánh vài phân, nhìn mực nước chứ đừng đong",
+   "url": [
+    "https://langchaixua.vn/cach-goi-banh-chung/",
+    "https://www.huongnghiepaau.com/banh-chung-truyen-thong",
+    "https://cooponline.vn/cong-thuc-nau-an/cach-lam-banh-chung-mien-bac-huong-vi-tet-co-truyen-chuan-nha/"
+   ],
+   "ngayKiemTra": "2027-01-01",
+   "tinCay": "estimate",
+   "ghiChu": "Mỗi cái các nguồn ghi 400 đến 500 g gạo, 150 đến 200 g đỗ, 100 đến 200 g thịt; nhân lên 10. Cỡ khuôn, nồi, lạt là ước tính."
+  },
+  "anToan": [
+   {
+    "id": "moc",
+    "ten": "Bánh chưng mốc",
+    "giaTri": "Bỏ cả cái. Cắt chỗ mốc rồi rán vẫn không an toàn (Cục An toàn thực phẩm).",
+    "url": [
+     "https://infonet.vietnamnet.vn/khoe-dep/banh-chung-moc-cat-phan-moc-con-an-duoc-khong-163103.html",
+     "https://www.24h.com.vn/suc-khoe-doi-song/banh-chung-bi-moc-vo-cat-bo-phan-moc-roi-ran-len-an-lieu-co-an-toan-c62a1739565.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "official",
+    "ghiChu": "Lời khuyên của Cục, đăng lại trên báo từ 2018."
+   },
+   {
+    "id": "luutru",
+    "ten": "Giữ bánh chưng",
+    "giaTri": "Ngoài trời chỉ 1 đến 2 ngày. Ngăn mát: nguồn thận trọng ghi 5 đến 7 ngày, nguồn khác 15 đến 20 ngày. App nên dùng mốc 7 ngày, để lâu hơn thì cấp đông.",
+    "url": [
+     "https://giadinh.suckhoedoisong.vn/3-dau-hieu-banh-chung-sau-tet-da-hong-an-vao-de-ngo-doc-du-chua-moc-172260222101911351.htm",
+     "https://nongsanviet.nongnghiepmoitruong.vn/cach-bao-quan-banh-chung-khong-bi-moc-an-toan-ve-sinh-dip-tet-d419414.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "mauThuan": true
+   },
+   {
+    "id": "dauhieu",
+    "ten": "Dấu hiệu bánh hỏng",
+    "giaTri": "Mùi chua, mặt nhớt, đốm lạ, bánh nhão bở: bỏ, dù chưa thấy mốc",
+    "url": [
+     "https://giadinh.suckhoedoisong.vn/3-dau-hieu-banh-chung-sau-tet-da-hong-an-vao-de-ngo-doc-du-chua-moc-172260222101911351.htm"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported"
+   },
+   {
+    "id": "nemchua",
+    "ten": "Nem chua",
+    "giaTri": "Là thịt sống lên men, có nguy cơ vi khuẩn, ký sinh trùng. Mua nơi rõ nguồn, giữ lạnh, ăn trong vài ngày. Trẻ dưới 1 tuổi không ăn; người đang rối loạn tiêu hoá nên tránh. Bà bầu cũng nên tránh đồ sống.",
+    "url": [
+     "https://vnexpress.net/co-nen-cho-tre-an-nem-chua-dua-muoi-ngay-tet-5041219.html",
+     "https://tienphong.vn/nhung-nguoi-dai-ky-voi-nem-chua-ngay-tet-nen-tranh-xa-keo-anh-huong-den-suc-khoe-post1413586.tpo"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Hạn dùng các nguồn lệch nhau (3 đến 10 ngày). Câu về bà bầu là lời khuyên chung, chưa có nguồn riêng."
+   },
+   {
+    "id": "thua",
+    "ten": "Đồ ăn thừa",
+    "giaTri": "Cất tủ lạnh trong 2 giờ sau khi nấu; tủ dưới 4°C; hâm lõi trên 75°C, chỉ hâm phần đủ ăn và chỉ một lần",
+    "url": [
+     "https://thanhnien.vn/tu-lanh-qua-tai-ngay-tet-chinh-nhiet-do-the-nao-de-bao-ve-ca-gia-dinh-185260216141552159.htm",
+     "https://vietnamnet.vn/sai-lam-khi-su-dung-thuc-an-sau-tet-co-the-gay-ngo-doc-2492022.html"
+    ],
+    "ngayKiemTra": "2027-01-01",
+    "tinCay": "reported",
+    "ghiChu": "Văn bản gốc của Cục An toàn thực phẩm chưa mở được."
+   }
+  ]
+ },
+ "viec": [
+  {
+   "id": "v01",
+   "ten": "Chốt vé về quê, đón người ở xa",
+   "offset": -35,
+   "phut": 30,
+   "meo": "Tàu chiều cao điểm gần hết; xem chuyến bổ sung hoặc đi lệch ngày.",
+   "canh": "veque",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v02",
+   "ten": "Họp nhà: ăn Tết ở đâu, ai lo gì",
+   "offset": -30,
+   "phut": 45,
+   "meo": "Chốt luôn ngân sách, đỡ phải họp lại lúc cãi nhau.",
+   "canh": null,
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v03",
+   "ten": "Vứt, cho bớt đồ cũ",
+   "offset": -28,
+   "phut": 180,
+   "meo": "Một năm không đụng tới thì cho đi. Đồ to hỏi tổ thu gom trước.",
+   "canh": "vutdo",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v04",
+   "ten": "Đặt người dọn nhà theo giờ",
+   "offset": -28,
+   "phut": 15,
+   "meo": "Sau 20 Chạp giá tăng gấp đôi, có tiền chưa chắc có người.",
+   "canh": null,
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v05",
+   "ten": "Quét mạng nhện, lau trần, quạt",
+   "offset": -26,
+   "phut": 120,
+   "meo": "Làm từ trên xuống. Trùm ga cũ lên bộ ghế.",
+   "canh": "quetnha",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v06",
+   "ten": "Kiểm tra điện, thay bóng cháy",
+   "offset": -25,
+   "phut": 45,
+   "meo": "Ngắt cầu dao trước đã rồi hãy lấy thang.",
+   "canh": "suadien",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v07",
+   "ten": "Giặt rèm, chăn, vỏ gối",
+   "offset": -24,
+   "phut": 120,
+   "meo": "Chọn ngày hanh, gặp nồm là phơi tới mồng 5.",
+   "canh": "giatrem",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v08",
+   "ten": "Mua quần áo, giày cho cả nhà",
+   "offset": -23,
+   "phut": 150,
+   "meo": "Đo lại chân trẻ con, năm ngoái không còn đúng nữa.",
+   "canh": "aomoi",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v09",
+   "ten": "Ngâm củ kiệu, làm dưa món",
+   "offset": -21,
+   "phut": 90,
+   "meo": "Cần khoảng một đến hai tuần mới ngấm.",
+   "canh": null,
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v10",
+   "ten": "Đặt bánh chưng hoặc rủ hội gói chung",
+   "offset": -21,
+   "phut": 15,
+   "meo": "Đếm số nhà cần biếu trước khi đặt.",
+   "canh": null,
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v11",
+   "ten": "Lập danh sách biếu quà",
+   "offset": -21,
+   "phut": 30,
+   "meo": "Ghi luôn năm ngoái đã biếu gì, khỏi tặng lại đúng hộp bánh ấy.",
+   "canh": null,
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v12",
+   "ten": "Mua, đặt giỏ quà",
+   "offset": -17,
+   "phut": 60,
+   "meo": "Kiểm hạn dùng từng món trong giỏ.",
+   "canh": "quabieu",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v13",
+   "ten": "Lau cửa kính",
+   "offset": -16,
+   "phut": 120,
+   "meo": "Giấm pha nước, giẻ khô lau lần hai. Đừng trèo ra ngoài lan can.",
+   "canh": "laucua",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v14",
+   "ten": "Đặt đào, quất tại vườn",
+   "offset": -16,
+   "phut": 120,
+   "meo": "Chụp ảnh đúng cây, hẹn ngày giao, hỏi phí chở.",
+   "canh": null,
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v15",
+   "ten": "Dọn kho, gầm giường, nóc tủ",
+   "offset": -14,
+   "phut": 120,
+   "meo": "Thế nào cũng tìm thấy thứ tưởng mất từ tháng Ba.",
+   "canh": "quetnha",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v16",
+   "ten": "Tổng vệ sinh bếp, máy hút mùi",
+   "offset": -13,
+   "phut": 150,
+   "meo": "Ngâm lưới lọc nước nóng với bột nở trong lúc cọ bếp.",
+   "canh": "donbep",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v17",
+   "ten": "Mua đồ khô: măng, miến, mộc nhĩ, nấm",
+   "offset": -14,
+   "phut": 60,
+   "meo": "Mua sớm chọn được đồ ngon, lại không chen.",
+   "canh": null,
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v18",
+   "ten": "Mua bia, nước ngọt, trà",
+   "offset": -12,
+   "phut": 40,
+   "meo": "Hỏi trước chỗ mua có cho trả lại thùng nguyên không.",
+   "canh": "bia",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v19",
+   "ten": "Nhận hết hàng đặt online",
+   "offset": -12,
+   "phut": 15,
+   "meo": "Sau đó shipper còn bận về quê.",
+   "canh": null,
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v20",
+   "ten": "Muối dưa hành",
+   "offset": -10,
+   "phut": 60,
+   "meo": "Đủ chua thì cho vào ngăn mát.",
+   "canh": "duahanh",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v21",
+   "ten": "Chuẩn bị bao và tiền lì xì",
+   "offset": -10,
+   "phut": 45,
+   "meo": "Đổi ngang giá, đừng trả phí. Tính dư 10 bao cho trẻ con phát sinh.",
+   "canh": "lixi",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v22",
+   "ten": "Cắt tóc cả nhà",
+   "offset": -9,
+   "phut": 90,
+   "meo": "Để sát Tết là ngồi chờ cả buổi, ra vẫn không ưng.",
+   "canh": "cattoc",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v23",
+   "ten": "Lau dọn bàn thờ",
+   "offset": -8,
+   "phut": 90,
+   "meo": "Hỏi ông bà nếp nhà trước; khăn sạch dùng riêng.",
+   "canh": "bantho",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v24",
+   "ten": "Mua đồ cúng ông Táo, cá chép",
+   "offset": -8,
+   "phut": 45,
+   "meo": "Cá mua sáng 23 là khoẻ nhất, xách xô đi luôn.",
+   "canh": null,
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v25",
+   "ten": "Cúng ông Công ông Táo, thả cá",
+   "offset": -7,
+   "phut": 120,
+   "meo": "Thứ Bảy 30/1. Thả cá, đừng thả túi.",
+   "canh": "ongtao",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v26",
+   "ten": "Đi biếu quà họ hàng ở xa",
+   "offset": -7,
+   "phut": 180,
+   "meo": "Cuối tuần cuối cùng trước Tết, gọi trước khi đến.",
+   "canh": "quabieu",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v27",
+   "ten": "Rửa xe, bảo dưỡng",
+   "offset": -6,
+   "phut": 60,
+   "meo": "Kiểm luôn lốp, phanh. Chờ tới chiều 29 thì giá gấp mấy lần.",
+   "canh": "ruaxe",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v28",
+   "ten": "Treo câu đối, chữ Phúc",
+   "offset": -6,
+   "phut": 30,
+   "meo": "Nhờ người đứng xa ngắm xem có lệch không.",
+   "canh": "caudoi",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v29",
+   "ten": "Dán chữ Phúc lên cửa",
+   "offset": -6,
+   "phut": 15,
+   "meo": "Băng dính giấy, Tết xong bóc không tróc sơn.",
+   "canh": "phuc",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v30",
+   "ten": "Treo đèn lồng, đèn nháy",
+   "offset": -6,
+   "phut": 45,
+   "meo": "Cắm thử trước khi treo. Ra khỏi nhà nhớ tắt.",
+   "canh": "denlong",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v31",
+   "ten": "Rước đào về",
+   "offset": -5,
+   "phut": 60,
+   "meo": "Xa quạt sưởi, tưới ít một. Trời nồm thì để chỗ thoáng.",
+   "canh": "dao",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v32",
+   "ten": "Rước quất về",
+   "offset": -5,
+   "phut": 60,
+   "meo": "Đủ quả chín, quả xanh, hoa, lộc là đẹp.",
+   "canh": "quat",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v33",
+   "ten": "Chăm hoặc mua chậu mai",
+   "offset": -5,
+   "phut": 45,
+   "meo": "Nhà trong Nam tuốt lá sớm hơn nhiều, hỏi nhà vườn.",
+   "canh": "mai",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v34",
+   "ten": "Bày bánh mứt, hạt",
+   "offset": -4,
+   "phut": 30,
+   "meo": "Để riêng một hộp giấu kỹ, không thì hết trước giao thừa.",
+   "canh": "mut",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v35",
+   "ten": "Mua giò, chả, nấu thịt đông",
+   "offset": -3,
+   "phut": 150,
+   "meo": "Thịt đông cất ngăn mát, đừng để ngoài qua đêm.",
+   "canh": "gioche",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v36",
+   "ten": "Gói và luộc bánh chưng",
+   "offset": -3,
+   "phut": 840,
+   "meo": "Luộc 8 đến 10 giờ, chia ca trông. Củi lửa không được để trẻ con trông một mình.",
+   "canh": "banhchung",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v37",
+   "ten": "Rút tiền mặt, trả hết hoá đơn, nợ nần",
+   "offset": -3,
+   "phut": 30,
+   "meo": "Ngân hàng dự kiến nghỉ từ 4/2.",
+   "canh": null,
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v38",
+   "ten": "Đón người ở xa về",
+   "offset": -2,
+   "phut": 120,
+   "meo": "Ngày nghỉ đầu tiên, bến xe và sân bay rất đông.",
+   "canh": "veque",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v39",
+   "ten": "Đi chợ Tết lần cuối: rau, thịt, gà",
+   "offset": -2,
+   "phut": 120,
+   "meo": "Mang danh sách. Không danh sách là về với ba cân hành.",
+   "canh": null,
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v40",
+   "ten": "Cắm lay ơn, hoa bàn thờ",
+   "offset": -2,
+   "phut": 40,
+   "meo": "Cắt chéo gốc, thay nước mỗi ngày.",
+   "canh": "hoa",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v41",
+   "ten": "Bày mâm ngũ quả",
+   "offset": -2,
+   "phut": 40,
+   "meo": "Chọn nải chuối trước rồi mới tính các quả khác.",
+   "canh": "nguqua",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v42",
+   "ten": "Tổng dọn lần cuối, đổ rác",
+   "offset": -1,
+   "phut": 60,
+   "meo": "Xong trước chiều 29, kẻo rác ăn Tết cùng nhà mình.",
+   "canh": "quetnha",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v43",
+   "ten": "Nấu cỗ và ăn tất niên",
+   "offset": -1,
+   "phut": 240,
+   "meo": "Nem cuốn sẵn, măng nấu trước, lúc này chỉ còn hâm và rán.",
+   "canh": "tatnien",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v44",
+   "ten": "Dặn người xông đất",
+   "offset": -1,
+   "phut": 5,
+   "meo": "Chốt giờ, và dặn cả nhà đừng ai lỡ chân ra vào trước.",
+   "canh": null,
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v45",
+   "ten": "Cúng giao thừa",
+   "offset": -1,
+   "phut": 60,
+   "meo": "Đêm 29 Chạp. Mâm ngoài trời xong trước 0h.",
+   "canh": "giaothua",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v46",
+   "ten": "Đón khách xông đất",
+   "offset": 0,
+   "phut": 30,
+   "meo": "Ai đến cũng tươi lên, đừng hỏi tuổi ở cửa.",
+   "canh": "xongdat",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v47",
+   "ten": "Chúc Tết ông bà, bố mẹ, lì xì",
+   "offset": 0,
+   "phut": 120,
+   "meo": "Ảnh cả nhà chụp luôn lúc này, tóc còn đẹp.",
+   "canh": "chuc",
+   "tinCay": "estimate"
+  },
+  {
+   "id": "v48",
+   "ten": "Hoá vàng",
+   "offset": 2,
+   "phut": 120,
+   "meo": "Thường mồng 3. Thùng sắt, xô nước cạnh bên, xong mới đi.",
+   "canh": "hoavang",
+   "tinCay": "estimate"
+  }
+ ],
+ "loichuc": [
+  {
+   "id": "c01",
+   "nhom": "Ông bà",
+   "cau": "Năm Mùi, cháu chúc ông bà ăn ngon như thời trẻ, ngủ say như con mèo nhà mình, và mắng cháu vẫn khoẻ như mọi năm.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c02",
+   "nhom": "Ông bà",
+   "cau": "Cháu chúc ông thắng cờ cả xóm, chúc bà được cả xóm sang xin bí quyết muối hành.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c03",
+   "nhom": "Ông bà",
+   "cau": "Ông bà cứ sống thật lâu nhé, cháu còn nhiều chuyện chưa kể và nhiều bữa chưa ăn chực xong.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c04",
+   "nhom": "Ông bà",
+   "cau": "Năm nay cháu hứa gọi điện nhiều hơn. Ông bà hứa bắt máy, đừng để điện thoại trong tủ chăn nữa.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c05",
+   "nhom": "Bố mẹ",
+   "cau": "Con chúc bố mẹ một năm ít lo cho con hơn một tí. Phần còn lại con xin tự lo dần.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c06",
+   "nhom": "Bố mẹ",
+   "cau": "Chúc mẹ năm mới không phải hỏi \"ăn gì tối nay\" quá ba lần mà vẫn không ai trả lời.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c07",
+   "nhom": "Bố mẹ",
+   "cau": "Bố ơi, năm Mùi con chúc bố sửa cái gì trong nhà cũng xong ngay lần đầu, không thừa con ốc nào.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c08",
+   "nhom": "Bố mẹ",
+   "cau": "Con đi đâu cũng khoe cơm nhà mình ngon nhất. Năm mới bố mẹ khoẻ để con còn được nói thật mãi.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c09",
+   "nhom": "Sếp",
+   "cau": "Chúc sếp năm Mùi họp ngắn, việc trôi, và cuối tuần điện thoại im như phố cổ sáng mồng 1.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c10",
+   "nhom": "Sếp",
+   "cau": "Năm mới em chúc sếp duyệt gì trúng nấy. Em xin góp phần bằng cách gửi bản đúng ngay từ đầu.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c11",
+   "nhom": "Sếp",
+   "cau": "Cảm ơn sếp đã kiên nhẫn với cả nhóm năm qua. Tết này sếp cứ nghỉ thật, tụi em cũng nghỉ thật ạ.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c12",
+   "nhom": "Sếp",
+   "cau": "Chúc sếp có một năm mà tin nhắn lúc 10 giờ tối toàn là tin vui.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c13",
+   "nhom": "Đồng nghiệp",
+   "cau": "Chúc bạn năm Mùi: hạn chót lùi vào trong mơ, lương thưởng tiến ra ngoài đời.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c14",
+   "nhom": "Đồng nghiệp",
+   "cau": "Năm mới mong máy in luôn thương bạn, và không ai gọi \"nhanh năm phút\" mà thành hai tiếng.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c15",
+   "nhom": "Đồng nghiệp",
+   "cau": "Cảm ơn đã cùng mình sống sót qua quý Bốn. Sang năm mình sống, khỏi cần sót.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c16",
+   "nhom": "Đồng nghiệp",
+   "cau": "Chúc bàn bên cạnh một năm nhiều cà phê ngon, ít cuộc họp lẽ ra chỉ cần một tin nhắn.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c17",
+   "nhom": "Khách hàng",
+   "cau": "Cảm ơn anh chị đã tin tụi em suốt năm qua. Năm Mùi, em chúc nhà mình đông khách, còn em xin giữ đúng hẹn.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c18",
+   "nhom": "Khách hàng",
+   "cau": "Chúc anh chị khai xuân nhẹ nhàng, sổ sách đẹp, đội ngũ khoẻ. Qua Tết em sang uống trà, chưa bàn việc vội.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c19",
+   "nhom": "Khách hàng",
+   "cau": "Năm cũ có gì chưa vừa ý, em ghi lại hết rồi ạ. Năm mới em xin trả bằng việc làm.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c20",
+   "nhom": "Khách hàng",
+   "cau": "Chúc anh chị một cái Tết không ai gọi hỏi báo giá, kể cả em.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c21",
+   "nhom": "Bạn thân",
+   "cau": "Chúc mày năm Mùi giàu vừa đủ để vẫn còn nhớ số tao.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c22",
+   "nhom": "Bạn thân",
+   "cau": "Năm mới mong mày gặp người tử tế, còn chưa gặp thì đã có tao đi ăn lẩu cùng.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c23",
+   "nhom": "Bạn thân",
+   "cau": "Dê thì leo núi giỏi. Năm nay hai đứa mình ít nhất leo ra khỏi giường trước 8 giờ nhé.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c24",
+   "nhom": "Bạn thân",
+   "cau": "Cảm ơn vì một năm nghe tao kể đúng một chuyện bảy lần. Năm mới tao sẽ kể chuyện khác.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c25",
+   "nhom": "Người yêu",
+   "cau": "Giao thừa năm nào anh cũng ước linh tinh. Năm nay thấy em rồi, anh chỉ xin đừng đổi trả.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c26",
+   "nhom": "Người yêu",
+   "cau": "Năm Mùi mình cứ thế này nhé: cãi nhau thì ngắn, đi ăn thì dài.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c27",
+   "nhom": "Người yêu",
+   "cau": "Em chúc anh mọi điều tốt đẹp, trong đó có em, và em là khoản không hoàn lại.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c28",
+   "nhom": "Người yêu",
+   "cau": "Pháo hoa mười lăm phút là hết, còn em thì định ở lại lâu hơn thế nhiều.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c29",
+   "nhom": "Trẻ con",
+   "cau": "Chúc cháu năm con dê: chạy nhanh như dê, ăn khoẻ như dê, nhưng đừng gặm sách vở của anh chị.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c30",
+   "nhom": "Trẻ con",
+   "cau": "Chúc con cao thêm một gang, răng rụng cái nào mọc cái ấy, và lì xì tự giữ được ít nhất ba ngày.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c31",
+   "nhom": "Trẻ con",
+   "cau": "Năm mới cô chúc con tìm được bạn thân, bút chì không gãy và rau hôm nào cũng tự biến mất khỏi bát (vào bụng nhé).",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c32",
+   "nhom": "Trẻ con",
+   "cau": "Bao này là phép màu nhỏ: mở ra thấy tiền, gập lại thấy ngoan. Chú thử rồi, vế sau hơi hên xui.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c33",
+   "nhom": "Hàng xóm",
+   "cau": "Chúc nhà mình năm mới đông vui, xe để ngõ không ai vướng ai, wifi hai nhà cùng khoẻ.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c34",
+   "nhom": "Hàng xóm",
+   "cau": "Cảm ơn bác cả năm nhận hộ hàng cho cháu. Năm Mùi cháu chúc bác toàn nhận quà của chính bác.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c35",
+   "nhom": "Hàng xóm",
+   "cau": "Chúc cô chú hát karaoke bài nào được điểm cao bài đấy, và 10 giờ thì cả ngõ cùng ngủ ngon.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c36",
+   "nhom": "Hàng xóm",
+   "cau": "Tết này thiếu chanh thiếu hành cứ gõ cửa nhà cháu. Riêng mồng 1 cháu cho luôn cả lửa, không kiêng.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c37",
+   "nhom": "Nhóm chat",
+   "cau": "Chúc cả nhóm năm Mùi: ít \"để xem đã\", nhiều \"ra đến nơi rồi\".",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c38",
+   "nhom": "Nhóm chat",
+   "cau": "Năm mới, ai đã xem mà không trả lời thì mời cả nhóm một chầu. Mình bắt đầu tính từ bây giờ.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c39",
+   "nhom": "Nhóm chat",
+   "cau": "Thông báo: ảnh dê chúc Tết đã đủ dùng đến năm 2039. Xin gửi nhau lời thật và địa chỉ quán ngon.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "c40",
+   "nhom": "Nhóm chat",
+   "cau": "Chúc cái nhóm này sang năm vẫn ồn, vẫn lạc đề và vẫn đủ người. Thiếu ai là đi bắt về.",
+   "nguon": "tự viết"
+  }
+ ],
+ "traloi": [
+  {
+   "id": "t01",
+   "hoi": "Bao giờ cưới?",
+   "dap": "Dạ cháu đang chờ đúng người, mà người ta hình như kẹt xe từ năm ngoái ạ.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "t02",
+   "hoi": "Bao giờ cưới? (hỏi lần hai)",
+   "dap": "Bác yên tâm, có thiệp là nhà bác nhận đầu tiên. Bác để dành phong bì giúp cháu nhé.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "t03",
+   "hoi": "Có người yêu chưa?",
+   "dap": "Có ạ, trong kế hoạch. Còn thực tế thì cháu đang tuyển, bác có mối nào tử tế không?",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "t04",
+   "hoi": "Lương bao nhiêu?",
+   "dap": "Dạ đủ để lì xì, chưa đủ để kể ạ.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "t05",
+   "hoi": "Thưởng Tết được mấy tháng?",
+   "dap": "Dạ thưởng về tới cửa thì gặp đào với quất, chúng nó giữ lại hết rồi ạ.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "t06",
+   "hoi": "Bao giờ có em bé?",
+   "dap": "Bọn cháu cũng hóng như bác ạ. Có tin là cháu báo, bác khỏi phải hỏi cho mệt.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "t07",
+   "hoi": "Bao giờ sinh đứa nữa?",
+   "dap": "Đứa này vẫn đang dùng tốt ạ. Bác trông hộ cháu một buổi chiều rồi mình bàn tiếp nhé?",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "t08",
+   "hoi": "Dạo này béo ra nhỉ?",
+   "dap": "Dạ tại cơm nhà mình ngon quá. Bác gắp cho cháu miếng giò nữa cho trọn vẹn.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "t09",
+   "hoi": "Sao gầy thế, ốm à?",
+   "dap": "Dạ cháu để dành chỗ cho bánh chưng nhà bác đấy ạ.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "t10",
+   "hoi": "Mua nhà chưa?",
+   "dap": "Cháu mua được cái cửa rồi ạ, còn đang gom tiền mua phần sau cánh cửa.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "t11",
+   "hoi": "Con nhà bác được học sinh giỏi, còn cháu?",
+   "dap": "Giỏi quá ạ, cho cháu chúc mừng em nhé. Cháu thì giỏi khoản rửa bát, để cháu dọn mâm.",
+   "nguon": "tự viết"
+  },
+  {
+   "id": "t12",
+   "hoi": "Sao không về quê làm cho gần bố mẹ?",
+   "dap": "Cháu cũng nghĩ nhiều đấy ạ. Trước mắt cháu về đây ăn Tết với bố mẹ cho đã, chuyện ấy cả nhà cháu bàn sau.",
+   "nguon": "tự viết"
+  }
+ ]
+}

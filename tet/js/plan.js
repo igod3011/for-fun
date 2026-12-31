@@ -1,0 +1,40 @@
+/* Tet.Plan – dates, chores, money, shopping. Tet.Store – one small shared notebook. No page here. */
+(function (root) {
+  const T = root.Tet = root.Tet || {}; if (typeof require === 'function' && typeof module !== 'undefined') { require('./base.js'); require('./data.js'); }
+  const D = () => T.DATA, NAM = 2027, M1 = T.tet(NAM), J1 = T.jd(M1.d, M1.m, M1.y), DAYS = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+  const off = now => { const d = new Date(now); return T.jd(d.getDate(), d.getMonth() + 1, d.getFullYear()) - J1; }; // days from mồng 1, negative before
+  const at = o => { const s = T.fromJd(J1 + o), l = T.lunar(s.d, s.m, s.y); return { d: s.d, m: s.m, y: s.y, thu: DAYS[(J1 + o + 1) % 7], am: l, off: o }; };
+  const am = l => (l.m === 1 && l.d <= 10 ? 'mồng ' + l.d : l.d) + (l.m === 1 ? (l.d <= 10 ? ' Tết' : ' tháng Giêng') : l.m === 12 ? ' tháng Chạp' : '/' + l.m);
+  /* chores: the list we propose, changed by what the family wrote: rec = {xong, ai, bo, ngay, ten, meo, canh, phut} */
+  function chores(rec) { rec = rec || {}; const L = D().viec.map(v => Object.assign({ goc: true }, v, pick(rec[v.id]))); for (const id in rec) if (rec[id] && rec[id].ten && !D().viec.some(v => v.id === id)) L.push(Object.assign({ id, ngay: 0, phut: 30, meo: '', canh: null }, pick(rec[id]))); return L.filter(v => v.ten).sort((a, b) => a.ngay - b.ngay || a.id.localeCompare(b.id)); }
+  const pick = r => { const o = {}; if (r) for (const k of ['xong', 'ai', 'bo', 'ngay', 'ten', 'meo', 'canh', 'phut']) if (r[k] !== undefined && r[k] !== null) o[k] = r[k]; return o; };
+  function groups(L, o) { const g = { tre: [], nay: [], tuan: [], sau: [], xong: [], bo: [] }; for (const v of L) { if (v.bo) g.bo.push(v); else if (v.xong) g.xong.push(v); else if (v.ngay < o) g.tre.push(v); else if (v.ngay === o) g.nay.push(v); else if (v.ngay <= o + 7) g.tuan.push(v); else g.sau.push(v); } g.xong.sort((a, b) => b.xong - a.xong); return g; }
+  const house = L => { const s = {}; for (const v of L) if (v.canh && v.xong && !v.bo) s[v.canh] = true; return s; };
+  const progress = L => { const a = L.filter(v => !v.bo); return a.length ? a.filter(v => v.xong).length / a.length : 0; };
+  /* red envelopes: totals and which notes to fetch */
+  const NOTES = [500000, 200000, 100000, 50000, 20000, 10000, 5000, 2000, 1000];
+  function envelopes(list) { const n = {}; let tong = 0, con = 0; for (const x of list) { const t = Math.max(0, Math.round((+x.tien || 0) / 1000) * 1000), k = Math.max(1, Math.round(+x.so || 1)); tong += t * k; if (!x.xong) { con += t * k; let r = t; for (const m of NOTES) { const c = Math.floor(r / m); if (c) { n[m] = (n[m] || 0) + c * k; r -= c * m; } } } } return { tong, con, to: NOTES.filter(m => n[m]).map(m => [m, n[m]]), bao: list.reduce((a, x) => a + (x.xong ? 0 : Math.max(1, Math.round(+x.so || 1))), 0) }; }
+  /* feast: scale from 6 people, add the same things together */
+  const nice = (v, dv) => { if (dv === 'g' || dv === 'ml') { if (v >= 1000) return [Math.round(v / 100) / 10, dv === 'g' ? 'kg' : 'lít']; return [Math.ceil(v / 10) * 10, dv]; } if (/kg|lít/.test(dv)) return [Math.round(v * 10) / 10, dv]; return [Math.ceil(v * 2) / 2 % 1 && /thìa/.test(dv) ? Math.ceil(v * 2) / 2 : Math.ceil(v), dv]; };
+  function shopping(ids, people) { const k = people <= 6 ? people / 6 : 1 + (people - 6) * .175, m = new Map(); for (const id of ids) { const x = D().mon[id]; if (!x) continue; for (let [t, n, dv] of x.nl) { if (dv === 'kg') { n *= 1000; dv = 'g'; } if (dv === 'lít') { n *= 1000; dv = 'ml'; } const key = t + '|' + dv, o = m.get(key) || { ten: t, n: 0, dv, mon: [] }; o.n += n * k; o.mon.push(x.ten); m.set(key, o); } } return [...m.values()].map(o => { const [n, dv] = nice(o.n, o.dv); return { ten: o.ten, n, dv, mon: o.mon }; }).sort((a, b) => a.ten.localeCompare(b.ten, 'vi')); }
+  const cooking = ids => ids.map(id => D().mon[id] && { id, ten: D().mon[id].ten, truoc: D().mon[id].truoc, lam: D().mon[id].lam }).filter(Boolean).sort((a, b) => b.truoc - a.truoc);
+  const dong = n => n >= 1e6 ? (Math.round(n / 1e5) / 10).toLocaleString('vi') + ' triệu' : Math.round(n / 1000).toLocaleString('vi') + 'k';
+  T.Plan = { off, at, am, chores, groups, house, progress, envelopes, shopping, cooking, dong, J1, DAYS };
+
+  /* notebook: documents <collection>/<id>; this device first, the shared database when there is one */
+  const COL = ['viec', 'lixi', 'qua', 'tham', 'chi', 'nha'], KEY = 'nhacotet';
+  function open(o) {
+    o = o || {}; let ls = null; try { ls = o.storage || root.localStorage; ls.getItem(KEY); } catch { ls = null; } let box = { docs: {}, q: {} }; try { const v = JSON.parse(ls.getItem(KEY)); if (v && v.docs && v.q) box = v; } catch {}
+    const subs = new Set(), busy = new Set(), clone = v => v == null ? null : JSON.parse(JSON.stringify(v)); let db = null, timer = 0, tries = 0, told = false; const save = () => { try { ls && ls.setItem(KEY, JSON.stringify(box)); } catch {} }, val = p => p in box.q ? box.q[p].v : box.docs[p] || null;
+    const tell = why => { if (told) return; told = true; Promise.resolve().then(() => { told = false; subs.forEach(f => { try { f(why); } catch (e) { console.error(e); } }); }); };
+    const st = { mode: 'local', error: null, onChange(f) { subs.add(f); return () => subs.delete(f); }, get: p => clone(val(p)), all(c) { const r = {}; for (const p of new Set(Object.keys(box.docs).concat(Object.keys(box.q)))) if (p.startsWith(c + '/')) { const v = val(p); if (v) r[p.slice(c.length + 1)] = clone(v); } return r; },
+      set(p, v) { v = clone(v); if (JSON.stringify(val(p)) === JSON.stringify(v)) return; box.q[p] = { v, n: (box.q[p] ? box.q[p].n : 0) + 1 }; if (!db && !o.claude) local(p); save(); tell('sua'); pump(); }, patch(p, v) { const n = Object.assign({}, val(p) || {}, v); for (const k in n) if (n[k] === undefined || n[k] === null) delete n[k]; st.set(p, Object.keys(n).length ? n : null); }, id: () => 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), get pending() { return db ? Object.keys(box.q).length : 0; } };
+    function local(p) { const e = box.q[p]; if (e.v === null) delete box.docs[p]; else box.docs[p] = e.v; delete box.q[p]; }
+    async function pump() { if (!db || timer) return; for (const p of Object.keys(box.q)) { if (busy.has(p) || !box.q[p]) continue; busy.add(p); const e = box.q[p], n = e.n; try { const r = db.doc(p); if (e.v === null) await r.delete(); else await r.set(clone(e.v)); if (e.v === null) delete box.docs[p]; else box.docs[p] = e.v; if (box.q[p] && box.q[p].n === n) delete box.q[p]; tries = 0; st.error = null; save(); } catch (x) { st.error = x && x.code || 'loi'; if (['not_granted', 'revoked'].includes(st.error)) { db = null; st.mode = 'local'; tell('mat'); return; } if (tries < 7) timer = setTimeout(() => { timer = 0; pump(); }, 1500 * 2 ** tries++); return; } finally { busy.delete(p); } if (box.q[p]) return pump(); } }
+    function attach(d) { db = d; st.mode = 'db'; const ok = new Set(); let done; const first = new Promise(r => done = r), got = c => { ok.add(c); if (ok.size === COL.length) done(); };
+      for (const c of COL) d.collection(c).limit(1000).onSnapshot(s => { const cache = s.metadata && s.metadata.fromCache, seen = new Set(); s.docs.forEach(x => { const p = c + '/' + x.id; seen.add(p); if (!busy.has(p)) box.docs[p] = clone(x.data()); }); if (!cache) for (const p of Object.keys(box.docs)) if (p.startsWith(c + '/') && !seen.has(p) && !busy.has(p)) delete box.docs[p]; save(); tell('dongbo'); got(c); }, () => got(c)); pump(); return first; }
+    let use; try { use = o.db !== undefined ? Promise.resolve(o.db) : o.claude && o.claude.use ? Promise.resolve(o.claude.use('db')) : Promise.resolve(null); } catch { use = Promise.resolve(null); }
+    const wired = use.catch(() => null).then(d => d ? attach(d) : void 0); return Promise.race([wired, new Promise(r => setTimeout(r, o.timeoutMs || 3000))]).then(() => st);
+  }
+  T.Store = { open }; if (typeof module !== 'undefined') module.exports = T;
+})(typeof window !== 'undefined' ? window : globalThis);
