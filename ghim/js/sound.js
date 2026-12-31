@@ -9,7 +9,7 @@
  *   Sound.stop()  Sound.time() -> film seconds now audible (use it as the picture's clock)  Sound.playing()  Sound.volume(0..1)
  *   Sound.once(name, {gain, len, pan})   one sound now (buttons of the editor)
  *   Sound.decode(File|Blob|ArrayBuffer) -> Promise<AudioBuffer>      Sound.speech(AudioBuffer) -> [{tu, den}] stretches of speech
- *   Sound.align(texts, AudioBuffer) -> [{tu, den, noi:{tu,den}, tin}]  tu/den: scene cuts without holes; noi: the spoken part; tin: 0..1 confidence
+ *   Sound.align(texts, AudioBuffer) -> (no promise) [{tu, den, noi:{tu,den}, tin}]  tu/den: scene cuts without holes; noi: the spoken part; tin: 0..1 confidence
  *   Sound.bank(ctx) -> Promise<{name: AudioBuffer}>  every one-shot, mostly for listening tests
  *
  * Events: {t, name, gain? (linear), len? (s), pan? (-1..1)}. t is the moment of the contact / the start of the gesture; for 'dang' (riser)
@@ -370,16 +370,20 @@
   var looked = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
   // one walk over the recording: 10 ms energies, loudness, where somebody speaks
   async function listen(voice, signal, onProgress) {
+    var g = hear(voice), Y = yielder(), q; try { while (!(q = g.next()).done) if (Y.due()) { stopIf(signal); if (onProgress) onProgress(q.value); await Y.now(); } } finally { Y.end(); } return q.value;
+  }
+  function listenNow(voice) { var g = hear(voice), q; do q = g.next(); while (!q.done); return q.value; }
+  function* hear(voice) {
     if (looked && looked.has(voice)) return looked.get(voice);
-    var rd = new Reader(voice), N = Math.ceil(rd.length / HOP), e = new Float32Array(N), pk = new Float32Array(N), M = new Meter(), Y = yielder(), step = HOP * 100, x = [new Float32Array(step), new Float32Array(step)], f = [hp2(75), hp2(75), hp2(75), hp2(75)], n = 0, i, k, c;
-    try {
+    var rd = new Reader(voice), N = Math.ceil(rd.length / HOP), e = new Float32Array(N), pk = new Float32Array(N), M = new Meter(), step = HOP * 100, x = [new Float32Array(step), new Float32Array(step)], f = [hp2(75), hp2(75), hp2(75), hp2(75)], n = 0, i, k, c;
+    {
       for (var at = 0; at < rd.length; at += step) {
         for (c = 0; c < rd.ch; c++) { rd.read(c, at, x[c], step); f[c * 2](x[c], step); f[c * 2 + 1](x[c], step); }
         M.push(x[0], rd.ch > 1 ? x[1] : x[0], step);
         for (k = 0; k < 100 && n < N; k++, n++) { var s = 0, p = 0; for (c = 0; c < rd.ch; c++) for (i = k * HOP; i < (k + 1) * HOP; i++) { var v = x[c][i]; s += v * v; if (v < 0) v = -v; if (v > p) p = v; } e[n] = lg(s / HOP / rd.ch); pk[n] = p; }
-        if (Y.due()) { stopIf(signal); if (onProgress) onProgress(at / rd.length); await Y.now(); }
+        yield at / rd.length;
       }
-    } finally { Y.end(); }
+    }
     var L = M.integrated(), A = { e: e, pk: pk, lufs: L, reader: rd, dur: rd.length / SR, seg: segments(e) }; if (looked) looked.set(voice, A); return A;
   }
   function percentile(a, p) { var b = Float32Array.from(a).sort(); return b.length ? b[clamp(floor(p * b.length), 0, b.length - 1)] : -120; }
@@ -531,7 +535,7 @@
     if (!b || !b.length) throw new Error('Tệp âm thanh trống.');
     // a voice-over saved as stereo is nearly always the same thing twice: keep one channel, half the memory
     if (b.numberOfChannels > 1) { var l = b.getChannelData(0), r = b.getChannelData(1), s = 0, d = 0, i, st = max(1, floor(b.length / 4e6)); for (i = 0; i < b.length; i += st) { var u = l[i] + r[i], v = l[i] - r[i]; s += u * u; d += v * v; } if (d < s * 0.002) { var m = newBuffer(1, b.length), x = m.getChannelData(0); if (b.sampleRate === SR) { for (i = 0; i < x.length; i++) x[i] = (l[i] + r[i]) / 2; b = m; } } }
-    return b;
+    await listen(b); return b;
   }
 
   /* ================================================================== text on audio
@@ -560,9 +564,9 @@
     // a scrap at the end of a scene ("Why?") stays its own unit; a scrap inside is joined to the clause before
     return U;
   }
-  async function align(texts, voice, opt) {
-    opt = opt || {}; texts = (texts || []).map(function (t) { return typeof t === 'string' ? t : t && (t.loi || t.text) || ''; }); if (!texts.length) return [];
-    var V = await listen(voice, opt.signal), dur = V.dur, U = clauses(texts), seg = V.seg, e = V.e, total = 0, i, j, k; U.forEach(function (u) { total += u.y; });
+  function align(texts, voice) {                           // a plain array, at once: decode() has already listened to the recording
+    texts = (texts || []).map(function (t) { return typeof t === 'string' ? t : t && (t.loi || t.text) || ''; }); if (!texts.length) return [];
+    var V = listenNow(voice), dur = V.dur, U = clauses(texts), seg = V.seg, e = V.e, total = 0, i, j, k; U.forEach(function (u) { total += u.y; });
     if (!seg.length || !total) { var acc = 0, W = texts.map(function (t) { return max(1, syllables(t)); }), sum = W.reduce(function (a, b) { return a + b; }, 0); return W.map(function (w) { var a = acc / sum * dur; acc += w; return { tu: a, den: acc / sum * dur, noi: { tu: a, den: acc / sum * dur }, tin: 0 }; }); }
     // candidate cuts: [end of speech before, start of speech after, pause length, voiced seconds before it]
     var C = [], voiced = 0, loud = percentile(e, 0.9); C.push({ a: seg[0][0], b: seg[0][0], g: 9, v: 0 });
@@ -577,15 +581,15 @@
       if (kind === 1) return c.g ? 0.35 * max(0, c.g - 0.55) - 0.15 : 1.3 - 0.6 * c.dip; return c.g ? 0.8 + c.g : 0.7 - 0.3 * c.dip;
     }
     var INF = 1e15, path; for (var turn = 0; turn < 2; turn++) {
-      var cost = new Float64Array(N).fill(INF), back = [], Y = yielder(20); cost[0] = 0;
+      var cost = new Float64Array(N).fill(INF), back = []; cost[0] = 0;
       for (k = 0; k < K; k++) {
         var nx = new Float64Array(N).fill(INF), bk = new Int32Array(N).fill(-1), want = U[k].y * (path ? rateAt(k) : rate), sd = 0.13 + 0.2 * want + 0.06 * sqrt(want), lastU = k === K - 1;
         for (j = 0; j < N; j++) { if (cost[j] >= INF) continue; var v0 = C[j].v; for (i = U[k].y ? j + 1 : j; i < N; i++) { var d = C[i].v - v0; if (d > want + 6 * sd + 1) break; if (lastU && i < N - 1) continue; var z = (d - want) / sd, zz = z * z; if (zz > 9) zz = 9 + 3 * (abs(z) - 3); var q = cost[j] + 0.5 * zz + (lastU || !U[k].y ? 0 : join(C[i], U[k].kind)); if (!lastU) { // big pauses jumped over inside a clause
             q += skipPrice(j, i); } if (q < nx[i]) { nx[i] = q; bk[i] = j; } } }
-        cost = nx; back.push(bk); if (Y.due()) { stopIf(opt.signal); await Y.now(); }
+        cost = nx; back.push(bk); 
         var any = false; for (i = 0; i < N; i++) if (cost[i] < INF) { any = true; break; } if (!any) break;
       }
-      Y.end(); if (!any || cost[N - 1] >= INF) { path = null; break; }
+      if (!any || cost[N - 1] >= INF) { path = null; break; }
       var P = [N - 1]; for (k = K - 1; k >= 0; k--) P.unshift(back[k][P[0]]); path = P;
     }
     function rateAt(k) { var a = max(0, k - 6), b = min(K, k + 7), y = cumY[b] - cumY[a], v = C[path[b]].v - C[path[a]].v; return y > 12 ? 0.5 * rate + 0.5 * clamp(v / y, rate * 0.6, rate * 1.6) : rate; }
