@@ -1,0 +1,16 @@
+/* Shared vocabulary of Cưa bill: what can stand on the table and how a written dish is recognised. Browser (window.Cua) and Node. */
+(function (root) {
+  const C = root.Cua = root.Cua || {};
+  // kind: [name, words that point to it (no accents)] ; the first match from the top wins, so narrow words come first
+  C.MON = {
+    lau: ['nồi lẩu sôi trên bếp ga mini', 'lau,hotpot'], bia: ['cốc bia hơi, chai hoặc lon bia', 'bia,beer,tiger,ken,heineken,sai gon,thap bia,budweiser'], ruou: ['chai rượu, chén nhỏ', 'ruou,soju,vang,vodka,whisky,cocktail'], nuocngot: ['lon nước ngọt', 'coca,pepsi,7up,sting,nuoc ngot,nuoc tang luc,redbull,bo huc'], tra: ['cốc trà đá, trà chanh', 'tra da,tra chanh,tra dao,nhan tran,tra tac,tra'], cafe: ['cốc cà phê', 'ca phe,cafe,bac xiu,latte,capuchino,espresso'], trasua: ['cốc trà sữa trân châu', 'tra sua,tran chau,milk tea'], sinhto: ['cốc sinh tố, nước ép', 'sinh to,nuoc ep,nuoc cam,nuoc mia'],
+    nem: ['đĩa nem rán, nem chua rán', 'nem,cha gio,phomai que,khoai lang ken'], khoai: ['đĩa khoai tây chiên', 'khoai,ngo chien,ngo xao'], dauphu: ['đĩa đậu phụ rán', 'dau phu,dau tam hanh,dau ran,dau luot'], lac: ['đĩa lạc', 'lac,dau phong,huong duong,hat'], ga: ['con gà hoặc chân gà', 'ga,vit,ngan,chan ga,canh ga'], bo: ['đĩa thịt bò, bít tết', 'bo,bit tet,be,trau,de'], heo: ['đĩa thịt lợn, sườn, nầm nướng', 'heo,lon,suon,nam,ba chi,long,doi,gio heo,chan gio'], nuong: ['bếp nướng than', 'nuong,bbq,xien'], ca: ['đĩa cá', 'ca,luon,ech'], haisan: ['tôm, cua, mực, ốc', 'tom,cua,ghe,muc,oc,ngao,so,hau,hai san,bach tuoc'],
+    rau: ['đĩa rau xào, rau luộc', 'rau,cai,muong,su su,nom,salad,dua chuot,goi'], com: ['đĩa cơm rang, bát cơm', 'com,xoi'], my: ['bát phở, bún, mì', 'pho,bun,my,mi,mien,banh da,hu tieu,chao,sup,canh'], pizza: ['pizza', 'pizza'], banh: ['đĩa bánh', 'banh,kem,che,trang mieng'], hoaqua: ['đĩa hoa quả', 'hoa qua,trai cay,dua hau,xoai'], khan: ['khăn lạnh', 'khan'], xe: ['xe ôm, taxi, xăng', 'taxi,grab,xe,xang,ve'], phong: ['phòng, homestay, karaoke', 'phong,homestay,khach san,karaoke,hat'], khac: ['đĩa có nắp đậy, dấu hỏi', '']
+  };
+  const bare = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, ' ').trim();
+  C.bare = bare; C.loai = ten => { const t = ' ' + bare(ten) + ' '; let best = 'khac', at = 1e9; for (const k in C.MON) for (const w of C.MON[k][1].split(',')) { if (!w) continue; const i = t.indexOf(' ' + w + ' '); if (i >= 0 && i - w.length * .01 < at) { at = i - w.length * .01; best = k; } } return best; };
+  // twelve shirt colours a person can wear; readable with dark ink
+  C.MAU = ['#ff8a5c', '#5cc8ff', '#ffd23f', '#7ee081', '#ff9ecb', '#b9a2ff', '#4fd8c4', '#ffb347', '#c9e265', '#ff7f7f', '#8fb8ff', '#e3c9a0'];
+  C.rng = function (seed) { let h = 1779033703; const s = String(seed); for (let i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } return () => { h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; }; };
+  if (typeof module !== 'undefined') module.exports = C;
+})(typeof window !== 'undefined' ? window : globalThis);
