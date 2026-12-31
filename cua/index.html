@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Cưa bill</title>
+<meta name="claude:search" content="Chia tiền bữa nhậu, cà phê, chuyến đi trên một bàn vỉa hè 3D. Chụp hoá đơn hoặc gõ món, chạm món rồi chạm người ăn, app chia đúng phần, cộng VAT, trừ giảm giá, trừ người đã trả trước, tạo mã VietQR có sẵn số tiền cho từng người, gộp nhiều bữa thành ít lần chuyển khoản nhất. Split the bill, receipt photo, VietQR, group expenses.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-label="Bàn nhậu, kéo để xoay, chạm món hoặc chạm người"></canvas>
+<header><button id="ve" aria-label="Về danh sách bữa"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="ten">Cưa bill</h1><nav><button class="tron" id="btieng" aria-label="Âm thanh" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h4l5 4v-13l-5 4zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg></button></nav></header>
+<section id="to" aria-label="Hoá đơn">
+  <button id="keo" aria-label="Kéo tờ hoá đơn lên hoặc xuống"><i></i></button>
+  <div id="buoc" role="tablist" aria-label="Các bước" hidden></div>
+  <div id="nd" tabindex="-1"></div>
+  <div id="chan"></div>
+</section>
+<dialog id="hop"><div id="hopnd"></div></dialog>
+<div id="toast" role="status" hidden><span></span><button type="button">Hoàn tác</button></div>
+<input type="file" id="anh" accept="image/*" hidden>
+<div id="boot"><b>Cưa bill</b><p>Đang kê ghế nhựa</p><i><u id="bar"></u></i></div>
+<script src="js/boot.js"></script>
+</body>
+</html>
