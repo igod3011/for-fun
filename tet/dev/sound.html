@@ -1,0 +1,16 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhà có Tết – âm thanh</title>
+<style>body{font:16px/1.4 system-ui;background:#2a1512;color:#f6e6c8;margin:0;padding:16px;max-width:560px}button{font:inherit;color:inherit;background:#4a201a;border:1px solid #96593a;border-radius:10px;padding:10px 13px;margin:3px}label{display:flex;gap:10px;align-items:center;margin:8px 0}label b{width:150px;font-weight:500}input{flex:1}pre{font-size:12px;opacity:.75;white-space:pre-wrap}h3{margin:18px 0 6px;font-size:15px}</style>
+<h3>Nút</h3><div id="one"></div><h3>Cảnh</h3><div id="sc"></div><h3>Nhạc</h3><div id="mu"></div><h3>Không khí</h3>
+<label><b>Giờ <span id="ho"></span></b><input id="hour" type="range" min="0" max="23.99" step=".01" value="18"></label>
+<label><b>Còn <span id="ch"></span> ngày</b><input id="chap" type="range" min="-3" max="30" step="1" value="8"></label>
+<label><b>Đã xong</b><input id="progress" type="range" min="0" max="1" step=".01" value=".5"></label>
+<label><b>Mưa (0 = tự nhiên)</b><input id="rain" type="range" min="0" max="1" step=".01" value="0"></label>
+<div id="ctl"></div><pre id="st"></pre>
+<script src="../js/base.js"></script><script src="../js/sound.js"></script><script>
+var S = Tet.Sound, $ = function (i) { return document.getElementById(i); }; S.debug = true;
+function b(p, t, f, title) { var e = document.createElement('button'); e.textContent = t; e.title = title || ''; e.onclick = function () { S.unlock(); f(); }; $(p).appendChild(e); }
+S.names.forEach(function (n) { b('one', n, function () { S.play(n); }); }); Object.keys(Tet.CANH).forEach(function (n) { b('sc', n, function () { S.scene(n); }, Tet.CANH[n]); });
+[['theo giờ', undefined], ['ban ngày', 'ngay'], ['buổi tối', 'toi'], ['giao thừa', 'giaothua']].forEach(function (m) { b('mu', m[0], function () { S.music(true, m[1]); }); }); b('mu', 'dừng', function () { S.music(false); });
+b('ctl', 'Tắt / bật tiếng', function () { S.setMuted(!S.isMuted()); }); b('ctl', 'duck 3 s', function () { S.duck(3000); });
+setInterval(function () { var v = {}; ['hour', 'chap', 'progress', 'rain'].forEach(function (k) { v[k] = +$(k).value; }); if (!v.rain) v.rain = null; $('ho').textContent = v.hour; $('ch').textContent = v.chap; S.ambience(v); $('st').textContent = JSON.stringify(S.stats(), null, 1); }, 250);
+</script></html>
