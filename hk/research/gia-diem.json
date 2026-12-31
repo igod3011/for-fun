@@ -1,0 +1,3316 @@
+{
+ "_meta": {
+  "ngay": "2026-12-31",
+  "mota": "Khảo sát giá và địa điểm cho chuyến Hà Nội – Hong Kong 5 ngày 4 đêm, tháng 4–5/2027",
+  "dotin": {
+   "official": "Trang của chính hãng, cơ quan hoặc đơn vị vận hành",
+   "reported": "Báo, trang tổng hợp hoặc blog",
+   "estimate": "Người tổng hợp ước tính"
+  },
+  "luuy": [
+   "Mạng của phiên làm việc chặn việc mở trực tiếp các trang. Mọi số liệu, kể cả mục 'official', được đọc qua kết quả của công cụ tìm kiếm, chưa mở trang gốc để đối chiếu.",
+   "Cột vnd quy đổi theo 3.380đ/HKD và 26.200đ/USD, đã làm tròn nghìn.",
+   "Các trường thoiluong_phut, luc_dep, vui và meo có phần là gợi ý của người tổng hợp.",
+   "Giá trị null nghĩa là không tìm thấy."
+  ]
+ },
+ "tygia": [
+  {
+   "id": "hkd_vnd",
+   "ten": "1 HKD đổi ra VND (Vietcombank bán ra)",
+   "giatri": 3379.55,
+   "dung_tinh": 3380,
+   "chitiet": {
+    "mua_tien_mat": 3222.47,
+    "mua_chuyen_khoan": 3255.02,
+    "ban_ra": 3379.55
+   },
+   "ghichu": "Bảng ghi 10:50 ngày 31/12/2026, nhưng cùng trang có dòng cập nhật lần cuối 22:50 ngày 30/12. Planner làm tròn 3.380đ/HKD để tính chi tiêu.",
+   "nguon": [
+    {
+     "url": "https://www.vietcombank.com.vn/en/Personal/Cong-cu-Tien-ich/Ty-gia",
+     "ten": "Vietcombank – bảng tỷ giá"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "official"
+  },
+  {
+   "id": "usd_vnd",
+   "ten": "1 USD đổi ra VND (Vietcombank bán ra)",
+   "giatri": 26200,
+   "dung_tinh": 26200,
+   "ghichu": "Bảng sáng 31/12 ghi 26.140đ, bảng 16:25 ghi 26.200đ. Dùng để quy đổi các giá niêm yết bằng USD.",
+   "nguon": [
+    {
+     "url": "https://webgia.com/ty-gia/vietcombank/",
+     "ten": "Webgiá – tỷ giá Vietcombank"
+    },
+    {
+     "url": "https://chogia.vn/ty-gia-usd-hom-nay-31-12-2026-vietcombank-thap-hon-dau-nam-241-dong-79552/",
+     "ten": "Chợ Giá"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  }
+ ],
+ "bay": {
+  "tongquan": {
+   "thoigianbay": "Khoảng 2 giờ đến 2 giờ 20 phút, bay thẳng",
+   "muigio": "Hong Kong nhanh hơn Hà Nội 1 tiếng",
+   "ghichu": "Các hãng bay thẳng tìm thấy: Vietnam Airlines, Cathay Pacific (2 chuyến/ngày), HK Express, Hong Kong Airlines, Sun PhuQuoc Airways, Vietjet. Bamboo Airways: không tìm thấy dữ liệu bay chặng này.",
+   "nguon": [
+    {
+     "url": "https://www.google.com/travel/flights/flights-from-hanoi-to-hong-kong.html?gl=HK&hl=en",
+     "ten": "Google Flights"
+    },
+    {
+     "url": "https://www.directflights.com/HAN-HKG",
+     "ten": "Directflights"
+    },
+    {
+     "url": "https://www.airportoverview.com/routes/HKG/HAN",
+     "ten": "AirportOverview"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  "hang": [
+   {
+    "id": "vn",
+    "ten": "Vietnam Airlines",
+    "loai": "truyền thống",
+    "di": {
+     "chuyen": "VN592",
+     "gio": "10:35",
+     "den": null
+    },
+    "ve": {
+     "chuyen": "VN593",
+     "gio": "14:30",
+     "den": "15:35–15:45"
+    },
+    "ghichu": "Lịch mùa đông 2026–27. Lịch hè (từ cuối tháng 3/2027) chưa tìm thấy, giờ có thể lệch. Giờ hạ cánh chiều đi: không tìm thấy.",
+    "nguon": [
+     {
+      "url": "https://info.flightmapper.net/route/YY_HAN_HKG",
+      "ten": "FlightMapper – chiều đi"
+     },
+     {
+      "url": "https://www.airportoverview.com/routes/HKG/HAN",
+      "ten": "AirportOverview – chiều về"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "cx",
+    "ten": "Cathay Pacific",
+    "loai": "truyền thống",
+    "di": {
+     "chuyen": "CX740 / CX742",
+     "gio": "11:15 / 19:25",
+     "den": null
+    },
+    "ve": {
+     "chuyen": "CX741 / CX743",
+     "gio": "08:50 / 16:55",
+     "den": "10:05 / 18:10–18:15"
+    },
+    "ghichu": "Lịch mùa đông 2026–27. Lịch hè (từ cuối tháng 3/2027) chưa tìm thấy, giờ có thể lệch. Đi 11:15, về 16:55 là cặp giờ khá đẹp. Google Flights ghi 14 chuyến/tuần. Có nguồn ghi CX742 cất cánh 19:05 theo lịch hè 2026.",
+    "nguon": [
+     {
+      "url": "https://www.wegotravel.co.uk/schedules/han/hkg/flight-schedules-from-hanoi-to-hong-kong",
+      "ten": "Wego"
+     },
+     {
+      "url": "https://www.airportoverview.com/routes/HKG/HAN",
+      "ten": "AirportOverview"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "uo",
+    "ten": "HK Express",
+    "loai": "giá rẻ",
+    "di": {
+     "chuyen": "UO541",
+     "gio": "09:35",
+     "den": "12:35"
+    },
+    "ve": {
+     "chuyen": "UO540",
+     "gio": "07:35",
+     "den": "08:50"
+    },
+    "ghichu": "Lịch mùa đông 2026–27. Lịch hè (từ cuối tháng 3/2027) chưa tìm thấy, giờ có thể lệch. Vé rẻ nhưng chuyến về 07:35 sáng, coi như mất trọn ngày cuối và phải ra sân bay từ lúc trời chưa sáng. Làm thủ tục đi ở Nhà ga T2 từ 10/6/2026.",
+    "nguon": [
+     {
+      "url": "https://info.flightmapper.net/route/YY_HAN_HKG",
+      "ten": "FlightMapper"
+     },
+     {
+      "url": "https://www.airportoverview.com/routes/HKG/HAN",
+      "ten": "AirportOverview"
+     },
+     {
+      "url": "https://transit.navitime.com/en/flight/schedule?depAirport=HKG&arvAirport=HAN",
+      "ten": "Navitime"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "9g",
+    "ten": "Sun PhuQuoc Airways",
+    "loai": "truyền thống",
+    "di": {
+     "chuyen": "9G530",
+     "gio": "09:20",
+     "den": "12:05"
+    },
+    "ve": {
+     "chuyen": "9G531",
+     "gio": "12:55–13:05",
+     "den": "13:55–14:00"
+    },
+    "ghichu": "Mở đường bay hằng ngày từ 30/9/2026. Báo đưa vé gồm 23kg ký gửi và suất ăn. Giá vé thường: không tìm thấy.",
+    "nguon": [
+     {
+      "url": "https://baotintuc.vn/sun-phuquoc-airways-khai-truong-duong-bay-ha-noi-hong-kong-trung-quoc-post1390190.html",
+      "ten": "Báo Tin tức"
+     },
+     {
+      "url": "https://transit.navitime.com/en/flight/schedule?depAirport=HKG&arvAirport=HAN",
+      "ten": "Navitime"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "hx",
+    "ten": "Hong Kong Airlines",
+    "loai": "truyền thống",
+    "di": {
+     "chuyen": "HX529",
+     "gio": "19:50",
+     "den": "22:50"
+    },
+    "ve": {
+     "chuyen": "HX528",
+     "gio": "17:40",
+     "den": "18:50"
+    },
+    "ghichu": "Dữ liệu lịch chỉ đến khoảng tháng 3/2026, có trang gần đây chỉ hiện vé nối chuyến của hãng này. Phải kiểm tra lại xem hãng còn bay thẳng không.",
+    "nguon": [
+     {
+      "url": "https://www.airportia.com/flights/hx528/hong-kong/hanoi/",
+      "ten": "Airportia – HX528"
+     },
+     {
+      "url": "https://info.flightmapper.net/route/YY_HAN_HKG",
+      "ten": "FlightMapper"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "vj",
+    "ten": "Vietjet",
+    "loai": "giá rẻ",
+    "di": {
+     "chuyen": "VJ (không rõ số hiệu)",
+     "gio": null,
+     "den": null
+    },
+    "ve": {
+     "chuyen": null,
+     "gio": null,
+     "den": null
+    },
+    "ghichu": "Có dấu hiệu còn bay thẳng trong 2026 và dùng Nhà ga T2 từ 2/6/2026, nhưng không tìm thấy giờ bay hiện tại.",
+    "nguon": [
+     {
+      "url": "https://www.bestprice.vn/ve-may-bay/lich-bay-hong-kong",
+      "ten": "BestPrice – lịch bay"
+     },
+     {
+      "url": "https://phunumoi.net.vn/vietjet-thong-bao-quan-trong-cho-hanh-khach-di-hong-kong-d350659.html",
+      "ten": "Phụ Nữ Mới"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   }
+  ],
+  "giave": [
+   {
+    "id": "gf_thang5",
+    "ten": "Khứ hồi thường gặp vào tháng 5, mọi hãng",
+    "hkd": [
+     1550,
+     2150
+    ],
+    "vnd": [
+     5239000,
+     7267000
+    ],
+    "ghichu": "Google xếp tháng 5 là tháng đắt nhất của chặng này. Đây là khoảng giá thường gặp, không phải báo giá cho tháng 5/2027.",
+    "nguon": [
+     {
+      "url": "https://www.google.com/travel/flights/flights-from-hanoi-to-hong-kong.html?gl=HK&hl=en",
+      "ten": "Google Flights (bản HK$)"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "trip_tb",
+    "ten": "Khứ hồi trung bình theo dữ liệu cũ của Trip.com",
+    "usd": {
+     "thang4": 276,
+     "thang5": 279,
+     "thang1": 226
+    },
+    "vnd": [
+     7231000,
+     7310000
+    ],
+    "ghichu": "Tháng 1 rẻ nhất, tháng 3 đắt nhất (280 USD) theo Trip.com.",
+    "nguon": [
+     {
+      "url": "https://us.trip.com/flights/hanoi-to-hong-kong/airfares-han-hkg/",
+      "ten": "Trip.com"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "uo_re",
+    "ten": "HK Express rẻ nhất từng thấy, khứ hồi",
+    "hkd": 1048,
+    "vnd": 3542000,
+    "ghichu": "Cho một cuối tuần tháng 3, chưa gồm hành lý ký gửi.",
+    "nguon": [
+     {
+      "url": "https://www.google.com/travel/flights/flights-from-hanoi-to-hong-kong.html?gl=HK&hl=en",
+      "ten": "Google Flights (bản HK$)"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "uo_tu",
+    "ten": "HK Express, giá mồi một chiều tháng 4 và tháng 5/2027",
+    "usd": 9,
+    "vnd": 236000,
+    "ghichu": "Hãng ghi 'từ 9 USD' cho 2/4 và 1/5/2027, trang khác ghi 'từ 20 USD' cho 3/4. Không rõ đã gồm thuế, phí chưa. Đừng dùng để tính ngân sách.",
+    "nguon": [
+     {
+      "url": "https://www.hkexpress.com/en/flights-from-hanoi-to-hong-kong",
+      "ten": "HK Express"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "official"
+   },
+   {
+    "id": "vna_tu",
+    "ten": "Vietnam Airlines phổ thông khứ hồi, giá thấp nhất đang niêm yết",
+    "vnd": 6300000,
+    "ghichu": "Áp dụng cho các ngày mẫu tháng 1 và 3/2027. Tháng 4–5/2027 hạng phổ thông: không tìm thấy.",
+    "nguon": [
+     {
+      "url": "https://www.vietnamairlines.com/vi-vn/v%C3%A9-m%C3%A1y-bay-t%E1%BB%AB-h%C3%A0-n%E1%BB%99i-%C4%91%E1%BA%BFn-hong-kong",
+      "ten": "Vietnam Airlines"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "official"
+   },
+   {
+    "id": "vna_km",
+    "ten": "Vietnam Airlines, vé khuyến mãi khứ hồi",
+    "vnd": 7738000,
+    "ghichu": "Thời gian bay của đợt này hết 31/3/2027, chỉ để tham khảo mặt bằng giá.",
+    "nguon": [
+     {
+      "url": "https://www.bestprice.vn/blog/khuyen-mai-3/uu-dai-den-20-di-hong-kong-cung-vietnam-airlines-ve-khu-hoi-tu-7738000-vnd_9-16502.html",
+      "ten": "BestPrice"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "cx_tu",
+    "ten": "Cathay Pacific phổ thông khứ hồi từ Hà Nội",
+    "usd": 245,
+    "vnd": 6419000,
+    "ghichu": "Giá 'từ', trọn gói thuế phí, cho nhiều ngày trong 2027. BestPrice ghi 7,8 triệu và 9,28 triệu ở hai chỗ khác nhau trên cùng một trang.",
+    "nguon": [
+     {
+      "url": "https://flights.cathaypacific.com/destinations/vi_VN/flights-from-hanoi-to-hong-kong",
+      "ten": "Cathay Pacific"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "official"
+   }
+  ],
+  "hanhly": {
+   "ten": "HK Express, hành lý ký gửi 20kg mỗi chiều",
+   "hkd": {
+    "mua_kem_ve": 310,
+    "them_sau": 380,
+    "checkin_online": 460,
+    "tai_quay": 600
+   },
+   "vnd_khuhoi_mua_kem_ve": 2096000,
+   "ghichu": "Vé rẻ nhất chỉ có xách tay 7kg (theo trang bên thứ ba). Gói Essential có sẵn 20kg. Cộng 20kg cả đi lẫn về là thêm 620 HKD.",
+   "nguon": [
+    {
+     "url": "https://www.hkexpress.com/en/plan-your-trip/baggage/checked-baggage",
+     "ten": "HK Express – hành lý ký gửi"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "official"
+  },
+  "khinao": {
+   "thangre": "Các nguồn không thống nhất: tháng 10 hoặc tháng 1 (Google), tháng 11 (KAYAK), tháng 3 (momondo).",
+   "thangdat": "Google: tháng 5. Cheapflights: tháng 6. KAYAK: tháng 9.",
+   "datkhinao": "Không tìm thấy nguồn nói nên đặt trước bao lâu cho chặng này.",
+   "nguon": [
+    {
+     "url": "https://www.google.com/travel/flights/flights-from-hanoi-to-hong-kong.html?gl=HK&hl=en",
+     "ten": "Google Flights"
+    },
+    {
+     "url": "https://www.kayak.com/flight-routes/Hanoi-Noibai-HAN/Hong-Kong-Intl-HKG",
+     "ten": "KAYAK"
+    },
+    {
+     "url": "https://www.momondo.com/flights/hanoi/hong-kong",
+     "ten": "momondo"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  "tranhngay": [
+   {
+    "ten": "Phục sinh và Thanh minh",
+    "tu": "2027-03-26",
+    "den": "2027-04-05",
+    "ghichu": "Nghỉ 26, 27, 29/3 và thứ Hai 5/4. Dân Hong Kong đi chơi rất đông.",
+    "nguon": [
+     {
+      "url": "https://www.gov.hk/en/about/abouthk/holiday/2027.htm",
+      "ten": "GovHK – ngày nghỉ lễ 2027"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "official"
+   },
+   {
+    "ten": "Giải bóng bầu dục Hong Kong Sevens",
+    "tu": "2027-04-09",
+    "den": "2027-04-11",
+    "ghichu": "Khách sạn thường tăng giá quanh ba ngày này.",
+    "nguon": [
+     {
+      "url": "https://inspiration.triptogo.com/china/best-time-to-visit-hong-kong/",
+      "ten": "TripToGo"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "ten": "Quốc tế Lao động và tuần lễ vàng của khách đại lục",
+    "tu": "2027-05-01",
+    "den": "2027-05-05",
+    "ghichu": "1/5/2027 là thứ Bảy. Năm 2023 SCMP ghi nhận giá phòng dịp này tăng 170–540%. Khoảng ngày kết thúc 5/5 là ước tính.",
+    "nguon": [
+     {
+      "url": "https://www.gov.hk/en/about/abouthk/holiday/2027.htm",
+      "ten": "GovHK"
+     },
+     {
+      "url": "https://www.scmp.com/news/hong-kong/hong-kong-economy/article/3218191/hong-kong-hotel-room-rates-surge-ahead-labour-day-golden-week-holiday-prices-much-5-times-higher",
+      "ten": "SCMP 2023"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "official"
+   },
+   {
+    "ten": "Lễ Phật Đản",
+    "tu": "2027-05-13",
+    "den": "2027-05-13",
+    "ghichu": "Thứ Năm. Trùng ngày rước chính của lễ hội bánh bao Cheung Chau, vui nhưng đảo đông nghẹt.",
+    "nguon": [
+     {
+      "url": "https://www.gov.hk/en/about/abouthk/holiday/2027.htm",
+      "ten": "GovHK"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "official"
+   }
+  ],
+  "thoitiet": {
+   "thang4": {
+    "cao": 25.6,
+    "thap": 21.1,
+    "mua_mm": 153,
+    "ngaymua": 11.4
+   },
+   "thang5": {
+    "cao": 28.8,
+    "thap": 24.5,
+    "mua_mm": 291,
+    "ngaymua": 15.4
+   },
+   "ghichu": "Đi trong tháng 4 mát và ít mưa hơn hẳn tháng 5.",
+   "nguon": [
+    {
+     "url": "https://roamhongkong.com/hong-kong-weather-by-month/",
+     "ten": "Roam Hong Kong, theo số liệu 1991–2020 của Đài Thiên văn Hong Kong"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  "noibai": [
+   {
+    "id": "bus86",
+    "ten": "Xe buýt 86, ga Hà Nội – Nội Bài",
+    "vnd": 50000,
+    "thoigian": "50–70 phút",
+    "gio": "Từ ga Hà Nội 05:05–21:40, từ Nội Bài 06:18–22:58",
+    "ghichu": "Có trang ghi 45.000đ, trang cũ ghi 35.000đ.",
+    "nguon": [
+     {
+      "url": "https://gocheap.vn/di-tinh-san-bay/cac-tuyen-xe-bus-dji-san-bay-noi-bai",
+      "ten": "GoCheap"
+     },
+     {
+      "url": "https://thegioixexanh.com/xe-bus-86-ha-noi/",
+      "ten": "Thế giới xe xanh"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "xecongnghe",
+    "ten": "Grab, Xanh SM hoặc taxi giữa Nội Bài và trung tâm",
+    "vnd": [
+     250000,
+     450000
+    ],
+    "ghichu": "Có người ghi nhận Xanh SM về Hoàn Kiếm 262.000–271.000đ hồi giữa 2026.",
+    "nguon": [
+     {
+      "url": "https://travelcar.vn/blog/kinh-nghiem-tim-xe-di-san-bay-noi-bai-11163.html",
+      "ten": "Travelcar"
+     },
+     {
+      "url": "https://soctrangtourism.vn/gia-grab-tu-san-bay-noi-bai-ve-ha-noi/",
+      "ten": "Du lịch Sóc Trăng"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   }
+  ],
+  "goiy": "Xét về giá và đám đông, từ 12/4 đến 25/4/2027 là khoảng đẹp nhất: qua Thanh minh và Sevens, chưa tới tuần lễ vàng 1/5, ít mưa hơn tháng 5. Ngày cụ thể xem mục thoigian trong visa-disney.json."
+ },
+ "khachsan": {
+  "khuvuc": [
+   {
+    "id": "tst",
+    "ten": "Tsim Sha Tsui (Tiêm Sa Chủy)",
+    "uu": "Lần đầu tới Hong Kong thì ở đây dễ nhất: đi bộ ra bến cảng và Star Ferry, có xe A21 thẳng sân bay.",
+    "nhuoc": "Đông khách du lịch, giá cao hơn Mong Kok.",
+    "disneyland": "MTR khoảng 35–45 phút, đổi tàu ở Lai King và Sunny Bay.",
+    "nguon": [
+     {
+      "url": "https://littlegreybox.net/where-to-stay-in-hong-kong/",
+      "ten": "Little Grey Box"
+     },
+     {
+      "url": "https://midnightramentravel.com/where-to-stay-in-hong-kong/",
+      "ten": "Midnight Ramen Travel"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "mongkok",
+    "ten": "Mong Kok và Yau Ma Tei",
+    "uu": "Rẻ hơn, chợ và đồ ăn ngay dưới nhà, tàu xe tiện.",
+    "nhuoc": "Ồn, chen chúc tới khuya. Có cẩm nang khuyên chỉ ở khi cần tiết kiệm.",
+    "disneyland": "Cùng tuyến Tsuen Wan với TST và gần Lai King hơn, nên nhanh hơn một chút (ước tính).",
+    "nguon": [
+     {
+      "url": "https://littlegreybox.net/where-to-stay-in-hong-kong/",
+      "ten": "Little Grey Box"
+     },
+     {
+      "url": "https://midnightramentravel.com/where-to-stay-in-hong-kong/",
+      "ten": "Midnight Ramen Travel"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "jordan",
+    "ten": "Jordan",
+    "uu": "Nằm giữa TST và Mong Kok, sát chợ đêm Temple Street, nhiều quán ngon bình dân.",
+    "nhuoc": "Nhiều nhà cũ. Không tìm thấy bài so sánh riêng cho khu này.",
+    "disneyland": "Gần tương đương TST.",
+    "nguon": [],
+    "ngay": "2026-12-31",
+    "dotin": "estimate"
+   },
+   {
+    "id": "sheungwan",
+    "ten": "Sheung Wan và Sai Ying Pun",
+    "uu": "Gần Central mà rẻ hơn Central, có xe điện leng keng chạy qua.",
+    "nhuoc": "Tối yên ắng hơn. Phải qua cảng nếu muốn đi chợ đêm Cửu Long. Ít nguồn so sánh.",
+    "disneyland": "Vé MTR từ ga HKU là 27,9 HKD.",
+    "nguon": [
+     {
+      "url": "https://littlegreybox.net/where-to-stay-in-hong-kong/",
+      "ten": "Little Grey Box"
+     },
+     {
+      "url": "https://midnightramentravel.com/where-to-stay-in-hong-kong/",
+      "ten": "Midnight Ramen Travel"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "causewaybay",
+    "ten": "Causeway Bay (Đồng La Loan)",
+    "uu": "Mua sắm và ăn uống dày đặc, cả MTR lẫn xe điện ngay cửa.",
+    "nhuoc": "Tối và cuối tuần rất đông.",
+    "disneyland": "Xa hơn bên Cửu Long vì phải qua cảng rồi đổi tàu.",
+    "nguon": [
+     {
+      "url": "https://littlegreybox.net/where-to-stay-in-hong-kong/",
+      "ten": "Little Grey Box"
+     },
+     {
+      "url": "https://midnightramentravel.com/where-to-stay-in-hong-kong/",
+      "ten": "Midnight Ramen Travel"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "northpoint",
+    "ten": "North Point",
+    "uu": "Khu dân cư, giá phòng mềm, gần Monster Building.",
+    "nhuoc": "Xa trung tâm hơn. Không tìm thấy bài so sánh cho khu này.",
+    "disneyland": "Xa nhất trong các khu trên đảo ở danh sách này (ước tính).",
+    "nguon": [],
+    "ngay": "2026-12-31",
+    "dotin": "estimate"
+   },
+   {
+    "id": "shamshuipo",
+    "ten": "Sham Shui Po (Thâm Thủy Bộ)",
+    "uu": "Đồ ăn rẻ, đậm chất dân địa phương, cùng tuyến Tsuen Wan để đi Disneyland.",
+    "nhuoc": "Ít khách sạn, nhà cũ, tối vắng khách du lịch. Không tìm thấy bài so sánh cho khu này.",
+    "disneyland": "Thuận đường ra Lai King (ước tính).",
+    "nguon": [],
+    "ngay": "2026-12-31",
+    "dotin": "estimate"
+   }
+  ],
+  "danhsach": [
+   {
+    "id": "yesinnymt",
+    "ten": "Yesinn @YMT",
+    "muc": "tietkiem",
+    "khu": "Yau Ma Tei",
+    "mtr": "Yau Ma Tei",
+    "phutdibo": 5,
+    "hkd_dem": [
+     180,
+     520
+    ],
+    "vnd_dem": [
+     608000,
+     1758000
+    ],
+    "diem": "8,3/10 Trip.com (1.912 đánh giá)",
+    "nhanxet": "Gần ga, đáng tiền, nhưng phòng bé và nhà cũ.",
+    "ghichugia": "Giường tập thể từ 23 USD, phòng riêng từ 67 USD. Trip.com ghi trung bình từ 114 USD, tức cao hơn nhiều.",
+    "usd_goc": [
+     23,
+     67
+    ],
+    "nguon": [
+     {
+      "url": "https://www.hostelz.com/hostel/320868-Yesinn-YMT",
+      "ten": "Hostelz"
+     },
+     {
+      "url": "https://www.trip.com/hotels/hong-kong-hotel-detail-794025/yesinn-ymt-youth-hostel/",
+      "ten": "Trip.com"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "metro",
+    "ten": "International Metro Guest House",
+    "muc": "tietkiem",
+    "khu": "Tsim Sha Tsui (tòa Chungking Mansions)",
+    "mtr": "Tsim Sha Tsui",
+    "phutdibo": null,
+    "hkd_dem": [
+     320,
+     370
+    ],
+    "vnd_dem": [
+     1082000,
+     1251000
+    ],
+    "diem": "7,5/10 Booking.com (515 đánh giá)",
+    "nhanxet": "Rẻ nhất giữa TST, đổi lại là phòng siêu nhỏ trong tòa Chungking Mansions lộn xộn trứ danh.",
+    "ghichugia": "Trung vị giá phòng 2 người mà TravelDeals ghi cho tháng 4 và tháng 5/2027, quy từ USD. Không rõ đã gồm 13% thuế phí chưa.",
+    "usd_goc": [
+     41,
+     48
+    ],
+    "nguon": [
+     {
+      "url": "https://traveldeals.com/stays/hong-kong/international-metro-guest-house",
+      "ten": "TravelDeals"
+     },
+     {
+      "url": "https://www.booking.com/hotel/hk/international-metro.html",
+      "ten": "Booking.com"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "hopinn",
+    "ten": "Hop Inn",
+    "muc": "tietkiem",
+    "khu": "Tsim Sha Tsui",
+    "mtr": "Tsim Sha Tsui",
+    "phutdibo": null,
+    "hkd_dem": [
+     330,
+     1320
+    ],
+    "vnd_dem": [
+     1115000,
+     4462000
+    ],
+    "diem": "8,0/10 Hostelworld (1.008 đánh giá)",
+    "nhanxet": "Hostel nhỏ, nhân viên được khen. Các trang ghi tên và địa chỉ hơi khác nhau nên xem kỹ trước khi đặt.",
+    "ghichugia": "Khoảng giá 43–170 USD trên Tripadvisor, không rõ mùa.",
+    "usd_goc": [
+     43,
+     170
+    ],
+    "nguon": [
+     {
+      "url": "https://www.hostelworld.com/hostels/p/102448/hop-inn/",
+      "ten": "Hostelworld"
+     },
+     {
+      "url": "https://www.tripadvisor.com/Hotel_Review-g294217-d1631884-Reviews-or410-Hop_Inn_On_Mody-Hong_Kong.html",
+      "ten": "Tripadvisor"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "meiho",
+    "ten": "YHA Mei Ho House",
+    "muc": "tietkiem",
+    "khu": "Sham Shui Po",
+    "mtr": "Sham Shui Po",
+    "phutdibo": null,
+    "hkd_dem": [
+     500,
+     680
+    ],
+    "vnd_dem": [
+     1690000,
+     2298000
+    ],
+    "diem": "4/5 Tripadvisor (408 đánh giá)",
+    "nhanxet": "Ở trong khu nhà tập thể xưa được cải tạo, có chất riêng, nhưng hơi xa các điểm du lịch.",
+    "ghichugia": "momondo ghi thường khoảng 65 USD, Wikipedia ghi phòng đôi từ 680 HKD nhưng số này đã cũ.",
+    "nguon": [
+     {
+      "url": "https://www.momondo.com/hotels/hong-kong/Yha-Mei-Ho-House-Youth-Hostel.mhd2042950.ksp",
+      "ten": "momondo"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Mei_Ho_House",
+      "ten": "Wikipedia"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "iclubmk",
+    "ten": "iclub Mong Kok Hotel",
+    "muc": "vua",
+    "khu": "Mong Kok",
+    "mtr": null,
+    "phutdibo": null,
+    "hkd_dem": [
+     632,
+     968
+    ],
+    "vnd_dem": [
+     2136000,
+     3272000
+    ],
+    "diem": "8,5/10 Trip.com (2.965 đánh giá)",
+    "nhanxet": "Phòng gọn, sạch, giá mềm. Diện tích phòng không tìm thấy.",
+    "ghichugia": "Giá Klook rẻ nhất 30 ngày tháng 12/2026 là 631,9 HKD, đối tác Tripadvisor 785–968 HKD. Không phải giá mùa xuân.",
+    "nguon": [
+     {
+      "url": "https://www.klook.com/en-HK/hotels/detail/439368-iclub-mong-kok-hotel/",
+      "ten": "Klook"
+     },
+     {
+      "url": "https://www.trip.com/hotels/hong-kong-hotel-detail-33482773/iclub-mong-kok-hotel/review.html",
+      "ten": "Trip.com"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "dorsettmk",
+    "ten": "Dorsett Mongkok",
+    "muc": "vua",
+    "khu": "Mong Kok (phía ga Olympic)",
+    "mtr": "Olympic",
+    "phutdibo": 7,
+    "hkd_dem": [
+     630,
+     630
+    ],
+    "vnd_dem": [
+     2129000,
+     2129000
+    ],
+    "diem": "8,5/10 Trip.com (3.950 đánh giá)",
+    "nhanxet": "Đáng tiền, nhưng đi bộ ra khu chợ Mong Kok hơi xa.",
+    "ghichugia": "Giá 'từ' trên trang của khách sạn. Giá thật thường cao hơn. Giá mùa xuân không tìm thấy. Từng có xe đưa đón miễn phí, chưa xác nhận còn chạy.",
+    "nguon": [
+     {
+      "url": "https://www.mongkok.dorsetthotels.com/",
+      "ten": "Dorsett Mongkok"
+     },
+     {
+      "url": "https://www.trip.com/hotels/hong-kong-hotel-detail-436874/dorsett-mongkok-hong-kong/",
+      "ten": "Trip.com"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "official"
+   },
+   {
+    "id": "luxemanor",
+    "ten": "The Luxe Manor",
+    "muc": "vua",
+    "khu": "Tsim Sha Tsui (đường Kimberley)",
+    "mtr": "Tsim Sha Tsui",
+    "phutdibo": null,
+    "hkd_dem": [
+     1030,
+     1130
+    ],
+    "vnd_dem": [
+     3481000,
+     3819000
+    ],
+    "diem": "8,8/10 TravelDeals (3.435 đánh giá)",
+    "nhanxet": "Vị trí và phục vụ được chấm 9,6, trong khi độ sạch thấp nhất, 8,1.",
+    "ghichugia": "Trung vị giá phòng 2 người mà TravelDeals ghi cho tháng 4 và tháng 5/2027, quy từ USD. Không rõ đã gồm 13% thuế phí chưa.",
+    "usd_goc": [
+     133,
+     146
+    ],
+    "nguon": [
+     {
+      "url": "https://traveldeals.com/stays/hong-kong/the-luxe-manor",
+      "ten": "TravelDeals"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "dorsettwc",
+    "ten": "Dorsett Wanchai",
+    "muc": "vua",
+    "khu": "Wan Chai, sát Causeway Bay",
+    "mtr": null,
+    "phutdibo": null,
+    "hkd_dem": [
+     740,
+     990
+    ],
+    "vnd_dem": [
+     2501000,
+     3346000
+    ],
+    "diem": "8,2/10 TravelDeals (4.069 đánh giá)",
+    "nhanxet": "Hợp với người muốn ở đảo Hong Kong mà không trả giá Central. Điểm vị trí 9,2.",
+    "ghichugia": "Trung vị giá phòng 2 người mà TravelDeals ghi cho tháng 4 và tháng 5/2027, quy từ USD. Không rõ đã gồm 13% thuế phí chưa. Klook tháng 12/2026: 108,95 USD.",
+    "usd_goc": [
+     96,
+     128
+    ],
+    "nguon": [
+     {
+      "url": "https://traveldeals.com/stays/hong-kong/dorsett-wanchai-hong-kong",
+      "ten": "TravelDeals"
+     },
+     {
+      "url": "https://www.klook.com/en-US/hotels/detail/286844-dorsett-wanchai-hong-kong/",
+      "ten": "Klook"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "salisbury",
+    "ten": "The Salisbury – YMCA of Hong Kong",
+    "muc": "vua",
+    "khu": "Tsim Sha Tsui, sát bến cảng",
+    "mtr": "Tsim Sha Tsui",
+    "phutdibo": null,
+    "hkd_dem": [
+     1096,
+     1166
+    ],
+    "vnd_dem": [
+     3704000,
+     3941000
+    ],
+    "diem": "Không tìm thấy điểm trung bình",
+    "nhanxet": "Vị trí nhìn ra cảng thuộc hàng đắt nhất thành phố mà giá vẫn vừa phải. Phòng nhìn cảng đắt hơn hẳn.",
+    "ghichugia": "Giá rẻ nhất 30 ngày trên Klook tháng 11/2026. Không phải giá mùa xuân.",
+    "nguon": [
+     {
+      "url": "https://www.klook.com/en-HK/hotels/detail/249690-the-salisbury--ymca-of-hong-kong/",
+      "ten": "Klook"
+     },
+     {
+      "url": "https://salisbury-ymca-hong-kong-hotel-kowloon.h-rez.com/",
+      "ten": "H-rez"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "royalplaza",
+    "ten": "Royal Plaza Hotel",
+    "muc": "thoaimai",
+    "khu": "Mong Kok",
+    "mtr": "Mong Kok East",
+    "phutdibo": null,
+    "hkd_dem": [
+     1530,
+     1960
+    ],
+    "vnd_dem": [
+     5171000,
+     6625000
+    ],
+    "diem": "9,0/10 TravelDeals (6.415 đánh giá)",
+    "nhanxet": "Khách sạn 5 sao giữa khu bình dân, phục vụ được chấm 9,9. Tên ga gần nhất chưa có nguồn, cần kiểm tra lại.",
+    "ghichugia": "Trung vị giá phòng 2 người mà TravelDeals ghi cho tháng 4 và tháng 5/2027, quy từ USD. Không rõ đã gồm 13% thuế phí chưa.",
+    "usd_goc": [
+     197,
+     253
+    ],
+    "nguon": [
+     {
+      "url": "https://traveldeals.com/stays/hong-kong/royal-plaza-hotel",
+      "ten": "TravelDeals"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "cordis",
+    "ten": "Cordis, Hong Kong",
+    "muc": "thoaimai",
+    "khu": "Mong Kok",
+    "mtr": "Mong Kok",
+    "phutdibo": null,
+    "hkd_dem": [
+     1340,
+     2090
+    ],
+    "vnd_dem": [
+     4529000,
+     7064000
+    ],
+    "diem": "9,3/10 Trip.com",
+    "nhanxet": "Có lối thẳng ra ga MTR, sang mà vẫn ở giữa chợ búa.",
+    "ghichugia": "Từ 173 USD tới mức thường gặp 269 USD. Trip.com bản Hong Kong ghi trung bình từ 3.539 HKD, lệch hẳn các nguồn khác.",
+    "usd_goc": [
+     173,
+     269
+    ],
+    "nguon": [
+     {
+      "url": "https://www.trip.com/hotels/hong-kong-hotel-detail-344939/cordis-hong-kong/",
+      "ten": "Trip.com"
+     },
+     {
+      "url": "https://hoteloz.org/reviews/cordis-hong-kong-review/",
+      "ten": "Hotel Oz"
+     },
+     {
+      "url": "https://helloaxel.com/en/hotels/hong-kong/cordis-hong-kong-1318883",
+      "ten": "Axel"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "hyattcentric",
+    "ten": "Hyatt Centric Victoria Harbour",
+    "muc": "thoaimai",
+    "khu": "North Point",
+    "mtr": "North Point",
+    "phutdibo": null,
+    "hkd_dem": [
+     1350,
+     2780
+    ],
+    "vnd_dem": [
+     4563000,
+     9396000
+    ],
+    "diem": "9,2/10 Trip.com",
+    "nhanxet": "Ngắm cảng từ phía yên tĩnh hơn. Muốn đi chơi Cửu Long phải qua cảng.",
+    "ghichugia": "momondo ghi trung bình 174 USD, Trip.com ghi 358 USD.",
+    "usd_goc": [
+     174,
+     358
+    ],
+    "nguon": [
+     {
+      "url": "https://www.trip.com/hotels/hong-kong-hotel-detail-17322049/hotel-vic-on-the-harbour/",
+      "ten": "Trip.com"
+     },
+     {
+      "url": "https://www.momondo.com/hotels/hong-kong/Hyatt-Centric-Victoria-Harbour-Hong-Kong.mhd3903898.ksp",
+      "ten": "momondo"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "hyattregency",
+    "ten": "Hyatt Regency Tsim Sha Tsui",
+    "muc": "thoaimai",
+    "khu": "Tsim Sha Tsui",
+    "mtr": "Tsim Sha Tsui",
+    "phutdibo": null,
+    "hkd_dem": [
+     2910,
+     2910
+    ],
+    "vnd_dem": [
+     9836000,
+     9836000
+    ],
+    "diem": "8,7/10 KAYAK (2.295 đánh giá)",
+    "nhanxet": "Ở ngay TST, tiện mọi thứ, giá không dễ chịu.",
+    "ghichugia": "Số của tháng 4/2027 trên TravelDeals. Tháng 5: không tìm thấy.",
+    "usd_goc": 375,
+    "nguon": [
+     {
+      "url": "https://traveldeals.com/stays/hong-kong/hyatt-regency-hong-kong-tsim-sha-tsui",
+      "ten": "TravelDeals"
+     },
+     {
+      "url": "https://www.kayak.sg/Hong-Kong-Hotels-Hyatt-Regency-Hong-Kong-Tsim-Sha-Tsui.315559.ksp",
+      "ten": "KAYAK"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "explorers",
+    "ten": "Disney Explorers Lodge",
+    "muc": "thoaimai",
+    "khu": "Khu Disneyland, Lantau",
+    "mtr": "Disneyland Resort",
+    "phutdibo": null,
+    "hkd_dem": [
+     1400,
+     2800
+    ],
+    "vnd_dem": [
+     4732000,
+     9464000
+    ],
+    "diem": "Không tìm thấy điểm trung bình",
+    "nhanxet": "Ngủ cạnh công viên một đêm thì vui, ở cả chuyến thì bất tiện vì xa thành phố.",
+    "ghichugia": "TravelDeals ghi khoảng 335 USD (tháng 4) và 343 USD (tháng 5/2027).",
+    "nguon": [
+     {
+      "url": "https://yourdisney.asia/hongkongdisneyland/hong-kong-disneyland-hotel-guide/",
+      "ten": "Your Disney Asia"
+     },
+     {
+      "url": "https://traveldeals.com/stays/hong-kong/disney-explorers-lodge",
+      "ten": "TravelDeals"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   }
+  ],
+  "thuephi": [
+   {
+    "id": "hat",
+    "ten": "Thuế lưu trú 3%",
+    "phantram": 3,
+    "ghichu": "Thu lại từ 1/1/2025, áp cho cả khách sạn lẫn nhà nghỉ, tính trên tiền phòng chưa gồm phí phục vụ. Nơi có dưới 10 phòng được miễn.",
+    "nguon": [
+     {
+      "url": "https://www.ird.gov.hk/eng/faq/hatq.htm",
+      "ten": "Cục Thuế Hong Kong (IRD)"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "official"
+   },
+   {
+    "id": "phucvu",
+    "ten": "Phí phục vụ 10%",
+    "phantram": 10,
+    "ghichu": "Phổ biến ở khách sạn, không chắc áp dụng ở hostel. Nhớ xem giá đã gồm 13% chưa.",
+    "nguon": [
+     {
+      "url": "https://www.best-luxury-hotels-guide.com/blog/hotel-guides/hong-kong-hotel-tax-and-service-charge",
+      "ten": "Best Luxury Hotels Guide"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   }
+  ],
+  "canhbao": [
+   {
+    "ten": "ibis Hong Kong Central & Sheung Wan",
+    "ghichu": "Có trang đưa tin tòa nhà đã được mua để cải tạo thành ký túc xá sinh viên (tháng 9/2026), nên không đưa vào danh sách.",
+    "nguon": [
+     {
+      "url": "https://helloaxel.com/en/hotels/hong-kong/ibis-hong-kong-central-and-sheung-wan-1219499",
+      "ten": "Axel"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   }
+  ],
+  "matbang": {
+   "ten": "Giá phòng điển hình theo Klook (8/2025–7/2026)",
+   "hkd": {
+    "binhdan": 359,
+    "tieuchuan": 499,
+    "caocap": 858,
+    "sang": 1481
+   },
+   "nguon": [
+    {
+     "url": "https://www.klook.com/en-HK/hotels/city/2-hong-kong-hotels/",
+     "ten": "Klook"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  }
+ },
+ "dilai": {
+  "sanbay": [
+   {
+    "id": "ael_kowloon",
+    "ten": "Airport Express, sân bay – ga Kowloon",
+    "hkd": 105,
+    "vnd": 355000,
+    "loai": "tau",
+    "ghichu": "Giá Octopus hoặc thẻ chạm. Vé QR 115, khứ hồi QR 195 HKD. Thời gian chạy: chưa xác nhận được.",
+    "nguon": [
+     {
+      "url": "https://www.mtr.com.hk/en/customer/tickets/tf_index.html",
+      "ten": "MTR"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "official"
+   },
+   {
+    "id": "ael_hongkong",
+    "ten": "Airport Express, sân bay – ga Hong Kong (Central)",
+    "hkd": 120,
+    "vnd": 406000,
+    "loai": "tau",
+    "ghichu": "Vé QR 130 HKD. Tới ga Tsing Yi là 73 HKD.",
+    "nguon": [
+     {
+      "url": "https://www.mtr.com.hk/en/customer/tickets/tf_index.html",
+      "ten": "MTR"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "official"
+   },
+   {
+    "id": "a21",
+    "ten": "Xe buýt A21, sân bay – Mong Kok – Yau Ma Tei – Jordan – TST",
+    "hkd": 34.6,
+    "vnd": 117000,
+    "loai": "buyt",
+    "ghichu": "Rẻ bằng một phần ba tàu, thả gần cửa khách sạn dọc đường Nathan. Vé xe buýt sân bay không tăng trong đợt 3/1/2027.",
+    "nguon": [
+     {
+      "url": "https://www.hzmb.gov.hk/en/local-public.html",
+      "ten": "Cổng cầu HZMB"
+     },
+     {
+      "url": "https://66121010.com/en/airport-transport-comparison/",
+      "ten": "So sánh xe sân bay 2026"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "a11",
+    "ten": "Xe buýt A11, sân bay – Central – Wan Chai – Causeway Bay",
+    "hkd": 41.9,
+    "vnd": 142000,
+    "loai": "buyt",
+    "nguon": [
+     {
+      "url": "https://66121010.com/en/airport-transport-comparison/",
+      "ten": "So sánh xe sân bay 2026"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "t2",
+    "ten": "Nhà ga T2",
+    "ghichu": "Từ giữa 2026 T2 mở lại để làm thủ tục đi cho 15 hãng, trong đó có HK Express và Hong Kong Airlines. Airport Express mở cửa hai bên cho cả T1 và T2. Lúc đến vẫn ra ở T1.",
+    "nguon": [
+     {
+      "url": "https://www.hkexpress.com/Plan/Travel/HKIA-T2",
+      "ten": "HK Express"
+     },
+     {
+      "url": "https://www.hongkongairport.com/en/media-centre/news-stories-updates/HKIA_T2_Departure",
+      "ten": "Sân bay Hong Kong"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "official"
+   }
+  ],
+  "the": [
+   {
+    "id": "octopus_dukhach",
+    "ten": "Thẻ Octopus du khách (thẻ cứng)",
+    "hkd": 39,
+    "vnd": 132000,
+    "coc": 0,
+    "ghichu": "Không có tiền cọc và chưa có tiền bên trong, phải nạp thêm. Tiền thẻ không hoàn, số dư thì hoàn được.",
+    "nguon": [
+     {
+      "url": "https://www.octopus.com.hk/en/consumer/tourist/choices/index.html",
+      "ten": "Octopus"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "official"
+   },
+   {
+    "id": "octopus_iphone",
+    "ten": "Octopus trên iPhone hoặc Apple Watch",
+    "hkd": 50,
+    "vnd": 169000,
+    "coc": 50,
+    "ghichu": "Cọc 50 HKD, hoàn qua ứng dụng Octopus cho du khách. Tiền về tài khoản có thể mất 6–8 tuần.",
+    "nguon": [
+     {
+      "url": "https://www.octopus.com.hk/en/consumer/tourist/apple-pay/index.html",
+      "ten": "Octopus"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "official"
+   }
+  ],
+  "mtr": [
+   {
+    "id": "tst_disney",
+    "ten": "Tsim Sha Tsui – Disneyland Resort",
+    "hkd": 22.2,
+    "vnd": 75000,
+    "phut": "35–45",
+    "ghichu": "Vé lẻ 25,5. Các blog ghi từ 18,9 đến 25 HKD. Đổi tàu ở Lai King và Sunny Bay.",
+    "nguon": [
+     {
+      "url": "https://hkutilitymap.com/en/mtr-fare/tsim-sha-tsui",
+      "ten": "HK Utility Map"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "tst_central",
+    "ten": "Tsim Sha Tsui – Central",
+    "hkd": 10.6,
+    "vnd": 36000,
+    "phut": null,
+    "ghichu": "Đi Star Ferry rẻ hơn và đẹp hơn.",
+    "nguon": [
+     {
+      "url": "https://hkutilitymap.com/en/mtr-fare/tsim-sha-tsui",
+      "ten": "HK Utility Map"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "tst_mongkok",
+    "ten": "Tsim Sha Tsui – Mong Kok",
+    "hkd": 5.9,
+    "vnd": 20000,
+    "phut": null,
+    "nguon": [
+     {
+      "url": "https://hkutilitymap.com/en/mtr-fare/tsim-sha-tsui",
+      "ten": "HK Utility Map"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "tst_cwb",
+    "ten": "Tsim Sha Tsui – Causeway Bay",
+    "hkd": 13.2,
+    "vnd": 45000,
+    "phut": null,
+    "nguon": [
+     {
+      "url": "https://hkutilitymap.com/en/mtr-fare/tsim-sha-tsui",
+      "ten": "HK Utility Map"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "central_cwb",
+    "ten": "Central – Causeway Bay",
+    "hkd": 5.9,
+    "vnd": 20000,
+    "phut": null,
+    "nguon": [
+     {
+      "url": "https://hkutilitymap.com/en/mtr-fare/central",
+      "ten": "HK Utility Map"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "tst_tungchung",
+    "ten": "Tsim Sha Tsui (hoặc Mong Kok) – Tung Chung",
+    "hkd": 18.7,
+    "vnd": 63000,
+    "phut": null,
+    "nguon": [
+     {
+      "url": "https://hkutilitymap.com/en/mtr-fare/tung-chung",
+      "ten": "HK Utility Map"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "central_tungchung",
+    "ten": "Central – Tung Chung",
+    "hkd": 24.3,
+    "vnd": 82000,
+    "phut": null,
+    "nguon": [
+     {
+      "url": "https://hkutilitymap.com/en/mtr-fare/tung-chung",
+      "ten": "HK Utility Map"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "tungchung_disney",
+    "ten": "Tung Chung – Disneyland Resort",
+    "hkd": 15.9,
+    "vnd": 54000,
+    "phut": null,
+    "nguon": [
+     {
+      "url": "https://hkutilitymap.com/en/mtr-fare/tung-chung",
+      "ten": "HK Utility Map"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "tst_ssp",
+    "ten": "Tsim Sha Tsui – Sham Shui Po",
+    "hkd": null,
+    "vnd": null,
+    "phut": null,
+    "ghichu": "Không tìm thấy giá vé.",
+    "nguon": [],
+    "ngay": "2026-12-31",
+    "dotin": "estimate"
+   },
+   {
+    "id": "tst_diamondhill",
+    "ten": "Tsim Sha Tsui – Diamond Hill",
+    "hkd": null,
+    "vnd": null,
+    "phut": null,
+    "ghichu": "Không tìm thấy. Để hình dung: Lok Fu – Tsim Sha Tsui là 9,2 HKD.",
+    "nguon": [],
+    "ngay": "2026-12-31",
+    "dotin": "estimate"
+   }
+  ],
+  "trongpho": [
+   {
+    "id": "starferry",
+    "ten": "Star Ferry, Tsim Sha Tsui – Central",
+    "hkd": {
+     "ngaythuong": 6,
+     "cuoituan": 8.3
+    },
+    "vnd": {
+     "ngaythuong": 20000,
+     "cuoituan": 28000
+    },
+    "loai": "pha",
+    "ghichu": "Giá tầng trên áp dụng từ 25/1/2027. Trước đó là 5 và 6,5 HKD.",
+    "nguon": [
+     {
+      "url": "https://www.dimsumdaily.hk/government-approves-moderated-star-ferry-fare-rise-taking-effect-in-january-2027/",
+      "ten": "Dimsum Daily"
+     },
+     {
+      "url": "https://nglobenews.com/en/article/hong-kong-star-ferry-fare-increase-jan-2027-2026-10-21",
+      "ten": "N Globe"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "tram",
+    "ten": "Xe điện hai tầng ding ding",
+    "hkd": 3.3,
+    "vnd": 11000,
+    "loai": "tram",
+    "ghichu": "Đồng giá từ 12/5/2025. Không thấy tin tăng giá trong 2026.",
+    "nguon": [
+     {
+      "url": "https://www.hktramways.com/media/files/press-releases/20250211_PR_Fare%20Adjustment.pdf",
+      "ten": "Hong Kong Tramways"
+     },
+     {
+      "url": "https://www.scmp.com/news/hong-kong/education/article/3305709/hong-kong-tram-fares-rise-may-12-adults-paying-10-more",
+      "ten": "SCMP"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "official"
+   },
+   {
+    "id": "peaktram",
+    "ten": "Peak Tram khứ hồi",
+    "hkd": 116,
+    "vnd": 392000,
+    "loai": "tram",
+    "ghichu": "Một chiều 82. Combo khứ hồi kèm Sky Terrace 428 là 182 HKD. Combo buổi sáng, lên trước 12 giờ, là 155 HKD. Chạy 7:30–23:00.",
+    "nguon": [
+     {
+      "url": "https://webstore.thepeak.com.hk/ticket-detail?id=783&lang=en_us",
+      "ten": "The Peak"
+     },
+     {
+      "url": "https://www.hk-victoria-peak.com/entrance-fees",
+      "ten": "HK Victoria Peak"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "bus15",
+    "ten": "Xe buýt 15, Central – The Peak",
+    "hkd": 13,
+    "vnd": 44000,
+    "loai": "buyt",
+    "phut": "30–47",
+    "ghichu": "Giá trước 3/1/2027. Citybus được tăng bình quân 9% từ ngày đó, giá mới của tuyến 15 không tìm thấy (ước khoảng 14 HKD).",
+    "nguon": [
+     {
+      "url": "https://kongride.hk/en/busroute/ctb/15/central-exchange-square-to-the-peak/",
+      "ten": "Kongride"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "bus6",
+    "ten": "Xe buýt 6X, Central – Stanley",
+    "hkd": 11.7,
+    "vnd": 40000,
+    "loai": "buyt",
+    "phut": "35–64",
+    "ghichu": "Tuyến 6 là 11,4 HKD. Đều là giá trước đợt tăng 3/1/2027.",
+    "nguon": [
+     {
+      "url": "https://hkbus.app/en/route/6x-1-central-(exchange-square)-stanley-market",
+      "ten": "HK Bus ETA"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "bus9",
+    "ten": "Xe buýt 9, Shau Kei Wan – Dragon's Back – Shek O",
+    "hkd": 9.4,
+    "vnd": 32000,
+    "loai": "buyt",
+    "phut": "15–30",
+    "ghichu": "Giá trước 3/1/2027. Có nguồn ghi 7,2 hoặc 8,5–10 HKD.",
+    "nguon": [
+     {
+      "url": "https://www.hong-kong-island.com/shek-o-beach-hong-kong",
+      "ten": "Hong Kong Island"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "tangbuyt",
+    "ten": "Xe buýt tăng giá từ 3/1/2027",
+    "ghichu": "Tăng bình quân: KMB 7,3%, Citybus nội thành 9%, New Lantao Bus 8,5%. Xe buýt sân bay của Citybus giữ nguyên.",
+    "nguon": [
+     {
+      "url": "https://www.thestandard.com.hk/news/article/350772/Hong-Kong-approves-bus-fare-increases-of-up-to-9-percent-starting-in-2027",
+      "ten": "The Standard"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   }
+  ],
+  "lantau": [
+   {
+    "id": "np360",
+    "ten": "Cáp treo Ngong Ping 360 khứ hồi, cabin thường",
+    "hkd": 295,
+    "vnd": 997000,
+    "loai": "captreo",
+    "ghichu": "Cabin đáy kính 365, Crystal+ 545, một chiều cabin thường 205 HKD. Mở 10:00–18:00, trang tiếng Nhật ghi cuối tuần 9:00–18:30. Lịch bảo trì 2027: không tìm thấy (năm 2026 có nguồn ghi nghỉ 2–21/6). Xem lại trang chính thức trước khi mua.",
+    "nguon": [
+     {
+      "url": "https://www.np360.com.hk/en/tickets-promotions/tickets-tours/cable-car-tickets",
+      "ten": "Ngong Ping 360"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "official"
+   },
+   {
+    "id": "nlb11",
+    "ten": "Xe buýt 11, Tung Chung – Tai O",
+    "hkd": {
+     "ngaythuong": 14,
+     "cuoituan": 23.3
+    },
+    "vnd": {
+     "ngaythuong": 47000,
+     "cuoituan": 79000
+    },
+    "loai": "buyt",
+    "ghichu": "Giá trước 3/1/2027, sau đó tăng bình quân 8,5%.",
+    "nguon": [
+     {
+      "url": "https://hongkongngongpingcablecar.com/blog/how-much-does-it-cost-to-go-to-lantau-island/",
+      "ten": "Hong Kong Ngong Ping Cable Car"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "nlb21",
+    "ten": "Xe buýt 21, Ngong Ping – Tai O",
+    "hkd": {
+     "ngaythuong": 7.9,
+     "cuoituan": 19.2
+    },
+    "vnd": {
+     "ngaythuong": 27000,
+     "cuoituan": 65000
+    },
+    "loai": "buyt",
+    "phut": 20,
+    "ghichu": "Nguồn khác ghi 7,6 và 17,6. Giá trước 3/1/2027.",
+    "nguon": [
+     {
+      "url": "https://hongkongngongpingcablecar.com/blog/how-much-does-it-cost-to-go-to-lantau-island/",
+      "ten": "Hong Kong Ngong Ping Cable Car"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "nlb23",
+    "ten": "Xe buýt 23, Tung Chung – Ngong Ping",
+    "hkd": {
+     "ngaythuong": 20.4,
+     "cuoituan": 37
+    },
+    "vnd": {
+     "ngaythuong": 69000,
+     "cuoituan": 125000
+    },
+    "loai": "buyt",
+    "ghichu": "Phương án thay cáp treo khi gió to hoặc bảo trì. Giá trước 3/1/2027.",
+    "nguon": [
+     {
+      "url": "https://hongkongngongpingcablecar.com/blog/how-much-does-it-cost-to-go-to-lantau-island/",
+      "ten": "Hong Kong Ngong Ping Cable Car"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   }
+  ],
+  "dao": [
+   {
+    "id": "lamma",
+    "ten": "Phà Central (bến 4) – Yung Shue Wan, đảo Lamma",
+    "hkd": {
+     "ngaythuong": 24.9,
+     "cuoituan": 34.7
+    },
+    "vnd": {
+     "ngaythuong": 84000,
+     "cuoituan": 117000
+    },
+    "loai": "pha",
+    "phut": 30,
+    "ghichu": "Giá một chiều, áp dụng từ 1/4/2026. 'Cuối tuần' là Chủ nhật và ngày lễ.",
+    "nguon": [
+     {
+      "url": "https://hkkf.com.hk/en/timetables/central-to-yung-shue-wan/",
+      "ten": "HKKF"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "official"
+   },
+   {
+    "id": "cheungchau_cham",
+    "ten": "Phà thường Central (bến 5) – Cheung Chau",
+    "hkd": {
+     "ngaythuong": 16.7,
+     "cuoituan": 24.8
+    },
+    "vnd": {
+     "ngaythuong": 56000,
+     "cuoituan": 84000
+    },
+    "loai": "pha",
+    "phut": null,
+    "ghichu": "Giá một chiều.",
+    "nguon": [
+     {
+      "url": "https://nextferry.online/en/hk/ccct/",
+      "ten": "NextFerry"
+     },
+     {
+      "url": "https://www.thestandard.com.hk/news/article/328288/Cheung-Chau-residents-flag-substantial-hike-as-fares-adjusted-on-six-ferry-routes",
+      "ten": "The Standard"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "cheungchau_nhanh",
+    "ten": "Phà nhanh Central (bến 5) – Cheung Chau",
+    "hkd": {
+     "ngaythuong": 32.9,
+     "cuoituan": 47.6
+    },
+    "vnd": {
+     "ngaythuong": 111000,
+     "cuoituan": 161000
+    },
+    "loai": "pha",
+    "phut": null,
+    "ghichu": "Giá một chiều.",
+    "nguon": [
+     {
+      "url": "https://nextferry.online/en/hk/ccct/",
+      "ten": "NextFerry"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   }
+  ],
+  "macau": [
+   {
+    "id": "turbojet",
+    "ten": "Phà TurboJET Hong Kong – Macau, hạng phổ thông",
+    "hkd": {
+     "ngaythuong": 194,
+     "cuoituan": 212,
+     "dem": 242
+    },
+    "vnd": {
+     "ngaythuong": 656000,
+     "cuoituan": 717000,
+     "dem": 818000
+    },
+    "loai": "pha",
+    "ghichu": "Một chiều, từ 25/4/2026. Cotai Water Jet 192 và 209 HKD.",
+    "nguon": [
+     {
+      "url": "https://www.macaupostdaily.com/news/28008",
+      "ten": "Macau Post Daily"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   },
+   {
+    "id": "hzmbus",
+    "ten": "Xe buýt qua cầu HZMB",
+    "hkd": {
+     "ngay": 65,
+     "dem": 70
+    },
+    "vnd": {
+     "ngay": 220000,
+     "dem": 237000
+    },
+    "loai": "buyt",
+    "phut": "35–45",
+    "ghichu": "Rẻ nhất để sang Macau, chạy 24 giờ, nhưng phải tự ra cửa khẩu gần sân bay. Người Việt cần tự kiểm tra điều kiện nhập cảnh Macau và loại visa Hong Kong vào nhiều lần.",
+    "nguon": [
+     {
+      "url": "https://www.10life.com/en/blog/hzmbus-guide",
+      "ten": "10Life"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   }
+  ],
+  "esim": [
+   {
+    "id": "esim_klook",
+    "ten": "eSIM Klook 5 ngày, 15GB tốc độ cao mỗi ngày",
+    "usd": 13.93,
+    "vnd": 365000,
+    "ghichu": "Nomad khoảng 18 USD, Airalo không giới hạn 5 ngày 19–29,5 USD tùy nguồn.",
+    "nguon": [
+     {
+      "url": "https://therighttour.com/guides/best-hong-kong-esim",
+      "ten": "The Right Tour"
+     }
+    ],
+    "ngay": "2026-12-31",
+    "dotin": "reported"
+   }
+  ]
+ },
+ "diem": [
+  {
+   "id": "disneyland",
+   "ten": "Hong Kong Disneyland",
+   "lat": 22.3133,
+   "lng": 114.0433,
+   "gio": "Thường mở 9:30–10:30, đóng 20:30–21:30. Lịch tháng 4–5/2027: không tìm thấy",
+   "hkd": 669,
+   "vnd": 2261000,
+   "thoiluong_phut": 600,
+   "luc_dep": "Thứ Ba đến thứ Năm, tới trước giờ mở cửa",
+   "vui": "Khu Frozen có làng Arendelle như bước vào phim. Từ nửa đầu 2027 dự kiến có thêm sân khấu Pixar ở Toy Story Land.",
+   "mtr": "Disneyland Resort",
+   "trongnha": "ngoai",
+   "ghichu": "Vé 1 ngày người lớn có 4 mức theo ngày: 669, 759, 849, 939 HKD. Từ 11/11/2026 phải chọn ngày khi mua. Ngày 27/10/2026 màn pháo hoa Momentous diễn lúc 20:30. Một nguồn nói đóng cửa thứ Tư nhưng nguồn khác bác bỏ, xem lịch chính thức.",
+   "nhom": "batbuoc",
+   "nguon": [
+    {
+     "url": "https://hongkongtravel.com/disneyland/",
+     "ten": "Hong Kong Travel – vé 2026–27"
+    },
+    {
+     "url": "https://ropedropplanner.com/hkdl/hong_kong_disneyland/hours",
+     "ten": "Rope Drop Planner"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Hong_Kong_Disneyland",
+     "ten": "Wikipedia – Disneyland"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "starferry",
+   "ten": "Phà Star Ferry",
+   "lat": 22.294,
+   "lng": 114.1686,
+   "gio": "Giờ chạy: chưa kiểm tra",
+   "hkd": 6,
+   "vnd": 20000,
+   "thoiluong_phut": 30,
+   "luc_dep": "Lúc hoàng hôn",
+   "vui": "Chuyến du thuyền rẻ nhất thế giới theo kiểu dân mình: vài chục nghìn mà ngắm trọn cảng Victoria.",
+   "mtr": "Tsim Sha Tsui",
+   "trongnha": "mai",
+   "ghichu": "Cuối tuần 8,3 HKD. Tọa độ là bến Tsim Sha Tsui; bến Central ở 22.2872, 114.1611.",
+   "nhom": "bieutuong",
+   "nguon": [
+    {
+     "url": "https://www.dimsumdaily.hk/government-approves-moderated-star-ferry-fare-rise-taking-effect-in-january-2027/",
+     "ten": "Dimsum Daily"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Star_Ferry_Pier,_Tsim_Sha_Tsui",
+     "ten": "Wikipedia – bến Star Ferry TST"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "avenueofstars",
+   "ten": "Đại lộ Ngôi sao và tượng Lý Tiểu Long",
+   "lat": 22.2931,
+   "lng": 114.1748,
+   "gio": "Cả ngày lẫn đêm",
+   "hkd": 0,
+   "vnd": 0,
+   "thoiluong_phut": 60,
+   "luc_dep": "Chiều tối, lúc nhà cao tầng lên đèn",
+   "vui": "Bắt chước thế võ của tượng Lý Tiểu Long để chụp ảnh, ai cũng làm nên khỏi ngại.",
+   "mtr": "Tsim Sha Tsui / East Tsim Sha Tsui",
+   "trongnha": "ngoai",
+   "ghichu": "Màn trình diễn ánh sáng Symphony of Lights đã diễn đêm cuối ngày 18/11/2026 và không còn nữa. Sau này chỉ có các đợt trình chiếu theo mùa, lịch xuân 2027 chưa thấy công bố.",
+   "nhom": "bieutuong",
+   "nguon": [
+    {
+     "url": "https://www.nomadotravel.app/en/attractions/avenue-of-stars",
+     "ten": "Nomado"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Avenue_of_Stars,_Hong_Kong",
+     "ten": "Wikipedia – Avenue of Stars"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "peak",
+   "ten": "Đỉnh Victoria (The Peak)",
+   "lat": 22.2715,
+   "lng": 114.1498,
+   "gio": "Peak Tram 7:30–23:00, Sky Terrace 428 8:30–22:00",
+   "hkd": 116,
+   "vnd": 392000,
+   "thoiluong_phut": 150,
+   "luc_dep": "Lên trước hoàng hôn chừng một tiếng",
+   "vui": "Tàu leo dốc đến mức nhà cửa ngoài cửa sổ trông như đang đổ nghiêng.",
+   "mtr": "Central rồi đi bộ hoặc xe buýt 15",
+   "trongnha": "ngoai",
+   "ghichu": "Kèm Sky Terrace là 182 HKD. Tiết kiệm thì đi xe buýt 15 (13 HKD trước 3/1/2027) và ngắm ở các điểm miễn phí. Trời mù thì đừng lên.",
+   "nhom": "bieutuong",
+   "nguon": [
+    {
+     "url": "https://www.thepeak.com.hk/en/the-peak-experience/the-peak-tram",
+     "ten": "The Peak"
+    },
+    {
+     "url": "https://www.hk-victoria-peak.com/entrance-fees",
+     "ten": "HK Victoria Peak"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Peak_Tower",
+     "ten": "Wikipedia – Peak Tower"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "escalator",
+   "ten": "Thang cuốn Central – Mid-Levels",
+   "lat": 22.2837,
+   "lng": 114.1548,
+   "gio": "Xuống 6:00–10:00, lên 10:30–24:00",
+   "hkd": 0,
+   "vnd": 0,
+   "thoiluong_phut": 45,
+   "luc_dep": "Sau 10:30 để được chở lên",
+   "vui": "Cả một con phố đi thang cuốn thay đi bộ, chỉ việc đứng yên và nhìn vào cửa sổ các quán.",
+   "mtr": "Central / Sheung Wan",
+   "trongnha": "mai",
+   "ghichu": "Tọa độ là một điểm trên tuyến dài.",
+   "nhom": "phoco",
+   "nguon": [
+    {
+     "url": "https://pmq.org.hk/access/?lang=en",
+     "ten": "PMQ"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Central%E2%80%93Mid-Levels_escalator",
+     "ten": "Wikipedia – thang cuốn Central"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "taikwun",
+   "ten": "Tai Kwun, đồn cảnh sát và nhà tù cũ",
+   "lat": 22.2813,
+   "lng": 114.154,
+   "gio": "8:00–23:00, phòng trưng bày thường 11:00–19:00",
+   "hkd": 0,
+   "vnd": 0,
+   "thoiluong_phut": 90,
+   "luc_dep": "Chiều hoặc trời mưa",
+   "vui": "Vào phòng giam thật chụp ảnh rồi ra sân uống cà phê, đi tù kiểu này ai cũng muốn.",
+   "mtr": "Central",
+   "trongnha": "ca_hai",
+   "ghichu": "",
+   "nhom": "phoco",
+   "nguon": [
+    {
+     "url": "https://www.citybreakgeek.com/hong-kong/tai-kwun-and-pmq-guide/",
+     "ten": "CityBreakGeek"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Tai_Kwun",
+     "ten": "Wikipedia – Tai Kwun"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "pmq",
+   "ten": "PMQ",
+   "lat": 22.2834,
+   "lng": 114.1519,
+   "gio": "Khuôn viên 7:00–23:00, cửa hàng khoảng 11:00–20:00",
+   "hkd": 0,
+   "vnd": 0,
+   "thoiluong_phut": 45,
+   "luc_dep": "Chiều",
+   "vui": "Khu nhà ở cũ của cảnh sát nay toàn cửa hàng thiết kế nhỏ, dễ rỗng ví.",
+   "mtr": "Central / Sheung Wan",
+   "trongnha": "trong",
+   "ghichu": "Giờ mở cửa mỗi nguồn một khác.",
+   "nhom": "phoco",
+   "nguon": [
+    {
+     "url": "https://www.citybreakgeek.com/hong-kong/tai-kwun-and-pmq-guide/",
+     "ten": "CityBreakGeek"
+    },
+    {
+     "url": "https://mapcarta.com/W242554453",
+     "ten": "Mapcarta – PMQ"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "dingding",
+   "ten": "Xe điện ding ding",
+   "lat": 22.2776,
+   "lng": 114.1729,
+   "gio": "Giờ chạy: chưa kiểm tra",
+   "hkd": 3.3,
+   "vnd": 11000,
+   "thoiluong_phut": 60,
+   "luc_dep": "Ngoài giờ tan tầm",
+   "vui": "Leo tầng hai, ngồi hàng ghế đầu, đi xuyên thành phố với giá hơn chục nghìn.",
+   "mtr": "Wan Chai, hoặc dọc bờ bắc đảo Hong Kong",
+   "trongnha": "mai",
+   "ghichu": "Tọa độ mượn ga MTR Wan Chai làm mốc lên xe gần đúng, vì đây là cả một tuyến.",
+   "nhom": "bieutuong",
+   "nguon": [
+    {
+     "url": "https://www.scmp.com/news/hong-kong/education/article/3305709/hong-kong-tram-fares-rise-may-12-adults-paying-10-more",
+     "ten": "SCMP"
+    },
+    {
+     "url": "https://mapcarta.com/26254536",
+     "ten": "Mapcarta – ga Wan Chai"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "monster",
+   "ten": "Monster Building (tòa nhà quái vật)",
+   "lat": 22.2842,
+   "lng": 114.2123,
+   "gio": "Không có giờ chính thức, là khu dân cư",
+   "hkd": 0,
+   "vnd": 0,
+   "thoiluong_phut": 30,
+   "luc_dep": "Sáng sớm hoặc trưa ngày thường",
+   "vui": "Đứng giữa sân nhìn lên như lọt vào phim Transformers.",
+   "mtr": "Quarry Bay / Tai Koo",
+   "trongnha": "ngoai",
+   "ghichu": "Quy định chụp ảnh mâu thuẫn: có trang nói cấm chụp trong sân, khách đến tháng 7/2026 nói chụp được. Nhớ nói nhỏ, không trèo bục, không drone, không chân máy. Tên ga gần nhất chưa đối chiếu nguồn.",
+   "nhom": "songao",
+   "nguon": [
+    {
+     "url": "https://www.cestee.com/destination/hong-kong/monster-building",
+     "ten": "Cestee"
+    },
+    {
+     "url": "https://rove.me/to/hong-kong/quarry-bay-monster-building",
+     "ten": "Rove.me"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Monster_Building",
+     "ten": "Wikipedia – Monster Building"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "choihung",
+   "ten": "Khu nhà cầu vồng Choi Hung",
+   "lat": 22.335,
+   "lng": 114.2067,
+   "gio": "Không có giờ chính thức, là khu dân cư",
+   "hkd": 0,
+   "vnd": 0,
+   "thoiluong_phut": 40,
+   "luc_dep": "Chiều nắng đẹp",
+   "vui": "Sân bóng rổ bảy sắc cầu vồng, mặc đồ trơn màu lên ảnh nổi nhất.",
+   "mtr": "Choi Hung",
+   "trongnha": "ngoai",
+   "ghichu": "Khu này sẽ bị phá để xây lại, đợt đầu dự kiến từ 2028. Sân bóng chưa có ngày đóng, nên đi 2027 là còn kịp.",
+   "nhom": "songao",
+   "nguon": [
+    {
+     "url": "https://www.staycationhk.co/must-visit-attractions/choi-hung-estate-basketball-court/",
+     "ten": "Staycation HK"
+    },
+    {
+     "url": "https://www.thestandard.com.hk/news/article/67382/Demolition-details-of-Choi-Hung-Estate-bared",
+     "ten": "The Standard"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Choi_Hung_Estate",
+     "ten": "Wikipedia – Choi Hung Estate"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "ladies",
+   "ten": "Chợ Quý Bà (Ladies' Market)",
+   "lat": 22.3175,
+   "lng": 114.1709,
+   "gio": "Khoảng 11:00–23:30",
+   "hkd": 0,
+   "vnd": 0,
+   "thoiluong_phut": 75,
+   "luc_dep": "Tối",
+   "vui": "Sân tập mặc cả: cứ trả nửa giá rồi làm mặt lạnh quay đi.",
+   "mtr": "Mong Kok",
+   "trongnha": "ngoai",
+   "ghichu": "",
+   "nhom": "cho",
+   "nguon": [
+    {
+     "url": "https://roamchinatravel.com/posts/destinations/hong-kong-night-markets-guide/",
+     "ten": "Roam China Travel"
+    },
+    {
+     "url": "https://mapcarta.com/W880780511",
+     "ten": "Mapcarta – Ladies Market"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "goldfish",
+   "ten": "Phố cá vàng",
+   "lat": 22.3232,
+   "lng": 114.1698,
+   "gio": "Giờ: không tìm thấy, tùy từng cửa hàng",
+   "hkd": 0,
+   "vnd": 0,
+   "thoiluong_phut": 30,
+   "luc_dep": "Chiều",
+   "vui": "Hàng trăm túi nước treo cá lủng lẳng như tranh treo tường biết bơi.",
+   "mtr": "Prince Edward",
+   "trongnha": "ngoai",
+   "ghichu": "",
+   "nhom": "cho",
+   "nguon": [
+    {
+     "url": "https://www.discoverhongkong.com/eng/place-to-go/travel.guide-goldfish-market.html",
+     "ten": "Discover Hong Kong"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Goldfish_Street",
+     "ten": "Wikipedia – Goldfish Street"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "flower",
+   "ten": "Chợ hoa Mong Kok",
+   "lat": 22.3252,
+   "lng": 114.172,
+   "gio": "Giờ: không tìm thấy",
+   "hkd": 0,
+   "vnd": 0,
+   "thoiluong_phut": 30,
+   "luc_dep": "Sáng",
+   "vui": "Thơm nức cả phố, ngay cạnh là vườn chim các cụ xách lồng đi dạo.",
+   "mtr": "Prince Edward",
+   "trongnha": "ngoai",
+   "ghichu": "",
+   "nhom": "cho",
+   "nguon": [
+    {
+     "url": "https://www.discoverhongkong.com/eng/place-to-go/travel.guide-flower-market.html",
+     "ten": "Discover Hong Kong"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q7212592",
+     "ten": "Wikidata – Flower Market Road"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "sneaker",
+   "ten": "Phố giày Fa Yuen",
+   "lat": 22.3177,
+   "lng": 114.1715,
+   "gio": "Giờ: không tìm thấy",
+   "hkd": 0,
+   "vnd": 0,
+   "thoiluong_phut": 45,
+   "luc_dep": "Chiều tối",
+   "vui": "Một con phố toàn giày thể thao, đi hết phố là mỏi chân đúng nghĩa cần giày mới.",
+   "mtr": "Mong Kok",
+   "trongnha": "ca_hai",
+   "ghichu": "",
+   "nhom": "cho",
+   "nguon": [
+    {
+     "url": "https://www.discoverhongkong.com/eng/place-to-go/travel.guide-sneakers-street.html",
+     "ten": "Discover Hong Kong"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Fa_Yuen_Street",
+     "ten": "Wikipedia – Fa Yuen Street"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "temple",
+   "ten": "Chợ đêm Temple Street",
+   "lat": 22.3059,
+   "lng": 114.1699,
+   "gio": "Dọn hàng từ 14:00–16:00, vui nhất 18:30–23:00",
+   "hkd": 0,
+   "vnd": 0,
+   "thoiluong_phut": 90,
+   "luc_dep": "Sau 19 giờ",
+   "vui": "Vừa ăn vừa có thầy bói ngồi sẵn chờ phán duyên số.",
+   "mtr": "Jordan / Yau Ma Tei",
+   "trongnha": "ngoai",
+   "ghichu": "Giờ mở cửa mỗi nguồn một khác.",
+   "nhom": "cho",
+   "nguon": [
+    {
+     "url": "https://www.temple-street-night-market.hk/hong-kong-night-markets-complete-guide",
+     "ten": "Temple Street Night Market"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Temple_Street,_Hong_Kong",
+     "ten": "Wikipedia – Temple Street"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "ssp",
+   "ten": "Sham Shui Po và chợ trời Apliu",
+   "lat": 22.3303,
+   "lng": 114.1621,
+   "gio": "Khoảng 10:30–21:00",
+   "hkd": 0,
+   "vnd": 0,
+   "thoiluong_phut": 90,
+   "luc_dep": "Trưa đến chiều",
+   "vui": "Bán từ bóng đèn, băng cassette tới thứ không ai biết là gì. Đói thì quanh đây toàn quán ngon rẻ.",
+   "mtr": "Sham Shui Po",
+   "trongnha": "ngoai",
+   "ghichu": "",
+   "nhom": "cho",
+   "nguon": [
+    {
+     "url": "https://www.trip.com/travel-guide/attraction/hong-kong/apliu-street-flea-market-10523784/",
+     "ten": "Trip.com"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Apliu_Street",
+     "ten": "Wikipedia – Apliu Street"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "wongtaisin",
+   "ten": "Đền Wong Tai Sin (Hoàng Đại Tiên)",
+   "lat": 22.3425,
+   "lng": 114.1936,
+   "gio": "7:30–16:30",
+   "hkd": 0,
+   "vnd": 0,
+   "thoiluong_phut": 60,
+   "luc_dep": "Sáng",
+   "vui": "Lắc ống thẻ xin xăm xem năm nay có được tăng lương không.",
+   "mtr": "Wong Tai Sin",
+   "trongnha": "ngoai",
+   "ghichu": "Mùng 1 và rằm mở tới 21:00. Nhiều trang vẫn ghi 7:00–17:30.",
+   "nhom": "tamlinh",
+   "nguon": [
+    {
+     "url": "https://chinasurvivalkit.com/blog/wong-tai-sin-temple-hong-kong-guide",
+     "ten": "China Survival Kit"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q1116359",
+     "ten": "Wikidata"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "chilin",
+   "ten": "Ni viện Chi Lin và vườn Nan Lian",
+   "lat": 22.3391,
+   "lng": 114.2048,
+   "gio": "Chùa 9:00–16:30, vườn 7:00–21:00",
+   "hkd": 0,
+   "vnd": 0,
+   "thoiluong_phut": 75,
+   "luc_dep": "Sáng hoặc cuối chiều",
+   "vui": "Vườn cổ kiểu nhà Đường nằm lọt giữa rừng chung cư, chụp góc nào cũng như phim cổ trang.",
+   "mtr": "Diamond Hill",
+   "trongnha": "ngoai",
+   "ghichu": "",
+   "nhom": "tamlinh",
+   "nguon": [
+    {
+     "url": "https://hktemplegifts.com/pages/chi-lin-nunnery-nan-lian-garden-visit-guide",
+     "ten": "HK Temple Gifts"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Nan_Lian_Garden",
+     "ten": "Wikipedia – Nan Lian Garden"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "bigbuddha",
+   "ten": "Đại Phật Thiên Đàn và cáp treo Ngong Ping",
+   "lat": 22.2541,
+   "lng": 113.9051,
+   "gio": "Tượng Phật 10:00–17:30, cáp treo 10:00–18:00",
+   "hkd": 295,
+   "vnd": 997000,
+   "thoiluong_phut": 240,
+   "luc_dep": "Sáng ngày thường",
+   "vui": "268 bậc thang, vừa leo vừa hối hận bữa dim sum. Lên tới nơi thì quên hết.",
+   "mtr": "Tung Chung",
+   "trongnha": "ngoai",
+   "ghichu": "Leo tượng miễn phí, 295 HKD là vé cáp treo khứ hồi. Gió to cáp treo dừng thì đi xe buýt 23. Lịch bảo trì 2027 chưa tìm thấy.",
+   "nhom": "lantau",
+   "nguon": [
+    {
+     "url": "https://www.np360.com.hk/en/tickets-promotions/tickets-tours/cable-car-tickets",
+     "ten": "Ngong Ping 360"
+    },
+    {
+     "url": "https://www.hongkong-trip.com/guides/tian-tan-big-buddha-guide/",
+     "ten": "Hong Kong Trip"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Tian_Tan_Buddha",
+     "ten": "Wikipedia – Đại Phật"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "taio",
+   "ten": "Làng chài Tai O",
+   "lat": 22.2544,
+   "lng": 113.8642,
+   "gio": "Cả ngày, thuyền du ngoạn khoảng 10:30–17:00",
+   "hkd": 50,
+   "vnd": 169000,
+   "thoiluong_phut": 120,
+   "luc_dep": "Chiều",
+   "vui": "Nhà sàn trên nước, mùi mắm tôm chào khách từ bến xe. Cá heo hồng thì phải có duyên mới gặp.",
+   "mtr": "Tung Chung rồi xe buýt 11, hoặc xe 21 từ Ngong Ping",
+   "trongnha": "ngoai",
+   "ghichu": "Vào làng miễn phí, khoảng 50 HKD là tiền thuyền, có nơi ghi 25–40.",
+   "nhom": "lantau",
+   "nguon": [
+    {
+     "url": "https://discoveringhongkong.info/destinations/tai-o/",
+     "ten": "Discovering Hong Kong"
+    },
+    {
+     "url": "https://www.tripadvisor.com/Attraction_Review-g294217-d17376451-Reviews-Tai_O_Boat_Excursion-Hong_Kong.html",
+     "ten": "Tripadvisor"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Tai_O",
+     "ten": "Wikipedia – Tai O"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "mplus",
+   "ten": "Bảo tàng M+",
+   "lat": 22.3008,
+   "lng": 114.1592,
+   "gio": "10:00–18:00, thứ Sáu tới 22:00, nghỉ thứ Hai",
+   "hkd": 190,
+   "vnd": 642000,
+   "thoiluong_phut": 150,
+   "luc_dep": "Trời mưa hoặc tối thứ Sáu",
+   "vui": "Mặt tiền là một màn hình khổng lồ hắt sáng ra cảng.",
+   "mtr": "Kowloon / Austin",
+   "trongnha": "trong",
+   "ghichu": "",
+   "nhom": "baotang",
+   "nguon": [
+    {
+     "url": "https://www.staycationhk.co/must-visit-attractions/is-the-m-plus-museum-worth-it/",
+     "ten": "Staycation HK"
+    },
+    {
+     "url": "https://mapcarta.com/W549702815",
+     "ten": "Mapcarta – M+"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "palace",
+   "ten": "Bảo tàng Cố Cung Hong Kong",
+   "lat": 22.3021,
+   "lng": 114.1556,
+   "gio": "10:00–18:00, thứ Sáu, thứ Bảy và ngày lễ tới 20:00, nghỉ thứ Ba",
+   "hkd": 70,
+   "vnd": 237000,
+   "thoiluong_phut": 120,
+   "luc_dep": "Trời mưa",
+   "vui": "Xem đồ của vua mà không phải bay tới Bắc Kinh.",
+   "mtr": "Kowloon / Austin",
+   "trongnha": "trong",
+   "ghichu": "Triển lãm đặc biệt về Con đường Tơ lụa tới 5/5/2027 vé 150 HKD.",
+   "nhom": "baotang",
+   "nguon": [
+    {
+     "url": "https://chinasurvivalkit.com/blog/hong-kong-palace-museum-guide",
+     "ten": "China Survival Kit"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Hong_Kong_Palace_Museum",
+     "ten": "Wikipedia – Bảo tàng Cố Cung"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "dragonsback",
+   "ten": "Đường leo núi Dragon's Back",
+   "lat": 22.2357,
+   "lng": 114.2437,
+   "gio": "Tự do",
+   "hkd": 0,
+   "vnd": 0,
+   "thoiluong_phut": 180,
+   "luc_dep": "Sáng sớm, trời quang",
+   "vui": "Đi trên sống lưng rồng ngắm biển hai bên, xong lao thẳng xuống bãi tắm.",
+   "mtr": "Shau Kei Wan rồi xe buýt 9",
+   "trongnha": "ngoai",
+   "ghichu": "Đi hết khoảng 8,5km mất 3–3,5 giờ, bản ngắn 1,5–2 giờ. Tránh ngày mưa giông.",
+   "nhom": "thiennhien",
+   "nguon": [
+    {
+     "url": "https://www.hongkong-trip.com/guides/dragons-back-hike-guide/",
+     "ten": "Hong Kong Trip"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Dragon%27s_Back",
+     "ten": "Wikipedia – Dragon's Back"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "sheko",
+   "ten": "Bãi biển Shek O",
+   "lat": 22.2288,
+   "lng": 114.2509,
+   "gio": "Tự do",
+   "hkd": 0,
+   "vnd": 0,
+   "thoiluong_phut": 120,
+   "luc_dep": "Chiều",
+   "vui": "Làng biển sơn màu kẹo, hợp để ngồi duỗi chân sau khi leo Dragon's Back.",
+   "mtr": "Shau Kei Wan rồi xe buýt 9",
+   "trongnha": "ngoai",
+   "ghichu": "",
+   "nhom": "thiennhien",
+   "nguon": [
+    {
+     "url": "https://www.hong-kong-island.com/shek-o-beach-hong-kong",
+     "ten": "Hong Kong Island"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Shek_O_Beach",
+     "ten": "Wikipedia – Shek O Beach"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "stanley",
+   "ten": "Chợ và bờ biển Stanley",
+   "lat": 22.2188,
+   "lng": 114.212,
+   "gio": "Chợ khoảng 10:00–18:30",
+   "hkd": 0,
+   "vnd": 0,
+   "thoiluong_phut": 150,
+   "luc_dep": "Ngày thường",
+   "vui": "Ngồi tầng hai xe buýt uốn theo vách biển còn hay hơn tàu lượn.",
+   "mtr": "Central rồi xe buýt 6 hoặc 6X",
+   "trongnha": "ca_hai",
+   "ghichu": "Giờ chợ chỉ có một nguồn.",
+   "nhom": "thiennhien",
+   "nguon": [
+    {
+     "url": "https://hk-stanley-market.com/fees",
+     "ten": "HK Stanley Market"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Stanley_Market",
+     "ten": "Wikipedia – Stanley Market"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "lamma",
+   "ten": "Đảo Lamma",
+   "lat": 22.2263,
+   "lng": 114.1088,
+   "gio": "Phà ban ngày",
+   "hkd": 24.9,
+   "vnd": 84000,
+   "thoiluong_phut": 300,
+   "luc_dep": "Sáng ngày thường",
+   "vui": "Đảo không có ô tô. Đi bộ xuyên đảo, giữa đường có tào phớ, cuối đường có hải sản.",
+   "mtr": "Hong Kong / Central, bến phà số 4",
+   "trongnha": "ngoai",
+   "ghichu": "Giá là phà một chiều ngày thường. Đường từ Yung Shue Wan sang Sok Kwu Wan mất 1–1,5 giờ.",
+   "nhom": "dao",
+   "nguon": [
+    {
+     "url": "https://hkkf.com.hk/en/timetables/central-to-yung-shue-wan/",
+     "ten": "HKKF"
+    },
+    {
+     "url": "https://www.hktour.hk/lamma-island-guide/",
+     "ten": "HK Tour"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Yung_Shue_Wan_Ferry_Pier",
+     "ten": "Wikipedia – bến Yung Shue Wan"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "cheungchau",
+   "ten": "Đảo Cheung Chau",
+   "lat": 22.2086,
+   "lng": 114.0284,
+   "gio": "Phà ban ngày",
+   "hkd": 16.7,
+   "vnd": 56000,
+   "thoiluong_phut": 300,
+   "luc_dep": "Ngày thường",
+   "vui": "Quê hương lễ hội leo tháp bánh bao, chung kết diễn ra lúc nửa đêm.",
+   "mtr": "Hong Kong / Central, bến phà số 5",
+   "trongnha": "ngoai",
+   "ghichu": "Giá là phà thường một chiều. Lễ hội bánh bao 2027 dự kiến 10–14/5, rước chính 13/5, chưa có công bố chính thức.",
+   "nhom": "dao",
+   "nguon": [
+    {
+     "url": "https://nextferry.online/en/hk/ccct/",
+     "ten": "NextFerry"
+    },
+    {
+     "url": "https://www.cheung-chau.com/bun-festival",
+     "ten": "Cheung Chau"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Cheung_Chau_Ferry_Pier",
+     "ten": "Wikipedia – bến Cheung Chau"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "kaitak",
+   "ten": "Kai Tak: sân vận động, AIRSIDE và công viên đường băng",
+   "lat": 22.3225,
+   "lng": 114.1971,
+   "gio": "Khu công cộng mở tự do",
+   "hkd": 0,
+   "vnd": 0,
+   "thoiluong_phut": 120,
+   "luc_dep": "Chiều tối",
+   "vui": "Đi dạo ngay trên đường băng của sân bay từng khiến phi công toát mồ hôi.",
+   "mtr": "Kai Tak / Sung Wong Toi",
+   "trongnha": "ca_hai",
+   "ghichu": "",
+   "nhom": "moi",
+   "nguon": [
+    {
+     "url": "https://www.kkday.com/en-hk/destination/hk-kowloon-city-qide",
+     "ten": "KKday"
+    },
+    {
+     "url": "https://www.kaitaksportspark.com.hk/events-tickets",
+     "ten": "Kai Tak Sports Park"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Kai_Tak_Sports_Park",
+     "ten": "Wikipedia – Kai Tak Sports Park"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "lionrock",
+   "ten": "Núi Sư Tử (Lion Rock)",
+   "lat": 22.3531,
+   "lng": 114.1871,
+   "gio": "Tự do",
+   "hkd": 0,
+   "vnd": 0,
+   "thoiluong_phut": 210,
+   "luc_dep": "Chiều, nhưng xuống trước khi tối",
+   "vui": "Leo lên đầu sư tử nhìn cả Cửu Long bên dưới. Dốc thật, không đùa.",
+   "mtr": "Wong Tai Sin",
+   "trongnha": "ngoai",
+   "ghichu": "Các nguồn ghi 2,5–4 giờ, độ khó vừa, nhiều bậc và đá.",
+   "nhom": "thiennhien",
+   "nguon": [
+    {
+     "url": "https://www.hongkong-trip.com/guides/lion-rock-hike-guide/",
+     "ten": "Hong Kong Trip"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Lion_Rock",
+     "ten": "Wikipedia – Lion Rock"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "walledcity",
+   "ten": "Công viên Cửu Long Thành Trại",
+   "lat": 22.3319,
+   "lng": 114.19,
+   "gio": "Khoảng 6:30–23:00",
+   "hkd": 0,
+   "vnd": 0,
+   "thoiluong_phut": 75,
+   "luc_dep": "Chiều",
+   "vui": "Nơi từng là khu ổ chuột dày đặc nhất hành tinh, nay là vườn cây kiểu Giang Nam.",
+   "mtr": "Sung Wong Toi",
+   "trongnha": "ca_hai",
+   "ghichu": "Có triển lãm bối cảnh phim miễn phí theo Trip.com, nhưng chưa xác nhận còn mở vào xuân 2027. Tên ga gần nhất chưa đối chiếu nguồn.",
+   "nhom": "lichsu",
+   "nguon": [
+    {
+     "url": "https://hk.trip.com/guide/en/kowloon+walled+city+park.html",
+     "ten": "Trip.com"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Kowloon_Walled_City_Park",
+     "ten": "Wikipedia – Kowloon Walled City Park"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "ocean",
+   "ten": "Triển lãm Meet the Ocean, Bảo tàng Khoa học",
+   "lat": null,
+   "lng": null,
+   "gio": "Đến hết 14/4/2027, bảo tàng nghỉ thứ Năm",
+   "hkd": 50,
+   "vnd": 169000,
+   "thoiluong_phut": 90,
+   "luc_dep": "Trời mưa",
+   "vui": "Đứng giữa màn chiếu 180 độ cho cá voi bơi qua đầu.",
+   "mtr": "Tsim Sha Tsui / Hung Hom",
+   "trongnha": "trong",
+   "ghichu": "Chỉ kịp nếu đi trước 15/4/2027. Thứ Tư còn 30 HKD. Tọa độ: không tìm thấy, địa chỉ số 2 đường Science Museum.",
+   "nhom": "moi",
+   "nguon": [
+    {
+     "url": "https://hk.science.museum/en/web/scm/exhibition/ocean2026.html",
+     "ten": "Bảo tàng Khoa học Hong Kong"
+    },
+    {
+     "url": "https://openholidays.hk/article/68676/hong-kong-science-museum-ocean-immersive-exhibition",
+     "ten": "Open Holidays"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  }
+ ],
+ "an": [
+  {
+   "id": "timhowan",
+   "ten": "Tim Ho Wan",
+   "mon": "Dim sum, bánh bao xá xíu nướng",
+   "diachi": "9–11 Fuk Wing Street, Sham Shui Po",
+   "lat": 22.3291,
+   "lng": 114.1664,
+   "hkd_nguoi": [
+    80,
+    150
+   ],
+   "vnd_nguoi": [
+    270000,
+    507000
+   ],
+   "gio": "Khoảng 10:00–22:00, cuối tuần từ 9:00",
+   "meo": "Tránh 12:00–14:00 cuối tuần, lúc đó có thể chờ 30–60 phút.",
+   "mtr": "Sham Shui Po",
+   "con_mo": "Có nguồn ghi còn bán trong 2026",
+   "ghichu": "Các nguồn ghi từ 50 đến 155 HKD/người.",
+   "nguon": [
+    {
+     "url": "https://guide.michelin.com/us/en/hong-kong-region/hong-kong/restaurant/tim-ho-wan-sham-shui-po",
+     "ten": "Michelin Guide"
+    },
+    {
+     "url": "https://www.hongkong-trip.com/guides/michelin-cheap-eats-hong-kong/",
+     "ten": "Hong Kong Trip"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "onedimsum",
+   "ten": "One Dim Sum",
+   "mon": "Dim sum bình dân",
+   "diachi": "209A Tung Choi Street, Prince Edward",
+   "lat": 22.3255,
+   "lng": 114.1692,
+   "hkd_nguoi": [
+    70,
+    150
+   ],
+   "vnd_nguoi": [
+    237000,
+    507000
+   ],
+   "gio": "Khoảng 9:30–23:00, cuối tuần từ 9:00",
+   "meo": "Không nhận đặt chỗ. Cuối tuần tới trước 9 giờ.",
+   "mtr": "Prince Edward",
+   "con_mo": "Có nguồn ghi còn bán trong 2026",
+   "ghichu": "",
+   "nguon": [
+    {
+     "url": "https://autoreserve.com/en/restaurants/kSjgx6JWGmpFfML2nMTd",
+     "ten": "AutoReserve"
+    },
+    {
+     "url": "https://www.hongkong-trip.com/guides/michelin-cheap-eats-hong-kong/",
+     "ten": "Hong Kong Trip"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "kams",
+   "ten": "Kam's Roast Goose",
+   "mon": "Ngỗng quay",
+   "diachi": "226 Hennessy Road, Wan Chai",
+   "lat": 22.2778,
+   "lng": 114.1756,
+   "hkd_nguoi": [
+    100,
+    275
+   ],
+   "vnd_nguoi": [
+    338000,
+    930000
+   ],
+   "gio": "11:30–21:30",
+   "meo": "Đến khoảng 14:30–17:30 dễ có bàn. Cuối tuần có thể chờ 1–2 tiếng.",
+   "mtr": "Wan Chai",
+   "con_mo": "Có nguồn ghi còn bán trong 2026",
+   "ghichu": "Cơm ngỗng dưới 100 HKD. Ăn 1/4 con cùng món phụ cho hai người khoảng 400–550, chưa gồm 10% phục vụ.",
+   "nguon": [
+    {
+     "url": "https://guide.michelin.com/us/en/hong-kong-region/hong-kong/restaurant/kam-s-roast-goose",
+     "ten": "Michelin Guide"
+    },
+    {
+     "url": "https://hkexpatclub.com/kams-roast-goose-wan-chai-michelin-guide/",
+     "ten": "HK Expat Club"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "yatlok",
+   "ten": "Yat Lok",
+   "mon": "Ngỗng quay, bún ngỗng",
+   "diachi": "34–38 Stanley Street, Central",
+   "lat": 22.2825,
+   "lng": 114.1553,
+   "hkd_nguoi": [
+    80,
+    220
+   ],
+   "vnd_nguoi": [
+    270000,
+    744000
+   ],
+   "gio": "Khoảng 10:00–20:30",
+   "meo": "Đi lệch giờ trưa vì quán nhỏ, thường phải ngồi ghép.",
+   "mtr": "Central",
+   "con_mo": "Có nguồn ghi còn bán trong 2026",
+   "ghichu": "Nguồn mâu thuẫn về ngày nghỉ (có nơi ghi nghỉ Chủ nhật). Nửa con khoảng 280 HKD.",
+   "nguon": [
+    {
+     "url": "https://guide.michelin.com/us/en/hong-kong-region/hong-kong/restaurant/yat-lok",
+     "ten": "Michelin Guide"
+    },
+    {
+     "url": "https://maptrip.ai/hongkong/poi/yat-lok-roast-goose",
+     "ten": "MapTrip"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "makmankee",
+   "ten": "Mak Man Kee",
+   "mon": "Mì hoành thánh tôm",
+   "diachi": "51 Parkes Street, Jordan",
+   "lat": 22.3047,
+   "lng": 114.1706,
+   "hkd_nguoi": [
+    45,
+    60
+   ],
+   "vnd_nguoi": [
+    152000,
+    203000
+   ],
+   "gio": "12:00–00:30",
+   "meo": "Tô nhỏ, ăn như bữa xế. Hợp ghé trước hoặc sau chợ Temple Street.",
+   "mtr": "Jordan",
+   "con_mo": "Có nguồn ghi còn bán trong 2026",
+   "ghichu": "",
+   "nguon": [
+    {
+     "url": "https://guide.michelin.com/us/en/hong-kong-region/hong-kong/restaurant/mak-man-kee",
+     "ten": "Michelin Guide"
+    },
+    {
+     "url": "https://yumchanow.com/articles/best-wonton-noodles-hong-kong-2026.html",
+     "ten": "YumChaNow"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "adc",
+   "ten": "Australia Dairy Company",
+   "mon": "Trứng bác, sữa hấp kiểu trà quán",
+   "diachi": "47 Parkes Street, Jordan",
+   "lat": 22.3046,
+   "lng": 114.1706,
+   "hkd_nguoi": [
+    50,
+    100
+   ],
+   "vnd_nguoi": [
+    169000,
+    338000
+   ],
+   "gio": "Khoảng 7:30–22:00, nghỉ thứ Năm",
+   "meo": "Biết sẵn món trước khi ngồi, nhân viên nổi tiếng giục khách. Mang tiền mặt.",
+   "mtr": "Jordan",
+   "con_mo": "Có nguồn ghi còn bán trong 2026",
+   "ghichu": "Giá và ngày nghỉ lấy từ nguồn không mới. Suất sáng gần nhất thấy ghi là 48 HKD.",
+   "nguon": [
+    {
+     "url": "https://en.wikipedia.org/wiki/Australia_Dairy_Company",
+     "ten": "Wikipedia"
+    },
+    {
+     "url": "https://suppersocial.co/hongkong/venue/australia-dairy-company-jordan",
+     "ten": "Supper Social"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "kamwah",
+   "ten": "Kam Wah Cafe",
+   "mon": "Bánh dứa kẹp bơ, trà sữa",
+   "diachi": "47 Bute Street, Prince Edward",
+   "lat": 22.3222,
+   "lng": 114.1697,
+   "hkd_nguoi": [
+    30,
+    60
+   ],
+   "vnd_nguoi": [
+    101000,
+    203000
+   ],
+   "gio": "Khoảng 6:30–22:00 hoặc 23:00",
+   "meo": "Ăn bánh lúc còn nóng để miếng bơ lạnh kịp chảy.",
+   "mtr": "Prince Edward",
+   "con_mo": "Có nguồn ghi còn bán trong 2026",
+   "ghichu": "Riêng bánh bơ 13–18 HKD. Giá cả bữa là ước tính.",
+   "nguon": [
+    {
+     "url": "https://www.tripadvisor.com/Restaurant_Review-g294217-d799832-Reviews-Kam_Wah_Cafe-Hong_Kong.html",
+     "ten": "Tripadvisor"
+    },
+    {
+     "url": "https://fooddrinkdestinations.com/what-to-eat-in-mong-kok-hong-kong/",
+     "ten": "Food Drink Destinations"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "lanfongyuen",
+   "ten": "Lan Fong Yuen",
+   "mon": "Trà sữa vợt tất",
+   "diachi": "2 Gage Street, Central",
+   "lat": 22.2827,
+   "lng": 114.1537,
+   "hkd_nguoi": [
+    25,
+    60
+   ],
+   "vnd_nguoi": [
+    84000,
+    203000
+   ],
+   "gio": "Không tìm thấy giờ",
+   "meo": "Mua mang đi thì khỏi vướng mức tối thiểu khoảng 40 HKD/người khi ngồi trong.",
+   "mtr": "Central",
+   "con_mo": "Có nguồn ghi còn bán trong 2026",
+   "ghichu": "Một cốc 25–28 HKD.",
+   "nguon": [
+    {
+     "url": "https://foodle.pro/restaurants/hong-kong/lan-fong-yuen",
+     "ten": "Foodle"
+    },
+    {
+     "url": "https://hkexpatclub.com/lan-fong-yuen-hong-kong/",
+     "ten": "HK Expat Club"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "taicheong",
+   "ten": "Tai Cheong Bakery",
+   "mon": "Bánh trứng vỏ bánh quy",
+   "diachi": "35 Lyndhurst Terrace, Central",
+   "lat": 22.2826,
+   "lng": 114.1537,
+   "hkd_nguoi": [
+    11,
+    14
+   ],
+   "vnd_nguoi": [
+    37000,
+    47000
+   ],
+   "gio": "Khoảng 7:30–21:00, có nguồn ghi 9:30–19:30",
+   "meo": "Ăn liền khi vừa ra lò, rồi so với Bakehouse để tự phân thắng bại.",
+   "mtr": "Central",
+   "con_mo": "Có nguồn ghi còn bán trong 2026",
+   "ghichu": "Giá một chiếc.",
+   "nguon": [
+    {
+     "url": "https://maps.me/catalog/shops/shop-bakery/tai-chang-bing-jia-tai-cheong-bakery-4611686019523108225/",
+     "ten": "Maps.me"
+    },
+    {
+     "url": "https://www.hongkong-trip.com/guides/best-egg-tarts-hong-kong/",
+     "ten": "Hong Kong Trip"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "bakehouse",
+   "ten": "Bakehouse (Tsim Sha Tsui)",
+   "mon": "Bánh trứng vỏ bột chua",
+   "diachi": "44 Hankow Road, Tsim Sha Tsui",
+   "lat": 22.2978,
+   "lng": 114.1711,
+   "hkd_nguoi": [
+    12.5,
+    14
+   ],
+   "vnd_nguoi": [
+    42000,
+    47000
+   ],
+   "gio": "8:00–21:00",
+   "meo": "Chỉ bán mang đi. Buổi chiều hay hết bánh, nên ghé sớm.",
+   "mtr": "Tsim Sha Tsui",
+   "con_mo": "Có nguồn ghi còn bán trong 2026",
+   "ghichu": "Giá một chiếc.",
+   "nguon": [
+    {
+     "url": "https://www.bakehouse.hk/locations",
+     "ten": "Bakehouse"
+    },
+    {
+     "url": "https://hkexpatclub.com/bakehouse-hong-kong-guide/",
+     "ten": "HK Expat Club"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "leekeungkee",
+   "ten": "Lee Keung Kee North Point Egg Waffles",
+   "mon": "Bánh trứng gà non (egg waffle)",
+   "diachi": "178 Nathan Road, Tsim Sha Tsui",
+   "lat": null,
+   "lng": null,
+   "hkd_nguoi": [
+    28,
+    28
+   ],
+   "vnd_nguoi": [
+    95000,
+    95000
+   ],
+   "gio": "Mở từ 11:00, giờ đóng mỗi nguồn một khác",
+   "meo": "Chọn vị nguyên bản, đợi nguội một phút cho giòn.",
+   "mtr": "Tsim Sha Tsui / Jordan",
+   "con_mo": "Có nguồn ghi còn bán trong 2026",
+   "ghichu": "Tọa độ: không tìm thấy. Một phần 28 HKD theo đánh giá tháng 4/2026.",
+   "nguon": [
+    {
+     "url": "https://wanderlog.com/place/details/119933/lee-keung-kee-north-point-egg-waffles",
+     "ten": "Wanderlog"
+    },
+    {
+     "url": "https://www.openrice.com/en/hongkong/r-%E5%88%A9%E5%BC%B7%E8%A8%98%E5%8C%97%E8%A7%92%E9%9B%9E%E8%9B%8B%E4%BB%94-north-point-hong-kong-style-r10742/reviews",
+     "ten": "OpenRice"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "cheunghingkee",
+   "ten": "Cheung Hing Kee",
+   "mon": "Bánh bao chiên nước kiểu Thượng Hải",
+   "diachi": "48 Lock Road, Tsim Sha Tsui",
+   "lat": 22.2977,
+   "lng": 114.1716,
+   "hkd_nguoi": [
+    35,
+    60
+   ],
+   "vnd_nguoi": [
+    118000,
+    203000
+   ],
+   "gio": "Khoảng 9:00–21:00",
+   "meo": "Cắn một lỗ nhỏ húp nước trước, cắn mạnh là bắn vào người bên cạnh.",
+   "mtr": "Tsim Sha Tsui",
+   "con_mo": "Có nguồn ghi còn bán trong 2026",
+   "ghichu": "Giá theo thực đơn 2024.",
+   "nguon": [
+    {
+     "url": "https://www.worldofmouth.app/restaurants/cheung-hing-kee-shanghai-pan-fried-buns",
+     "ten": "World of Mouth"
+    },
+    {
+     "url": "https://stancylife.com/en/cheung-hing-kee/",
+     "ten": "Stancy Life"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "hingkee",
+   "ten": "Hing Kee Claypot Rice",
+   "mon": "Cơm niêu",
+   "diachi": "15 Temple Street, Yau Ma Tei",
+   "lat": 22.3114,
+   "lng": 114.17,
+   "hkd_nguoi": [
+    75,
+    120
+   ],
+   "vnd_nguoi": [
+    254000,
+    406000
+   ],
+   "gio": "13:30–15:30 và 17:30–24:00 theo Instagram của quán",
+   "meo": "Tới sát giờ mở tối. Đợi cơm chín thì gọi bánh hàu chiên ăn trước.",
+   "mtr": "Yau Ma Tei",
+   "con_mo": "Có nguồn ghi còn bán trong 2026",
+   "ghichu": "Giờ mở cửa mỗi nguồn một khác. Món bánh hàu là gợi ý, chưa đối chiếu thực đơn.",
+   "nguon": [
+    {
+     "url": "https://autoreserve.com/en/restaurants/MvyQgpjPC3uMVofoZLS1",
+     "ten": "AutoReserve"
+    },
+    {
+     "url": "https://www.temple-street-night-market.hk/temple-street-clay-pot-rice-complete-guide",
+     "ten": "Temple Street Night Market"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "oimansang",
+   "ten": "Oi Man Sang",
+   "mon": "Món xào quán vỉa hè (dai pai dong)",
+   "diachi": "1 Shek Kip Mei Street, Sham Shui Po",
+   "lat": 22.3266,
+   "lng": 114.1622,
+   "hkd_nguoi": [
+    110,
+    200
+   ],
+   "vnd_nguoi": [
+    372000,
+    676000
+   ],
+   "gio": "Khoảng 16:00–23:30",
+   "meo": "Đi nhóm để gọi nhiều món. Chỉ nhận tiền mặt.",
+   "mtr": "Sham Shui Po",
+   "con_mo": "Có nguồn ghi còn bán trong 2026",
+   "ghichu": "",
+   "nguon": [
+    {
+     "url": "https://www.tatlerasia.com/dining/oi-man-sang-hong-kong",
+     "ten": "Tatler Asia"
+    },
+    {
+     "url": "https://en.kowloonvibes.com/hong-kong/article/food/dai-pai-dongs-guide/",
+     "ten": "Kowloon Vibes"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "kungwo",
+   "ten": "Kung Wo Beancurd Factory",
+   "mon": "Tào phớ, đậu phụ nhồi chiên",
+   "diachi": "118 Pei Ho Street, Sham Shui Po",
+   "lat": 22.3311,
+   "lng": 114.1636,
+   "hkd_nguoi": [
+    11,
+    70
+   ],
+   "vnd_nguoi": [
+    37000,
+    237000
+   ],
+   "gio": "Khoảng 7:00–21:00",
+   "meo": "Tào phớ rắc đường vàng, ăn tráng miệng sau Tim Ho Wan là vừa.",
+   "mtr": "Sham Shui Po",
+   "con_mo": "Chưa chắc: OpenRice và Trip.com hiện nhãn đóng cửa, các nguồn khác vẫn ghi mở. Kiểm tra trước khi đi.",
+   "ghichu": "Một bát tào phớ 11–14 HKD.",
+   "nguon": [
+    {
+     "url": "https://guide.michelin.com/us/en/hong-kong-region/hong-kong/restaurant/kung-wo-tofu",
+     "ten": "Michelin Guide"
+    },
+    {
+     "url": "https://danielfooddiary.com/2026/03/02/kungwobeancurd/",
+     "ten": "Daniel's Food Diary"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  },
+  {
+   "id": "kaukee",
+   "ten": "Kau Kee",
+   "mon": "Mì gầu bò hầm",
+   "diachi": "21 Gough Street, Central",
+   "lat": 22.2843,
+   "lng": 114.1525,
+   "hkd_nguoi": [
+    70,
+    100
+   ],
+   "vnd_nguoi": [
+    237000,
+    338000
+   ],
+   "gio": "12:30–22:30, nghỉ Chủ nhật và ngày lễ",
+   "meo": "Đến tầm 14:00–16:00 ngày thường. Mang tiền mặt HKD.",
+   "mtr": "Sheung Wan",
+   "con_mo": "Có nguồn ghi còn bán trong 2026",
+   "ghichu": "Mức tối thiểu 70 HKD/người.",
+   "nguon": [
+    {
+     "url": "https://www.tripadvisor.com/Restaurant_Review-g294217-d795044-Reviews-Kau_Kee_Restaurant-Hong_Kong.html",
+     "ten": "Tripadvisor"
+    },
+    {
+     "url": "https://hkexpatclub.com/kau-kee-beef-brisket-noodles-central-guide/",
+     "ten": "HK Expat Club"
+    }
+   ],
+   "ngay": "2026-12-31",
+   "dotin": "reported"
+  }
+ ],
+ "ngansach": {
+  "ghichu": "Phép cộng của người tổng hợp từ các mục ở trên, chưa gồm visa, bảo hiểm, mua sắm. Hai người chung một phòng, 4 đêm, 5 ngày ăn. Người đi một mình trả trọn phòng, riêng mức tiết kiệm tính giường tập thể 250 HKD/đêm.",
+  "muc": [
+   {
+    "ten": "tietkiem",
+    "mota": "HK Express không ký gửi, hostel, xe A21, Disneyland ngày rẻ, lên Peak và Ngong Ping bằng xe buýt, thuyền Tai O",
+    "vnd": {
+     "vemaybay": 4500000,
+     "khachsan_2nguoi_1phong": 3718000,
+     "an": 4732000,
+     "dilai_hongkong": 946000,
+     "ve_thamquan": 2656000,
+     "esim": 365000,
+     "noibai": 100000
+    },
+    "hkd": {
+     "phong_moi_dem_gom_thue_phi": 550,
+     "an_moi_ngay": 280,
+     "dilai_ca_chuyen": 280,
+     "ve_thamquan": 785.8
+    },
+    "tong_moi_nguoi_vnd": 17017000,
+    "tong_neu_di_mot_minh_vnd": 16679000
+   },
+   {
+    "ten": "vua",
+    "mota": "Hãng có 23kg ký gửi, khách sạn 3–4 sao, Airport Express khứ hồi, Disneyland, Peak có đài ngắm, cáp treo, M+",
+    "vnd": {
+     "vemaybay": 7000000,
+     "khachsan_2nguoi_1phong": 8112000,
+     "an": 7605000,
+     "dilai_hongkong": 1521000,
+     "ve_thamquan": 4820000,
+     "esim": 365000,
+     "noibai": 300000
+    },
+    "hkd": {
+     "phong_moi_dem_gom_thue_phi": 1200,
+     "an_moi_ngay": 450,
+     "dilai_ca_chuyen": 450,
+     "ve_thamquan": 1426
+    },
+    "tong_moi_nguoi_vnd": 29723000,
+    "tong_neu_di_mot_minh_vnd": 37835000
+   },
+   {
+    "ten": "thoaimai",
+    "mota": "Hãng truyền thống giờ đẹp, khách sạn 5 sao, thêm taxi, Disneyland ngày cao điểm kèm một suất Premier Access, cabin kính",
+    "vnd": {
+     "vemaybay": 8500000,
+     "khachsan_2nguoi_1phong": 15548000,
+     "an": 15210000,
+     "dilai_hongkong": 3380000,
+     "ve_thamquan": 7456000,
+     "esim": 498000,
+     "noibai": 600000
+    },
+    "hkd": {
+     "phong_moi_dem_gom_thue_phi": 2300,
+     "an_moi_ngay": 900,
+     "dilai_ca_chuyen": 1000,
+     "ve_thamquan": 2206
+    },
+    "tong_moi_nguoi_vnd": 51192000,
+    "tong_neu_di_mot_minh_vnd": 66740000
+   }
+  ],
+  "nguon": [
+   {
+    "url": "https://fortraveltips.com/travel-tips/rita/hong-kong-travel-budget/",
+    "ten": "For Travel Tips – ngân sách 2026"
+   }
+  ],
+  "ngay": "2026-12-31",
+  "dotin": "estimate"
+ }
+}

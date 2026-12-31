@@ -1,0 +1,33 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ride</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@500;700&display=swap">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#bfe3ee;font:600 14px 'Be Vietnam Pro',system-ui}#st{position:absolute;inset:0;overflow:hidden}canvas{display:block;width:100%;height:100%}#p{position:absolute;left:6px;right:6px;bottom:6px;display:flex;flex-wrap:wrap;gap:4px;z-index:5}#p button{font:inherit;border:0;border-radius:9px;padding:7px 9px;background:#fff}</style>
+<div id="st"><canvas id="c"></canvas></div><div id="p"></div>
+<script src="../vendor/three.min.js"></script><script src="../js/base.js"></script><script src="../js/map.js"></script><script src="../js/ride.js"></script><script src="../js/sfx.js"></script>
+<script>
+/* ?real=1 the real map engine; otherwise a plain stage built on Hk.Map.Geo. ?manual=1 no clock (dev/ride-shot.js drives it) */
+const Q = new URLSearchParams(location.search), cv = document.getElementById('c'), T = THREE, REAL = Q.has('real'), MAN = Q.has('manual');
+window.errors = []; addEventListener('error', e => errors.push(e.message)); addEventListener('unhandledrejection', e => errors.push('' + e.reason));
+function mock() {
+  const G = Hk.Map.Geo; G.geography(); const r = new T.WebGLRenderer({ canvas: cv, antialias: true }), scene = new T.Scene(), camera = new T.PerspectiveCamera(28, 1, .5, 900), L = [];
+  const hemi = new T.HemisphereLight(0xffffff, 0xc9b79c, 1.6), sun = new T.DirectionalLight(0xfff0d8, 2.4); sun.position.set(-50, 90, 40); scene.add(hemi, sun);
+  const g = new T.PlaneGeometry(131, 100, 262, 200).rotateX(-Math.PI / 2).translate(-4.5, 0, 0), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, G.groundY(p.getX(i), p.getZ(i)) || -1); g.computeVertexNormals(); scene.add(new T.Mesh(g, new T.MeshLambertMaterial({ color: 0xb9d98f })));
+  scene.add(new T.Mesh(new T.PlaneGeometry(129, 98).rotateX(-Math.PI / 2).translate(-4.5, 0, 0), new T.MeshLambertMaterial({ color: 0x3bb8d6 }))); G.CARDS.forEach(c => scene.add(new T.Mesh(new T.CylinderGeometry(c.r, c.r, 1.6, 40).translate(c.x, 0, c.z), new T.MeshLambertMaterial({ color: 0xffe08a }))));
+  const COL = { duong: 0x666a77, ray: 0xe23b3b, ong: 0xe23b3b, nhanh: 0x12a3a8, dien: 0x1f9d55, bo: 0xffffff, cap: 0x333333 };
+  for (const e of G.EDGES) { const a = G.nodeAt(e.a), b = G.nodeAt(e.b); if (e.kind === 'bay') continue; const pts = []; for (let i = 0; i <= 20; i++) { const f = i / 20, x = a[0] + (b[0] - a[0]) * f, z = a[1] + (b[1] - a[1]) * f; pts.push(new T.Vector3(x, e.kind === 'cap' ? G.cableY((e.a === 'k0' ? 0 : .5) + f * .5) : G.edgeY(e, x, z, f, e.len || 5) + .06, z)); } const c = new T.CatmullRomCurve3(pts), w = e.kind === 'duong' ? 1 : e.kind === 'cap' ? .04 : .28, tg = new T.TubeGeometry(c, 20, w, 5); if (w > .1) { const q = tg.attributes.position; for (let i = 0; i < q.count; i++) { c.getPointAt(Math.floor(i / 6) / 20, v); q.setY(i, v.y + (q.getY(i) - v.y) * .05); } } scene.add(new T.Mesh(tg, new T.MeshLambertMaterial({ color: COL[e.kind] || 0xffaa00 }))); }
+  const pos = id => { const s = G.SPOT[id]; return new T.Vector3(s[0], G.groundY(s[0], s[1]), s[1]); }; let t = 0;
+  const m = { THREE: T, scene, camera, canvas: cv, pos, path: G.wayPath, groundY: G.groundY, night: 0, follow() {}, on(n, f) { L.push(f); return () => {}; }, setHour(h) { const n = h < 6 || h > 18.5 ? 1 : 0; m.night = n; scene.background = new T.Color(n ? 0x1b2148 : 0xbfe3ee); hemi.intensity = n ? .75 : 1.6; hemi.color.set(n ? 0x8a93e0 : 0xffffff); sun.intensity = n ? .5 : 2.4; }, tick(dt) { t += dt; L.forEach(f => f(dt, t)); }, draw() { r.render(scene, camera); }, info: r.info, resize() { r.setPixelRatio(Math.min(2, devicePixelRatio)); r.setSize(cv.clientWidth, cv.clientHeight, false); camera.aspect = cv.clientWidth / cv.clientHeight; camera.updateProjectionMatrix(); } }; m.setHour(12); m.resize(); return m;
+}
+const v = new T.Vector3(), map = window.map = REAL ? Hk.Map.create(cv, { quality: Q.get('q') || 'high', manual: MAN }) : mock();
+const sfxP = { log: [], play(n) { this.log.push(n); if (!MAN && Hk.Sfx) Hk.Sfx.play(n); }, loop(n) { if (!MAN && Hk.Sfx) Hk.Sfx.loop(n); } };
+const ride = window.ride = Hk.Ride.create(map, sfxP, { canvas: cv, scale: +Q.get('u') || 0, calm: false });
+const H = window.H = { dist: 17, yaw: .6, pitch: .55, rel: 0, fy: 0, cam() { const o = ride.object.position, y = H.yaw + (H.rel ? H.ry : 0), f = H.fov || 28; if (map.camera.fov !== f) { map.camera.fov = f; map.camera.updateProjectionMatrix(); } map.camera.position.set(o.x + Math.sin(y) * Math.cos(H.pitch) * H.dist, o.y + 1.2 + Math.sin(H.pitch) * H.dist, o.z + Math.cos(y) * Math.cos(H.pitch) * H.dist); map.camera.lookAt(o.x, o.y + 1.2 + H.fy, o.z); map.camera.updateMatrixWorld(); },
+  step(dt) { map.tick(dt); H.cam(); } };
+const TRY = window.TRY = { maybay: ['hanoi', 'hkg'], mtr: ['tst', 'central'], tauheo: ['tungchung', 'disney'], aex: ['hkg', 'central'], bus: ['central', 'stanley'], dingding: ['sheungwan', 'causeway'], pha: ['bentst', 'bencentral'], phadao: ['bencentral', 'cheungchau'], leonui: ['gatram', 'peak'], captreo: ['tungchung', 'phat'], taxi: ['tst', 'wts'], dibo: ['tst', 'saotst'], thangcuon: ['central', 'soho'] };
+ride.place('tst');
+if (!MAN) {
+  const bar = document.getElementById('p'), add = (n, f) => { const b = document.createElement('button'); b.textContent = n; b.onclick = () => { if (Hk.Sfx) Hk.Sfx.unlock(); f(); }; bar.append(b); };
+  for (const k in TRY) add(Hk.VEHICLES[k], () => ride.go(k, ...TRY[k])); Hk.Ride.MOODS.forEach(m => add(m, () => ride.emote(m, { say: true }))); let mu = false; add('♪', () => Hk.Sfx.music(mu = !mu)); add('chuỗi', () => ride.legs([{ by: 'maybay', from: 'hanoi', to: 'hkg' }, { by: 'aex', from: 'hkg', to: 'central' }, { by: 'pha', from: 'bencentral', to: 'bentst' }])); add('bỏ qua', () => ride.skip());
+  if (REAL) map.start(); else { let l = performance.now(); (function f(n) { requestAnimationFrame(f); H.step(Math.min(.05, Math.max(0, (n - l) / 1000))); l = n; map.draw(); })(l); }
+}
+window.ready = true;
+</script></html>

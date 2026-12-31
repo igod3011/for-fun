@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Hồng Kông 5N4Đ</title>
+<meta name="claude:search" content="Kế hoạch đi Hồng Kông 5 ngày 4 đêm tháng 4, tháng 5 năm 2027 từ Hà Nội, trên một sa bàn Hồng Kông 3D kiểu đồ chơi. Bấm một điểm trong lịch trình, anh chàng du khách nhảy lên máy bay, phà, xe điện, cáp treo hay tàu leo núi để tới đó. Có các bước xin visa kèm hạn nộp, vé bay, khách sạn, tổng tiền theo mức chi, ngày Disneyland, quán ăn, danh sách mang theo. Interactive Hong Kong trip planner, 3D toy map, visa checklist, budget.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-label="Sa bàn Hồng Kông, kéo để xoay, chạm vào một nơi để tới đó"></canvas>
+<header><h1>Hồng Kông <span>5 ngày 4 đêm</span></h1><nav>
+<button class="tron" id="bdem" aria-label="Đổi ngày và đêm" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 14.500A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.500z"/></svg></button>
+<button class="tron" id="btieng" aria-label="Âm thanh" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h4l5 4v-13l-5 4zM16.5 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg></button></nav></header>
+<button id="boqua" hidden>Tới luôn</button>
+<section id="to" aria-label="Kế hoạch">
+  <button id="keo" aria-label="Kéo tấm kế hoạch lên hoặc xuống"><i></i></button>
+  <div id="muc" role="tablist" aria-label="Các phần"></div>
+  <div id="nd" tabindex="-1"></div>
+</section>
+<dialog id="hop"><div id="hopnd"></div></dialog>
+<div id="toast" role="status" hidden><span></span><button type="button">Hoàn tác</button></div>
+<div id="boot"><b>Hồng Kông</b><p>Đang xếp hộp đồ chơi</p><i><u id="bar"></u></i></div>
+<script src="js/boot.js"></script>
+</body>
+</html>

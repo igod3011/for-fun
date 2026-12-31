@@ -1,0 +1,10 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>map</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@500;700&display=swap">
+<style>html,body{margin:0;height:100%;background:#e9d3b4;overflow:hidden}canvas{display:block;width:100vw;height:100vh}#ui{position:fixed;background:#fff8ec;border-radius:22px;display:none}</style><canvas id="c"></canvas><div id="ui"></div>
+<script src="../vendor/three.min.js"></script><script src="../js/base.js"></script><script src="../js/map.js"></script>
+<script>/* ?h=12&rain=0..1&focus=id|id+id&q=low|medium|high|auto&manual=1&ui=1 (draws the sheet / side panel and sets the insets) */
+window.errors = []; addEventListener('error', e => errors.push(e.message)); const Q = new URLSearchParams(location.search);
+const map = window.map = Hk.Map.create(document.getElementById('c'), { quality: Q.get('q') || (Q.has('manual') ? 'high' : 'auto'), manual: Q.has('manual') });
+if (Q.has('ui')) { const u = document.getElementById('ui'); u.style.display = 'block'; if (innerWidth < 700) { u.style.cssText += 'left:0;right:0;bottom:-20px;height:calc(45% + 20px)'; map.setInsets({ top: 50, bottom: innerHeight * .45, left: 0, right: 0 }); } else { u.style.cssText += 'right:16px;top:16px;bottom:16px;width:408px'; map.setInsets({ top: 0, bottom: 0, left: 0, right: 440 }); } }
+if (Q.has('h')) map.setHour(+Q.get('h'), { ms: 0 }); if (Q.has('rain')) map.setRain(+Q.get('rain')); if (Q.has('focus')) { const f = Q.get('focus').split(' '); map.focus(f.length > 1 ? { ids: f } : f[0], { ms: 0 }); }
+map.on('tap', id => { if (id) map.pop(id); }); if (!Q.has('manual')) map.start(); window.ready = true;</script></html>

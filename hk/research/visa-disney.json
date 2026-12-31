@@ -1,0 +1,1355 @@
+{
+  "visa": [
+    {
+      "id": "can_visa",
+      "nhan": "Có cần visa không?",
+      "giatri": "Có. Hộ chiếu phổ thông Việt Nam phải có visa thăm (visit visa) trước khi bay.",
+      "can": true,
+      "ghichu": "Có trang tổng hợp ghi người Việt được miễn visa 90 ngày. Thông tin đó sai so với tài liệu LegCo tháng 2/2026. Hộ chiếu ngoại giao và công vụ có quy định riêng.",
+      "nguon": [
+        {
+          "url": "https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html",
+          "ten": "ImmD – Yêu cầu thị thực theo quốc tịch"
+        },
+        {
+          "url": "https://www.legco.gov.hk/yr2026/english/panels/se/papers/se20260224cb2-231-4-e.pdf",
+          "ten": "LegCo – Tài liệu Ban An ninh 24/2/2026"
+        },
+        {
+          "url": "https://visahongkong.vn/thi-thuc/du-lich",
+          "ten": "visahongkong.vn – Visa du lịch (dịch vụ tư nhân)"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "official",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "thay_doi",
+      "nhan": "Quy định 2024–2026 có gì mới?",
+      "giatri": "Việt Nam vẫn thuộc diện cần visa. Phần được nới là tiêu chí xin visa nhiều lần (từ 25/10/2023), và thời hạn visa này đã tăng từ 24 lên 36 tháng.",
+      "ghichu": "Không tìm thấy thông báo miễn visa nào cho hộ chiếu phổ thông tính đến 31/12/2026. Trang của văn phòng Hồng Kông tại Singapore vẫn ghi 24 tháng, có vẻ chưa cập nhật.",
+      "nguon": [
+        {
+          "url": "https://www.legco.gov.hk/yr2026/english/panels/se/papers/se20260224cb2-231-4-e.pdf",
+          "ten": "LegCo – Tài liệu Ban An ninh 24/2/2026"
+        },
+        {
+          "url": "https://www.immd.gov.hk/publications/a_report_2024/en/chapter2.html",
+          "ten": "ImmD – Báo cáo thường niên 2024, chương 2"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "official",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "nhieu_lan",
+      "nhan": "Visa nhiều lần",
+      "giatri": "Hiệu lực tối đa 36 tháng, mỗi lần ở tối đa 14 ngày. Cần chứng minh nhu cầu đến Hồng Kông thường xuyên, và có từ 3 chuyến đi không vi phạm tới Hồng Kông hoặc từ 2 nước/vùng khác trở lên trong 36 tháng qua, hoặc từng được vào Hồng Kông làm việc, đào tạo, cư trú, học tập trong 24 tháng qua.",
+      "hieu_luc_thang": 36,
+      "luu_tru_ngay": 14,
+      "ghichu": "Trích đoạn điều kiện bị rối chữ, cần đọc lại trang ImmD trước khi dựa vào.",
+      "nguon": [
+        {
+          "url": "https://www.immd.gov.hk/eng/faq/visit-transit.html",
+          "ten": "ImmD – Hỏi đáp Visit/Transit"
+        },
+        {
+          "url": "https://www.legco.gov.hk/yr2026/english/panels/se/papers/se20260224cb2-231-4-e.pdf",
+          "ten": "LegCo – Tài liệu Ban An ninh 24/2/2026"
+        },
+        {
+          "url": "https://www.immd.gov.hk/publications/a_report_2024/en/chapter2.html",
+          "ten": "ImmD – Báo cáo thường niên 2024, chương 2"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "official",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "so_luong",
+      "nhan": "Số visa nhiều lần đã cấp cho người Việt",
+      "giatri": "Khoảng 5.000 hồ sơ được duyệt từ 11/2023 đến hết 2/2025",
+      "nguon": [
+        {
+          "url": "https://www.legco.gov.hk/yr2025/english/panels/se/papers/se20250414cb2-554-3-e.pdf",
+          "ten": "LegCo – Tài liệu Ban An ninh 4/2025"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "official",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "noi_nop",
+      "nhan": "Nộp ở đâu?",
+      "giatri": "Cách gọn nhất là nộp trực tuyến trên GovHK. Ngoài ra có thể gửi bưu điện thẳng tới ImmD, nhờ người bảo lãnh ở Hồng Kông nộp, hoặc nộp qua cơ quan ngoại giao Trung Quốc.",
+      "cach": [
+        "Trực tuyến trên GovHK",
+        "Bưu điện tới ImmD",
+        "Người bảo lãnh nộp hộ",
+        "Cơ quan ngoại giao Trung Quốc"
+      ],
+      "ghichu": "ImmD không nhận đơn gửi qua email. Theo trang dịch vụ, nộp trực tuyến không cần hẹn và không lấy vân tay.",
+      "nguon": [
+        {
+          "url": "https://www.gov.hk/en/nonresidents/visarequire/visasentrypermits/applyvisit_transit.htm",
+          "ten": "GovHK – Nộp đơn Visit/Transit trực tuyến"
+        },
+        {
+          "url": "https://www.immd.gov.hk/pdforms/ID(E)1004.pdf",
+          "ten": "ImmD – Sách hướng dẫn ID(E)1004 (bản 12/2025)"
+        },
+        {
+          "url": "https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html",
+          "ten": "ImmD – Yêu cầu thị thực theo quốc tịch"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "official",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "bao_lanh",
+      "nhan": "Có cần người bảo lãnh ở Hồng Kông?",
+      "giatri": "Không thấy quy định bắt buộc với khách du lịch. ImmD nói có người bảo lãnh thì việc xét hồ sơ thuận lợi hơn.",
+      "ghichu": "Kết luận “không bắt buộc” được suy ra từ cách ImmD viết danh mục giấy tờ và từ trang dịch vụ, không phải câu nguyên văn của ImmD.",
+      "nguon": [
+        {
+          "url": "https://www.immd.gov.hk/pdforms/ID(E)1004.pdf",
+          "ten": "ImmD – Sách hướng dẫn ID(E)1004 (bản 12/2025)"
+        },
+        {
+          "url": "https://visahongkong.vn/trung-tam-nop-ho-so",
+          "ten": "visahongkong.vn – Nộp trực tuyến (dịch vụ tư nhân)"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "official",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "mau_don",
+      "nhan": "Mẫu đơn",
+      "giatri": "Người xin visa điền ID 1003A. ID 1003B chỉ dành cho người bảo lãnh, nếu có.",
+      "ghichu": "Nộp trực tuyến thì điền đơn điện tử tương ứng.",
+      "nguon": [
+        {
+          "url": "https://www.immd.gov.hk/pdforms/ID(E)1004.pdf",
+          "ten": "ImmD – Sách hướng dẫn ID(E)1004 (bản 12/2025)"
+        },
+        {
+          "url": "https://www.immd.gov.hk/eng/services/visas/visit_transit.html",
+          "ten": "Sở Di trú Hồng Kông (ImmD) – Visit/Transit"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "official",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "ho_so",
+      "nhan": "Hồ sơ cho người đi làm, độc thân, đi một mình",
+      "giatri": "Xem danh sách",
+      "danhsach": [
+        {
+          "muc": "Ảnh chụp gần đây",
+          "loai": "ImmD yêu cầu"
+        },
+        {
+          "muc": "Bản chụp hộ chiếu",
+          "loai": "ImmD yêu cầu"
+        },
+        {
+          "muc": "Chứng minh tài chính: sao kê, sổ tiết kiệm hoặc giấy nộp thuế",
+          "loai": "ImmD yêu cầu"
+        },
+        {
+          "muc": "Thông tin vé máy bay hoặc hành trình bay",
+          "loai": "ImmD yêu cầu"
+        },
+        {
+          "muc": "Lịch trình du lịch",
+          "loai": "ImmD yêu cầu"
+        },
+        {
+          "muc": "Giấy tờ việc làm: đơn nghỉ phép công ty duyệt, phiếu lương",
+          "loai": "ImmD ghi “nếu có”"
+        },
+        {
+          "muc": "Đặt phòng khách sạn đủ 4 đêm",
+          "loai": "Nên có"
+        },
+        {
+          "muc": "Hợp đồng lao động",
+          "loai": "Nên có"
+        }
+      ],
+      "ghichu": "Mục “nên có” là gợi ý thêm; sách hướng dẫn không ghi rõ đặt phòng khách sạn là giấy tờ bắt buộc. ImmD có thể yêu cầu bổ sung.",
+      "nguon": [
+        {
+          "url": "https://www.immd.gov.hk/pdforms/ID(E)1004.pdf",
+          "ten": "ImmD – Sách hướng dẫn ID(E)1004 (bản 12/2025)"
+        },
+        {
+          "url": "https://www.gov.hk/en/nonresidents/visarequire/visasentrypermits/applyvisit_transit.htm",
+          "ten": "GovHK – Nộp đơn Visit/Transit trực tuyến"
+        },
+        {
+          "url": "https://www.immd.gov.hk/eng/services/visas/visit_transit.html",
+          "ten": "Sở Di trú Hồng Kông (ImmD) – Visit/Transit"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "official",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "tai_chinh",
+      "nhan": "Cần bao nhiêu tiền trong tài khoản, sao kê mấy tháng?",
+      "giatri": "không tìm thấy",
+      "ghichu": "ImmD chỉ yêu cầu đủ tiền cho chuyến đi, không thấy con số cụ thể.",
+      "nguon": [
+        {
+          "url": "https://www.immd.gov.hk/pdforms/ID(E)1004.pdf",
+          "ten": "ImmD – Sách hướng dẫn ID(E)1004 (bản 12/2025)"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "official",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "tep",
+      "nhan": "Định dạng tệp khi nộp trực tuyến",
+      "giatri": "JPEG, PDF, GIF, PNG hoặc TIF, mỗi tệp tối đa 5 MB",
+      "max_mb": 5,
+      "nguon": [
+        {
+          "url": "https://visahongkong.vn/trung-tam-nop-ho-so",
+          "ten": "visahongkong.vn – Nộp trực tuyến (dịch vụ tư nhân)"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "reported",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "thoi_gian",
+      "nhan": "Thời gian xét duyệt",
+      "giatri": "Chính thức: thường 4 tuần kể từ khi đủ giấy tờ",
+      "tuan": 4,
+      "ghichu": "Các trang dịch vụ đưa số rất khác nhau: 5–10 ngày làm việc, 7–15 ngày làm việc, 2–4 tuần. Không tìm được trải nghiệm thực tế đáng tin của người nộp, nên hãy tính theo 4 tuần.",
+      "nguon": [
+        {
+          "url": "https://www.immd.gov.hk/eng/services/visas/visit_transit.html",
+          "ten": "Sở Di trú Hồng Kông (ImmD) – Visit/Transit"
+        },
+        {
+          "url": "https://www.hketosin.gov.hk/visiting-hong-kong.php",
+          "ten": "Văn phòng Kinh tế Thương mại Hồng Kông tại Singapore"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "official",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "thoi_gian_thuc_te",
+      "nhan": "Thời gian thực tế người tự nộp gặp",
+      "giatri": "không tìm thấy",
+      "ghichu": "Chỉ có con số của bên bán dịch vụ, từ 5 ngày làm việc đến 4 tuần.",
+      "nguon": [
+        {
+          "url": "https://phanvantravel.com/kinh-nghiem-du-lich-hong-kong",
+          "ten": "Phan Văn Travel – Kinh nghiệm du lịch Hong Kong 2026"
+        },
+        {
+          "url": "https://travel.com.vn/en/tin-tuc-du-lich/visa-hong-kong-v18564.aspx",
+          "ten": "Vietravel – Hướng dẫn visa Hồng Kông"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "reported",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "phi",
+      "nhan": "Lệ phí",
+      "giatri": "330 HKD",
+      "hkd": 330,
+      "ghichu": "Tăng từ 230 HKD, áp dụng từ 8/9/2025. Bài viết nào còn ghi 230 HKD là đã cũ.",
+      "nguon": [
+        {
+          "url": "https://www.immd.gov.hk/eng/services/fee-tables/",
+          "ten": "ImmD – Biểu phí"
+        },
+        {
+          "url": "https://www.immd.gov.hk/eng/press/press-releases/20250625a.html",
+          "ten": "ImmD – Thông cáo điều chỉnh phí 25/6/2025"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "official",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "tra_phi",
+      "nhan": "Trả phí thế nào?",
+      "giatri": "Khi đơn được duyệt, ImmD gửi thông báo kèm đường dẫn thanh toán. Trả bằng thẻ Visa, Mastercard, UnionPay, JCB, hoặc PPS, FPS, Alipay, WeChat Pay, rồi tải e-Visa về in.",
+      "ghichu": "Phải trả trong hạn ghi trên thông báo. Trang ImmD có nói phải đang ở Hồng Kông khi trả phí, nhưng trích đoạn cho thấy câu đó dành cho người đóng phí tại quầy hoặc gia hạn lưu trú.",
+      "nguon": [
+        {
+          "url": "https://www.gov.hk/en/residents/immigration/nonpermanent/onlinepaymentforevisa.htm",
+          "ten": "GovHK – Thanh toán e-Visa trực tuyến"
+        },
+        {
+          "url": "https://www.immd.gov.hk/eng/e-visa.html",
+          "ten": "ImmD – e-Visa"
+        },
+        {
+          "url": "https://visahongkong.vn/thi-thuc/du-lich",
+          "ten": "visahongkong.vn – Visa du lịch (dịch vụ tư nhân)"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "official",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "truot_mat_phi",
+      "nhan": "Trượt visa có mất phí không?",
+      "giatri": "Có lẽ không, vì visa thăm chỉ thu phí sau khi được duyệt",
+      "ghichu": "Có trang dịch vụ ghi phí không hoàn lại kể cả khi trượt. Quy định không hoàn phí tìm thấy ở ImmD là của các diện lao động, nhân tài. Phí dịch vụ trả cho công ty visa là khoản khác.",
+      "nguon": [
+        {
+          "url": "https://www.gov.hk/en/residents/immigration/nonpermanent/onlinepaymentforevisa.htm",
+          "ten": "GovHK – Thanh toán e-Visa trực tuyến"
+        },
+        {
+          "url": "https://visahongkong.vn/thi-thuc/du-lich",
+          "ten": "visahongkong.vn – Visa du lịch (dịch vụ tư nhân)"
+        },
+        {
+          "url": "https://tanvanlang.com/bi-tu-choi-visa-hong-kong-rot-visa-hong-kong/",
+          "ten": "Tân Văn Lang – Rớt visa Hong Kong"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "reported",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "hieu_luc",
+      "nhan": "Visa một lần có hiệu lực bao lâu, ở được mấy ngày?",
+      "giatri": "Thường 3 tháng, nhập cảnh 1 lần, ở tối đa 7 ngày",
+      "hieu_luc_thang": 3,
+      "luu_tru_ngay": 7,
+      "ghichu": "Không tìm thấy trang ImmD xác nhận. Số ngày thật nằm trên e-Visa. 5 ngày 4 đêm vẫn vừa mức 7 ngày.",
+      "nguon": [
+        {
+          "url": "https://visahongkong.vn/thi-thuc/du-lich",
+          "ten": "visahongkong.vn – Visa du lịch (dịch vụ tư nhân)"
+        },
+        {
+          "url": "https://www.vietjetair.com/vi/pages/huong-dan-thu-tuc-xin-visa-hong-kong-tu-tuc-chi-tiet-1710984564777",
+          "ten": "Vietjet – Hướng dẫn xin visa Hong Kong"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "reported",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "nhap_canh",
+      "nhan": "Đến sân bay cần làm gì?",
+      "giatri": "Không phải điền tờ khai nhập cảnh nữa (bỏ từ 16/10/2024). Chuẩn bị hộ chiếu, bản in e-Visa, vé về và đủ tiền cho chuyến đi.",
+      "ghichu": "Nên mang thêm đặt phòng và lịch trình.",
+      "nguon": [
+        {
+          "url": "https://www.immd.gov.hk/publications/a_report_2024/en/chapter3.html",
+          "ten": "ImmD – Báo cáo thường niên 2024, chương 3"
+        },
+        {
+          "url": "https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html",
+          "ten": "ImmD – Yêu cầu thị thực theo quốc tịch"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "official",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "ho_chieu",
+      "nhan": "Hộ chiếu cần còn hạn bao lâu?",
+      "giatri": "Nên còn ít nhất 6 tháng",
+      "ghichu": "Đây là khuyến nghị của công ty dịch vụ. Không tìm thấy con số của ImmD.",
+      "nguon": [
+        {
+          "url": "https://visatopten.com/dich-vu/visa-hong-kong",
+          "ten": "Visa Top Ten – Visa Hong Kong 2026"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "reported",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "ly_do_truot",
+      "nhan": "Lý do trượt hay gặp",
+      "giatri": "Tài chính không rõ hoặc sao kê không đáng tin; lịch trình mơ hồ; thông tin khai và giấy tờ mâu thuẫn, ví dụ khai đi du lịch mà nộp thư mời của công ty đối tác",
+      "ghichu": "Theo các công ty dịch vụ. ImmD không công bố tỷ lệ đậu hay lý do cụ thể trong nguồn tìm được.",
+      "nguon": [
+        {
+          "url": "https://tanvanlang.com/bi-tu-choi-visa-hong-kong-rot-visa-hong-kong/",
+          "ten": "Tân Văn Lang – Rớt visa Hong Kong"
+        },
+        {
+          "url": "https://saithanhtourist.vn/tung-rot-visa-hong-kong-cach-khac-phuc-loi-sai-nop-lai-thanh-cong-2026",
+          "ten": "Sài Thành Tourist – Từng rớt visa Hồng Kông"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "reported",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "nop_khi_nao",
+      "nhan": "Nên nộp khi nào?",
+      "giatri": "Đi giữa tháng 4: nộp khoảng 22/2–5/3/2027. Đi cuối tháng 4 hoặc đầu tháng 5: nộp khoảng 8–19/3/2027.",
+      "khoang": [
+        {
+          "chuyen": "14–18/4",
+          "nop": "22/2–5/3/2027"
+        },
+        {
+          "chuyen": "21–25/4",
+          "nop": "1–12/3/2027"
+        },
+        {
+          "chuyen": "29/4–3/5",
+          "nop": "8–19/3/2027"
+        },
+        {
+          "chuyen": "6–10/5",
+          "nop": "15–26/3/2027"
+        }
+      ],
+      "ghichu": "Tính từ mức 4 tuần của ImmD, cộng 2–3 tuần dự phòng. Không nên nộp quá sớm vì visa có thể chỉ có hiệu lực 3 tháng. Chỉ mua vé hoặc phòng không hoàn hủy sau khi có visa.",
+      "nguon": [
+        {
+          "url": "https://www.immd.gov.hk/eng/services/visas/visit_transit.html",
+          "ten": "Sở Di trú Hồng Kông (ImmD) – Visit/Transit"
+        },
+        {
+          "url": "https://visahongkong.vn/thi-thuc/du-lich",
+          "ten": "visahongkong.vn – Visa du lịch (dịch vụ tư nhân)"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "estimate",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "theo_doan",
+      "nhan": "Đi theo đoàn",
+      "giatri": "Hồ sơ đoàn qua công ty lữ hành được cấp phép ở Hồng Kông được báo là khoảng 2–3 tuần",
+      "ghichu": "Không tìm thấy diện miễn visa cho đoàn người Việt đi qua Quảng Đông.",
+      "nguon": [
+        {
+          "url": "https://visahongkong.vn/thi-thuc/du-lich",
+          "ten": "visahongkong.vn – Visa du lịch (dịch vụ tư nhân)"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "reported",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "macau",
+      "nhan": "Ghé Macau trong ngày",
+      "giatri": "Phải xin visa Macau trước qua cơ quan ngoại giao Trung Quốc. Người Việt không được cấp visa tại cửa khẩu (quy định từ 1/7/2010).",
+      "visa_cua_khau": false,
+      "ghichu": "Không nên thêm Macau vào chuyến 5 ngày này nếu chỉ có visa Hồng Kông một lần.",
+      "nguon": [
+        {
+          "url": "https://www.fsm.gov.mo/psp/eng/psp_top5_3m.html",
+          "ten": "Cảnh sát Trị an Macau (PSP)"
+        },
+        {
+          "url": "https://www.gov.mo/en/services/ps-1474/faqs/",
+          "ten": "Cổng chính phủ Macau – Hỏi đáp nhập cảnh"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "official",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "macau_phi",
+      "nhan": "Phí visa Macau",
+      "giatri": "Khoảng 30 USD, chưa gồm phí trung tâm tiếp nhận",
+      "usd": 30,
+      "ghichu": "Có trang đưa số khác. Không tìm thấy biểu phí chính thức tại Việt Nam.",
+      "nguon": [
+        {
+          "url": "https://asiavela.com/en/macau/entry-macau/",
+          "ten": "Asiavela – Nhập cảnh Macau"
+        },
+        {
+          "url": "https://visasaigon.vn/dich-vu-visa-ma-cao",
+          "ten": "Visa Sài Gòn – Visa Macau 2026"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "reported",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "tai_nhap",
+      "nhan": "Sang Macau hoặc Thâm Quyến rồi quay lại Hồng Kông",
+      "giatri": "Visa Hồng Kông một lần coi như đã dùng xong khi rời đi. Muốn quay lại cần visa nhiều lần.",
+      "ghichu": "Đúng theo nghĩa “nhập cảnh 1 lần”, nhưng không tìm thấy trang ImmD viết riêng về tình huống này.",
+      "nguon": [
+        {
+          "url": "https://www.tripadvisor.com/ShowTopic-g664891-i12409-k10432595-o30-Re_entry_permit_from_Macau_to_Hong_Kong_for_Indians-Macau.html",
+          "ten": "Tripadvisor – Trao đổi về tái nhập cảnh Hồng Kông từ Macau"
+        },
+        {
+          "url": "https://visahongkong.vn/thi-thuc/du-lich",
+          "ten": "visahongkong.vn – Visa du lịch (dịch vụ tư nhân)"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "reported",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "tham_quyen",
+      "nhan": "Ghé Thâm Quyến trong ngày",
+      "giatri": "Đi Hồng Kông – Thâm Quyến – Hồng Kông không được miễn visa quá cảnh 240 giờ, vì nơi đi và nơi đến phải khác nhau.",
+      "ghichu": "Từ 20/8/2026 người Việt được miễn visa quá cảnh 240 giờ nếu có vé đi tiếp sang nước hoặc vùng thứ ba. La Hồ, Phúc Điền và Vịnh Thâm Quyến được báo là không nhận nhập cảnh diện này; ga Tây Cửu Long thì có từ 5/11/2025.",
+      "nguon": [
+        {
+          "url": "https://www.vietnamplus.vn/trung-quoc-mien-thi-thuc-qua-canh-trong-240-gio-voi-cong-dan-viet-nam-va-kyrgyzstan-post1131310.vnp",
+          "ten": "VietnamPlus – Trung Quốc miễn thị thực quá cảnh 240 giờ cho công dân Việt Nam"
+        },
+        {
+          "url": "http://vietnamese.people.cn/n3/2026/0820/c518428-20490559.html",
+          "ten": "Nhân Dân nhật báo Trung Quốc (bản tiếng Việt)"
+        },
+        {
+          "url": "https://www.visaforchina.cn/YYC3_ZH/qianzhengyewu/jichuzhishi/changjianwenti/362332138273640448.html",
+          "ten": "Trung tâm visa Trung Quốc – Hỏi đáp quá cảnh 240 giờ"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "reported",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "tham_quyen_5ngay",
+      "nhan": "Visa 5 ngày tại cửa khẩu Thâm Quyến cho người Việt",
+      "giatri": "không tìm thấy",
+      "ghichu": "Các danh sách nước bị loại không thống nhất và không nhắc tới Việt Nam.",
+      "nguon": [
+        {
+          "url": "https://www.travelchinaguide.com/cityguides/guangdong/shenzhen/visa-on-arrival.htm",
+          "ten": "TravelChinaGuide – Visa 5 ngày Thâm Quyến"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "reported",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    }
+  ],
+  "disney": [
+    {
+      "id": "gia_ve",
+      "nhan": "Vé 1 ngày (vé chọn sẵn ngày)",
+      "giatri": "Người lớn 669–939 HKD, trẻ em và người cao tuổi 499–705 HKD, tùy ngày",
+      "bac": [
+        {
+          "bac": 1,
+          "mota": "Ngày vắng",
+          "nguoilon": 669,
+          "treem": 499
+        },
+        {
+          "bac": 2,
+          "mota": "Thường là thứ Sáu và cuối tuần",
+          "nguoilon": 759,
+          "treem": 569
+        },
+        {
+          "bac": 3,
+          "mota": "Lễ, cao điểm",
+          "nguoilon": 849,
+          "treem": 639
+        },
+        {
+          "bac": 4,
+          "mota": "Đông nhất năm",
+          "nguoilon": 939,
+          "treem": 705
+        }
+      ],
+      "ghichu": "Trang chính thức chỉ xác nhận giá từ 669 và 499 HKD. Bốn mức giá lấy từ các trang tham khảo, khớp nhau. Chưa có thông báo đổi giá cho 2027.",
+      "nguon": [
+        {
+          "url": "https://www.hongkongdisneyland.com/offers-discounts/1-day-ticket-with-free-snack/",
+          "ten": "HK Disneyland – Vé 1 ngày kèm món ăn vặt"
+        },
+        {
+          "url": "https://hongkongtravel.com/disneyland/",
+          "ten": "HongKongTravel.com – Disneyland 2026–27"
+        },
+        {
+          "url": "https://www.kkday.com/zh-hk/blog/asia-hongkong-disneyland/%E9%A6%99%E6%B8%AF%E8%BF%AA%E5%A3%AB%E5%B0%BC%E9%96%80%E7%A5%A8%E5%88%86%E5%B9%BE%E5%A4%9A%E7%A8%AE%E7%B4%9A%E5%88%A5%E6%97%A5%E5%AD%90%E4%B8%80%E7%AF%87%E7%9C%8B%E6%87%82%E7%B4%9A%E5%88%A5%E5%83%B9%E6%A0%BC%E8%88%87%E8%B3%BC%E7%A5%A8%E6%94%BB%E7%95%A5",
+          "ten": "KKday HK – Lịch bậc vé Disneyland"
+        },
+        {
+          "url": "https://www.chinadailyhk.com/hk/article/642515",
+          "ten": "China Daily HK – Đổi sang vé theo ngày"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "reported",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "ve_theo_ngay",
+      "nhan": "Cách bán vé mới",
+      "giatri": "Từ 11/11/2026 vé bán theo ngày cụ thể. Có thể đổi ngày trước 0 giờ của ngày đã chọn và trả phần chênh lệch.",
+      "nguon": [
+        {
+          "url": "https://www.hongkongdisneyland.com/faq/park/park-reservation/",
+          "ten": "HK Disneyland – Hỏi đáp đặt chỗ"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "official",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "mo_ban",
+      "nhan": "Vé mở bán trước bao lâu?",
+      "giatri": "Khoảng 90 ngày",
+      "ngay_truoc": 90,
+      "ghichu": "Ví dụ đi 15/4/2027 thì khoảng 15/1/2027 mới thấy giá.",
+      "nguon": [
+        {
+          "url": "https://hongkongtravel.com/disneyland/",
+          "ten": "HongKongTravel.com – Disneyland 2026–27"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "reported",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "lich_gia",
+      "nhan": "Giá từng ngày trong tháng 4–5/2027",
+      "giatri": "không tìm thấy",
+      "ghichu": "Có trang lịch chính thức nhưng không đọc được bảng ngày. Theo quy luật chung: ngày thường rẻ nhất, thứ Sáu và cuối tuần cao hơn, lễ cao hơn nữa.",
+      "nguon": [
+        {
+          "url": "https://www.hongkongdisneyland.com/new-day-calendar/",
+          "ten": "HK Disneyland – Lịch bậc vé"
+        },
+        {
+          "url": "https://www.kkday.com/zh-hk/blog/asia-hongkong-disneyland/%E9%A6%99%E6%B8%AF%E8%BF%AA%E5%A3%AB%E5%B0%BC%E9%96%80%E7%A5%A8%E5%88%86%E5%B9%BE%E5%A4%9A%E7%A8%AE%E7%B4%9A%E5%88%A5%E6%97%A5%E5%AD%90%E4%B8%80%E7%AF%87%E7%9C%8B%E6%87%82%E7%B4%9A%E5%88%A5%E5%83%B9%E6%A0%BC%E8%88%87%E8%B3%BC%E7%A5%A8%E6%94%BB%E7%95%A5",
+          "ten": "KKday HK – Lịch bậc vé Disneyland"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "official",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "ve_2_ngay",
+      "nhan": "Vé 2 ngày liên tiếp",
+      "giatri": "Thêm 100 HKD so với vé 1 ngày, dùng 2 ngày liền nhau",
+      "them_hkd": 100,
+      "ghichu": "Ưu đãi đến 31/12/2027 theo trang tham khảo.",
+      "nguon": [
+        {
+          "url": "https://www.hongkongdisneyland.com/offers-discounts/non-stop-2-day-fun-ticket/",
+          "ten": "HK Disneyland – Vé 2 ngày liên tiếp"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "official",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "mua_re",
+      "nhan": "Mua vé ở đâu rẻ mà chắc chắn?",
+      "giatri": "So giá trang chính thức với Klook, KKday và Trip.com theo đúng ngày đi",
+      "tu_hkd": 581,
+      "ghichu": "Có trang ghi Klook và KKday bán từ khoảng 581 HKD, nhưng chưa kiểm được cho ngày cụ thể. Tránh vé bán lại không rõ nguồn.",
+      "nguon": [
+        {
+          "url": "https://www.klook.com/en-GB/activity/39-hong-kong-disneyland-resort-hong-kong/",
+          "ten": "Klook – Vé HK Disneyland"
+        },
+        {
+          "url": "https://urtrip.jp/en/hongkong_disneyland_ticket/",
+          "ten": "URTRIP – Mua vé HK Disneyland rẻ"
+        },
+        {
+          "url": "https://allyoucanfind.org/hong-kong-disneyland-tickets-2027-prices-and-the-cheapest-way-to-buy-307962.html",
+          "ten": "All You Can Find – Vé HK Disneyland 2027"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "reported",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "vao_som",
+      "nhan": "Vào công viên sớm (Early Park Entry Pass)",
+      "giatri": "199 HKD, vào sớm tối đa 1 giờ, chưa gồm vé vào cổng",
+      "hkd": 199,
+      "ghichu": "Các trò mở sớm gồm Frozen Ever After, Wandering Oaken’s Sliding Sleighs, Cinderella Carousel, Dumbo và Winnie the Pooh; danh sách có thể đổi. Dùng một lần, phải mua chậm nhất 30 phút trước giờ mở cửa.",
+      "nguon": [
+        {
+          "url": "https://www.hongkongdisneyland.com/offers-discounts/early-park-entry-pass/",
+          "ten": "HK Disneyland – Early Park Entry Pass"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "official",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "dpa",
+      "nhan": "Vé ưu tiên xếp hàng (Disney Premier Access)",
+      "giatri": "Từ 209 HKD cho 3 trò, từ 459 HKD cho 8 trò",
+      "hkd_3": 209,
+      "hkd_8": 459,
+      "tro_3": [
+        "Big Grizzly Mountain Runaway Mine Cars",
+        "Ant-Man and The Wasp: Nano Battle!",
+        "Mystic Manor",
+        "Iron Man Experience",
+        "“it’s a small world”"
+      ],
+      "tro_8_them": [
+        "Frozen Ever After",
+        "Hyperspace Mountain",
+        "Mickey’s PhilharMagic"
+      ],
+      "ghichu": "Giá khởi điểm khi mua trên trang chính thức trước ít nhất 1 ngày; có thể đổi theo ngày. Vài trang còn ghi giá cũ 199 và 429 HKD.",
+      "nguon": [
+        {
+          "url": "https://www.hongkongdisneyland.com/offers-discounts/disney-premier-access/",
+          "ten": "HK Disneyland – Disney Premier Access"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "official",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "dpa_momentous",
+      "nhan": "Gói 8 trò, 2 show và chỗ xem Momentous",
+      "giatri": "Từ 699 HKD",
+      "hkd": 699,
+      "ghichu": "Trang ghi bán đến 31/12/2026. Chưa thấy giá và lịch bán cho 2027.",
+      "nguon": [
+        {
+          "url": "https://www.hongkongdisneyland.com/offers-discounts/disney-premier-access-momentous/",
+          "ten": "HK Disneyland – Premier Access kèm Momentous"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "official",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "dpa_le",
+      "nhan": "Vé ưu tiên cho từng trò",
+      "giatri": "Khoảng 89–109 HKD mỗi trò",
+      "ghichu": "Con số từ trang tham khảo, không phải bảng giá chính thức.",
+      "nguon": [
+        {
+          "url": "https://www.hongkongdisneyland.com/offers-discounts/disney-premier-access-momentous/",
+          "ten": "HK Disneyland – Premier Access kèm Momentous"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "reported",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "gio_mo",
+      "nhan": "Giờ mở cửa tháng 4–5/2027",
+      "giatri": "Giờ chính thức: không tìm thấy. Dự kiến 10:00 hoặc 10:30 đến 20:30 hoặc 21:00.",
+      "ghichu": "Queue-Times đang ghi 7/4/2027 đóng cửa và nhiều ngày sau đó chưa rõ. Phải xem lịch chính thức trước khi chốt ngày.",
+      "nguon": [
+        {
+          "url": "https://www.hongkongdisneyland.com/calendars/day/",
+          "ten": "HK Disneyland – Lịch theo ngày"
+        },
+        {
+          "url": "https://queue-times.com/en-US/parks/31/calendar/2027/04",
+          "ten": "Queue-Times – Lịch 4/2027"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "estimate",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "momentous",
+      "nhan": "Show đêm Momentous",
+      "giatri": "20:30, dài 20 phút (giờ đang đăng)",
+      "gio": "20:30",
+      "phut": 20,
+      "ghichu": "Một số bài ghi 21:00; giờ có thể đổi theo ngày. Không tìm thấy thông báo ngừng diễn trong năm 2027.",
+      "nguon": [
+        {
+          "url": "https://www.hongkongdisneyland.com/entertainment/momentous-nighttime-spectacular/",
+          "ten": "HK Disneyland – Momentous"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "official",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "dong_cua",
+      "nhan": "Đang đóng cửa",
+      "giatri": "Nhà cây Tarzan (cả bè) và ga tàu hỏa Main Street: ít nhất đến giữa hoặc cuối mùa xuân 2027",
+      "ghichu": "Các bản chụp ghi mốc khác nhau, từ 23/4 đến 21/6/2027. Không thấy tin đóng cửa Big Grizzly, Mystic Manor, Iron Man hay World of Frozen.",
+      "nguon": [
+        {
+          "url": "https://ropedropplanner.com/hkdl/closures",
+          "ten": "RopeDrop Planner – Trò đang đóng cửa"
+        },
+        {
+          "url": "https://ropedropplanner.com/hkdl/crowd-calendar/2027/04",
+          "ten": "RopeDrop Planner – Dự báo đông 4/2027"
+        },
+        {
+          "url": "https://ropedropplanner.com/hkdl/crowd-calendar/2027/05",
+          "ten": "RopeDrop Planner – Dự báo đông 5/2027"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "reported",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "khach_san",
+      "nhan": "Khách sạn Hong Kong Disneyland Hotel",
+      "giatri": "Đóng cửa sửa chữa từ 12/10/2026, chưa có ngày mở lại",
+      "nguon": [
+        {
+          "url": "https://blogmickey.com/2026/10/entire-hong-kong-disneyland-hotel-to-close-for-refurbishment/",
+          "ten": "Blog Mickey – Khách sạn Disneyland đóng cửa"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "reported",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "moi",
+      "nhan": "Có gì mới năm 2027?",
+      "giatri": "Show Pixar mới ở Toy Story Land, dự kiến nửa đầu 2027, chưa có ngày cụ thể",
+      "ghichu": "Khu Avengers mới chưa công bố ngày mở.",
+      "nguon": [
+        {
+          "url": "https://news.hongkongdisneyland.com/en/press/2026-08-16/",
+          "ten": "HK Disneyland – Thông cáo D23, 8/2026"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "official",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "nen_choi",
+      "nhan": "Đáng chơi nhất",
+      "giatri": "World of Frozen, Mystic Manor, Big Grizzly Mountain, Hyperspace Mountain, Iron Man Experience, và Momentous để kết thúc ngày",
+      "nguon": [
+        {
+          "url": "https://www.mousehacking.com/blog/hong-kong-disneyland-one-day-itinerary",
+          "ten": "Mouse Hacking – Lịch 1 ngày"
+        },
+        {
+          "url": "https://magic-tips.app/en/guide/hong-kong-disneyland-resort/one-day-itinerary-hong-kong-disneyland",
+          "ten": "Magic Tips – Lịch 1 ngày 2027"
+        },
+        {
+          "url": "https://www.wellvoyaged.com/post/hong-kong-disneyland-one-day-itinerary",
+          "ten": "Well Voyaged – Lịch 1 ngày"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "reported",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "thu_tu",
+      "nhan": "Thứ tự chơi gợi ý",
+      "giatri": "Xem lịch từng giờ",
+      "lich": [
+        {
+          "gio": "09:45",
+          "viec": "Tới cổng, qua kiểm tra an ninh"
+        },
+        {
+          "gio": "10:30",
+          "viec": "Vào thẳng World of Frozen: Frozen Ever After trước, rồi Sliding Sleighs"
+        },
+        {
+          "gio": "11:45",
+          "viec": "Mystic Manor"
+        },
+        {
+          "gio": "12:30",
+          "viec": "Big Grizzly Mountain"
+        },
+        {
+          "gio": "13:15",
+          "viec": "Ăn trưa"
+        },
+        {
+          "gio": "14:15",
+          "viec": "Toy Story Land, xem show Pixar nếu đã mở"
+        },
+        {
+          "gio": "15:30",
+          "viec": "Fantasyland: “it’s a small world”, Mickey’s PhilharMagic"
+        },
+        {
+          "gio": "16:45",
+          "viec": "Tomorrowland: Hyperspace Mountain, Iron Man, Ant-Man"
+        },
+        {
+          "gio": "18:15",
+          "viec": "Ăn tối, chơi lại trò thích nhất"
+        },
+        {
+          "gio": "19:35",
+          "viec": "Giữ chỗ xem trước lâu đài"
+        },
+        {
+          "gio": "20:30",
+          "viec": "Momentous"
+        }
+      ],
+      "ghichu": "Lịch tự xếp theo lời khuyên của các bài hướng dẫn, tính cho ngày mở 10:30 và Momentous 20:30. Trong ngày hãy theo thời gian chờ trên ứng dụng chính thức.",
+      "nguon": [
+        {
+          "url": "https://thedisneyspecialist.com/hong-kong-disneyland-rope-drop-strategy-and-guide/",
+          "ten": "The Disney Specialist – Chiến thuật giờ mở cửa"
+        },
+        {
+          "url": "https://magic-tips.app/en/guide/hong-kong-disneyland-resort/one-day-itinerary-hong-kong-disneyland",
+          "ten": "Magic Tips – Lịch 1 ngày 2027"
+        },
+        {
+          "url": "https://www.wellvoyaged.com/post/hong-kong-disneyland-one-day-itinerary",
+          "ten": "Well Voyaged – Lịch 1 ngày"
+        },
+        {
+          "url": "https://www.hongkongdisneyland.com/entertainment/momentous-nighttime-spectacular/",
+          "ten": "HK Disneyland – Momentous"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "estimate",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "di_tst",
+      "nhan": "Từ Tsim Sha Tsui bằng MTR",
+      "giatri": "22,2 HKD bằng Octopus, 25,5 HKD vé lẻ, khoảng 30–40 phút",
+      "octopus_hkd": 22.2,
+      "ve_le_hkd": 25.5,
+      "phut": [
+        30,
+        40
+      ],
+      "ghichu": "Tuyến Tsuen Wan tới Lai King, tuyến Tung Chung tới Sunny Bay, rồi tuyến Disneyland Resort. MTR không tăng giá năm 2026 nhưng có thể điều chỉnh vào 2027.",
+      "nguon": [
+        {
+          "url": "https://hkutilitymap.com/en/mtr-fare/tsim-sha-tsui",
+          "ten": "HK Utility Map – Giá MTR từ Tsim Sha Tsui (dữ liệu mở của MTR)"
+        },
+        {
+          "url": "https://www.traveloka.com/en-my/explore/tips/mly-hongkong-disneyland-transportation-guide/597951",
+          "ten": "Traveloka – Cách đi Disneyland"
+        },
+        {
+          "url": "https://www.legco.gov.hk/yr2026/english/panels/tp/papers/tp20260427cb3-336-5-e.pdf",
+          "ten": "LegCo – Giá vé MTR 4/2026"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "reported",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "di_central",
+      "nhan": "Từ Central bằng MTR",
+      "giatri": "Khoảng 26 HKD bằng Octopus, khoảng 25–30 phút",
+      "octopus_hkd": 26,
+      "phut": [
+        25,
+        30
+      ],
+      "ghichu": "Từ ga Hong Kong đi tuyến Tung Chung tới Sunny Bay, rồi tuyến Disneyland Resort. Nguồn cũ, chưa thấy giá 2026.",
+      "nguon": [
+        {
+          "url": "https://www.traveloka.com/en-my/explore/tips/mly-hongkong-disneyland-transportation-guide/597951",
+          "ten": "Traveloka – Cách đi Disneyland"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "reported",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "ngay_vang",
+      "nhan": "Ngày được dự báo vắng",
+      "giatri": "Tháng 4: 1/4, 7/4, 8/4. Tháng 5: 5/5, 6/5, 12/5.",
+      "ghichu": "Mô hình của bên thứ ba. Đông nhất: các thứ Bảy 3/4, 10/4, 17/4 và 1/5, 2/5, 8/5. Riêng 7/4 cần kiểm tra vì có trang ghi đóng cửa.",
+      "nguon": [
+        {
+          "url": "https://ropedropplanner.com/hkdl/crowd-calendar/2027/04",
+          "ten": "RopeDrop Planner – Dự báo đông 4/2027"
+        },
+        {
+          "url": "https://ropedropplanner.com/hkdl/crowd-calendar/2027/05",
+          "ten": "RopeDrop Planner – Dự báo đông 5/2027"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "estimate",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    }
+  ],
+  "thoigian": [
+    {
+      "id": "thoi_tiet",
+      "nhan": "Thời tiết theo nửa tháng",
+      "giatri": "Càng về cuối tháng 5 càng nóng và mưa nhiều",
+      "ky": [
+        {
+          "ky": "1–15/4",
+          "cao": 24.4,
+          "tb": 21.8,
+          "thap": 20.0,
+          "mua_mm": 73.1
+        },
+        {
+          "ky": "16–30/4",
+          "cao": 26.8,
+          "tb": 24.1,
+          "thap": 22.2,
+          "mua_mm": 79.8
+        },
+        {
+          "ky": "1–15/5",
+          "cao": 28.3,
+          "tb": 25.7,
+          "thap": 23.8,
+          "mua_mm": 128.4
+        },
+        {
+          "ky": "16–31/5",
+          "cao": 29.3,
+          "tb": 26.9,
+          "thap": 25.1,
+          "mua_mm": 162.2
+        }
+      ],
+      "thang": [
+        {
+          "thang": 4,
+          "ngay_mua": 11.4,
+          "mua_mm": 153.0,
+          "do_am": 83
+        },
+        {
+          "thang": 5,
+          "ngay_mua": 15.4,
+          "mua_mm": 290.6,
+          "do_am": 83
+        }
+      ],
+      "ghichu": "Trung bình 1991–2020, không phải dự báo cho 2027. Số ngày mưa theo nửa tháng: không tìm thấy, chỉ có theo tháng.",
+      "nguon": [
+        {
+          "url": "https://www.weather.gov.hk/en/cis/normal/1991_2020/15day_normal.htm",
+          "ten": "Đài Thiên văn Hồng Kông – Trung bình nửa tháng 1991–2020"
+        },
+        {
+          "url": "https://www.hko.gov.hk/en/cis/normal/1991_2020/normals.htm",
+          "ten": "Đài Thiên văn Hồng Kông – Trung bình tháng 1991–2020"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "official",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "le_hk",
+      "nhan": "Ngày lễ Hồng Kông 2027",
+      "giatri": "Thanh Minh: thứ Hai 5/4. Lễ Lao động: thứ Bảy 1/5. Phật Đản: thứ Năm 13/5.",
+      "ngay_le": [
+        {
+          "ngay": "2027-04-05",
+          "ten": "Thanh Minh"
+        },
+        {
+          "ngay": "2027-05-01",
+          "ten": "Lễ Lao động"
+        },
+        {
+          "ngay": "2027-05-13",
+          "ten": "Phật Đản"
+        }
+      ],
+      "ghichu": "Lễ Phục Sinh rơi vào 26–29/3 nên nằm ngoài khoảng tháng 4–5. Ngày 1/5 không có trong trích đoạn đọc được, nhưng là ngày lễ cố định.",
+      "nguon": [
+        {
+          "url": "https://www.gov.hk/en/about/abouthk/holiday/2027.htm",
+          "ten": "GovHK – Ngày nghỉ lễ 2027"
+        },
+        {
+          "url": "https://www.info.gov.hk/gia/general/202605/15/P2026051400300.htm",
+          "ten": "Thông cáo ngày nghỉ lễ 2027 của Hồng Kông"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "official",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "le_tq",
+      "nhan": "Ngày nghỉ ở Trung Quốc đại lục 2027",
+      "giatri": "Thanh Minh 3–5/4. Tuần lễ Vàng Lao động 1–5/5, làm bù thứ Bảy 8/5.",
+      "nguon": [
+        {
+          "url": "https://www.gov.cn/zhengce/content/202611/content_7085101.htm",
+          "ten": "Quốc vụ viện Trung Quốc – Lịch nghỉ 2027"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "official",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "dong_tuan_le_vang",
+      "nhan": "Tuần lễ Vàng đông cỡ nào?",
+      "giatri": "1–5/5/2026 có khoảng 1,19 triệu lượt khách tới Hồng Kông, trong đó khoảng 1,01 triệu từ đại lục; khách sạn kín khoảng 90%",
+      "ghichu": "Số liệu năm 2026, dùng để hình dung cho 2027.",
+      "nguon": [
+        {
+          "url": "https://www.info.gov.hk/gia/general/202605/06/P2026050600707.htm",
+          "ten": "Chính quyền Hồng Kông – Khách Tuần lễ Vàng 2026"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "official",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "gio_to",
+      "nhan": "Giỗ Tổ Hùng Vương 2027",
+      "giatri": "Thứ Sáu 16/4, nối cuối tuần thành 3 ngày (16–18/4)",
+      "ghichu": "Theo Bộ luật Lao động. Chưa thấy thông báo riêng của Bộ Nội vụ.",
+      "nguon": [
+        {
+          "url": "https://vnexpress.net/du-kien-cac-ngay-nghi-le-tet-nam-2027-5105651.html",
+          "ten": "VnExpress – Dự kiến ngày nghỉ lễ 2027"
+        },
+        {
+          "url": "https://laodong.vn/du-lich/tin-tuc/cap-nhat-lich-nghi-le-tet-nam-2027-day-du-chi-tiet-1806665.html",
+          "ten": "Lao Động – Lịch nghỉ lễ 2027"
+        },
+        {
+          "url": "https://ngayle.vn/lich-nghi/2027/",
+          "ten": "ngayle.vn – Lịch nghỉ 2027"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "reported",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "le_30_4",
+      "nhan": "30/4 và 1/5/2027",
+      "giatri": "Thứ Sáu 30/4 đến thứ Hai 3/5, nghỉ 4 ngày (nghỉ bù vào 3/5)",
+      "ghichu": "Áp dụng cho người nghỉ thứ Bảy và Chủ nhật. Chưa thấy quyết định hoán đổi ngày làm việc.",
+      "nguon": [
+        {
+          "url": "https://vnexpress.net/du-kien-cac-ngay-nghi-le-tet-nam-2027-5105651.html",
+          "ten": "VnExpress – Dự kiến ngày nghỉ lễ 2027"
+        },
+        {
+          "url": "https://ngayle.vn/lich-nghi/2027/",
+          "ten": "ngayle.vn – Lịch nghỉ 2027"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "reported",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "thien_hau",
+      "nhan": "Lễ Thiên Hậu",
+      "giatri": "Khoảng 29/4/2027 (23/3 âm lịch)",
+      "ghichu": "Chưa thấy chương trình chính thức.",
+      "nguon": [
+        {
+          "url": "https://www.j3consultantshongkong.com/j3c-blog/hong-kong-festivals-a-residents-guide-to-what-actually-happens",
+          "ten": "J3 Consultants – Lễ hội Hồng Kông"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "reported",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "truong_chau",
+      "nhan": "Lễ hội bánh bao Trường Châu (Cheung Chau)",
+      "giatri": "Dự kiến 10–14/5/2027, diễu hành thứ Năm 13/5",
+      "ghichu": "Chưa có xác nhận từ Tổng cục Du lịch Hồng Kông. Thi giật bánh dự kiến quanh nửa đêm, theo lệ các năm.",
+      "nguon": [
+        {
+          "url": "https://www.cheung-chau.com/bun-festival",
+          "ten": "cheung-chau.com – Lễ hội bánh bao"
+        },
+        {
+          "url": "https://asiavela.com/en/hong-kong/festivals-and-events-hong-kong/",
+          "ten": "Asiavela – Lễ hội Hồng Kông 2027"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "reported",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "sevens",
+      "nhan": "Giải bóng bầu dục Hong Kong Sevens",
+      "giatri": "9–11/4/2027 tại sân Kai Tak",
+      "ghichu": "Nên tránh cuối tuần này vì phòng có thể đắt hơn.",
+      "nguon": [
+        {
+          "url": "https://hksevens.com/news/disney-magic-comes-to-the-hong-kong-sevens-7-day-flexi-pass-bundle-on-sale-now",
+          "ten": "Hong Kong Sevens – Gói vé 2027"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "reported",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    },
+    {
+      "id": "xep_hang",
+      "nhan": "Nên đi đợt nào?",
+      "giatri": "Tốt nhất là 14–18/4/2027: nghỉ phép 2 ngày, tránh được cả Sevens và Tuần lễ Vàng",
+      "dot": [
+        {
+          "hang": 1,
+          "khoang": "14–18/4/2027",
+          "tu": "2027-04-14",
+          "den": "2027-04-18",
+          "thu": "thứ Tư – Chủ nhật",
+          "ngay_phep": 2,
+          "phep_vao": [
+            "thứ Tư 14/4",
+            "thứ Năm 15/4"
+          ],
+          "nhan": "Đề xuất số 1",
+          "uu": "Dính ngày Giỗ Tổ nên chỉ nghỉ phép 2 ngày. Nằm sau giải Hong Kong Sevens, trước Tuần lễ Vàng, trời chưa quá nóng.",
+          "nhuoc": "Có thể có mưa phùn, trời ẩm. Vé máy bay từ Hà Nội dễ tăng vì là dịp lễ ở Việt Nam.",
+          "ngay_disney": "Thứ Năm 15/4"
+        },
+        {
+          "hang": 2,
+          "khoang": "21–25/4/2027",
+          "tu": "2027-04-21",
+          "den": "2027-04-25",
+          "thu": "thứ Tư – Chủ nhật",
+          "ngay_phep": 3,
+          "phep_vao": [
+            "thứ Tư 21/4",
+            "thứ Năm 22/4",
+            "thứ Sáu 23/4"
+          ],
+          "nhan": "Đề xuất số 2",
+          "uu": "Không trùng lễ nào ở Việt Nam, Hồng Kông hay Trung Quốc nên dễ có giá tốt nhất. Mưa ít hơn tháng 5.",
+          "nhuoc": "Mất 3 ngày phép.",
+          "ngay_disney": "Thứ Năm 22/4"
+        },
+        {
+          "hang": 3,
+          "khoang": "6–10/5/2027",
+          "tu": "2027-05-06",
+          "den": "2027-05-10",
+          "thu": "thứ Năm – thứ Hai",
+          "ngay_phep": 3,
+          "phep_vao": [
+            "thứ Năm 6/5",
+            "thứ Sáu 7/5",
+            "thứ Hai 10/5"
+          ],
+          "nhan": "Đề xuất số 3",
+          "uu": "Ngay sau Tuần lễ Vàng, khách Trung Quốc đã về; thứ Bảy 8/5 là ngày làm bù ở Trung Quốc.",
+          "nhuoc": "Mất 3 ngày phép, nóng và mưa nhiều hơn.",
+          "ngay_disney": "Thứ Sáu 7/5"
+        },
+        {
+          "hang": 4,
+          "khoang": "29/4–3/5/2027",
+          "tu": "2027-04-29",
+          "den": "2027-05-03",
+          "thu": "thứ Năm – thứ Hai",
+          "ngay_phep": 1,
+          "phep_vao": [
+            "thứ Năm 29/4"
+          ],
+          "nhan": "Chỉ khi cần tiết kiệm phép",
+          "uu": "Chỉ nghỉ phép 1 ngày.",
+          "nhuoc": "Trùng Tuần lễ Vàng từ 1/5: rất đông, phòng đắt; cũng là cao điểm vé máy bay từ Việt Nam.",
+          "ngay_disney": "Thứ Sáu 30/4"
+        }
+      ],
+      "ghichu": "Xếp hạng tự đánh giá, cho người làm từ thứ Hai đến thứ Sáu. Muốn xem lễ hội Trường Châu thì chọn 12–16/5 (nghỉ phép 3 ngày), đổi lại mưa nhiều hơn.",
+      "nguon": [
+        {
+          "url": "https://vnexpress.net/du-kien-cac-ngay-nghi-le-tet-nam-2027-5105651.html",
+          "ten": "VnExpress – Dự kiến ngày nghỉ lễ 2027"
+        },
+        {
+          "url": "https://www.gov.cn/zhengce/content/202611/content_7085101.htm",
+          "ten": "Quốc vụ viện Trung Quốc – Lịch nghỉ 2027"
+        },
+        {
+          "url": "https://www.weather.gov.hk/en/cis/normal/1991_2020/15day_normal.htm",
+          "ten": "Đài Thiên văn Hồng Kông – Trung bình nửa tháng 1991–2020"
+        },
+        {
+          "url": "https://hksevens.com/news/disney-magic-comes-to-the-hong-kong-sevens-7-day-flexi-pass-bundle-on-sale-now",
+          "ten": "Hong Kong Sevens – Gói vé 2027"
+        },
+        {
+          "url": "https://www.info.gov.hk/gia/general/202605/15/P2026051400300.htm",
+          "ten": "Thông cáo ngày nghỉ lễ 2027 của Hồng Kông"
+        }
+      ],
+      "ngay": "2026-12-31",
+      "dotin": "estimate",
+      "cachdoc": "Đọc qua trích đoạn của công cụ tìm kiếm, chưa mở được trang gốc"
+    }
+  ]
+}
