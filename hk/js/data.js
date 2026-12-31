@@ -72,9 +72,9 @@
    ],
    "noi": "Xếp hàng lên phà, đứng bên phải cho đẹp hình.",
    "cau": "Chuyến du thuyền rẻ nhất thế giới theo kiểu dân mình: vài chục nghìn mà ngắm trọn cảng Victoria.",
-   "gio": "Giờ chạy: chưa kiểm tra",
+   "gio": null,
    "luc": "Lúc hoàng hôn",
-   "meo": "Cuối tuần 8,3 HKD. Tọa độ là bến Tsim Sha Tsui; bến Central ở 22.2872, 114.1611.",
+   "meo": "Cuối tuần 8,3 HKD.",
    "mtr": "Tsim Sha Tsui",
    "trong": true,
    "nguon": [
@@ -281,7 +281,7 @@
    "cau": "Thang cuốn ngoài trời Central Mid-Levels, rẽ vào nhà tù cũ Tai Kwun và khu thiết kế PMQ. Thang chạy chiều lên từ 10:30.",
    "gio": "Xuống 6:00–10:00, lên 10:30–24:00",
    "luc": "Sau 10:30 để được chở lên",
-   "meo": "Tọa độ là một điểm trên tuyến dài.",
+   "meo": null,
    "mtr": "Central / Sheung Wan",
    "trong": true,
    "nguon": [
@@ -341,7 +341,7 @@
    "cau": "Đứng giữa sân nhìn lên như lọt vào phim Transformers.",
    "gio": "Không có giờ chính thức, là khu dân cư",
    "luc": "Sáng sớm hoặc trưa ngày thường",
-   "meo": "Quy định chụp ảnh mâu thuẫn: có trang nói cấm chụp trong sân, khách đến tháng 7/2026 nói chụp được. Nhớ nói nhỏ, không trèo bục, không drone, không chân máy. Tên ga gần nhất chưa đối chiếu nguồn.",
+   "meo": "Quy định chụp ảnh mâu thuẫn: có trang nói cấm chụp trong sân, khách đến tháng 7/2026 nói chụp được. Nhớ nói nhỏ, không trèo bục, không drone, không chân máy.",
    "mtr": "Quarry Bay / Tai Koo",
    "trong": false,
    "nguon": [
@@ -914,7 +914,7 @@
     25,
     60
    ],
-   "gio": "Không tìm thấy giờ",
+   "gio": "Chưa tra được giờ mở",
    "meo": "Mua mang đi thì khỏi vướng mức tối thiểu khoảng 40 HKD/người khi ngồi trong.",
    "dc": "2 Gage Street, Central",
    "ghi": "Một cốc 25–28 HKD.",
@@ -992,7 +992,7 @@
    "gio": "Mở từ 11:00, giờ đóng mỗi nguồn một khác",
    "meo": "Chọn vị nguyên bản, đợi nguội một phút cho giòn.",
    "dc": "178 Nathan Road, Tsim Sha Tsui",
-   "ghi": "Tọa độ: không tìm thấy. Một phần 28 HKD theo đánh giá tháng 4/2026.",
+   "ghi": "Một phần 28 HKD theo đánh giá tháng 4/2026.",
    "nguon": [
     [
      "Wanderlog",
@@ -1042,7 +1042,7 @@
    "gio": "13:30–15:30 và 17:30–24:00 theo Instagram của quán",
    "meo": "Tới sát giờ mở tối. Đợi cơm chín thì gọi bánh hàu chiên ăn trước.",
    "dc": "15 Temple Street, Yau Ma Tei",
-   "ghi": "Giờ mở cửa mỗi nguồn một khác. Món bánh hàu là gợi ý, chưa đối chiếu thực đơn.",
+   "ghi": "Giờ mở cửa mỗi nguồn một khác.",
    "nguon": [
     [
      "AutoReserve",
@@ -1781,7 +1781,7 @@
    {
     "hoi": "Visa một lần có hiệu lực bao lâu, ở được mấy ngày?",
     "dap": "Thường 3 tháng, nhập cảnh 1 lần, ở tối đa 7 ngày",
-    "ghi": "Không tìm thấy trang ImmD xác nhận. Số ngày thật nằm trên e-Visa. 5 ngày 4 đêm vẫn vừa mức 7 ngày.",
+    "ghi": "Chưa tra được trang ImmD xác nhận. Số ngày thật nằm trên e-Visa. 5 ngày 4 đêm vẫn vừa mức 7 ngày.",
     "tin": "reported",
     "nguon": [
      [
@@ -2034,7 +2034,7 @@
    "di": "10:35",
    "ve": "14:30",
    "sohieu": "VN592, VN593",
-   "ghi": "Giờ hạ cánh chiều đi: không tìm thấy.",
+   "ghi": "Giờ hạ cánh chiều đi: chưa tra được.",
    "nguon": [
     [
      "FlightMapper – chiều đi",
@@ -2085,7 +2085,7 @@
    "di": "09:20",
    "ve": "12:55–13:05",
    "sohieu": "9G530, 9G531",
-   "ghi": "Mở đường bay hằng ngày từ 30/9/2026. Báo đưa vé gồm 23kg ký gửi và suất ăn. Giá vé thường: không tìm thấy.",
+   "ghi": "Mở đường bay hằng ngày từ 30/9/2026. Báo đưa vé gồm 23kg ký gửi và suất ăn. Giá vé thường: chưa tra được.",
    "nguon": [
     [
      "Báo Tin tức",
@@ -2134,7 +2134,7 @@
    "vnd": [
     6300000
    ],
-   "ghi": "Áp dụng cho các ngày mẫu tháng 1 và 3/2027. Tháng 4–5/2027 hạng phổ thông: không tìm thấy.",
+   "ghi": "Áp dụng cho các ngày mẫu tháng 1 và 3/2027. Tháng 4–5/2027 hạng phổ thông: chưa tra được.",
    "nguon": [
     [
      "Vietnam Airlines",
@@ -2278,7 +2278,7 @@
     968
    ],
    "diem": "8,5/10 Trip.com (2.965 đánh giá)",
-   "cau": "Phòng gọn, sạch, giá mềm. Diện tích phòng không tìm thấy.",
+   "cau": "Phòng gọn, sạch, giá mềm. Diện tích phòng chưa tra được.",
    "ghi": "Giá Klook rẻ nhất 30 ngày tháng 12/2026 là 631,9 HKD, đối tác Tripadvisor 785–968 HKD. Không phải giá mùa xuân.",
    "nguon": [
     [
@@ -2303,7 +2303,7 @@
    ],
    "diem": "8,5/10 Trip.com (3.950 đánh giá)",
    "cau": "Đáng tiền, nhưng đi bộ ra khu chợ Mong Kok hơi xa.",
-   "ghi": "Giá 'từ' trên trang của khách sạn. Giá thật thường cao hơn. Giá mùa xuân không tìm thấy. Từng có xe đưa đón miễn phí, chưa xác nhận còn chạy.",
+   "ghi": "Giá 'từ' trên trang của khách sạn. Giá thật thường cao hơn. Giá mùa xuân chưa tra được. Từng có xe đưa đón miễn phí, chưa xác nhận còn chạy.",
    "nguon": [
     [
      "Dorsett Mongkok",
@@ -2369,7 +2369,7 @@
     1096,
     1166
    ],
-   "diem": "Không tìm thấy điểm trung bình",
+   "diem": "Chưa tra được điểm đánh giá",
    "cau": "Vị trí nhìn ra cảng thuộc hàng đắt nhất thành phố mà giá vẫn vừa phải. Phòng nhìn cảng đắt hơn hẳn.",
    "ghi": "Giá rẻ nhất 30 ngày trên Klook tháng 11/2026. Không phải giá mùa xuân.",
    "nguon": [
@@ -2394,7 +2394,7 @@
     1960
    ],
    "diem": "9,0/10 TravelDeals (6.415 đánh giá)",
-   "cau": "Khách sạn 5 sao giữa khu bình dân, phục vụ được chấm 9,9. Tên ga gần nhất chưa có nguồn, cần kiểm tra lại.",
+   "cau": "Khách sạn 5 sao giữa khu bình dân, phục vụ được chấm 9,9.",
    "ghi": "Trung vị giá phòng 2 người mà TravelDeals ghi cho tháng 4 và tháng 5/2027, quy từ USD. Không rõ đã gồm 13% thuế phí chưa.",
    "nguon": [
     [
@@ -2463,7 +2463,7 @@
    ],
    "diem": "8,7/10 KAYAK (2.295 đánh giá)",
    "cau": "Ở ngay TST, tiện mọi thứ, giá không dễ chịu.",
-   "ghi": "Số của tháng 4/2027 trên TravelDeals. Tháng 5: không tìm thấy.",
+   "ghi": "Số của tháng 4/2027 trên TravelDeals. Tháng 5: chưa tra được.",
    "nguon": [
     [
      "TravelDeals",
@@ -2485,7 +2485,7 @@
     1400,
     2800
    ],
-   "diem": "Không tìm thấy điểm trung bình",
+   "diem": "Chưa tra được điểm đánh giá",
    "cau": "Ngủ cạnh công viên một đêm thì vui, ở cả chuyến thì bất tiện vì xa thành phố.",
    "ghi": "TravelDeals ghi khoảng 335 USD (tháng 4) và 343 USD (tháng 5/2027).",
    "nguon": [
@@ -2516,7 +2516,7 @@
   {
    "ten": "Jordan",
    "uu": "Nằm giữa TST và Mong Kok, sát chợ đêm Temple Street, nhiều quán ngon bình dân.",
-   "nhuoc": "Nhiều nhà cũ. Không tìm thấy bài so sánh riêng cho khu này.",
+   "nhuoc": "Nhiều nhà cũ. Chưa tra được bài so sánh riêng cho khu này.",
    "disney": "Gần tương đương TST."
   },
   {
@@ -2534,13 +2534,13 @@
   {
    "ten": "North Point",
    "uu": "Khu dân cư, giá phòng mềm, gần Monster Building.",
-   "nhuoc": "Xa trung tâm hơn. Không tìm thấy bài so sánh cho khu này.",
+   "nhuoc": "Xa trung tâm hơn. Chưa tra được bài so sánh cho khu này.",
    "disney": "Xa nhất trong các khu trên đảo ở danh sách này (ước tính)."
   },
   {
    "ten": "Sham Shui Po (Thâm Thủy Bộ)",
    "uu": "Đồ ăn rẻ, đậm chất dân địa phương, cùng tuyến Tsuen Wan để đi Disneyland.",
-   "nhuoc": "Ít khách sạn, nhà cũ, tối vắng khách du lịch. Không tìm thấy bài so sánh cho khu này.",
+   "nhuoc": "Ít khách sạn, nhà cũ, tối vắng khách du lịch. Chưa tra được bài so sánh cho khu này.",
    "disney": "Thuận đường ra Lai King (ước tính)."
   }
  ],

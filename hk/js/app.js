@@ -3,7 +3,7 @@
   const Hk = window.Hk, D = Hk.DATA, P = Hk.Plan, $ = id => document.getElementById(id), wait = ms => new Promise(r => setTimeout(r, ms));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const wide = () => innerWidth >= 900, WD = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'], WS = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
-  const dm = d => d.getDate() + '/' + (d.getMonth() + 1), dong = n => n >= 1e6 ? (Math.round(n / 1e5) / 10).toLocaleString('vi') + ' triệu' : Math.round(n / 1000).toLocaleString('vi') + 'k', hkd = n => (Math.round(n * 10) / 10).toLocaleString('vi') + ' HKD', gio = m => m < 60 ? m + ' phút' : Math.floor(m / 60) + ' giờ' + (m % 60 ? ' ' + m % 60 : '');
+  const dm = d => d.getDate() + '/' + (d.getMonth() + 1), dong = n => n >= 1e6 ? (Math.round(n / 1e5) / 10).toLocaleString('vi') + ' triệu' : Math.round(n / 1000).toLocaleString('vi') + 'k', hkd = n => (Math.round(n * 10) / 10).toLocaleString('vi') + ' HKD', gio = m => m < 60 ? m + ' phút' : Math.floor(m / 60) + ' giờ' + (m % 60 ? ' ' + m % 60 + ' phút' : '');
   const ten = id => (D.DIEM[id] && D.DIEM[id].ten) || (Hk.GEO[id] || [])[2] || id;
   const nguon = a => a && a.length ? '<p class="nguon">Nguồn: ' + a.map(n => '<a href="' + esc(n[1]) + '" target="_blank" rel="noopener">' + esc(n[0]) + '</a>').join(', ') + '</p>' : '';
   const sfx = Hk.Sfx || {}, snd = (f, ...a) => { try { return sfx[f] && sfx[f](...a); } catch (e) { console.warn(e); } };
@@ -36,6 +36,7 @@
     const d = days[nay], s = d.stops[k], my = ++chay; if (!s) return; if (ride && ride.busy) ride.stop();
     if (my !== chay) return; tai = k; for (const x of [...xong]) if (x >= k) xong.delete(x); for (let i = 0; i < k; i++) xong.add(i);
     mo = k; draw(); show(k); pins(); sky(hour(s.denPhut)); $('boqua').hidden = false; if (!wide() && size > 60) height(52);
+    if (s.chang.length && ride) { map.focus(s.chang[0].tu, { ms: 500 }); await wait(420); if (my !== chay) return; }
     try { for (const l of s.chang) { if (my !== chay) return; if (ride) await ride.go(l.bang, l.tu, l.toi, { speed: 1 }); else map.focus(l.toi, { ms: 900 }); } if (my !== chay) return; if (!s.chang.length && ride) ride.place(s.id); } catch (e) { console.warn(e); }
     if (my !== chay) return; map.focus(s.id, { ms: 800 }); map.pop(s.id); snd('play', 'pop'); if (ride) { ride.emote(['peak', 'saotst', 'monster', 'choihung'].includes(s.id) ? 'chup' : ['temple', 'ssp', 'central', 'jordan'].includes(s.id) ? 'doi' : ['phat', 'gatram'].includes(s.id) ? 'so' : 'vui'); ride.say(D.DIEM[s.id].noi, 3600); }
     xong.add(k); $('boqua').hidden = true; pins(); marks(); if (solo) chay = 0; return my;
@@ -73,7 +74,7 @@
     },
     visa() {
       const c = cua(), n = D.VISA.buoc.length, done = D.VISA.buoc.filter((_, i) => viec['v' + i]).length, start = P.add(c.tu, 0), today = new Date();
-      return `<h2>Cần visa, nộp từ ${esc(c.nop.replace('/2027', ''))}</h2><p>Đi ${khoang(c)} thì nộp trong khoảng đó: đủ 4 tuần xét, thêm 2 tới 3 tuần phòng khi bị hỏi giấy. Nộp online, phí 330 HKD (khoảng ${dong(330 * D.GIA.ty)}), đậu mới trả.</p>
+      return `<h2>Cần visa, nộp từ ${esc(c.nop.replace('/2027', '').replace('–', ' tới '))}</h2><p>Đi ${khoang(c)} thì nộp trong khoảng đó: đủ 4 tuần xét, thêm 2 tới 3 tuần phòng khi bị hỏi giấy. Nộp online, phí 330 HKD (khoảng ${dong(330 * D.GIA.ty)}), đậu mới trả.</p>
       <p class="nho">${done ? 'Xong ' + done + ' trên ' + n + ' bước' : 'Chạm vào số để đánh dấu đã xong'}</p>
       <ol class="buoc">${D.VISA.buoc.map((b, i) => `<li class="${viec['v' + i] ? 'da' : ''}"><button class="tick" role="checkbox" aria-checked="${!!viec['v' + i]}" aria-label="${esc(b.ten)}" data-viec="v${i}">${viec['v' + i] ? '✓' : i + 1}</button><div><b>${esc(b.ten)}</b><p>${esc(b.cau)}</p>${b.link ? `<p><a href="${b.link[1]}" target="_blank" rel="noopener">${esc(b.link[0])}</a></p>` : ''}${nguon(b.nguon)}</div></li>`).join('')}</ol>
       <div class="hang"><button class="nut" data-do="english">Chép lịch trình tiếng Anh</button></div><p class="nho">Bản tiếng Anh theo đúng lịch bạn đang xếp, để kèm hồ sơ.</p>
@@ -115,13 +116,13 @@
       return `<h2>Còn nhiều chỗ chưa vào lịch</h2><p>Thêm vào ngày nào thì giờ và tiền tự tính lại.</p><div class="luoi">${ids.map(id => { const p = D.DIEM[id]; return `<div class="the"><b>${esc(ten(id))}</b><span>${esc(p.cau)}</span><span class="nho">${gio(p.phut)}${p.gia[1] ? ', vé ' + hkd(p.gia[1]) : ', miễn phí'}${p.luc ? '. Đẹp nhất: ' + esc(p.luc.toLowerCase()) : ''}</span>${p.meo ? `<span class="nho">${esc(p.meo)}</span>` : ''}<div class="hang"><button class="nut nhe" data-xem="${id}">Xem trên sa bàn</button><button class="nut nhe" data-vao="${id}">Thêm vào lịch</button></div>${nguon(p.nguon)}</div>`; }).join('')}</div>
       <p class="canh">Ma Cao và Thâm Quyến: để dịp khác. Visa Hồng Kông một lần coi như dùng xong khi bạn rời đi, và hai nơi đó cần visa riêng.</p><p class="canh">Show ánh sáng Symphony of Lights đã ngừng từ 18/11/2026. Bài nào còn khuyên đi xem là bài cũ.</p>${nguon(D.lang.symphony)}`;
     },
-    do() { return `<h2>Xếp vali</h2><div>${D.VALI.map((v, i) => check('d' + i, v)).join('')}</div><h3>Trời lúc đó</h3><div class="gio">${D.TROI.map(t => `<b>${t.ky.replace('–', ' tới ').split('/')[0].replace(' tới ', '-')}/${t.ky.split('/')[1]}</b><span>${t.thap} tới ${t.cao} độ, mưa khoảng ${Math.round(t.mua)} mm</span>`).join('')}</div><p class="nho">Trung bình nhiều năm của đài thiên văn Hồng Kông, không phải dự báo.</p>
+    do() { return `<h2>Xếp vali</h2><div>${D.VALI.map((v, i) => check('d' + i, v)).join('')}</div><h3>Trời lúc đó</h3><div class="gio">${D.TROI.map(t => `<b>${t.ky.replace('–', ' tới ').split('/')[0].replace(' tới ', '-')}/${t.ky.split('/')[1]}</b><span>${t.thap.toLocaleString('vi')} tới ${t.cao.toLocaleString('vi')} độ, mưa khoảng ${Math.round(t.mua)} mm</span>`).join('')}</div><p class="nho">Trung bình nhiều năm của đài thiên văn Hồng Kông, không phải dự báo.</p>
       <h3>Sáu câu tiếng Quảng cho vui</h3><div>${D.CAU.map(c => `<div class="muc3"><b>${esc(c[0])}</b><span>${esc(c[2])}</span></div>`).join('')}</div><p class="nho">${mode === 'db' ? 'Kế hoạch lưu trong tài khoản Claude của bạn.' : 'Đang lưu trên máy này.'} Giá khảo sát ngày ${D.capnhat}, đọc qua kết quả tìm kiếm nên hãy bấm nguồn kiểm lại trước khi trả tiền.</p>`; }
   };
   const check = (id, a, b) => `<button class="chon" role="checkbox" aria-checked="${!!viec[id]}" data-viec="${id}"><i>${viec[id] ? '✓' : ''}</i><span>${esc(a)}${b ? `<br><small class="nho">${esc(b)}</small>` : ''}</span></button>`;
   function more(id, k) {
     const p = D.DIEM[id], eat = D.AN.filter(a => a.o === id);
-    return `<div class="ct"><p>${esc(p.cau)}</p>${p.gio ? `<p class="nho">Giờ mở: ${esc(p.gio)}</p>` : ''}${p.meo ? `<p class="nho">${esc(p.meo)}</p>` : ''}${eat.length ? `<p>Ăn gần đây: ${eat.map(a => esc(a.ten) + ' (' + esc(a.mon.toLowerCase()) + ')').join('; ')}</p>` : ''}${nguon(p.nguon)}<div class="hang"><button class="nut nhe" data-len="${k}" ${k ? '' : 'hidden'}>Lên trước</button><button class="nut nhe" data-xuong="${k}" ${k < days[nay].stops.length - 1 ? '' : 'hidden'}>Lùi sau</button><button class="nut nhe" data-bo="${k}">Bỏ chỗ này</button></div></div>`;
+    return `<div class="ct"><p>${esc(p.cau)}</p>${p.gio ? `<p class="nho">Giờ mở: ${esc(p.gio)}</p>` : ''}${p.meo ? `<p class="nho">${esc(p.meo)}</p>` : ''}${eat.length ? `<p>Ăn gần đây: ${eat.map(a => esc(a.ten) + ' (' + esc(a.mon[0].toLowerCase() + a.mon.slice(1)) + ')').join('; ')}</p>` : ''}${nguon(p.nguon)}<div class="hang"><button class="nut nhe" data-len="${k}" ${k ? '' : 'hidden'}>Lên trước</button><button class="nut nhe" data-xuong="${k}" ${k < days[nay].stops.length - 1 ? '' : 'hidden'}>Lùi sau</button><button class="nut nhe" data-bo="${k}">Bỏ chỗ này</button></div></div>`;
   }
   function draw(top) { const n = $('nd'), y = n.scrollTop; n.innerHTML = VIEW[tab](); n.scrollTop = top ? 0 : y; for (const b of $('muc').children) b.setAttribute('aria-selected', b.dataset.t === tab); }
   function marks() { $('nd').querySelectorAll('li[data-k]').forEach(l => { const k = +l.dataset.k; l.className = tai === k ? 'dang' : xong.has(k) ? 'xong' : ''; }); }
