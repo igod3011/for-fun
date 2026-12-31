@@ -30,3 +30,7 @@ Mở `tau/index.html` qua một web server tĩnh. Kiểm tra: `cd tau && node --
 ## Hồng Kông 5N4Đ (`hk/`)
 
 Kế hoạch đi Hồng Kông trên sa bàn 3D đồ chơi. Khảo sát ở `hk/research/`, dựng dữ liệu bằng `node hk/dev/build-data.js`, kiểm tra bằng `cd hk && node --test test/*.test.js`.
+
+## Bàn ghim (`ghim/`)
+
+Dán kịch bản hoặc .srt kèm giọng đọc, ra phim bảng điều tra 3D, xuất MP4. Mở `ghim/index.html` qua một web server tĩnh bằng Chrome. Kiểm tra: `cd ghim && node --test test/*.test.js`. Thiết kế module: `ghim/dev/CONTRACT.md`.

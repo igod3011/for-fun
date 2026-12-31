@@ -82,8 +82,8 @@
     if (v) {
       var r = { ok: true, mode: 'nhanh', codec: v.conf.codec, video: v.video, audio: a ? a.audio : null, ext: 'mp4', why: '', canhbao: '', _v: v, _a: a };
       if (v.video !== 'avc') r.canhbao = 'Trình duyệt này không ghi được H.264 nên phim dùng ' + v.video.toUpperCase() + '. YouTube nhận, nhưng CapCut hay QuickTime có thể không mở. Muốn chắc, hãy xuất bằng Chrome hoặc Edge bản mới.';
-      else if (!a) r.canhbao = 'Trình duyệt này không ghi được âm thanh vào MP4: phim sẽ không có tiếng. Hãy tải thêm tệp WAV, hoặc xuất bằng Chrome/Edge.';
-      else if (a.audio !== 'aac') r.canhbao = 'Trình duyệt này không có bộ ghi AAC nên tiếng dùng Opus. YouTube và Chrome phát được, một số phần mềm dựng phim thì không: khi đó hãy ghép tệp WAV.';
+      else if (!a) r.canhbao = 'Trình duyệt này không ghi được âm thanh vào MP4: phim sẽ không có tiếng. Hãy xuất bằng Chrome hoặc Edge trên máy tính.';
+      else if (a.audio !== 'aac') r.canhbao = 'Trình duyệt này không có bộ ghi AAC nên tiếng dùng Opus. Chrome phát được, một số phần mềm dựng phim thì không. Cần chắc ăn thì xuất bằng Chrome hoặc Edge trên Windows, Mac.';
       return r;
     }
     var t = recorderType(); if (t) return { ok: true, mode: 'thuc', codec: t, video: /avc1/.test(t) ? 'avc' : /vp9/.test(t) ? 'vp9' : 'vp8', audio: /mp4a/.test(t) ? 'aac' : 'opus', ext: /mp4/.test(t) ? 'mp4' : 'webm', why: typeof VideoEncoder === 'undefined' ? 'Trình duyệt không có WebCodecs.' : 'Không có bộ mã hoá nào nhận khung ' + w + '×' + h + '.', canhbao: 'Trình duyệt này chỉ ghi được bằng cách phát phim từ đầu đến cuối: mất đúng bằng độ dài phim, và phải để tab này mở. Chrome hoặc Edge trên máy tính sẽ nhanh và nét hơn.' };
