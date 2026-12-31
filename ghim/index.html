@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bàn ghim</title>
+<meta name="claude:search" content="Bàn dựng phim giải thích: dán kịch bản, hoặc phụ đề .srt kèm file giọng đọc, trang tự ghim con số cắt dán, mẩu báo, dấu mực, bản đồ, dây đỏ lên một bảng điều tra 3D rồi cho máy quay trượt qua từng cảnh. Sửa từng thứ, chèn ảnh của mình, xem trước có tiếng, xuất MP4 1080p ngang hoặc dọc. Faceless documentary video maker, investigation cork board motion graphics from a script.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="nha">
+<header id="top">
+  <button id="ve" class="logo" aria-label="Về danh sách phim">Bàn ghim</button>
+  <div id="thanh" hidden>
+    <input id="ten" aria-label="Tên phim" maxlength="120" spellcheck="false">
+    <button class="b" id="lui" aria-label="Hoàn tác" title="Hoàn tác"><svg viewBox="0 0 24 24"><path d="M9 7 4.5 11.5 9 16M5 11.500h9a5 5 0 0 1 0 10h-3"/></svg></button>
+    <button class="b" id="toi" aria-label="Làm lại" title="Làm lại"><svg viewBox="0 0 24 24"><path d="m15 7 4.5 4.500L15 16M19 11.500h-9a5 5 0 0 0 0 10h3"/></svg></button>
+    <div class="seg" id="kho" role="group" aria-label="Khổ phim"><button data-k="16:9">Ngang</button><button data-k="9:16">Dọc</button></div>
+    <button class="nut" id="xuat">Xuất video</button>
+  </div>
+</header>
+
+<main id="nha">
+  <section class="moi">
+    <h1>Dán kịch bản, lấy về một thước phim</h1>
+    <p>Mỗi câu thành một cảnh trên bảng điều tra: con số cắt dán, dấu mực, dây đỏ, bản đồ. Có giọng đọc và file .srt thì hình chạy đúng từng câu.</p>
+    <label class="vh" for="kb">Kịch bản</label>
+    <textarea id="kb" spellcheck="false" placeholder="Dán lời dẫn tiếng Anh hoặc tiếng Việt, hoặc nội dung file .srt"></textarea>
+    <div class="hang">
+      <label class="tep"><input type="file" id="fsrt" accept=".srt,.vtt,.txt,.md,text/plain"><span id="tsrt">Chọn file .srt</span></label>
+      <label class="tep"><input type="file" id="fgiong" accept="audio/*,.mp3,.wav,.m4a"><span id="tgiong">Chọn giọng đọc</span></label>
+      <div class="seg" id="kmoi" role="group" aria-label="Khổ phim"><button data-k="16:9" aria-pressed="true">Ngang</button><button data-k="9:16" aria-pressed="false">Dọc</button></div>
+      <button class="nut" id="dung">Dựng phim</button>
+    </div>
+    <p id="demchu" class="nho"></p>
+  </section>
+  <section><h2>Phim của bạn</h2><div id="dsphim" class="ds"></div></section>
+</main>
+
+<main id="ban" hidden>
+  <section id="khung">
+    <div id="man"><canvas id="cv" aria-label="Khung xem trước"></canvas><p id="phude"></p><p id="cho" hidden></p></div>
+    <div class="dk">
+      <button class="b to" id="chay" aria-label="Phát"><svg viewBox="0 0 24 24"><path id="ichay" d="M7 4.500v15l12.5-7.500z"/></svg></button>
+      <span id="gio">0:00</span>
+      <input type="range" id="tua" min="0" max="100" step="0.01" value="0" aria-label="Vị trí trong phim">
+      <span id="tong">0:00</span>
+      <button class="b" id="pd" aria-pressed="true" title="Chữ lời dẫn khi xem" aria-label="Hiện lời dẫn khi xem"><svg viewBox="0 0 24 24"><path d="M3.5 5.500h17v13h-17zM7 14.500h4M13 14.500h4M7 11h2.500M12 11h5"/></svg></button>
+    </div>
+  </section>
+  <aside id="sua" tabindex="-1" aria-label="Sửa cảnh"></aside>
+  <section id="dai" aria-label="Các cảnh"></section>
+</main>
+
+<dialog id="hop"><div id="hopnd"></div></dialog>
+<div id="toast" role="status" hidden><span></span><button type="button">Hoàn tác</button></div>
+<div id="boot"><b>Bàn ghim</b><i><u id="bar"></u></i></div>
+<script src="js/boot.js"></script>
+</body>
+</html>

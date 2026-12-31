@@ -1,0 +1,12 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bàn ghim – thử tấm bảng</title><link rel="stylesheet" href="../fonts/fonts.css">
+<style>html,body{margin:0;height:100%;background:#111;color:#ddd;font:12px system-ui}canvas{display:block;max-width:100vw;max-height:88vh;margin:auto}#b{display:flex;gap:8px;padding:6px;align-items:center}#b input[type=range]{flex:1}</style>
+<canvas id="c"></canvas><div id="b"><button id="p">▶</button><input id="r" type="range" min="0" max="1" step=".001" value="0"><span id="s"></span></div>
+<script src="../vendor/three.min.js"></script><script src="../js/base.js"></script>
+<script>const P=new URLSearchParams(location.search),add=s=>document.write('<script src="'+s+'"><\/script>');if(!P.has('mock')){add('../js/worldmap.js');add('../js/vat.js');add('../js/items.js');}add('board-mock.js');add('../js/board.js');</script>
+<script>
+window.onload=async()=>{const kho=P.get('kho')||'16:9',n=+P.get('n')||0;await Ghim.Items.ready();window.film=P.get('film')==='long'?FILMS.long(kho):n?FILMS.big(n,kho,P.get('seed')):FILMS.demo(kho);
+ const h=+P.get('h')||720,w=kho==='16:9'?Math.round(h*16/9):Math.round(h*9/16);window.board=Ghim.Board.create(c,{keep:true});board.quality(P.get('q')||'nhanh');board.size(w,h);const t0=performance.now();board.setFilm(film,new Map());window.setMs=performance.now()-t0;
+ window.at=t=>{const a=performance.now();board.seek(t);board.render();const g=c.getContext('webgl2'),px=new Uint8Array(4);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px);return performance.now()-a};
+ window.png=()=>c.toDataURL('image/png');let run=0,b0=0,last=0,fps=0;const step=()=>{if(!run)return;requestAnimationFrame(step);const now=performance.now(),t=(now-b0)/1000%board.duration();board.seek(t);board.render();r.value=t/board.duration();fps=fps*.95+50/(Math.max(1,now-last));last=now;s.textContent=t.toFixed(1)+' s · '+fps.toFixed(0)+' fps · '+JSON.stringify(board.stats())};
+ p.onclick=()=>{run=!run;b0=performance.now()-r.value*board.duration()*1000;step()};r.oninput=()=>at(r.value*board.duration());c.onclick=e=>{const q=c.getBoundingClientRect(),k=board.pick((e.clientX-q.left)/q.width*c.width,(e.clientY-q.top)/q.height*c.height);board.highlight(k&&k.mon);at(r.value*board.duration());console.log(k)};at(+P.get('t')||0);window.ready=1};
+</script></html>
