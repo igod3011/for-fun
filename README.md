@@ -34,3 +34,7 @@ Kế hoạch đi Hồng Kông trên sa bàn 3D đồ chơi. Khảo sát ở `hk/
 ## Bàn ghim (`ghim/`)
 
 Dán kịch bản hoặc .srt kèm giọng đọc, ra phim bảng điều tra 3D, xuất MP4. Mở `ghim/index.html` qua một web server tĩnh bằng Chrome. Kiểm tra: `cd ghim && node --test test/*.test.js`. Thiết kế module: `ghim/dev/CONTRACT.md`.
+
+## Nhà có Tết (`tet/`)
+
+Sổ chuẩn bị Tết Đinh Mùi trên một ngôi nhà búp bê 3D: xong việc nào, nhà đổi thật việc đó. Mở `tet/index.html` qua một web server tĩnh. Kiểm tra: `cd tet && node --test test/*.test.js`. Dữ liệu dựng từ `tet/research/tet.json` bằng `node dev/build-data.js`.

@@ -49,13 +49,14 @@
 
   const VIEW = {
     viec() {
-      const L = chores(), o = off(), g = P.groups(L, o), pr = P.progress(L), n = L.filter(v => !v.bo).length, xong = g.xong.length, soon = [...g.tre, ...g.nay, ...g.tuan], m = P.at(o);
+      const L = chores(), o = off(), g = P.groups(L, o), pr = P.progress(L), n = L.filter(v => !v.bo).length, xong = g.xong.length, lo = o >= 0 ? g.tre.filter(v => v.ngay < 0) : [], soon = [...g.tre.filter(v => !lo.includes(v)), ...g.nay, ...g.tuan], m = P.at(o);
       const row = (v, tre) => `<li><div class="v ${v.xong ? 'da' : ''} ${tre ? 'tre' : ''}">${tick(v.xong, `data-tick="${v.id}"`, v.ten)}<button class="t" data-mo="${v.id}" aria-expanded="${mo === v.id}"><b>${esc(v.ten)}</b><small>${v.xong ? 'Đã xong' : tre ? 'Nên xong từ ' + when(v.ngay) : when(v.ngay)[0].toUpperCase() + when(v.ngay).slice(1)}${v.ai && tenOf(v.ai) ? ', <em>' + esc(tenOf(v.ai)) + ' lo</em>' : ''}</small></button></div>${mo === v.id ? `<div class="sua">${v.meo ? `<p>${esc(v.meo)}</p>` : ''}<p class="nho">Mất khoảng ${v.phut >= 90 ? Math.round(v.phut / 30) / 2 + ' giờ' : v.phut + ' phút'}</p><div class="chip" role="group" aria-label="Ai lo việc này">${ho().map(x => `<button data-ai="${esc(x.id)}" aria-pressed="${v.ai === x.id}">${esc(x.ten)}</button>`).join('')}</div><div class="hang"><button class="nut phu nhe" data-doi="-1" aria-label="Làm sớm một ngày">Sớm 1 ngày</button><button class="nut phu nhe" data-doi="1" aria-label="Lùi một ngày">Lùi 1 ngày</button><button class="lk" data-bo="${v.id}">${v.goc ? 'Nhà mình không làm' : 'Xoá'}</button></div></div>` : ''}</li>`;
       const list = loc === 'sap' ? soon : loc === 'sau' ? g.sau : loc === 'xong' ? g.xong : g.bo;
       return `<div class="hang giua"><h2>${xong ? `Xong ${xong} trên ${n} việc` : 'Nhà đang bụi lắm'}</h2><span class="nho">${m.thu}, ${m.am.d}/${m.am.m} âm</span></div><div class="tien2" role="progressbar" aria-valuenow="${Math.round(pr * 100)}" aria-label="Nhà đã sẵn sàng"><i style="width:${Math.max(3, pr * 100)}%"></i></div>
       ${!nguoi() ? '<div class="canh hang giua"><span>Nhà mình có những ai?</span><button class="nut nhe" data-do="nha">Chọn người</button></div>' : ''}
       ${seg([['sap', 'Sắp tới (' + soon.length + ')'], ['sau', 'Để sau (' + g.sau.length + ')'], ['xong', 'Đã xong'], ...(g.bo.length ? [['bo', 'Bỏ qua']] : [])], loc, 'loc')}
       ${list.length ? `<ul class="ds">${list.map(v => row(v, g.tre.includes(v))).join('')}</ul>` : `<p>${loc === 'sap' ? 'Tuần này rảnh. Uống chén nước chè đi.' : loc === 'xong' ? 'Chưa xong việc nào. Bấm ô vuông cạnh một việc rồi nhìn lên nhà.' : 'Không còn gì ở đây.'}</p>`}
+      ${loc === 'sap' && lo.length ? '<h3>Chưa kịp, thôi kệ</h3><p class="nho" style="margin-top:4px">Tết tới rồi, việc nào thích thì làm nốt.</p><ul class="ds" style="margin-top:2px">' + lo.map(v => row(v, false)).join('') + '</ul>' : ''}
       ${loc === 'bo' ? '<p class="nho">Bấm vào ô vuông nếu nhà mình đổi ý.</p>' : ''}
       <div class="hang"><button class="nut" data-do="them">Thêm việc</button><button class="nut phu" data-do="chia">Nhắn phần việc</button></div>`;
     },
@@ -117,7 +118,7 @@
   const gian = x => P.dong(x.min) + (x.max > x.min ? ' tới ' + P.dong(x.max) : ''), gia = x => `<div class="dong"><span>${esc(x.ten)}</span><strong>${gian(x)}<br><span class="nho">một ${esc(x.dv)}</span></strong></div>`;
   const co = () => { const c = store.get('nha/co') || {}, mien = c.mien || 'Bắc'; return { mien, nguoi: c.nguoi || 6, mon: Array.isArray(c.mon) ? c.mon.filter(id => D.mon[id]) : D.menu.find(m => m.mien === mien).mon, da: c.da || {} }; };
   function draw(top) { const nd = $('nd'), y = nd.scrollTop, open = [...nd.querySelectorAll('details[open]>summary')].map(s => s.textContent), f = $('rieng') && $('rieng').ve.value; nd.innerHTML = VIEW[tab](); [...nd.querySelectorAll('summary')].forEach(s => { if (!top && open.includes(s.textContent)) s.parentNode.open = true; }); if (f && $('rieng')) $('rieng').ve.value = f; nd.scrollTop = top ? 0 : y; $('muc').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === tab)); count(); }
-  function count() { const o = off(); $('con').textContent = o < 0 ? -o : o + 1; $('contu').innerHTML = o < 0 ? 'ngày nữa<br>là Tết' : o < 10 ? 'mồng<br>Đinh Mùi' : 'ngày từ<br>mồng 1'; }
+  function count() { const o = off(); $('lich').style.flexDirection = o >= 0 && o < 10 ? 'row-reverse' : ''; $('con').textContent = o < 0 ? -o : o + 1; $('contu').innerHTML = o < 0 ? 'ngày nữa<br>là Tết' : o < 10 ? 'Đinh Mùi<br>mồng' : 'ngày từ<br>mồng 1'; }
 
   /* ---------- small dialogs ---------- */
   const hop = $('hop'); let back = null; function open(html, on) { $('hopnd').innerHTML = html; back = on; hop.showModal ? hop.open || hop.showModal() : hop.setAttribute('open', ''); }
