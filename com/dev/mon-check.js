@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path'), C = require('../js/plan.js'), 
 const M = JSON.parse(fs.readFileSync(at('mon.json'), 'utf8')), E = [], err = (d, s) => E.push((d.id || '?') + ': ' + s);
 const DV = ['g', 'quả', 'mớ', 'bìa', 'thìa canh', 'thìa cà phê', 'nhánh', 'củ', 'lá', 'ml'], NOI = ['chao', 'noi', 'noikho', 'xung'], FLAG = ['trung', 'tom', 'ngao', 'ca', 'lac', 'dau', 'mi', 'heo', 'bo', 'ga'];
 const FLAGNL = { trung: 'trung', tom: 'tom', ngheu: 'ngao', ca: 'ca', lac: 'lac', dauphu: 'dau', thitlon: 'heo', thitxay: 'heo', gio: 'heo', lapxuong: 'heo', thitbo: 'bo', thitga: 'ga' }, RAW = ['thitlon', 'thitbo', 'thitga', 'ca', 'tom'];
-const KEYS = Object.entries(C.NL).flatMap(([id, v]) => v[2].split(',').map(k => [k, id])).concat([['oi tuoi', 'ot'], ['oi', null], ['dua chua', 'duachua'], ['dua cai', 'duachua'], ['thit lon xay', 'thitxay']]).filter(k => k[1]).sort((a, b) => b[0].length - a[0].length);
+const KEYS = Object.entries(C.NL).flatMap(([id, v]) => v[2].split(',').map(k => [k, id])).concat([['dua chua', 'duachua'], ['dua cai', 'duachua'], ['thit lon xay', 'thitxay']]).sort((a, b) => b[0].length - a[0].length);
 // shopping name -> film ingredient; 'dua' / 'gia' without accents are ambiguous, so the longest key at the start of the name wins
 const nlOf = ten => { const s = ' ' + C.bare(ten) + ' '; const a = KEYS.find(([k]) => s.startsWith(' ' + k + ' ')) || KEYS.find(([k]) => s.includes(' ' + k + ' ')); return a ? a[1] : null; };
 const ids = new Set(), LOAI = { com: 0, man: 0, rau: 0, canh: 0 }, tot = {};
