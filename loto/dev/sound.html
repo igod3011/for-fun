@@ -1,0 +1,12 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lô tô đêm nay – âm thanh</title>
+<style>body{font:16px/1.4 system-ui;background:#1a0d2b;color:#ffe9b8;margin:0;padding:16px;max-width:620px}button{font:inherit;color:#fff;background:#d81f74;border:0;border-radius:8px;padding:11px 14px;margin:3px}input{width:94%}pre{font-size:12px;white-space:pre-wrap}h3{margin:18px 0 6px;font-size:15px}</style>
+<h3>Tiếng sân khấu</h3><div id="one"></div><h3>Dàn nhạc</h3><div id="m"></div><label>Hồi hộp <span id="v">0.3</span><input type="range" id="s" min="0" max="1" step="0.05" value="0.3"></label><pre id="st"></pre>
+<script src="../js/sound.js"></script><script>
+var S = Loto.Sound, $ = function (i) { return document.getElementById(i); }; S.debug = true;
+function b(p, t, f) { var e = document.createElement('button'); e.textContent = t; e.onclick = function () { S.unlock(); f(); }; $(p).appendChild(e); }
+S.names.forEach(function (n) { b('one', n, function () { S.play(n); }); }); b('one', 'trong 6 s', function () { S.play('trong', { ms: 6000 }); }); b('one', 'dừng trống', function () { S.stop('trong'); });
+b('one', 'quay một số', function () { S.play('trong', { ms: 2200 }); for (var i = 0; i < 9; i++) setTimeout(function () { S.play('bong', { pan: Math.random() - 0.5 }); }, 150 + i * 210); setTimeout(function () { S.play('ra'); }, 2200); setTimeout(function () { S.duck(4000); }, 3200); });
+b('m', 'Nhạc', function () { S.nhac(true, { muc: +$('s').value }); }); b('m', 'Dừng', function () { S.nhac(false); }); b('m', 'Đọc thơ (4 giây)', function () { S.duck(4000); }); b('m', 'Tắt / bật tiếng', function () { S.setMuted(!S.isMuted()); });
+$('s').oninput = function () { $('v').textContent = this.value; S.nhac(S.stats().want, { muc: +this.value }); };
+setInterval(function () { $('st').textContent = JSON.stringify(S.stats(), null, 1); }, 250);
+</script></html>
