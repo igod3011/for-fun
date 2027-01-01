@@ -66,3 +66,7 @@ Dòng tiền cá nhân thành một cỗ máy nước: lương đổ vào bể, 
 ## Phim trường bỏ túi (`quay/`)
 
 Dán kịch bản, ra từng cảnh quay dưới dạng mô hình 3D nhỏ: đặt người, đồ, điện thoại, chọn ống kính và thấy ngay khung hình. Cuối cùng có bảng phân cảnh dạng ảnh và thứ tự quay ít dời máy nhất. Phần hình học ống kính ở `quay/js/lens.js`, phần chia kịch bản ở `quay/js/plan.js`. Mở `quay/index.html` qua một web server tĩnh. Kiểm tra: `cd quay && node --test test/*.test.js`.
+
+## Để đâu rồi? (`dau/`)
+
+Tủ trăm ngăn sơn mài nhớ giùm đồ trong nhà: gõ "hộ chiếu ở ngăn kéo tủ giày" hoặc chụp một ngăn kéo, sau đó gõ tên đồ là đúng ngăn trượt ra. Nhớ cả ai mượn gì. Phần đọc câu và tìm đồ ở `dau/js/kho.js`. Mở `dau/index.html` qua một web server tĩnh. Kiểm tra: `cd dau && node --test test/*.test.js`.

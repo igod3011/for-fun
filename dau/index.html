@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Để đâu rồi?</title>
+<meta name="claude:search" content="Nhớ giùm đồ trong nhà để ở đâu: hộ chiếu, sạc, kéo, chìa khoá, thuốc, giấy tờ. Gõ 'hộ chiếu ở ngăn kéo tủ giày' hoặc chụp một ngăn kéo, sau đó gõ tên đồ là ngăn tủ tự trượt ra. Nhớ cả ai mượn gì, bao giờ trả. Home inventory, where did I put it, lending tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-label="Tủ trăm ngăn, chạm một ngăn để mở"></canvas>
+<header><h1>Để đâu rồi?</h1><button class="tron" id="btieng" aria-label="Âm thanh" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h4l5 4v-13l-5 4zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg></button></header>
+<section id="to"><button id="keo" aria-label="Kéo tấm này lên hoặc xuống"><i></i></button><div id="nd" tabindex="-1"></div></section>
+<input type="file" id="anh" accept="image/*" hidden>
+<dialog id="hop"><div id="hopnd"></div></dialog>
+<div id="toast" role="status" hidden><span></span><button type="button">Hoàn tác</button></div>
+<div id="boot"><b>Để đâu rồi?</b><p>Đang đánh bóng tủ</p><i><u id="bar"></u></i></div>
+<script src="js/boot.js"></script>
+</body>
+</html>
