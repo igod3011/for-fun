@@ -10,7 +10,7 @@
   const thay = (mm, khung, d) => { const g = goc(mm, khung); return { cao: 2 * d * Math.tan(g.v * R / 2), rong: 2 * d * Math.tan(g.h * R / 2) }; };
   const xa = (mm, khung, cao) => cao / (2 * Math.tan(goc(mm, khung).v * R / 2));
   /* shot sizes: the span of a standing person (share of height from the floor) that fills the frame */
-  const CO = [{ id: 'dac', ten: 'Đặc tả mặt', tu: .86, den: 1.02 }, { id: 'can', ten: 'Cận', tu: .74, den: 1.06 }, { id: 'nguc', ten: 'Ngang ngực', tu: .6, den: 1.1 }, { id: 'hong', ten: 'Ngang hông', tu: .48, den: 1.12 }, { id: 'goi', ten: 'Ngang gối', tu: .25, den: 1.14 }, { id: 'toan', ten: 'Toàn thân', tu: -.05, den: 1.15 }, { id: 'rong', ten: 'Toàn cảnh', tu: -.55, den: 1.75 }];
+  const CO = [{ id: 'dac', ten: 'Đặc tả mặt', tu: .79, den: 1.02 }, { id: 'can', ten: 'Cận', tu: .69, den: 1.07 }, { id: 'nguc', ten: 'Ngang ngực', tu: .6, den: 1.1 }, { id: 'hong', ten: 'Ngang hông', tu: .48, den: 1.12 }, { id: 'goi', ten: 'Ngang gối', tu: .25, den: 1.14 }, { id: 'toan', ten: 'Toàn thân', tu: -.05, den: 1.15 }, { id: 'rong', ten: 'Toàn cảnh', tu: -.55, den: 1.75 }];
   const GOC = [{ id: 'mat', ten: 'Ngang mắt', doc: 0 }, { id: 'cao', ten: 'Từ trên xuống', doc: 28 }, { id: 'thap', ten: 'Từ dưới lên', doc: -22 }, { id: 'dinh', ten: 'Thẳng từ trên', doc: 84 }];
   /* a seated person is the same head and chest, lower: shift the span down */
   function diem(ng, co) { const c = CO.find(x => x.id === co) || CO[2], H = ng.cao || 1.65, ha = ng.dang === 'ngoi' ? .27 * H : 0, a = c.tu * H - (c.tu > .4 ? ha : 0), b = c.den * H - ha; return { a, b, giua: (a + b) / 2, cao: b - a }; }
