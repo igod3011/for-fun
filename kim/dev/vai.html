@@ -1,0 +1,13 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kim.Vai</title>
+<link rel="stylesheet" href="../fonts/fonts.css"><style>html,body{margin:0;height:100%;overflow:hidden;background:#efe5d2}#c{position:fixed;inset:0;width:100%;height:100%;display:block}.p{position:fixed;background:#fffaf0}</style>
+<canvas id="c"></canvas><script>/* ?r=route &ti=9/16 &tua= &ngay= &vai= &mau= &top= &bot= &right= &q= &manual=1 &t= ; without manual it plays in a loop, without r it idles */
+window.errors = []; addEventListener('error', e => errors.push(e.message)); const Q = new URLSearchParams(location.search), px = k => { const v = Q.get(k); return !v ? 0 : v.endsWith('%') ? innerHeight * parseFloat(v) / 100 : +v; };</script>
+<script src="../vendor/three.min.js"></script><script src="../js/dat.js"></script><script src="../js/duong.js"></script><script src="../js/vai.js"></script><script>
+Promise.all(["700 40px 'Be Vietnam Pro'", "600 40px 'Be Vietnam Pro'", "40px 'Lobster'"].map(f => document.fonts.load(f, 'AaệửủỏĐ'))).catch(() => 0).then(() => {
+  const v = window.V = Kim.Vai.create(document.getElementById('c'), { quality: Q.get('q') || (Q.has('manual') ? 'high' : 'auto') });
+  window.phim = (r, o) => { o = o || {}; const d = Kim.Duong.doc(r); window.F = Kim.Duong.phim(d.diem, { ti: o.ti || 9 / 16 }); v.film(F, { tua: o.tua, ngay: o.ngay, km: o.km !== false, mau: o.mau || '#d8202a', vai: o.vai || 'cham' }); return F; };
+  v.setInsets({ top: px('top'), bottom: px('bot'), right: px('right'), left: 0 }); const ti = Q.get('ti') ? Q.get('ti').split('/').reduce((a, b) => a / b) : 9 / 16;
+  if (Q.has('r')) phim(Q.get('r'), { ti, tua: Q.has('tua') ? Q.get('tua') : 'Việt Nam quê hương tôi', ngay: Q.has('ngay') ? Q.get('ngay') : 'Tháng 1, 2027', vai: Q.get('vai'), mau: Q.get('mau') });
+  for (const [k, s] of [['bot', 'bottom:0;left:0;right:0;border-radius:22px 22px 0 0;height:'], ['right', 'top:0;right:0;bottom:0;width:']]) if (px(k)) { const d = document.createElement('div'); d.className = 'p'; d.style.cssText = s + px(k) + 'px'; document.body.appendChild(d); }
+  addEventListener('resize', () => v.resize()); if (!Q.has('manual')) { v.start(); if (Q.has('r')) { v.on('end', () => setTimeout(() => v.play({ from: 0 }), 900)); v.play({ from: 0 }); } } else if (Q.has('t')) v.ve(+Q.get('t')); window.ready = true;
+});</script></html>
