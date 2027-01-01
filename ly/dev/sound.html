@@ -1,0 +1,12 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ly cuối – âm thanh</title>
+<style>body{font:16px/1.4 system-ui;background:#1d2a2a;color:#f6e3b4;margin:0;padding:16px;max-width:620px}button{font:inherit;color:#1d2a2a;background:#e9b44c;border:0;border-radius:6px;padding:11px 14px;margin:3px}input[type=range]{width:94%}pre{font-size:12px;white-space:pre-wrap}h3{margin:18px 0 6px;font-size:15px}</style>
+<h3>Tiếng lẻ</h3><div id="one"></div><h3>Quán</h3><div id="m"></div><label><input type="checkbox" id="mua" checked> Mưa</label> <label><input type="checkbox" id="nhac" checked> Nhạc</label><br><label>Đêm <input type="range" id="dem" min="0" max="1" step="0.05" value="0"></label><pre id="st"></pre>
+<script src="../js/sound.js"></script><script>
+var S = Ly.Sound, $ = function (i) { return document.getElementById(i); }; S.debug = true;
+function b(p, t, f) { var e = document.createElement('button'); e.textContent = t; e.onclick = function () { S.unlock(); f(); }; $(p).appendChild(e); }
+function nen(on) { S.nen(on, { mua: $('mua').checked, nhac: $('nhac').checked, dem: +$('dem').value }); }
+S.names.forEach(function (n) { b('one', n, function () { S.play(n); }); }); [1400, 4500].forEach(function (ms) { b('one', 'rót ' + ms / 1000 + ' giây', function () { S.play('rot', { ms: ms }); }); });
+b('m', 'Mở quán', function () { nen(true); }); b('m', 'Đóng quán', function () { nen(false); }); b('m', 'Tắt / bật tiếng', function () { S.setMuted(!S.isMuted()); });
+['mua', 'nhac', 'dem'].forEach(function (i) { $(i).oninput = function () { nen(S.stats().want); }; });
+setInterval(function () { $('st').textContent = JSON.stringify(S.stats(), null, 1); }, 250);
+</script></html>
