@@ -38,3 +38,7 @@ Dán kịch bản hoặc .srt kèm giọng đọc, ra phim bảng điều tra 3D
 ## Nhà có Tết (`tet/`)
 
 Sổ chuẩn bị Tết Đinh Mùi trên một ngôi nhà búp bê 3D: xong việc nào, nhà đổi thật việc đó. Mở `tet/index.html` qua một web server tĩnh. Kiểm tra: `cd tet && node --test test/*.test.js`. Dữ liệu dựng từ `tet/research/tet.json` bằng `node dev/build-data.js`.
+
+## Cưa bill (`cua/`)
+
+Chia tiền bữa nhậu trên một bàn vỉa hè 3D: gõ món hoặc đọc ảnh hoá đơn, chọn người ăn, ra mã VietQR cho từng người. Mở `cua/index.html` qua một web server tĩnh. Kiểm tra: `cd cua && node --test test/*.test.js`. Phép chia, đọc chữ và VietQR nằm trong `cua/js/split.js`.
