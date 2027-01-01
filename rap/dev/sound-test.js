@@ -1,0 +1,33 @@
+// node dev/sound-test.js – contract, lifecycle, missing/blocked WebAudio, node leaks, memory (about 50 s)
+const { chromium } = require('playwright'), path = require('path'), assert = require('assert'), url = 'file://' + path.join(__dirname, 'sound.html');
+(async () => {
+  const br = await chromium.launch({ args: ['--autoplay-policy=user-gesture-required'] });
+  const page = async init => { const p = await br.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message)); p.on('console', m => { if (!/InvalidState|not allowed to start/.test(m.text())) p.errs.push(m.text()); }); if (init) await p.addInitScript(init); await p.goto(url); return p; };
+  const poke = p => p.evaluate(async () => {
+    const S = Rap.Sound, junk = ['khong_co', 'constructor', '', null, undefined, {}, 7]; S.crowd({ n: 1, mood: .5 }); S.projector(true); S.music(true); S.play('pop'); const u = S.unlock();
+    [undefined, null, NaN, 9, -3, 'x'].forEach(x => { S.crowd(x); S.crowd({ n: x, mood: x }); S.projector(x); }); S.names.concat(junk).forEach(n => { S.play(n); S.play(n, { pan: 9, gain: -1, pitch: 0, size: 9, open: 1 }); S.play(n, null); S.prepare(n); S.music(n); });
+    ['mo', 'phim', 'ket', true, false].forEach(S.music); S.beat(); S.duck(500); S.duck(0); S.duck(); S.session('playback'); S.session(); S.setMuted(true); S.setMuted(false); S.unlock(); await new Promise(r => setTimeout(r, 500)); return [u, S.stats().state]; });
+  for (const [name, init] of [
+    ['missing', () => { delete window.AudioContext; delete window.webkitAudioContext; }], ['constructor throws', () => { window.AudioContext = function () { throw new Error('blocked'); }; }],
+    ['createDynamicsCompressor throws', () => { AudioContext.prototype.createDynamicsCompressor = BaseAudioContext.prototype.createDynamicsCompressor = function () { throw new Error('no'); }; }],
+    ['resume rejects', () => { AudioContext.prototype.resume = function () { return Promise.reject(new Error('NotAllowed')); }; }],
+    ['iOS interrupted', () => { Object.defineProperty(BaseAudioContext.prototype, 'state', { get: () => 'interrupted' }); AudioContext.prototype.resume = () => { throw new Error('InvalidState'); }; }],
+    ['no StereoPanner', () => { BaseAudioContext.prototype.createStereoPanner = undefined; }], ['no gesture', null]]) { const p = await page(init), r = await poke(p); console.log(name.padEnd(34), JSON.stringify(r), 'errors', p.errs.length, p.errs[0] || ''); assert(!p.errs.length); await p.close(); }
+
+  const p = await page(), st = () => p.evaluate(() => Rap.Sound.stats()), wait = ms => p.waitForTimeout(ms), until = (f, t) => p.waitForFunction(f, null, { timeout: t || 8000 }); let s;
+  assert.deepEqual(await p.evaluate(() => 'cuoi oh ngap ho xi dung cua votay votayto dech iris page tick pop sua chuong but'.split(' ').filter(n => Rap.Sound.names.indexOf(n) < 0)), []);
+  await p.evaluate(() => { const S = Rap.Sound; S.crowd({ n: 1, mood: .6 }); S.projector(true); S.music(true); });        // asked before the first touch
+  await p.click('button:text-is("tick")'); await until(() => { const s = Rap.Sound.stats(); return s.state === 'running' && s.music === 'mo' && s.mus > 0 && s.loops === 4 && Rap.Sound.beat(); }); console.log('everything asked before unlock plays'); const t0 = Date.now();
+  await until(() => Rap.Sound.stats().pending === 0, 30000); s = await st(); console.log('warm', (s.bytes / 1e6).toFixed(1) + ' MB', s.buffers, 'buffers after', Date.now() - t0, 'ms');
+  await until(() => /^phim/.test(Rap.Sound.stats().music)); console.log('fanfare -> underscore after', Date.now() - t0, 'ms', JSON.stringify(await p.evaluate(() => Rap.Sound.beat())));
+  await p.evaluate(() => Rap.Sound.music('ket')); await until(() => Rap.Sound.stats().music === 'ket'); const t1 = Date.now(); await until(() => Rap.Sound.stats().music === '', 12000); console.log('ending lasts', Date.now() - t1, 'ms'); assert(Date.now() - t1 < 9500);
+  await p.evaluate(() => { for (let i = 0; i < 200; i++) { Rap.Sound.crowd({ n: 1, mood: .6 }); Rap.Sound.music('mo'); } }); await wait(300); assert.equal((await st()).music, 'mo'); await p.evaluate(() => Rap.Sound.music('phim')); await wait(200); assert.equal((await st()).music, 'mo');
+  await p.evaluate(() => { const S = Rap.Sound; S.crowd({ n: 0 }); S.projector(false); S.music(false); }); await wait(12000);
+  await p.evaluate(() => { window.live = 0; const c = AudioNode.prototype.connect, d = AudioNode.prototype.disconnect, set = new WeakSet(); AudioNode.prototype.connect = function (x) { if (!set.has(this)) { set.add(this); live++; } return c.apply(this, arguments); }; AudioNode.prototype.disconnect = function () { if (set.has(this)) { set.delete(this); live--; } return d.apply(this, arguments); }; });
+  const slow = await p.evaluate(async () => { const S = Rap.Sound; let m = 0; for (let i = 0; i < 90; i++) { const t = performance.now(); S.crowd({ n: 1 - i / 90, mood: (i % 10) / 10 }); S.projector(i % 20 < 10); S.play(S.names[i % S.names.length], { size: 1 }); if (i % 6 === 0) S.music(['mo', 'phim', 'ket', true, false][i / 6 % 5]); m = Math.max(m, performance.now() - t); await new Promise(r => setTimeout(r, 70)); } S.crowd(null); S.projector(false); S.music(false); return m; });
+  await wait(13000); s = await st(); const live = await p.evaluate(() => live); console.log('spam: slowest call', slow.toFixed(1) + 'ms | after:', s.sfx, s.crd, s.mus, 'loops', s.loops, 'buses', s.buses, 'live nodes', live, 'peak', (s.peakBytes / 1e6).toFixed(1) + ' MB'); assert.equal(s.sfx + s.crd + s.mus + s.loops + s.buses, 0); assert(s.peakBytes < 10e6); assert(live <= 2, 'leak ' + live);
+  await p.evaluate(() => { Rap.Sound.crowd({ n: 1, mood: 1 }); Rap.Sound.music('phim'); });
+  const vis = async h => { await p.evaluate(h => { Object.defineProperty(document, 'visibilityState', { value: h ? 'hidden' : 'visible', configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }, h); await wait(500); return (await st()).state; };
+  const v = [await vis(true), await vis(false)]; await p.evaluate(() => Rap.Sound.music('mo')); await wait(200); await p.evaluate(() => Rap.Sound.setMuted(true)); await wait(700); v.push((await st()).state); await p.evaluate(() => { Rap.Sound.music('ket'); Rap.Sound.setMuted(false); }); await wait(600); s = await st(); v.push(s.state, s.music); console.log('hidden, visible, muted, unmuted (no stale fanfare):', v.join(' | ')); assert.deepEqual(v, ['suspended', 'running', 'suspended', 'running', '']);
+  assert(!p.errs.length, p.errs.join('\n')); await br.close(); console.log('OK');
+})().catch(e => { console.error('FAIL', e); process.exit(1); });

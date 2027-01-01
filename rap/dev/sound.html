@@ -1,0 +1,13 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rạp thử – âm thanh</title>
+<style>body{font:16px/1.4 system-ui;background:#1b1a19;color:#ece7dc;margin:0;padding:16px;max-width:560px}button{font:inherit;color:inherit;background:#33302d;border:1px solid #8a8378;border-radius:10px;padding:10px 13px;margin:3px}label{display:flex;gap:10px;align-items:center;margin:8px 0}label b{width:110px;font-weight:500}input{flex:1}pre{font-size:12px;opacity:.75;white-space:pre-wrap}h3{margin:18px 0 6px;font-size:15px}</style>
+<h3>Tiếng động</h3><div id="one"></div><h3>Nhạc</h3><div id="mu"></div><h3>Khán phòng</h3>
+<label><b>Còn lại</b><input id="n" type="range" min="0" max="1" step=".01" value="0"></label><label><b>Hứng thú</b><input id="m" type="range" min="0" max="1" step=".01" value=".6"></label><div id="ctl"></div><pre id="st"></pre>
+<script src="../js/sound.js"></script><script>
+var S = Rap.Sound, $ = function (i) { return document.getElementById(i); }, P = false; S.debug = true;
+function b(p, t, f) { var e = document.createElement('button'); e.textContent = t; e.onclick = function () { S.unlock(); f(); }; $(p).appendChild(e); }
+S.names.forEach(function (n) { b('one', n, function () { S.play(n); }); });
+b('one', 'dung ×7', function () { S.play('dung', { size: 1 }); }); b('one', 'iris mở', function () { S.play('iris', { open: true }); }); b('one', 'ngáp cả dãy', function () { S.play('ngap', { size: 1 }); });
+[['Mở màn', 'mo'], ['Nhạc nền', 'phim'], ['Kết', 'ket'], ['Mở màn rồi nền', true], ['Dừng', false]].forEach(function (q) { b('mu', q[0], function () { S.music(q[1]); }); });
+b('ctl', 'Máy chiếu', function () { S.projector(P = !P); }); b('ctl', 'Tắt / bật tiếng', function () { S.setMuted(!S.isMuted()); }); b('ctl', 'duck 3 s', function () { S.duck(3000); });
+['n', 'm'].forEach(function (i) { $(i).oninput = function () { S.unlock(); S.crowd({ n: +$('n').value, mood: +$('m').value }); }; }); setInterval(function () { $('st').textContent = JSON.stringify(Object.assign(S.stats(), { beat: S.beat() }), null, 1); }, 250);
+</script></html>
