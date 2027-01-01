@@ -17,3 +17,4 @@ dialog{border:5px solid var(--xanh);border-radius:10px;width:min(480px,calc(100v
 @media(min-width:900px){#to{left:auto;right:0;top:0;bottom:0;width:430px;height:auto!important;border-top:0;border-left:4px solid var(--vang);border-radius:0 0 0 1px}#keo{visibility:hidden;height:14px}header{right:430px;padding:20px 24px}h1{font-size:32px}#nd{padding:2px 24px 34px}#toast{left:24px;right:auto;width:430px;top:96px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #duoi>*+*,#kq>*+*{margin-top:16px}
+@media(max-width:899px){body[data-man=ngan] h1{visibility:hidden}}

@@ -4,7 +4,7 @@ Product: a private web app (claude.ai artifact; mostly an iPhone in the Claude a
 js/kho.js owns the data: cho = places (each place is ONE drawer), do = things, each in one place.
 LOOK (must differ from our other worlds: plain-wood house, clay, ink comic, felt, black-and-white cartoon, photoreal studio, pool, paper model set): an old Vietnamese APOTHECARY CABINET in SƠN MÀI lacquer: deep cinnabar red and glossy black lacquer with real depth (clear coat, soft reflections of a window), gold-leaf lines, eggshell inlay (vỏ trứng) crackle panels and mother-of-pearl (khảm xà cừ) glints with herbs and birds; round brass ring pulls; each drawer front carries a paper label in neat handwriting. Dim quiet shop, one warm lamp, dust in the light, a small brass scale and mortar on the counter. Jewel-like, intimate, premium. Things in drawers are small charming painted-lacquer/wood miniatures.
 Plain classic scripts on `window.Dau`, global THREE (r160 UMD). No modules, network, eval, remote assets. Visible text Vietnamese with full diacritics.
-Load order: vendor/three.min.js, js/kho.js, js/tu.js, js/sound.js, js/store.js, js/app.js. Fonts via fonts/fonts.css: "Patrick Hand" (labels), "Be Vietnam Pro" (the lead adds the files; repaint labels when document.fonts is ready).
+Load order: vendor/three.min.js, js/kho.js, js/tu.js, js/sound.js, js/store.js, js/app.js. Fonts via fonts/fonts.css: "Sriracha" (labels), "Be Vietnam Pro" (the lead adds the files; repaint labels when document.fonts is ready).
 
 ## js/tu.js (Dau.Tu)
 Dau.Tu.create(canvas,{quality:'auto'}) -> tu { THREE, scene, camera,
