@@ -1,0 +1,19 @@
+(function (root) {
+  const N = root.Nuoc = root.Nuoc || {};
+  /* notebook: documents <collection>/<id>; this device first, the shared database when there is one */
+  const COL = ['tien'], KEY = 'tiennuoc';
+  function open(o) {
+    o = o || {}; let ls = null; try { ls = o.storage || root.localStorage; ls.getItem(KEY); } catch { ls = null; } let box = { docs: {}, q: {} }; try { const v = JSON.parse(ls.getItem(KEY)); if (v && v.docs && v.q) box = v; } catch {}
+    const subs = new Set(), busy = new Set(), clone = v => v == null ? null : JSON.parse(JSON.stringify(v)); let db = null, timer = 0, tries = 0, told = false; const save = () => { try { ls && ls.setItem(KEY, JSON.stringify(box)); } catch {} }, val = p => p in box.q ? box.q[p].v : box.docs[p] || null;
+    const tell = why => { if (told) return; told = true; Promise.resolve().then(() => { told = false; subs.forEach(f => { try { f(why); } catch (e) { console.error(e); } }); }); };
+    const st = { mode: 'local', error: null, onChange(f) { subs.add(f); return () => subs.delete(f); }, get: p => clone(val(p)), all(c) { const r = {}; for (const p of new Set(Object.keys(box.docs).concat(Object.keys(box.q)))) if (p.startsWith(c + '/')) { const v = val(p); if (v) r[p.slice(c.length + 1)] = clone(v); } return r; },
+      set(p, v) { v = clone(v); if (JSON.stringify(val(p)) === JSON.stringify(v)) return; box.q[p] = { v, n: (box.q[p] ? box.q[p].n : 0) + 1 }; if (!db && !o.claude) local(p); save(); tell('sua'); pump(); }, patch(p, v) { const n = Object.assign({}, val(p) || {}, v); for (const k in n) if (n[k] === undefined || n[k] === null) delete n[k]; st.set(p, Object.keys(n).length ? n : null); }, id: () => 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), get pending() { return db ? Object.keys(box.q).length : 0; } };
+    function local(p) { const e = box.q[p]; if (e.v === null) delete box.docs[p]; else box.docs[p] = e.v; delete box.q[p]; }
+    async function pump() { if (!db || timer) return; for (const p of Object.keys(box.q)) { if (busy.has(p) || !box.q[p]) continue; busy.add(p); const e = box.q[p], n = e.n; try { const r = db.doc(p); if (e.v === null) await r.delete(); else await r.set(clone(e.v)); if (e.v === null) delete box.docs[p]; else box.docs[p] = e.v; if (box.q[p] && box.q[p].n === n) delete box.q[p]; tries = 0; st.error = null; save(); } catch (x) { st.error = x && x.code || 'loi'; if (['not_granted', 'revoked'].includes(st.error)) { db = null; st.mode = 'local'; tell('mat'); return; } if (tries < 7) timer = setTimeout(() => { timer = 0; pump(); }, 1500 * 2 ** tries++); return; } finally { busy.delete(p); } if (box.q[p]) return pump(); } }
+    function attach(d) { db = d; st.mode = 'db'; const ok = new Set(); let done; const first = new Promise(r => done = r), got = c => { ok.add(c); if (ok.size === COL.length) done(); };
+      for (const c of COL) d.collection(c).limit(1000).onSnapshot(s => { const cache = s.metadata && s.metadata.fromCache, seen = new Set(); s.docs.forEach(x => { const p = c + '/' + x.id; seen.add(p); if (!busy.has(p)) box.docs[p] = clone(x.data()); }); if (!cache) for (const p of Object.keys(box.docs)) if (p.startsWith(c + '/') && !seen.has(p) && !busy.has(p)) delete box.docs[p]; save(); tell('dongbo'); got(c); }, () => got(c)); pump(); return first; }
+    let use; try { use = o.db !== undefined ? Promise.resolve(o.db) : o.claude && o.claude.use ? Promise.resolve(o.claude.use('db')) : Promise.resolve(null); } catch { use = Promise.resolve(null); }
+    const wired = use.catch(() => null).then(d => d ? attach(d) : void 0); return Promise.race([wired, new Promise(r => setTimeout(r, o.timeoutMs || 3000))]).then(() => st);
+  }
+  N.Store = { open }; if (typeof module !== 'undefined') module.exports = N;
+})(typeof window !== 'undefined' ? window : globalThis);
