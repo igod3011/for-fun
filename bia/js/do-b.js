@@ -82,12 +82,37 @@
   const place = (g, x, y, z, rx, ry, rz, s, sy, sz) => append(G(), g, m4(x, y, z, rx, ry, rz, s, sy, sz));
   const aim = (from, to) => { const d = to.clone().sub(from), q = new T.Quaternion().setFromUnitVectors(V(0, 1, 0), d.clone().normalize()); return new T.Matrix4().compose(from, q, V(1, 1, 1)); };
 
+  /* Light versions: quadric edge collapse onto existing vertices, over all the meshes of a model together, so that
+     texture, colour and normal of what stays are untouched. L: list of {p,n,u,c,i}; budget: triangles in all. */
+  function slim(L, budget) {
+    let total = 0; for (const g of L) total += g.i.length / 3; if (total <= budget) return;
+    const S = [], H = []; // heap of [cost, mesh, from, to, stamp]
+    const push = e => { let i = H.length; H.push(e); while (i) { const p = i - 1 >> 1; if (H[p][0] <= e[0]) break; H[i] = H[p]; i = p; } H[i] = e; }, pop = () => { const t = H[0], e = H.pop(), n = H.length; if (n) { let i = 0; for (;;) { let c = 2 * i + 1; if (c >= n) break; if (c + 1 < n && H[c + 1][0] < H[c][0]) c++; if (H[c][0] >= e[0]) break; H[i] = H[c]; i = c; } H[i] = e; } return t; };
+    let lo = 1e9, hi = -1e9; for (const g of L) for (const v of g.p) { if (v < lo) lo = v; if (v > hi) hi = v; } const size = hi - lo;
+    L.forEach((g, m) => { // join vertices that are the same in everything
+      const key = new Map(), n = g.p.length / 3, rep = new Int32Array(n), r = v => round(v * 1e4 / size); for (let i = 0; i < n; i++) { const k = r(g.p[i * 3]) + ',' + r(g.p[i * 3 + 1]) + ',' + r(g.p[i * 3 + 2]) + ',' + round(g.n[i * 3] * 6) + ',' + round(g.n[i * 3 + 1] * 6) + ',' + round(g.n[i * 3 + 2] * 6) + ',' + round(g.u[i * 2] * 200) + ',' + round(g.u[i * 2 + 1] * 200); const q = key.get(k); if (q === undefined) { key.set(k, i); rep[i] = i; } else rep[i] = q; }
+      const F = [], V_ = new Map(), Qd = new Map(), P = g.p, st = new Map(), vf = i => { let s = V_.get(i); if (!s) V_.set(i, s = new Set()); return s; }, qd = i => { let q = Qd.get(i); if (!q) Qd.set(i, q = new Float64Array(10)); return q; }, addQ = (q, a, b, c, d, w) => { q[0] += a * a * w; q[1] += a * b * w; q[2] += a * c * w; q[3] += a * d * w; q[4] += b * b * w; q[5] += b * c * w; q[6] += b * d * w; q[7] += c * c * w; q[8] += c * d * w; q[9] += d * d * w; }, ed = new Map();
+      for (let t = 0; t < g.i.length; t += 3) { const a = rep[g.i[t]], b = rep[g.i[t + 1]], c = rep[g.i[t + 2]]; if (a === b || b === c || a === c) { total--; continue; } const f = F.length; F.push([a, b, c]); vf(a).add(f); vf(b).add(f); vf(c).add(f); const N = nor(P, a, b, c), d = -(N[0] * P[a * 3] + N[1] * P[a * 3 + 1] + N[2] * P[a * 3 + 2]); for (const v of [a, b, c]) addQ(qd(v), N[0], N[1], N[2], d, N[3]); for (const [x, y] of [[a, b], [b, c], [c, a]]) { const k = x < y ? x * 1e6 + y : y * 1e6 + x, e = ed.get(k); e ? e.n++ : ed.set(k, { a: x, b: y, n: 1, N }); } }
+      for (const e of ed.values()) if (e.n === 1) { const ax = P[e.b * 3] - P[e.a * 3], ay = P[e.b * 3 + 1] - P[e.a * 3 + 1], az = P[e.b * 3 + 2] - P[e.a * 3 + 2]; let x = ay * e.N[2] - az * e.N[1], y = az * e.N[0] - ax * e.N[2], z = ax * e.N[1] - ay * e.N[0]; const l = hypot(x, y, z) || 1; x /= l; y /= l; z /= l; const d = -(x * P[e.a * 3] + y * P[e.a * 3 + 1] + z * P[e.a * 3 + 2]); for (const v of [e.a, e.b]) addQ(qd(v), x, y, z, d, l * l * 12); }
+      const s = { F, V: V_, Q: Qd, P, st, g }; S.push(s); for (const e of ed.values()) cost(s, m, e.a, e.b);
+    });
+    function nor(P, a, b, c) { a *= 3; b *= 3; c *= 3; const ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], vx = P[c] - P[a], vy = P[c + 1] - P[a + 1], vz = P[c + 2] - P[a + 2], x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx, l = hypot(x, y, z) || 1e-20; return [x / l, y / l, z / l, l]; }
+    function cost(s, m, a, b) { const qa = s.Q.get(a), qb = s.Q.get(b), P = s.P, N = s.g.n, ev = v => { const x = P[v * 3], y = P[v * 3 + 1], z = P[v * 3 + 2], q = i => qa[i] + qb[i]; return x * x * q(0) + 2 * x * y * q(1) + 2 * x * z * q(2) + 2 * x * q(3) + y * y * q(4) + 2 * y * z * q(5) + 2 * y * q(6) + z * z * q(7) + 2 * z * q(8) + q(9); }; const l2 = (P[a * 3] - P[b * 3]) ** 2 + (P[a * 3 + 1] - P[b * 3 + 1]) ** 2 + (P[a * 3 + 2] - P[b * 3 + 2]) ** 2, bend = 1 - (N[a * 3] * N[b * 3] + N[a * 3 + 1] * N[b * 3 + 1] + N[a * 3 + 2] * N[b * 3 + 2]), ca = ev(b), cb = ev(a), pen = l2 * l2 * .002 * (1 + 6 * bend), k = (s.st.get(a) || 0) + (s.st.get(b) || 0); ca <= cb ? push([ca + pen, m, a, b, k]) : push([cb + pen, m, b, a, k]); }
+    while (total > budget && H.length) {
+      const [, m, a, b, k] = pop(), s = S[m], fa = s.V.get(a), fb = s.V.get(b); if (!fa || !fb || (s.st.get(a) || 0) + (s.st.get(b) || 0) !== k) continue;
+      let ok = true; for (const f of fa) { const t = s.F[f]; if (t[0] === b || t[1] === b || t[2] === b) continue; const o = nor(s.P, t[0], t[1], t[2]), w = t.map(v => v === a ? b : v), q = nor(s.P, w[0], w[1], w[2]); if (q[3] < 1e-12 || o[0] * q[0] + o[1] * q[1] + o[2] * q[2] < .25) { ok = false; break; } } if (!ok) continue;
+      for (const f of fa) { const t = s.F[f]; if (t[0] === b || t[1] === b || t[2] === b) { for (const v of t) if (v !== a) s.V.get(v).delete(f); s.F[f] = null; total--; } else { for (let i = 0; i < 3; i++) if (t[i] === a) t[i] = b; fb.add(f); } }
+      s.V.delete(a); const qa = s.Q.get(a), qb = s.Q.get(b); for (let i = 0; i < 10; i++) qb[i] += qa[i]; s.st.set(b, (s.st.get(b) || 0) + 1); s.st.set(a, -1e9); const nb = new Set(); for (const f of fb) for (const v of s.F[f]) if (v !== b) nb.add(v); for (const v of nb) cost(s, m, b, v);
+    }
+    for (const s of S) { const g = s.g, mp = new Map(), o = G(); if (g.c) o.c = []; for (const t of s.F) if (t) for (const v of t) { let w = mp.get(v); if (w === undefined) { w = o.p.length / 3; mp.set(v, w); for (let k = 0; k < 3; k++) { o.p.push(g.p[v * 3 + k]); o.n.push(g.n[v * 3 + k]); if (g.c) o.c.push(g.c[v * 3 + k]); } o.u.push(g.u[v * 2], g.u[v * 2 + 1]); } o.i.push(w); } Object.assign(g, o); }
+  }
+
   class Kit {
     constructor() { this.parts = new Map(); }
     add(g, mat, part, m) { if (Bia.soi && g.p.some(v => v !== v)) console.warn('NaN', mat.name, new Error().stack.split('\n')[2]);  part = part || 'than'; let P = this.parts.get(part); if (!P) this.parts.set(part, P = new Map()); let o = P.get(mat); if (!o) P.set(mat, o = G()); append(o, g, m); return this; }
     // scale the longest side to `size`, centre on x/z, put the base on y=0, one group per part, one mesh per material
     done(o) {
-      o = o || {}; const g = new T.Group(); let a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9];
+      o = o || {}; if (Kit.light) { const L = []; for (const P of this.parts.values()) for (const q of P.values()) L.push(q); slim(L, 1950); } const g = new T.Group(); let a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9];
       for (const P of this.parts.values()) for (const q of P.values()) for (let i = 0; i < q.p.length; i += 3) for (let k = 0; k < 3; k++) { const v = q.p[i + k]; if (v < a[k]) a[k] = v; if (v > b[k]) b[k] = v; }
       const s = o.scale || (o.size || 2) / (o.byHeight ? b[1] - a[1] : max(b[0] - a[0], b[1] - a[1], b[2] - a[2])), cx = o.keepX ? 0 : (a[0] + b[0]) / 2, cz = o.keepZ ? 0 : (a[2] + b[2]) / 2, parts = {};
       for (const [name, P] of this.parts) {
@@ -288,7 +313,7 @@
   function curve(P, n, closed) { const c = new T.CatmullRomCurve3(P.map(p => V(p[0], p[1], p[2] || 0)), !!closed, 'centripetal'), o = []; for (let i = 0; i < n; i++) { const q = c.getPointAt(closed ? i / n : i / (n - 1)); o.push([q.x, q.y, q.z]); } return o; }
   // monotone-ish interpolation through [[x,y],...]
   const graph = P => x => { const n = P.length; if (x <= P[0][0]) return P[0][1]; if (x >= P[n - 1][0]) return P[n - 1][1]; let i = 0; while (x > P[i + 1][0]) i++; const a = P[i], b = P[i + 1], h = b[0] - a[0], t = (x - a[0]) / h, s = (b[1] - a[1]) / h, s0 = i ? (a[1] - P[i - 1][1]) / (a[0] - P[i - 1][0]) : s, s1 = i < n - 2 ? (P[i + 2][1] - b[1]) / (P[i + 2][0] - b[0]) : s, ma = s0 * s <= 0 ? 0 : 2 * s0 * s / (s0 + s), mb = s1 * s <= 0 ? 0 : 2 * s1 * s / (s1 + s), t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * a[1] + (t3 - 2 * t2 + t) * h * (i ? ma : s) + (-2 * t3 + 3 * t2) * b[1] + (t3 - t2) * h * (i < n - 2 ? mb : s); };
-  const def = (id, f) => { Models[id] = o => { o = o || {}; const g = f({ seed: o.seed === undefined ? 1 : o.seed, lod: o.lod ? 1 : 0, mau: o.mau, pose: o.pose }, Bia.rng(id + ':' + (o.seed === undefined ? 1 : o.seed))); g.name = id; return g; }; };
+  const def = (id, f) => { Models[id] = o => { o = o || {}; Kit.light = !!o.lod; const g = f({ seed: o.seed === undefined ? 1 : o.seed, lod: o.lod ? 1 : 0, mau: o.mau, pose: o.pose }, Bia.rng(id + ':' + (o.seed === undefined ? 1 : o.seed))); g.name = id; return g; }; };
 
   /* Land outlines, 0.25 degree: Natural Earth 1:50m (public domain) by way of ../ghim/js/worldmap.js, simplified.
      Rings split by spaces: "lon,lat," then two characters per step. Hoang Sa and Truong Sa are drawn as their own dots. */
@@ -748,7 +773,7 @@
   def('oto', (o) => {
     const K = new Kit(), L = o.lod, WZ = [1.43, -1.4], WR = .355;
     const wid = graph([[-2.34, .74], [-1.95, .875], [-1.4, .935], [-.6, .905], [.5, .905], [1.4, .925], [1.85, .86], [2.12, .77], [2.34, .66]]), yT = graph([[-2.34, .95], [-2.15, .985], [-1.8, 1.0], [-1.2, .985], [0, .93], [.9, .9], [1.3, .86], [1.8, .765], [2.15, .665], [2.34, .6]]), yB = graph([[-2.3, .42], [-2.05, .24], [-1.7, .17], [1.6, .16], [2.1, .18], [2.3, .26]]);
-    const rf = graph([[-2.5, .1], [-2.12, .9], [-1.7, 1.1], [-1.2, 1.27], [-.6, 1.385], [-.1, 1.415], [.35, 1.35], [.8, 1.15], [1.22, .88], [1.5, .5], [1.8, 0]]);
+    const rf = graph([[-2.5, .1], [-2.12, .9], [-1.7, 1.1], [-1.2, 1.27], [-.6, 1.385], [-.1, 1.415], [.35, 1.35], [.8, 1.15], [1.2, .84], [1.4, .45], [1.8, 0]]);
     const body = (x0, y, z) => {
       const x = abs(x0), w = wid(z), hp = exp(-pow((z - WZ[1]) / .5, 2)) * .035 + exp(-pow((z - WZ[0]) / .46, 2)) * .035, t = (y - .56) / .42; let s = x - (w + hp) * (1 - .05 * t * t - (y > .74 ? .55 * (y - .74) * (y - .74) : 0)) + .018 * sst(.5, .36, y) * sst(.18, .3, y);
       s = s + .014 * exp(-pow((y - .5 - z * .02) / .09, 2)) * sst(1.2, .6, abs(z + .02));            // scooped door
@@ -757,7 +782,7 @@
       for (const q of WZ) { const r = hypot(y - WR, z - q) - .405; d = smax(d, -max(r, .5 - x), .02); } return d; };
     const pc = C(o.mau || '#b3101a'), dk = [.004, .004, .005], paint_ = Mt('son', { vc: 1, rough: .32, metal: .35, clearcoatRoughness: .035, bump: .03 });
     let g = carve(body, [-1.02, .08, -2.42], [1.02, 1.5, 2.42], L ? .17 : .054, { lip: 1.9, steps: 3, eps: .8, color: (x, y, z, a, b, c) => { for (const q of WZ) if (hypot(y - WR, z - q) < .421 && abs(x) < .96 && y < .8) return dk; if (b < -.75) return dk; return pc; } });
-    const keep = []; for (let i = 0; i < g.i.length; i += 3) { const a = g.i[i], b = g.i[i + 1], c = g.i[i + 2]; if (g.p[a * 3 + 1] < .24 && g.n[a * 3 + 1] < -.9 && g.n[b * 3 + 1] < -.9 && g.n[c * 3 + 1] < -.9) continue; keep.push(a, b, c); } g.i = keep; K.add(g, paint_, 'than'); K.add(rbox(1.7, .06, 4.0, .02), Mt('nhuamo', {}), 'than', m4(0, .22, 0));
+    const keep = []; for (let i = 0; i < g.i.length; i += 3) { const a = g.i[i], b = g.i[i + 1], c = g.i[i + 2]; if (g.p[a * 3 + 1] < .24 && g.n[a * 3 + 1] < -.9 && g.n[b * 3 + 1] < -.9 && g.n[c * 3 + 1] < -.9) continue; keep.push(a, b, c); } g.i = keep; K.add(g, paint_, 'than'); K.add(rbox(1.3, .06, 3.9, .02), Mt('nhuamo', {}), 'than', m4(0, .22, 0));
     const gl = Mt('kinhden', { rough: .04, color: '#05070a' }), ink = Mt('nhuamo', { color: '#050506', rough: .6 }), trim = Mt('thepden', { rough: .3 }), crom = Mt('crom', {});
     const sd = (P, s, n) => fillet(P, 5, true).map(q => [s * 1.3, q[1], q[0]]), dens = (P, st) => { const Q = []; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length], l = hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), n = max(1, round(l / st)); for (let k = 0; k < n; k++) Q.push([0, 1, 2].map(j => mix(a[j], b[j], k / n))); } return Q; }, st = L ? .3 : .07;
     for (const s of [1, -1]) {
