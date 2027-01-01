@@ -3,7 +3,7 @@
 <div id="bar"></div><div id="info"></div><canvas id="c"></canvas>
 <script src="../vendor/three.min.js"></script><script src="../js/base.js"></script><script src="../js/mat.js" onerror="0"></script><script src="do-b-mat-tam.js"></script><script src="../js/do-b.js"></script>
 <script>
-Bia.soi = 1; const T = THREE, cv = document.getElementById('c'), R = new T.WebGLRenderer({ canvas: cv, antialias: false, preserveDrawingBuffer: true }); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.toneMapping = T.NoToneMapping;
+const T = THREE, cv = document.getElementById('c'), R = new T.WebGLRenderer({ canvas: cv, antialias: false, preserveDrawingBuffer: true }); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.toneMapping = T.NoToneMapping;
 const S = new T.Scene(), cam = new T.PerspectiveCamera(26, 4 / 3, .1, 60);
 // studio room for reflections: dark, big softboxes
 function room() { const s = new T.Scene(), box = (x, y, z, w, h, c, k) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), side: 2 })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); }; s.background = new T.Color(.018, .02, .026); box(-6, 5, 4, 5, 5, '#fff3e0', 7); box(7, 2, -3, 2, 8, '#8fb4ff', 9); box(0, 9, 0, 6, 4, '#fff', 3.2); box(5, 1, 7, 3, 4, '#fff', .7); box(-7, 0, -5, 1, 8, '#ffb27a', 4); const f = new T.Mesh(new T.PlaneGeometry(40, 40), new T.MeshBasicMaterial({ color: new T.Color(.02, .02, .024) })); f.rotation.x = -Math.PI / 2; f.position.y = -3; s.add(f); return s; }
