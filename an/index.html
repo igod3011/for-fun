@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tổ trưởng phá án</title>
+<meta name="claude:search" content="Trò chơi suy luận mỗi ngày một vụ, chừng năm phút, trong một khu tập thể Hà Nội cũ. Đọc lời khai, kéo từng người vào đúng căn phòng, tìm ra ai lấy nồi thịt kho rồi xem dựng lại hiện trường. Mỗi vụ có đúng một đáp án, có gợi ý từng bước. Daily logic puzzle, detective, Hanoi, 3D ink comic.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-label="Khu tập thể, kéo người vào phòng"></canvas>
+<header><div><h1 id="ten">Tổ trưởng phá án</h1><p id="phu"></p></div><nav><button class="tron" id="btieng" aria-label="Âm thanh" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h4l5 4v-13l-5 4zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg></button><button class="tron" id="bso" aria-label="Sổ vụ án"><svg viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M9 8h6"/></svg></button></nav></header>
+<button id="boqua" hidden>Bỏ qua</button>
+<section id="to" aria-label="Hồ sơ vụ án">
+  <button id="keo" aria-label="Kéo hồ sơ lên hoặc xuống"><i></i></button>
+  <div id="nguoi" role="group" aria-label="Những người trong khu"></div>
+  <div id="muc" role="tablist"><button role="tab" data-t="khai">Lời khai</button><button role="tab" data-t="sodo">Sơ đồ</button></div>
+  <div id="nd" tabindex="-1"></div>
+  <div id="chan"><button class="nut phu" id="goi">Gợi ý</button><button class="nut" id="chot">Chốt thủ phạm</button></div>
+</section>
+<dialog id="hop"><div id="hopnd"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="boot"><b>Tổ trưởng phá án</b><p>Đang đánh kẻng họp tổ</p><i><u id="bar"></u></i></div>
+<script src="js/boot.js"></script>
+</body>
+</html>
