@@ -42,3 +42,7 @@ Sổ chuẩn bị Tết Đinh Mùi trên một ngôi nhà búp bê 3D: xong vi�
 ## Cưa bill (`cua/`)
 
 Chia tiền bữa nhậu trên một bàn vỉa hè 3D: gõ món hoặc đọc ảnh hoá đơn, chọn người ăn, ra mã VietQR cho từng người. Mở `cua/index.html` qua một web server tĩnh. Kiểm tra: `cd cua && node --test test/*.test.js`. Phép chia, đọc chữ và VietQR nằm trong `cua/js/split.js`.
+
+## Tổ trưởng phá án (`an/`)
+
+Mỗi ngày một vụ suy luận năm phút trong khu tập thể B7. Máy ra đề (`an/js/logic.js`) bảo đảm đúng một đáp án và giải được không cần đoán. Mở `an/index.html` qua một web server tĩnh. Kiểm tra: `cd an && node --test test/*.test.js`.
