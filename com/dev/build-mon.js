@@ -1,0 +1,4 @@
+// node dev/build-mon.js : data/mon.json -> js/mon.js
+const fs = require('fs'), path = require('path'), L = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/mon.json'), 'utf8')); let N = {}; try { N = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/nguon.json'), 'utf8')); } catch {}
+for (const d of L) { const u = [].concat(N[d.id] && (N[d.id].urls || N[d.id]) || []).filter(x => /^https:\/\//.test(x)).slice(0, 2); if (u.length) d.nguon = u; }
+fs.writeFileSync(path.join(__dirname, '../js/mon.js'), '/* Built by dev/build-mon.js from data/mon.json */\n(function (root) { const C = root.Com = root.Com || {}; C.MON = [\n' + L.map(d => JSON.stringify(d)).join(',\n') + "\n]; if (typeof module !== 'undefined') module.exports = C; })(typeof window !== 'undefined' ? window : globalThis);\n"); console.log(L.length);

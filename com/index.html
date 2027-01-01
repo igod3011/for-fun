@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bảy giờ ăn cơm</title>
+<meta name="claude:search" content="Nấu bữa tối gia đình sao cho mọi món nóng cùng lúc. Chọn giờ ăn, số người, đồ sẵn trong tủ lạnh, app ghép món mặn, rau, canh, cơm, xếp các bước xen nhau cho một người nấu, rồi dẫn từng việc một với hẹn giờ từng nồi trong căn bếp bằng nỉ. Vietnamese family dinner planner, cooking assistant, timers, recipes, shopping list.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-label="Căn bếp bằng nỉ"></canvas>
+<header><button class="tron" id="ve" aria-label="Quay lại" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="ten">Bảy giờ ăn cơm</h1><button class="tron" id="btieng" aria-label="Âm thanh" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h4l5 4v-13l-5 4zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg></button></header>
+<section id="to"><button id="keo" aria-label="Kéo tấm này lên hoặc xuống"><i></i></button><div id="nd" tabindex="-1"></div><div id="chan"></div></section>
+<dialog id="hop"><div id="hopnd"></div></dialog>
+<div id="toast" role="status" hidden><span></span><button type="button">Hoàn tác</button></div>
+<div id="boot"><b>Bảy giờ ăn cơm</b><p>Đang nhóm bếp</p><i><u id="bar"></u></i></div>
+<script src="js/boot.js"></script>
+</body>
+</html>
