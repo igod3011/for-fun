@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Lò ảnh bìa</title>
+<meta name="claude:search" content="Làm ảnh bìa video kiểu phim 3D trong vài phút: gõ tiêu đề, chọn một ý tưởng hình ảnh, chỉnh đồ vật, ánh sáng, góc máy, chữ luồn sau đồ vật, xem thử trên bảng tin rồi tải ảnh 1280x720. YouTube thumbnail maker, cinematic 3D render, documentary thumbnail, visual metaphor.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><button id="ve" aria-label="Về trang đầu" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="ten">Lò ảnh bìa</h1><button class="nut nhe" id="tai" hidden>Tải ảnh</button></header>
+<main>
+  <section id="khung" hidden aria-label="Ảnh bìa"><div id="anh"><canvas id="gl"></canvas><canvas id="c1"></canvas><canvas id="c2"></canvas><canvas id="c3" aria-label="Kéo để xoay, kéo chữ để dời chữ"></canvas><span id="tg">12:48</span><i id="chin"><u></u></i></div><p id="tt" role="status"></p></section>
+  <section id="nd"></section>
+</main>
+<dialog id="hop"><div id="hopnd"></div></dialog>
+<div id="toast" role="status" hidden><span></span><button type="button">Hoàn tác</button></div>
+<input type="file" id="tep" accept="image/*" hidden>
+<div id="boot"><b>Lò ảnh bìa</b><p>Đang bật đèn</p><i><u id="bar"></u></i></div>
+<script src="js/boot.js"></script>
+</body>
+</html>
