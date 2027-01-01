@@ -50,3 +50,7 @@ Mỗi ngày một vụ suy luận năm phút trong khu tập thể B7. Máy ra �
 ## Lò ảnh bìa (`bia/`)
 
 Từ tiêu đề video ra ảnh bìa 3D kiểu phim: 41 đồ vật, 14 kiểu ẩn dụ, ánh sáng cộng dồn nhiều lượt, chữ luồn sau đồ vật, thử trên bảng tin, xuất JPG. Mở `bia/index.html` qua một web server tĩnh. Kiểm tra: `cd bia && node --test test/*.test.js`.
+
+## Bảy giờ ăn cơm (`com/`)
+
+Ghép bữa tối từ đồ sẵn có, xếp các bước của mọi món cho một người nấu sao cho nóng cùng lúc, rồi dẫn từng việc trong căn bếp bằng nỉ. Bộ xếp việc: `com/js/plan.js`; công thức: `com/data/mon.json` (dựng lại bằng `node dev/build-mon.js`). Mở `com/index.html` qua một web server tĩnh. Kiểm tra: `cd com && node --test test/*.test.js`.
