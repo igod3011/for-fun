@@ -28,12 +28,12 @@
     const b = id && bua(id), P = b ? b.nguoi : Object.keys(st.all('ban')).slice(0, 5), key = P.map(i => i + tenB(i) + mauB(i)).join();
     if (key !== seated) { seated = key; B('setSeats', Math.max(2, P.length)); F('set', P.map(i => ({ id: i, ten: tenB(i), mau: mauB(i), kieu: ban(i).kieu }))); }
     const L = b ? b.mon.map(m => ({ id: m.id, ten: m.ten, kind: C.loai(m.ten), sl: m.sl || 1, tone: m.ai && !Object.keys(m.ai).length ? 0 : 1 })) : [], k2 = JSON.stringify(L); if (k2 !== laid) { const old = laid; laid = k2; B('setItems', L, { animate: anim !== false && !!old }); }
-    const end = !!b && buoc === 'chia'; if (end !== over) { over = end; if (end) { B('finish'); B('bill', true); snd('play', 'giay'); } else { B('bill', false); B('reset'); } }
+    const end = !!b && buoc === 'chia'; if (end !== over) { over = end; if (end) { const t = S.share(b), pay = { tieude: b.ten, dong: b.mon.slice(0, 14).map(m => ({ ten: m.ten, sl: m.sl, gia: Math.round(m.gia * (b.ty || 1)) })), tong: t.tong }; B('finish', { bill: pay }); B('bill', true, pay); snd('play', 'giay'); } else { B('bill', false); B('reset'); } }
     if (b && buoc === 'an' && mon) { const m = b.mon.find(x => x.id === mon); if (m) { F('choose', mon, eat(b, m)); return; } } F('choose', null); F('idle', b ? Math.min(1, b.mon.filter(m => /bia|ruou/.test(C.loai(m.ten))).reduce((a, m) => a + (m.sl || 1), 0) / Math.max(1, P.length * 5)) : .3);
   }
   const eat = (b, m) => m.ai ? b.nguoi.filter(i => m.ai[i] > 0) : b.nguoi;
   table.on('tap', (type, x) => { snd('unlock'); const b = id && bua(id); if (type === 'mon' && b && b.mon.some(m => m.id === x)) { buoc = 'an'; pick(x); } else if (type === 'nguoi') { if (b && buoc === 'an' && mon) toggle(x); else if (b && buoc === 'chia') { xem = xem === x ? null : x; draw(); } else { F('act', x, ['vui', 'chupanh', 'canly', 'omnhau'][Math.floor(Math.random() * 4)]); snd('play', 'pop'); } } });
-  function pick(m) { mon = m; dem = false; B('focus', m, { ms: 700 }); B('pop', m); snd('play', 'pop'); draw(true); }
+  function pick(m) { mon = m; dem = false; B('focus', m, { ms: 700, co: false, k: .3 }); B('pop', m); snd('play', 'pop'); draw(true); }
   function toggle(i) { const b = bua(id), m = b.mon.find(x => x.id === mon); if (!m) return; const cur = m.ai ? { ...m.ai } : Object.fromEntries(b.nguoi.map(n => [n, 1])); if (cur[i] > 0) delete cur[i]; else cur[i] = 1; m.ai = b.nguoi.every(n => cur[n] === 1) ? null : cur; save(b); snd('play', cur[i] ? 'chon' : 'bo'); draw(); }
 
   /* ---------- views ---------- */
@@ -123,7 +123,7 @@
       else { const b = bua(k); if (!b) return; const old = JSON.parse(JSON.stringify(b)); b.mon = b.mon.concat(L).slice(0, 80); const pc = x => Math.max(0, Math.min(30, +x || 0)); if (pc(r.vat_phantram)) b.phi.vat = pc(r.vat_phantram); if (pc(r.phucvu_phantram)) b.phi.phucvu = pc(r.phucvu_phantram); if (+r.giam > 0) b.phi.giam = +r.giam; const s = L.reduce((a, m) => a + m.gia, 0); b.lech = +r.tong_mon > 0 && Math.abs(r.tong_mon - s) > .5 && !old.mon.length ? +r.tong_mon : null; if (!b.lech) delete b.lech; save(b); drops(L); say('Đọc được ' + L.length + ' món, xem lại giá nhé', () => save(old)); }
     } catch (x) { console.warn(x); say(x && x.code === 'rate_limited' ? 'Claude đang bận, lát nữa thử lại' : 'Chưa đọc được ảnh, bạn gõ tay nhé'); } dangDoc = false; draw();
   };
-  const drops = L => L.slice(0, 8).forEach((m, i) => setTimeout(() => snd('drop', C.loai(m.ten)), 260 + i * 130));
+  const drops = () => {}; table.on('land', (kind, x) => { if (x && kind && kind[0] !== '_' && ready) snd('drop', kind); });
 
   /* ---------- actions ---------- */
   document.body.addEventListener('submit', e => { if (e.target.id !== 'go') return; e.preventDefault(); const b = bua(id), r = S.parse(e.target.t.value, !!b.ma), L = r.mon.map(m => ({ id: st.id(), ...m, ai: null })); if (!L.length && !Object.keys(r.phi).length) return say('Gõ tên món kèm giá, ví dụ: lẩu 320k'); b.mon = b.mon.concat(L).slice(0, 80); Object.assign(b.phi, r.phi); delete b.lech; save(b); e.target.t.value = draft = r.bo.join('\n'); drops(L); draw(); if (r.bo.length) say('Còn ' + r.bo.length + ' dòng chưa hiểu giá'); });
