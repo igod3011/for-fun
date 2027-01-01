@@ -1,0 +1,19 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>An.Block</title><link rel="stylesheet" href="../fonts/fonts.css">
+<style>html,body{margin:0;height:100%;background:#10131f;overflow:hidden}#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}.p{position:fixed;background:#f3ead6f2}</style>
+<canvas id="c"></canvas><script src="../vendor/three.min.js"></script><script src="../js/base.js"></script>
+<script>/* ?T= &C= &vat=meo,,quat.. &an= &seed= &n= neighbours &top= &bot= (px or %) &right= &q= &manual=1 &light=r &fo=r|san &siren=1 &loot= &mark=0:dung,1:sai &hover=r &night= &lamp=r,r &nodum &panel=1 */
+window.errors = []; addEventListener('error', e => errors.push(e.message)); const Q = new URLSearchParams(location.search), n = (k, d) => Q.has(k) ? +Q.get(k) : d;</script>
+<script src="../js/block.js"></script><script>
+function dummies(b, n) { const M = ['#e5372c', '#f2a93b', '#7fb4a8', '#f3ead6', '#b8577a', '#5a7fc0', '#8fae4c', '#a06a3c'], rs = Q.has('in') ? Q.get('in').split(',').map(Number) : []; for (let i = 0; i < n; i++) { const g = new THREE.Group(), m = (ge, c, x, y, z) => { const q = new THREE.Mesh(ge, b.lit(new THREE.MeshLambertMaterial({ color: c }))); q.position.set(x, y, z); q.castShadow = q.receiveShadow = true; b.outline(q); g.add(q); }; m(new THREE.CapsuleGeometry(.24, .5, 4, 14), M[i % 8], 0, .52, 0); m(new THREE.SphereGeometry(.3, 18, 12), '#e9b98f', 0, 1.22, 0); m(new THREE.SphereGeometry(.31, 18, 8, 0, 7, 0, 1.3), '#20242e', 0, 1.26, -.03); for (const x of [-.1, .1]) m(new THREE.SphereGeometry(.035, 8, 6), '#10131f', x, 1.22, .28);
+  if (i < rs.length) { const q = b.room(rs[i]); g.position.copy(q.stand); } else { const s = b.tray(i - rs.length, n - rs.length); g.position.copy(s.pos); g.rotation.y = s.yaw; g.scale.setScalar(s.scale); } b.scene.add(g); b.registerPick(g, 'nguoi', 'p' + i); } }
+const px = k => { const v = Q.get(k); return !v ? 0 : v.endsWith('%') ? innerHeight * parseFloat(v) / 100 : +v; };
+const T = n('T', 3), C = n('C', 3), VT = Object.keys(An.VAT), vat = Q.has('vat') ? Q.get('vat').split(',').map(x => x || null) : Array.from({ length: T * C }, (_, i) => (i * 7 + 3) % 5 < 3 ? VT[(i * 3 + n('seed', 1)) % 10] : null);
+const FT = ["40px Anton", "700 30px 'Be Vietnam Pro'", "600 30px 'Be Vietnam Pro'"].map(f => document.fonts.load(f, 'AaỆệưƠ'));
+Promise.all(FT).catch(() => 0).then(() => {
+  const b = window.block = An.Block.create(document.getElementById('c'), { quality: Q.get('q') || (Q.has('manual') ? 'high' : 'auto') }); b.setInsets({ top: px('top'), bottom: px('bot'), right: px('right'), left: 0 });
+  b.build({ T, C, vat, an: n('an', 1), seed: Q.get('seed') || 1 }); b.loot(Q.get('loot') || 'noi'); if (!Q.has('nodum')) dummies(b, n('n', 5));
+  const f = Q.get('fo'); if (f) b.focus(f === 'san' ? f : +f, { ms: 0 }); if (Q.has('light')) b.light(n('light')); if (Q.has('siren')) b.siren(true); if (Q.has('hover')) b.hover(n('hover')); if (Q.has('night')) b.night(n('night')); if (Q.has('mark')) Q.get('mark').split(',').forEach(x => { const [r, k] = x.split(':'); b.mark(+r, k); }); if (Q.has('lamp')) Q.get('lamp').split(',').forEach(r => b.lamp(+r));
+  b.on('tap', (a, i, r) => { document.title = a + ' ' + i; if (Q.has('ui')) { if (a === 'phong') b.light(i); if (a === 'vat') b.focus(b.focused() === r ? null : r); } });
+  if (Q.has('panel')) for (const [k, v] of [['top', 'top:0;left:0;right:0;height:'], ['bot', 'bottom:0;left:0;right:0;height:'], ['right', 'top:0;right:0;bottom:0;width:']]) if (px(k)) { const d = document.createElement('div'); d.className = 'p'; d.style.cssText = v + px(k) + 'px'; document.body.appendChild(d); }
+  if (!Q.has('manual')) b.start(); window.ready = true; });
+</script></html>
