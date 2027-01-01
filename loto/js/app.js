@@ -2,6 +2,7 @@
 (async function () {
   const C = window.Loto.Choi, HO = window.Loto.Ho, $ = id => document.getElementById(id), clone = v => JSON.parse(JSON.stringify(v)), wait = ms => new Promise(r => setTimeout(r, ms)), cap = async n => { try { return window.claude && claude.use ? await claude.use(n) : null; } catch { return null; } };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), wide = () => innerWidth >= 900, X = window.Loto.Sound || {}, snd = (f, ...a) => { try { return X[f] && X[f](...a); } catch (e) { console.warn(e); } };
+  try { await Promise.race([wait(3000), Promise.all(['Aa09', 'ÔẾ'].map(t => document.fonts.load('700 40px "Be Vietnam Pro"', t)))]); } catch {}
   const store = await window.Loto.Store.open({ claude: window.claude }), M = window.Loto.San.create($('gl'), { quality: 'auto' }), m = (f, ...a) => { try { return M[f] && M[f](...a); } catch (e) { console.warn(e); } };
   let V = store.get('van/nay'), N = store.get('nha/chung') || { ve: 12, tu: 0, nhanh: false, rieng: {} }, man = 'nha', dangQuay = false, nghe = false, size = 46, am = true, ready = false, sample = null, downloads = null, hen = 0, bang = false, khoa = null, nhac = false; try { am = localStorage.getItem('loto-am') !== '0'; } catch {}
   const ra = () => V ? C.daRa(V) : [], ds = () => Array.from({ length: N.ve }, (_, i) => i + 1), luu = () => store.set('van/nay', V), luuN = () => store.set('nha/chung', N), cau = n => (N.rieng && N.rieng[n]) || HO[n - 1];
