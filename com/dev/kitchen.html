@@ -1,0 +1,10 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Com.Kitchen</title><link rel="stylesheet" href="../fonts/fonts.css">
+<style>html,body{margin:0;height:100%;background:#1d2436;overflow:hidden}#c{position:fixed;inset:0;width:100%;height:100%;display:block}#ui{position:fixed;left:0;right:0;bottom:0;height:52%;overflow:auto;padding:8px;box-sizing:border-box;background:#fbf3e2;font:600 13px 'Be Vietnam Pro',sans-serif}#ui button{font:inherit;margin:2px;padding:7px 9px;border:1px solid #c9a;border-radius:9px;background:#fff}</style>
+<canvas id="c"></canvas><script src="../vendor/three.min.js"></script><script src="../js/base.js"></script><script src="../js/kitchen.js"></script>
+<script>/* ?manual=1 (window.K.advance) &top= &bot= &right= &q=low|medium|high &hour= ; without manual a panel plays every film */
+window.errors = []; addEventListener('error', e => errors.push(e.message)); const Q = new URLSearchParams(location.search), n = (k, d) => Q.has(k) ? +Q.get(k) : d;
+const K = window.K = Com.Kitchen.create(document.getElementById('c'), { quality: Q.get('q') || (Q.has('manual') ? 'high' : 'auto'), still: Q.has('manual') });
+K.setInsets({ top: n('top', 60), bottom: n('bot', innerHeight * .52), right: n('right', 0), left: 0 }); K.setHour(n('hour', 18.4));
+if (!Q.has('manual')) { K.start(); const u = document.createElement('div'); u.id = 'ui'; document.body.appendChild(u); const b = (t, f) => { const e = document.createElement('button'); e.textContent = t; e.onclick = f; u.appendChild(e); }; let nl = ['carot', 'hanh']; const inp = document.createElement('input'); inp.value = nl.join(); inp.size = 30; inp.onchange = () => nl = inp.value.split(','); u.appendChild(inp);
+  for (const v of ['bep', 'tu', 'mam']) b(v, () => K.view(v)); b('nghỉ tay', () => K.idle()); b('vui', () => K.cheer()); for (const v in Com.VIEC) b(Com.VIEC[v][0], () => K.act({ viec: v, nl, bep: 1 })); let p = []; K.on('tap', (a, i) => { p = p.includes(i) ? p.filter(x => x !== i) : [...p, i]; K.pick(p); }); }
+window.ready = true;</script></html>

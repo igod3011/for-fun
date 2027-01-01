@@ -1,0 +1,13 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bảy giờ ăn cơm – âm thanh</title>
+<style>body{font:16px/1.4 system-ui;background:#f1e6d2;color:#2d3a52;margin:0;padding:16px;max-width:560px}button{font:inherit;color:inherit;background:#fff8ea;border:1px solid #e0a83a;border-radius:10px;padding:10px 13px;margin:3px}label{display:flex;gap:10px;align-items:center;margin:8px 0}label b{width:150px;font-weight:500}input{flex:1}pre{font-size:12px;opacity:.75;white-space:pre-wrap}h3{margin:18px 0 6px;font-size:15px}</style>
+<h3>Tiếng động</h3><div id="one"></div><h3>Chuông báo</h3><div id="al"></div><h3>Việc đang làm</h3><div id="vi"></div><h3>Bếp và nhạc</h3>
+<label><b>Lửa</b><input id="l" type="range" min="0" max="1" step=".01" value="0"></label><label><b>Sôi</b><input id="b" type="range" min="0" max="1" step=".01" value=".3"></label><div id="ctl"></div><pre id="st"></pre>
+<script src="../js/base.js"></script><script src="../js/sound.js"></script><script>
+var S = Com.Sound, $ = function (i) { return document.getElementById(i); }; S.debug = true;
+function b(p, t, f) { var e = document.createElement('button'); e.textContent = t; e.onclick = function () { S.unlock(); f(); }; $(p).appendChild(e); }
+S.names.forEach(function (n) { b('one', n, function () { S.play(n); }); });
+S.alarms.concat(null).forEach(function (n) { b('al', n || 'dừng', function () { S.alarm(null); S.alarm(n); }); });
+Object.keys(Com.VIEC).concat(null).forEach(function (n) { b('vi', n ? Com.VIEC[n][0] : 'dừng', function () { S.viec(n, { on: true }); }); });
+b('ctl', 'Nhạc', function () { S.music(true); }); b('ctl', 'Dừng nhạc', function () { S.music(false); }); b('ctl', 'Tắt / bật tiếng', function () { S.setMuted(!S.isMuted()); }); b('ctl', 'Chỉ chuông báo', function () { S.alarmOnly(S.o = !S.o); }); b('ctl', 'duck 3 s', function () { S.duck(3000); });
+['l', 'b'].forEach(function (i) { $(i).oninput = function () { S.unlock(); S.stove(+$('l').value, +$('b').value); }; }); setInterval(function () { $('st').textContent = JSON.stringify(S.stats(), null, 1); }, 250);
+</script></html>
