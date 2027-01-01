@@ -62,3 +62,7 @@ Một trăm khán giả hoạt hình nghe kịch bản của bạn: câu hay th�
 ## Tiền như nước (`nuoc/`)
 
 Dòng tiền cá nhân thành một cỗ máy nước: lương đổ vào bể, hoá đơn là các vòi, mục tiêu là những bình đang đầy. Tua 18 tháng, thử "nếu mất lương thì sao", mỗi tuần sửa một con số. Phần tính nằm trong `nuoc/js/flow.js`, chạy từng ngày một; đây là dự tính từ số người dùng nhập, không phải lời khuyên tài chính. Mở `nuoc/index.html` qua một web server tĩnh. Kiểm tra: `cd nuoc && node --test test/*.test.js`.
+
+## Phim trường bỏ túi (`quay/`)
+
+Dán kịch bản, ra từng cảnh quay dưới dạng mô hình 3D nhỏ: đặt người, đồ, điện thoại, chọn ống kính và thấy ngay khung hình. Cuối cùng có bảng phân cảnh dạng ảnh và thứ tự quay ít dời máy nhất. Phần hình học ống kính ở `quay/js/lens.js`, phần chia kịch bản ở `quay/js/plan.js`. Mở `quay/index.html` qua một web server tĩnh. Kiểm tra: `cd quay && node --test test/*.test.js`.

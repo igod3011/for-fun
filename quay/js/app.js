@@ -7,7 +7,7 @@
   const c = () => F.canh[i], tile = k => ({ doc: [9, 16], ngang: [16, 9], vuong: [1, 1] })[k], giay = F => F.canh.reduce((a, x) => a + L.giay(x.loi), 0), so = n => String(Math.round(n * 10) / 10).replace('.', ',');
 
   /* ---------- stage ---------- */
-  const o = () => { const r = { top: 62, right: wide() ? 450 : 0, bottom: wide() ? 0 : innerHeight * Math.min(size, 60) / 100, left: 0 }; return r; };
+  const o = () => { const r = { top: wide() ? 88 : 62, right: wide() ? 450 : 0, bottom: wide() ? 0 : innerHeight * Math.min(size, 60) / 100, left: 0 }; return r; };
   function inset() { const r = o(); m('setInsets', r); if (man !== 'canh' || qua || !F) return m('inset', null); const [a, b] = tile(F.khung), H = innerHeight - r.top - r.bottom, w = a > b ? (wide() ? 300 : 158) : a === b ? 112 : Math.min(wide() ? 190 : 104, H * .42 * a / b), h = w * b / a; m('inset', { x: innerWidth - r.right - w - 14, y: r.top + 6, w, h }); }
   const height = p => { size = p; document.documentElement.style.setProperty('--to', p + '%'); inset(); }; addEventListener('resize', () => { m('resize'); inset(); });
   const show = ms => { const x = c(); m('show', { ...x.canh, may: x.may, khung: F.khung }, { ms: ms === undefined ? 420 : ms }); };
