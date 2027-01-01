@@ -1,0 +1,17 @@
+# Ly cuối – module contract
+
+Product: a private web app (claude.ai artifact; mostly an iPhone in the Claude app, portrait ~390x844; also laptop). One tap per coffee or tea; a tiny café shows how much caffeine is still in you, when the last cup of the day should be, and learns from how you slept.
+js/cafe.js owns the numbers.
+LOOK (must differ from all our other worlds, which are 3D): true PIXEL ART, 2D canvas, hand-drawn pixel by pixel in code: a small corner café in Hanoi's old quarter: yellow wall with peeling paint, green shutters, tangled wires, a banyan branch, tiled floor, low red and blue plastic stools, hanging bulb; the street in rain, sun, dusk or night by the real hour; wet reflections, passing motorbikes with raincoats and umbrellas, steam, neon sign, distant windows. In front, LARGE, on a wooden table: a tall glass under an aluminium phin that drips; the liquid level in the glass is the caffeine in the body (with a small red line = the sleep threshold), ice cubes and condensed milk layer for iced milk coffee. A cat on the sill is the mood: fast asleep and purring when the level is low, awake and blinking in the middle, hyper (big eyes, tail like a brush, zooming across the shelf) when high. Limited palette (about 40 colours, with day / dusk / night ramps), consistent pixel size, no blur, no anti-aliasing, no mixed resolutions; dithering with taste. Cosy, lively, detailed.
+Plain classic scripts on `window.Ly`. No modules, network, eval, remote assets.
+Load order: js/cafe.js, js/quan.js, js/sound.js, js/store.js, js/app.js.
+
+## js/quan.js (Ly.Quan)
+Ly.Quan.create(canvas,{}) -> quan { set({muc:0..1.5 level (1 = a very full day, about 300 mg), nguong:0..1 line, loai:'den'|'sua'|'tra' colour of the drink, gio:0..24, mua:bool}, {ms}) eased,
+ rot(loai,{ms}) a cup is poured: the phin opens, a visible stream, steam, splash, cat's ears turn; level rises by the next set(), keu() the cat reacts to a tap (meow bubble, stretch), ngu() curtain of evening: lights out, moon, cat curls up (used after bedtime) and day() back,
+ setInsets({top,right,bottom,left}) the glass, the cat and the line stay inside the free area for any size (integer pixel scale; the scene extends to fill the screen), on('tap',('ly'|'meo'|'phin'|'duong'|'den')), start, pause, resize, stats, dispose }
+Draw at an internal low resolution (about 180-260 px wide on a phone) and scale by an integer factor with imageSmoothing off; cache static layers; 60 fps, < 3 ms per frame, small dirty work.
+## js/sound.js (Ly.Sound) unlock(), setMuted(b), play(name): rot (pour), giot (drip), meo (short soft meow), ru (purr), leng (ice clink), tick, pop, den (light switch); nen(bool,{mua:bool,dem:0..1}) café ambience: rain on tin roof or quiet street, far motorbikes, plus an ORIGINAL very soft lo-fi loop (warm electric piano chords, brushed drums, round bass, 74 bpm)
+Every motion stays stable with dt up to 0.1 s and after a 5 s pause; test deviceScaleFactor 3.
+Rules: only touch your own files (your module + dev/<module>* + test/<module>*). Never commit, push, publish. No personal data, brands. Save only working states; the page reads files live. Visible text in the scene Vietnamese with correct accents, in pixels ("CÀ PHÊ").
+Test through Playwright (require('playwright') works anywhere); every command < 60 s; own subfolder in the scratchpad, quote every path variable, never use rm with a variable. LOOK at your screenshots with Read, critique harshly, iterate.
