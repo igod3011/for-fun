@@ -1,0 +1,14 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tổ trưởng phá án – âm thanh</title>
+<style>body{font:16px/1.4 system-ui;background:#10131f;color:#f3ead6;margin:0;padding:16px;max-width:560px}button{font:inherit;color:inherit;background:#1f4a55;border:1px solid #f2a93b;border-radius:10px;padding:10px 13px;margin:3px}label{display:flex;gap:10px;align-items:center;margin:8px 0}label b{width:150px;font-weight:500}input{flex:1}pre{font-size:12px;opacity:.75;white-space:pre-wrap}h3{margin:18px 0 6px;font-size:15px}</style>
+<h3>Tiếng động</h3><div id="one"></div><h3>Nhạc</h3><div id="mu"></div><h3>Khu tập thể ban đêm</h3>
+<label><b>Căng thẳng <span id="v"></span></b><input id="t" type="range" min="0" max="1" step=".01" value=".2"></label><div id="ctl"></div><pre id="st"></pre>
+<script src="../js/sound.js"></script><script>
+var S = An.Sound, $ = function (i) { return document.getElementById(i); }; S.debug = true;
+function b(p, t, f) { var e = document.createElement('button'); e.textContent = t; e.onclick = function () { S.unlock(); f(); }; $(p).appendChild(e); }
+S.names.forEach(function (n) { b('one', n, function () { S.play(n); }); });
+b('one', 'nhac: bác 0.7', function () { S.play('nhac', { pitch: 0.7 }); }); b('one', 'nhac: bé 1.35', function () { S.play('nhac', { pitch: 1.35 }); }); b('one', 'sao 7', function () { S.play('sao', { n: 7 }); });
+['dieutra', 'replay', 'thang', false].forEach(function (m) { b('mu', m || 'dừng', function () { S.music(m); }); });
+b('mu', 'diễn lại cả đêm', function () { S.music('replay'); [['dongho', 0], ['cup', 3600], ['renren', 5400], ['den', 7600], ['battqua', 7800]].forEach(function (q) { setTimeout(S.play, q[1], q[0]); }); setTimeout(function () { S.music('thang'); S.play('voitay'); }, 10200); });
+b('ctl', 'Bật khu nhà', function () { S.ambience(+$('t').value); }); b('ctl', 'Im', function () { S.ambience(false); }); b('ctl', 'Tắt / bật tiếng', function () { S.setMuted(!S.isMuted()); }); b('ctl', 'duck 3 s', function () { S.duck(3000); });
+$('t').oninput = function () { S.ambience(+this.value); }; setInterval(function () { $('v').textContent = $('t').value; $('st').textContent = JSON.stringify(S.stats(), null, 1); }, 250);
+</script></html>

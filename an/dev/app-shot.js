@@ -1,0 +1,21 @@
+// node dev/app-shot.js outDir step...   env W,H,T,VU,NOW,WAIT
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), root = path.join(__dirname, '..'), out = process.argv[2], steps = process.argv.slice(3);
+const mime = { js: 'text/javascript', css: 'text/css', html: 'text/html', woff2: 'font/woff2' };
+(async () => {
+  const srv = http.createServer((q, r) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': mime[f.split('.').pop()] || 'application/octet-stream' }); r.end(b); }); }).listen(0); await new Promise(r => srv.on('listening', r));
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: +(process.env.W || 390), height: +(process.env.H || 844) }, deviceScaleFactor: 1 }); p.setDefaultTimeout(8000);
+  p.on('pageerror', e => console.log('PAGE ERROR', e.message, (e.stack || '').split('\n')[1])); p.on('console', m => { if (['error', 'warning'].includes(m.type()) && !/GPU stall|GL Driver|swiftshader|three.js|404/i.test(m.text())) console.log(m.type(), m.text().slice(0, 300)); });
+  await p.goto(`http://127.0.0.1:${srv.address().port}/?now=${process.env.NOW || '2027-01-01T10:00'}${process.env.VU ? '&vu=' + process.env.VU : ''}`); await p.waitForFunction('window.ready', null, { timeout: 50000 }); const W = +(process.env.WAIT || 1500); await p.waitForTimeout(W); const pre = (process.env.T || 'a') + '-', shot = n => p.screenshot({ path: path.join(out, pre + n + '.png') });
+  const over = async n => { const r = await p.evaluate(() => { const nd = document.getElementById('nd'), bad = []; if (nd.scrollWidth > nd.clientWidth + 1) bad.push('scroll ' + nd.scrollWidth); document.querySelectorAll('#to button,#hop button').forEach(e => { const r = e.getBoundingClientRect(); if (r.width && r.height < 43.5 && e.id !== 'keo') bad.push(e.textContent.slice(0, 20) + ' ' + r.height); }); return bad.slice(0, 5); }); if (r.length) console.log(n, r); };
+  for (const s of steps) { try {
+    if (s === 'vao') {} else if (s === 'dong') await p.click('#hopnd [data-do=dong]'); else if (s === 'goi') await p.click('#goi'); else if (s === 'sodo') { await p.click('#doi'); await p.locator('#nguoi button').nth(1).click(); }
+    else if (s === 'cham') { const r = await p.evaluate(() => { const c = App.cs, q = c.W.nguoi[1]; return [q, c.sol[q]]; }); await p.click(`[data-r="${r[1]}"]`); }
+    else if (s === 'xep') await p.evaluate(() => { const c = App.cs; c.W.nguoi.forEach(q => { if (App.st.m[q] !== c.sol[q]) App.dat(q, c.sol[q]); }); });
+    else if (s === 'nhamsai') await p.evaluate(() => { const c = App.cs, [a, b] = c.W.nguoi; App.dat(a, c.sol[b]); });
+    else if (s === 'chot') await p.click('#chot'); else if (s === 'phim') { await p.click('#chot'); for (let i = 0; i < 6; i++) { await p.waitForTimeout(+(process.env.F || 3000)); await shot('phim' + i); } }
+    else if (s === 'het') { await p.waitForSelector('#hopnd blockquote', { timeout: 60000 }); } else if (s === 'so') await p.click('#bso');
+    else if (s === 'keo') { const q = await p.evaluate(() => { const c = App.cs, v = new THREE.Vector3(), q = c.W.nguoi[0], r = c.sol[q], t = App.block.tray(0, c.W.nguoi.length).pos, scr = u => { v.copy(u).project(App.block.camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }; const a = scr(t), b = scr(App.block.room(r).centre); return { a, b, r, at: App.block.roomAt(b[0], b[1]) }; }); console.log('keo', JSON.stringify(q)); await p.mouse.move(q.a[0], q.a[1] - 12); await p.mouse.down(); await p.mouse.move((q.a[0] + q.b[0]) / 2, (q.a[1] + q.b[1]) / 2, { steps: 6 }); await p.waitForTimeout(900); await shot('keo1'); await p.mouse.move(q.b[0], q.b[1], { steps: 6 }); await p.waitForTimeout(600); await p.mouse.up(); console.log('dat', await p.evaluate(() => JSON.stringify(App.st.m))); }
+    await p.waitForTimeout(+(process.env.AF || 600)); await over(s); await shot(s);
+  } catch (e) { console.log(s, e.message.slice(0, 250)); await shot(s + '-loi'); } }
+  await b.close(); srv.close();
+})();
