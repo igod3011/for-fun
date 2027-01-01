@@ -70,3 +70,7 @@ Dán kịch bản, ra từng cảnh quay dưới dạng mô hình 3D nhỏ: đ�
 ## Để đâu rồi? (`dau/`)
 
 Tủ trăm ngăn sơn mài nhớ giùm đồ trong nhà: gõ "hộ chiếu ở ngăn kéo tủ giày" hoặc chụp một ngăn kéo, sau đó gõ tên đồ là đúng ngăn trượt ra. Nhớ cả ai mượn gì. Phần đọc câu và tìm đồ ở `dau/js/kho.js`. Mở `dau/index.html` qua một web server tĩnh. Kiểm tra: `cd dau && node --test test/*.test.js`.
+
+## Kim chỉ đường (`kim/`)
+
+Gõ lộ trình, cây kim thêu đường đi trên bản đồ vải, lưu thành video dọc hoặc ngang kèm nhạc tự soạn để mở đầu vlog. Lộ trình và nhịp phim ở `kim/js/duong.js`, đóng gói video ngay trên máy ở `kim/js/phim.js`, dữ liệu dựng bằng `kim/dev/build-data.js` (bờ biển Natural Earth; địa danh GeoNames, CC BY 4.0). Mở `kim/index.html` qua một web server tĩnh. Kiểm tra: `cd kim && node --test test/*.test.js`.
