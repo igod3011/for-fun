@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>do-b: bàn xoay</title>
+<style>body{margin:0;background:#0b0c0f;color:#ccc;font:13px system-ui}#bar{padding:8px;display:flex;gap:6px;flex-wrap:wrap}button{background:#1b1e25;color:#ddd;border:1px solid #333;border-radius:6px;padding:6px 9px}canvas{display:block;max-width:100%;touch-action:none}#info{padding:4px 10px}</style>
+<div id="bar"></div><div id="info"></div><canvas id="c"></canvas>
+<script src="../vendor/three.min.js"></script><script src="../js/base.js"></script><script src="../js/mat.js" onerror="0"></script><script src="do-b-mat-tam.js"></script><script src="../js/do-b.js"></script>
+<script>
+Bia.soi = 1; const T = THREE, cv = document.getElementById('c'), R = new T.WebGLRenderer({ canvas: cv, antialias: false, preserveDrawingBuffer: true }); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.toneMapping = T.NoToneMapping;
+const S = new T.Scene(), cam = new T.PerspectiveCamera(26, 4 / 3, .1, 60);
+// studio room for reflections: dark, big softboxes
+function room() { const s = new T.Scene(), box = (x, y, z, w, h, c, k) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), side: 2 })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); }; s.background = new T.Color(.018, .02, .026); box(-6, 5, 4, 5, 5, '#fff3e0', 7); box(7, 2, -3, 2, 8, '#8fb4ff', 9); box(0, 9, 0, 6, 4, '#fff', 3.2); box(5, 1, 7, 3, 4, '#fff', .7); box(-7, 0, -5, 1, 8, '#ffb27a', 4); const f = new T.Mesh(new T.PlaneGeometry(40, 40), new T.MeshBasicMaterial({ color: new T.Color(.02, .02, .024) })); f.rotation.x = -Math.PI / 2; f.position.y = -3; s.add(f); return s; }
+S.environment = Bia.Mat.env ? Bia.Mat.env(R) : new T.PMREMGenerator(R).fromScene(room(), .02).texture; S.background = new T.Color('#15171c');
+const light = (c, k) => { const l = new T.DirectionalLight(c, k); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); Object.assign(l.shadow.camera, { left: -2, right: 2, top: 2, bottom: -2, near: .5, far: 14 }); l.shadow.bias = -.0006; l.shadow.normalBias = .012; S.add(l, l.target); l.target.position.set(0, .8, 0); return l; };
+const key = light('#fff0dc', 3.1), rim = light('#86aaff', 2.2), dome = light('#dfe6ff', 1.5);
+const fl = new T.Mesh(new T.CircleGeometry(14, 48), new T.MeshStandardMaterial({ color: '#23262d', roughness: .55 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; S.add(fl); S.fog = new T.Fog('#15171c', 9, 17);
+let cur = null, curId = '', ms = 0;
+function load(id, o) { if (cur) { S.remove(cur); cur.traverse(x => x.geometry && x.geometry.dispose()); } const t = performance.now(); cur = Bia.Models[id](o || { seed: 1, lod: 0 }); ms = performance.now() - t; curId = id; S.add(cur); return stat(); }
+function stat() { let tri = 0, me = 0; cur.traverse(x => { if (x.isMesh) { tri += (x.geometry.index ? x.geometry.index.count : x.geometry.attributes.position.count) / 3; me++; } }); const b = new T.Box3().setFromObject(cur); return { id: curId, ms: +ms.toFixed(0), tri: Math.round(tri), meshes: me, min: b.min.toArray().map(v => +v.toFixed(3)), max: b.max.toArray().map(v => +v.toFixed(3)) }; }
+const qs = new T.Scene(), qc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), vs = 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}';
+const add = new T.ShaderMaterial({ uniforms: { t: { value: null }, k: { value: 1 } }, vertexShader: vs, fragmentShader: 'uniform sampler2D t;uniform float k;varying vec2 v;void main(){gl_FragColor=vec4(min(texture2D(t,v).rgb,vec3(14.))*k,1.);}', blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneFactor, depthTest: false, depthWrite: false });
+const out = new T.ShaderMaterial({ uniforms: { t: { value: null } }, vertexShader: vs, fragmentShader: 'uniform sampler2D t;varying vec2 v;vec3 a(vec3 x){x*=.92;return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}void main(){vec3 c=a(texture2D(t,v).rgb);gl_FragColor=vec4(pow(c,vec3(1./2.2)),1.);}', depthTest: false, depthWrite: false });
+const q = new T.Mesh(new T.PlaneGeometry(2, 2), add); q.frustumCulled = false; qs.add(q);
+function frame(o) { const b = new T.Box3().setFromObject(cur), c = b.getCenter(new T.Vector3()), r = b.getSize(new T.Vector3()).length() / 2, d = r / Math.sin(cam.fov * Math.PI / 360) * (o.dist || .92) / Math.min(1, cam.aspect * .95); if (o.at) c.set(...o.at); cam.position.set(c.x + Math.sin(o.yaw) * Math.cos(o.pitch) * d, c.y + Math.sin(o.pitch) * d, c.z + Math.cos(o.yaw) * Math.cos(o.pitch) * d); cam.lookAt(c); }
+window.shoot = function (id, o) {
+  const s = load(id, { seed: o.seed || 1, lod: o.lod || 0, pose: o.pose, mau: o.mau }), h = cur.userData.hero; const yaw = o.yaw === undefined || o.yaw === null ? h.yaw : o.yaw, pitch = o.pitch === undefined || o.pitch === null ? h.pitch : o.pitch, w = o.w || 640, H = o.h || 480, n = o.n || 12;
+  R.setPixelRatio(1); R.setSize(w, H, false); cam.aspect = w / H; cam.updateProjectionMatrix(); frame({ yaw, pitch, dist: o.dist, at: o.at });
+  const a = new T.WebGLRenderTarget(w, H, { type: T.HalfFloatType }), acc = new T.WebGLRenderTarget(w, H, { type: T.FloatType }); R.autoClear = true; R.setRenderTarget(acc); R.setClearColor(0, 0); R.clear();
+  const fr = (i, b) => { let f = 1, x = 0; while (i) { f /= b; x += f * (i % b); i = i / b | 0; } return x; }, rot = (x, y, z) => [x * Math.cos(yaw) + z * Math.sin(yaw), y, -x * Math.sin(yaw) + z * Math.cos(yaw)];
+  for (let i = 1; i <= n; i++) {
+    cam.setViewOffset(w, H, fr(i, 2) - .5, fr(i, 3) - .5, w, H); const u = fr(i, 5) * 2 - 1, v = fr(i, 7) * 2 - 1, k = .9;
+    key.position.set(...rot(-3.6 + u * k, 4.6 + v * k, 3.6 - u * k)); rim.position.set(...rot(4.2 + u * .6, 2.6 + v * .8, -4)); const th = Math.acos(1 - fr(i, 2) * .92), ph = fr(i, 3) * 6.283; dome.position.set(Math.sin(th) * Math.cos(ph) * 6, Math.cos(th) * 6 + .8, Math.sin(th) * Math.sin(ph) * 6);
+    R.setRenderTarget(a); R.render(S, cam); R.autoClear = false; q.material = add; add.uniforms.t.value = a.texture; add.uniforms.k.value = 1 / n; R.setRenderTarget(acc); R.render(qs, qc); R.autoClear = true;
+  }
+  cam.clearViewOffset(); R.setRenderTarget(null); q.material = out; out.uniforms.t.value = acc.texture; R.render(qs, qc); a.dispose(); acc.dispose(); s.hero = h; return s;
+};
+// contact sheet: list of [id, options] -> one canvas
+window.sheet = async function (list, cols, w, h, n) { const c = document.createElement('canvas'); c.width = cols * w; c.height = Math.ceil(list.length / cols) * h; const g = c.getContext('2d'), st = []; for (let i = 0; i < list.length; i++) { const s = shoot(list[i][0], Object.assign({ w, h, n }, list[i][1])); st.push(s); g.drawImage(cv, i % cols * w, (i / cols | 0) * h); g.fillStyle = '#fff8'; g.font = '11px sans-serif'; g.fillText(list[i][0] + ' ' + s.tri + ' tri ' + s.ms + ' ms', i % cols * w + 6, (i / cols | 0) * h + 14); } return { url: c.toDataURL('image/jpeg', .93), st }; };
+if (!navigator.webdriver) {
+  const ids = Object.keys(Bia.DO).filter(k => Bia.DO[k][2] === 'b' && Bia.Models[k]).concat('nguoi'), bar = document.getElementById('bar'); let yaw = .6, pitch = .2, idle = 0;
+  const show = (id, o) => { const s = load(id, o); yaw = cur.userData.hero.yaw; pitch = cur.userData.hero.pitch; document.getElementById('info').textContent = JSON.stringify(s); };
+  for (const id of ids) { const b = document.createElement('button'); b.textContent = Bia.DO[id] ? Bia.DO[id][0] : 'Người'; b.onclick = () => show(id); bar.append(b); }
+  const fit = () => { const w = innerWidth, h = Math.round(Math.min(innerHeight - 90, w * .7)); R.setPixelRatio(Math.min(2, devicePixelRatio)); R.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }; onresize = fit; fit(); R.toneMapping = T.ACESFilmicToneMapping; key.position.set(-3.6, 4.6, 3.6); rim.position.set(4.2, 2.6, -4); dome.position.set(1, 6, 1);
+  cv.onpointerdown = e => cv.setPointerCapture(e.pointerId); cv.onpointermove = e => { if (e.buttons) { yaw -= e.movementX * .01; pitch = Math.max(-.3, Math.min(1.5, pitch + e.movementY * .01)); idle = 0; } };
+  show(ids[0]); (function loop() { if (++idle > 120) yaw += .005; frame({ yaw, pitch }); R.render(S, cam); requestAnimationFrame(loop); })();
+}
+</script>

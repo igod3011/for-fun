@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8"><title>do-a turntable</title>
+<style>body{margin:0;background:#0b0c0f;color:#ccc;font:13px system-ui}#b{padding:6px;display:flex;flex-wrap:wrap;gap:4px}button{background:#20232a;color:#ddd;border:0;padding:5px 8px;border-radius:4px}#s{display:flex;flex-wrap:wrap;gap:4px}#s figure{margin:0;text-align:center}</style>
+<div id="b"></div><canvas id="c" width="960" height="540"></canvas><div id="s"></div>
+<script src="../vendor/three.min.js"></script><script src="../js/base.js"></script><script src="../js/mat.js"></script><script src="../js/do-a.js"></script>
+<script>
+(function(){
+const T=THREE,B=Bia,c=document.getElementById('c');
+const R=new T.WebGLRenderer({canvas:c,antialias:false,preserveDrawingBuffer:true});R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.toneMapping=T.NoToneMapping;
+function room(){const s=new T.Scene();const wall=new T.Mesh(new T.BoxGeometry(20,20,20),new T.MeshBasicMaterial({color:0x07080a,side:T.BackSide}));s.add(wall);
+ const soft=(x,y,z,w,h,k,col)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(col||'#fff').multiplyScalar(k),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);s.add(m)};
+ soft(-6,5,5,5,6,7);soft(0,9,0,8,5,4);soft(8,3,-3,2.5,8,9,'#ffd9b0');soft(-8,2,-4,1.5,8,7,'#a8c8ff');soft(3,1,9,2,5,1.2);
+ const p=new T.PMREMGenerator(R),e=p.fromScene(s,.02).texture;return e}
+let env;try{env=B.Mat&&B.Mat.env?B.Mat.env(R):room()}catch(e){console.error('env '+e);env=room()} if(!env||!env.isTexture)env=env&&env.texture||room(); const own=room();
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(24,1,.1,60);scene.environment=own;
+const key=new T.SpotLight('#fff3e2',1,0,.5,.6,0),dome=new T.DirectionalLight('#cfdcff',1),rim=new T.SpotLight('#ffc890',1,0,.5,.6,0);
+for(const l of[key,rim]){l.castShadow=true;l.shadow.mapSize.set(1024,1024);l.shadow.camera.near=2;l.shadow.camera.far=16;l.shadow.bias=-.0006;l.shadow.normalBias=.006;scene.add(l,l.target);l.target.position.set(0,.6,0)}
+dome.castShadow=true;dome.shadow.mapSize.set(1024,1024);Object.assign(dome.shadow.camera,{left:-1.8,right:1.8,top:1.8,bottom:-1.8,near:.1,far:14});dome.shadow.bias=-.0008;dome.shadow.normalBias=.008;scene.add(dome,dome.target);dome.target.position.set(0,.6,0);
+const fl=new T.Mesh(new T.CircleGeometry(14,48),new T.MeshStandardMaterial({color:'#24272e',roughness:.55,metalness:0}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;scene.add(fl);scene.fog=new T.Fog('#07080b',7,17);scene.background=new T.Color('#07080b');
+const half=(w,h)=>new T.WebGLRenderTarget(w,h,{type:T.FloatType,minFilter:T.NearestFilter,magFilter:T.NearestFilter});
+const q=new T.Mesh(new T.PlaneGeometry(2,2),null),qs=new T.Scene(),qc=new T.OrthographicCamera(-1,1,1,-1,0,1);q.frustumCulled=false;qs.add(q);
+const vs='varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}';
+const addM=new T.ShaderMaterial({uniforms:{t:{value:null},k:{value:1}},vertexShader:vs,fragmentShader:'varying vec2 v;uniform sampler2D t;uniform float k;void main(){gl_FragColor=vec4(min(texture2D(t,v).rgb,vec3(12.))*k,1.);}',blending:T.CustomBlending,blendEquation:T.AddEquation,blendSrc:T.OneFactor,blendDst:T.OneFactor,depthTest:false,depthWrite:false});
+const outM=new T.ShaderMaterial({uniforms:{t:{value:null}},vertexShader:vs,fragmentShader:'varying vec2 v;uniform sampler2D t;vec3 f(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}void main(){vec3 c=f(texture2D(t,v).rgb*.95);gl_FragColor=vec4(pow(c,vec3(1./2.2)),1.);}',depthTest:false});
+let acc,one,cur=null,curId='';
+const hal=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b)}return r};
+function put(id,o){if(cur)scene.remove(cur);const t=performance.now();cur=o&&o.split?(()=>{const m=B.Models[id](o),s=m.userData.split,g=new T.Group(),d=m.userData.splitDir,k=o.split;s[0].position.set(-d[0]*k,-d[1]*k,-d[2]*k);s[1].position.set(d[0]*k,d[1]*k,d[2]*k);g.add(s[0],s[1]);g.userData=m.userData;return g})():B.Models[id](o);cur.userData.ms=performance.now()-t;curId=id;scene.add(cur);return cur}
+function draw(w,h,n,o){o=o||{};if(!acc||acc.width!==w||acc.height!==h){acc&&acc.dispose();one&&one.dispose();acc=half(w,h);one=half(w,h);}R.setSize(w,h,false);
+ const H=cur.userData.hero||{yaw:.5,pitch:.2},yaw=o.yaw==null?H.yaw:o.yaw,pit=o.pitch==null?H.pitch:o.pitch,bb=new T.Box3().setFromObject(cur),C=o.at?new T.Vector3(...o.at):bb.getCenter(new T.Vector3()),rad=bb.getSize(new T.Vector3()).length()/2;
+ cam.aspect=w/h;const d=(o.d||1)*rad/Math.sin(12*Math.PI/180)*(w<h?h/w:1)*.92;cam.position.set(C.x+d*Math.sin(yaw)*Math.cos(pit),Math.max(.03,C.y+d*Math.sin(pit)),C.z+d*Math.cos(yaw)*Math.cos(pit));cam.lookAt(C);scene.fog.near=d+1.5;scene.fog.far=d+10;cam.updateProjectionMatrix();
+ R.setRenderTarget(acc);R.setClearColor(0,1);R.clear();scene.environment=o.env==='own'?own:env;
+ for(let i=0;i<n;i++){const a=hal(i+1,2),b=hal(i+1,3),e=hal(i+1,5),f=hal(i+1,7);cam.setViewOffset(w,h,a-.5,b-.5,w,h);
+  const L=(l,x,y,z,s,k)=>{const sy=Math.sin(yaw),cy=Math.cos(yaw);x+=(a-.5)*s;y+=(e-.5)*s;l.position.set(x*cy+z*sy,y,-x*sy+z*cy);l.intensity=k};
+  L(key,-4.2,5,4.2,2.4,3.1);L(rim,4.5,3.4,-4.2,1.6,3.2);const ph=b*6.283,ct=Math.sqrt(1-f*.9),st=Math.sqrt(1-ct*ct);dome.position.set(st*Math.cos(ph)*6,.6+ct*6,st*Math.sin(ph)*6);dome.intensity=.55;
+  scene.environmentIntensity=1;R.setRenderTarget(one);R.render(scene,cam);addM.uniforms.t.value=one.texture;addM.uniforms.k.value=1/n;q.material=addM;R.autoClear=false;R.setRenderTarget(acc);R.render(qs,qc);R.autoClear=true;}
+ cam.clearViewOffset();outM.uniforms.t.value=acc.texture;q.material=outM;R.setRenderTarget(null);R.render(qs,qc);}
+window.doa={put,draw,R,scene,key,get cur(){return cur},shot(id,o){put(id,o);draw(o.w||640,o.h||480,o.n||16,o);return{url:c.toDataURL('image/png'),tris:cur.userData.tris,ms:Math.round(cur.userData.ms),calls:R.info.render.calls}}};
+const ids=Object.keys(B.DO).filter(k=>B.DO[k][2]==='a'&&B.Models[k]),q0=new URLSearchParams(location.search);
+if(!q0.has('bare')){let yaw=null,pit=null,t=0;const go=()=>{draw(960,540,2,{yaw,pitch:pit});clearTimeout(t);t=setTimeout(()=>draw(960,540,24,{yaw,pitch:pit}),250)};
+ ids.forEach(k=>{const b=document.createElement('button');b.textContent=B.DO[k][0];b.onclick=()=>{put(k,{seed:1});yaw=cur.userData.hero.yaw;pit=cur.userData.hero.pitch;go()};document.getElementById('b').append(b)});
+ const s=document.createElement('button');s.textContent='Contact sheet';s.onclick=async()=>{const S=document.getElementById('s');S.innerHTML='';for(const k of ids){const r=doa.shot(k,{seed:1,w:320,h:240,n:12}),f=document.createElement('figure');f.innerHTML='<img src="'+r.url+'"><div>'+k+' '+r.tris+'</div>';S.append(f);await new Promise(r=>setTimeout(r))}};document.getElementById('b').append(s);
+ c.onpointermove=e=>{if(e.buttons){yaw-=e.movementX*.008;pit=Math.min(1.4,Math.max(-.1,pit+e.movementY*.006));go()}};if(ids[0])document.querySelector('button').click()}
+window.ready=1;
+})();
+</script>

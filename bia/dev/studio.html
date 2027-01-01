@@ -1,0 +1,15 @@
+<!doctype html><html lang=vi><meta charset=utf8><meta name=viewport content="width=device-width"><title>studio</title>
+<style>body{margin:0;background:#0b0c0f;color:#ccd;font:14px system-ui}canvas#c{width:100%;max-width:1280px;display:block;touch-action:none}select,input{background:#1a1c22;color:#eee;border:1px solid #333;padding:6px}#b{padding:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}#t canvas{width:168px;margin:6px}</style>
+<canvas id=c></canvas><div id=b></div><div id=t></div>
+<script src="../vendor/three.min.js"></script><script src="../js/base.js"></script><script src="../js/mat.js"></script><script src="../js/do-a.js" onerror="0"></script><script src="../js/do-b.js" onerror="0"></script><script src="../js/studio.js"></script>
+<script>
+const q=new URLSearchParams(location.search);
+if(!q.has('im')){
+const s=window.S=Bia.Studio.create(c);let t;const go=()=>{s.preview();clearTimeout(t);t=setTimeout(()=>s.refine({samples:+(q.get('n')||96),onProgress:(k,i)=>n.textContent=i}),180)};
+const sel=(ten,a,f)=>{const e=document.createElement('select');e.title=ten;a.forEach(k=>e.add(new Option(Array.isArray(k)?k[1]:k,Array.isArray(k)?k[0]:k)));e.onchange=()=>{f(e.value);go()};b.append(e);return e};
+sel('ý',Object.entries(Bia.KIEU).map(e=>[e[0],e[1][0]]),v=>s.set({kieu:v}));sel('đồ 1',Object.entries(Bia.DO).map(e=>[e[0],e[1][0]]),v=>s.set({do1:v}));sel('đồ 2',Object.entries(Bia.DO).map(e=>[e[0],e[1][0]]),v=>s.set({do2:v}));
+sel('đèn',['mot','vien','tren','haimau','lanh','bao'],v=>s.set({sang:{kieu:v}}));sel('nền',['toi','mau','khoi','san','giay'],v=>s.set({nen:{kieu:v}}));sel('phía',['phai','trai'],v=>s.set({goc:{x:v=='trai'?-.2:.2}}));
+[['mau','sang','#ff6a2b'],['mau2','sang','#2f7bff'],['mau','nen','#7a1f12']].forEach(a=>{const e=document.createElement('input');e.type='color';e.value=a[2];e.oninput=()=>{s.set({[a[1]]:{[a[0]]:e.value}});go()};b.append(e)});
+['hat','mo'].forEach(k=>{const e=document.createElement('input');e.type='range';e.max=1;e.step=.05;e.value=.35;e.title=k;e.oninput=()=>{s.set({[k]:+e.value});go()};b.append(e)});
+const n=document.createElement('b');b.append(n);let p;c.onpointerdown=e=>{p=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!p)return;s.drag((e.clientX-p[0])/c.clientWidth,(e.clientY-p[1])/c.clientHeight);p=[e.clientX,e.clientY];go()};c.onpointerup=()=>p=null;c.onwheel=e=>{e.preventDefault();s.pinch(Math.exp(-e.deltaY*.001));go()};go();}
+</script>

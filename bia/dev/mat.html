@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf8><body style="margin:0;background:#111"><canvas id=c width=1280 height=900></canvas><canvas id=l style="position:absolute;left:0;top:0;pointer-events:none" width=1280 height=900></canvas>
+<script src="../vendor/three.min.js"></script><script src="../js/base.js"></script><script src="../js/mat.js"></script><script>
+const r=new THREE.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});r.toneMapping=THREE.ACESFilmicToneMapping;r.shadowMap.enabled=true;
+const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(20,1280/900,1,100);s.environment=Bia.Mat.env(r);s.background=new THREE.Color('#1a1b1e');cam.position.set(0,0,32);
+const k=new THREE.DirectionalLight('#fff',2.2);k.position.set(-4,6,7);s.add(k);
+const names=Bia.Mat.names,cols=9;const g=l.getContext('2d');g.fillStyle='#fff';g.font='13px sans-serif';
+names.forEach((n,i)=>{const x=(i%cols-4)*1.72,y=(2.5-Math.floor(i/cols))*1.85;const m=new THREE.Mesh(i%2?new THREE.SphereGeometry(.72,48,32):new THREE.TorusKnotGeometry(.44,.2,140,24),Bia.Mat.get(n,n==='manhinh'?{map:Bia.Mat.tex('manhinh')}:n==='tien'?{map:Bia.Mat.tex('tien')}:{}));if(n=='tien')m.geometry=new THREE.BoxGeometry(1.5,.64,.05);m.position.set(x,y,0);s.add(m);g.fillText(n,640+x*79.5-20,450-y*79.5+68)});
+const t0=performance.now();r.render(s,cam);window.done=performance.now()-t0;
+</script>
