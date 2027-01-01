@@ -1,0 +1,30 @@
+// node dev/sound-test.js – contract, lifecycle, missing/blocked WebAudio, node leaks, memory (about 50 s)
+const { chromium } = require('playwright'), path = require('path'), assert = require('assert'), url = 'file://' + path.join(__dirname, 'sound.html');
+(async () => {
+  const br = await chromium.launch({ args: ['--autoplay-policy=user-gesture-required'] });
+  const page = async init => { const p = await br.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message)); p.on('console', m => { if (!/InvalidState|not allowed to start/.test(m.text())) p.errs.push(m.text()); }); if (init) await p.addInitScript(init); await p.goto(url); return p; };
+  const poke = p => p.evaluate(async () => {
+    const S = Dau.Sound, junk = ['khong_co', 'constructor', '', null, undefined, {}, 7]; S.room(true); S.play('pop'); const u = S.unlock();
+    [undefined, null, NaN, 9, -3, 'x'].forEach(x => { S.room(x); S.duck(x); S.play('tha', { hinh: x, gain: x, pan: x, pitch: x }); }); S.names.concat(junk).forEach(n => { S.play(n); S.play(n, { pan: 9, gain: -1, pitch: 0 }); S.play(n, null); S.prepare(n); S.room(n); S.play('tha', { hinh: n }); });
+    [true, false, true].forEach(S.room); S.duck(500); S.duck(0); S.duck(); S.session('playback'); S.session(); S.setMuted(true); S.setMuted(false); S.unlock(); await new Promise(r => setTimeout(r, 500)); return [u, S.stats().state]; });
+  for (const [name, init] of [
+    ['missing', () => { delete window.AudioContext; delete window.webkitAudioContext; }], ['constructor throws', () => { window.AudioContext = function () { throw new Error('blocked'); }; }],
+    ['createDynamicsCompressor throws', () => { AudioContext.prototype.createDynamicsCompressor = BaseAudioContext.prototype.createDynamicsCompressor = function () { throw new Error('no'); }; }],
+    ['resume rejects', () => { AudioContext.prototype.resume = function () { return Promise.reject(new Error('NotAllowed')); }; }],
+    ['iOS interrupted', () => { Object.defineProperty(BaseAudioContext.prototype, 'state', { get: () => 'interrupted' }); AudioContext.prototype.resume = () => { throw new Error('InvalidState'); }; }],
+    ['no StereoPanner', () => { BaseAudioContext.prototype.createStereoPanner = undefined; }], ['no gesture', null]]) { const p = await page(init), r = await poke(p); console.log(name.padEnd(34), JSON.stringify(r), 'errors', p.errs.length, p.errs[0] || ''); assert(!p.errs.length); await p.close(); }
+
+  const p = await page(), st = () => p.evaluate(() => Dau.Sound.stats()), wait = ms => p.waitForTimeout(ms), until = (f, t) => p.waitForFunction(f, null, { timeout: t || 8000 }); let s;
+  assert.deepEqual(await p.evaluate(() => 'keo dong khoen tha giay thay khong xep tick pop'.split(' ').filter(n => Dau.Sound.names.indexOf(n) < 0)), []);
+  await p.evaluate(() => { const S = Dau.Sound; S.room(true); });        // asked before the first touch
+  await p.click('button:text-is("tick")'); const t0 = Date.now(); await until(() => { const s = Dau.Sound.stats(); return s.state === 'running' && s.phong > 0 && s.loops === 2; }); console.log('everything asked before unlock plays after', Date.now() - t0, 'ms');
+  await until(() => Dau.Sound.stats().pending === 0, 30000); s = await st(); console.log('warm', (s.bytes / 1e6).toFixed(1) + ' MB', s.buffers, 'buffers after', Date.now() - t0, 'ms'); assert(s.peakBytes < 6e6);
+  await p.evaluate(() => { const S = Dau.Sound; S.room(false); }); await wait(4000);
+  await p.evaluate(() => { window.live = 0; const c = AudioNode.prototype.connect, d = AudioNode.prototype.disconnect, set = new WeakSet(); AudioNode.prototype.connect = function (x) { if (!set.has(this)) { set.add(this); live++; } return c.apply(this, arguments); }; AudioNode.prototype.disconnect = function () { if (set.has(this)) { set.delete(this); live--; } return d.apply(this, arguments); }; });
+  const slow = await p.evaluate(async () => { const S = Dau.Sound; let m = 0; for (let i = 0; i < 90; i++) { const t = performance.now(); S.play('tha', { hinh: ['khoa', 'ao', 'bat', 'bua', 'giayto'][i % 5] }); S.play(S.names[i % S.names.length]); S.play('keo'); if (i % 8 === 0) S.room(i % 16 === 0); m = Math.max(m, performance.now() - t); await new Promise(r => setTimeout(r, 70)); } S.room(false); return m; });
+  await wait(13000); s = await st(); const live = await p.evaluate(() => live); console.log('spam: slowest call', slow.toFixed(1) + 'ms | after:', s.sfx, s.phong, 'loops', s.loops, 'live nodes', live, 'peak', (s.peakBytes / 1e6).toFixed(1) + ' MB'); assert.equal(s.sfx + s.phong + s.loops, 0); assert(s.peakBytes < 6e6); assert(live <= 2, 'leak ' + live);
+  await p.evaluate(() => { Dau.Sound.room(true); });
+  const vis = async h => { await p.evaluate(h => { Object.defineProperty(document, 'visibilityState', { value: h ? 'hidden' : 'visible', configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }, h); await wait(500); return (await st()).state; };
+  const v = [await vis(true), await vis(false)]; await p.evaluate(() => Dau.Sound.setMuted(true)); await wait(700); v.push((await st()).state); await p.evaluate(() => { Dau.Sound.room(false); Dau.Sound.room(true); Dau.Sound.setMuted(false); }); await wait(600); s = await st(); v.push(s.state, s.room); console.log('hidden, visible, muted, unmuted (room back):', v.join(' | ')); assert.deepEqual(v, ['suspended', 'running', 'suspended', 'running', true]);
+  assert(!p.errs.length, p.errs.join('\n')); await br.close(); console.log('OK');
+})().catch(e => { console.error('FAIL', e); process.exit(1); });

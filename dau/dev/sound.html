@@ -1,0 +1,12 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Để đâu rồi? – âm thanh</title>
+<style>body{font:16px/1.4 system-ui;background:#1b0d0a;color:#f0dcb4;margin:0;padding:16px;max-width:560px}button{font:inherit;color:#f6e3b8;background:#7d1a12;border:1px solid #b98a3c;border-radius:6px;padding:10px 13px;margin:3px}pre{font-size:12px;white-space:pre-wrap}h3{margin:18px 0 6px;font-size:15px}</style>
+<h3>Tiếng động</h3><div id="one"></div><h3>Đặt món đồ vào ngăn (tha)</h3><div id="h"></div><h3>Cả câu chuyện, căn phòng</h3><div id="ctl"></div><pre id="st"></pre>
+<script src="../js/sound.js"></script><script>
+var S = Dau.Sound, $ = function (i) { return document.getElementById(i); }, room = false; S.debug = true;
+function b(p, t, f) { var e = document.createElement('button'); e.textContent = t; e.onclick = function () { S.unlock(); f(); }; $(p).appendChild(e); }
+S.names.forEach(function (n) { b('one', n, function () { S.play(n); }); });
+[['Chìa khoá', 'khoa'], ['Giấy tờ', 'giayto'], ['Áo', 'ao'], ['Cái bát', 'bat'], ['Cái búa', 'bua'], ['Món khác', 'khac']].forEach(function (q) { b('h', q[0], function () { S.play('tha', { hinh: q[1] }); }); });
+b('ctl', 'Tìm thấy', function () { [['tick', 0], ['khoen', 400], ['keo', 1100], ['thay', 2000], ['tha', 4600], ['dong', 5600]].forEach(function (q) { setTimeout(function () { S.play(q[0]); }, q[1]); }); });
+b('ctl', 'Căn phòng', function () { S.room(room = !room); }); b('ctl', 'Tắt / bật tiếng', function () { S.setMuted(!S.isMuted()); }); b('ctl', 'duck 3 giây', function () { S.duck(3000); });
+setInterval(function () { $('st').textContent = JSON.stringify(S.stats(), null, 1); }, 250);
+</script></html>
