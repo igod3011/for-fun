@@ -1,0 +1,48 @@
+/* Where things are. Reads plain sentences, finds things however they are typed. No drawing here.
+   State: { cho: [{id, ten, phong}], do: [{id, ten, cho, luc, ghi?, sl?, muon?: {ai, tu, hen?}, cu?: [{cho, den}]}] } ; luc, tu, den are day numbers */
+(function (root) {
+  const D = root.Dau = root.Dau || {};
+  const bare = s => String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, ' ').trim(), uid = p => (p || 'd') + Math.random().toString(36).slice(2, 9), sach = s => String(s || '').replace(/\s+/g, ' ').replace(/^[\s,.;:!?–-]+|[\s,.;:!?–-]+$/g, '').trim(), hoa = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+  const num = s => Math.round(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5), today = () => { const d = new Date(); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
+  const empty = () => ({ cho: [], do: [] });
+  /* words people use for the same thing; each row is one meaning */
+  const NGHIA = [['sac', 'cu sac', 'day sac', 'cap sac', 'charger'], ['ho chieu', 'passport'], ['can cuoc', 'cccd', 'cmnd', 'chung minh thu'], ['tua vit', 'tuoc no vit', 'to vit', 'tuoc vit'], ['keo cat', 'cai keo', 'keo'], ['bang dinh', 'bang keo'], ['thuoc dau dau', 'panadol', 'paracetamol', 'thuoc ha sot'], ['chia khoa', 'khoa xe', 'chia'], ['tai nghe', 'airpods', 'headphone'], ['dieu khien', 'remote'], ['o du', 'cai o', 'o', 'du', 'o che mua'], ['so ho khau', 'ho khau'], ['bang lai', 'giay phep lai xe', 'gplx'], ['dang ky xe', 'ca vet', 'cavet'], ['pin tieu', 'pin aa', 'pin dua', 'pin aaa'], ['kim chi', 'kim khau', 'chi khau'], ['ban ui', 'ban la'], ['ao mua', 'ao di mua']];
+  const DEM = new Set(['cai', 'chiec', 'cuon', 'quyen', 'con', 'bo', 'hop', 'tam', 'the', 'nhung', 'may', 'cua', 'toi', 'minh', 'em', 'anh', 'chi', 'cac', 'va', 'o', 'dau', 'roi', 'nhi', 'vay', 'the', 'nao', 'cho', 'de', 'cat', 'tim', 'ho', 'a']);
+
+  /* ---------- reading ---------- */
+  const DONG = '(?:đang\\s+)?(?:được\\s+)?(?:để|cất|bỏ|nhét|treo|đặt|nằm|giấu|xếp|gửi)', GT = '(?:ở|trong|trên|dưới|vào|tại|sau|cạnh|bên)';
+  const tach = s => sach(s).split(/\s*(?:,|;|\+|\s(?:và|với)\s)\s*/i).map(sach).filter(Boolean);
+  const choTen = (g, s) => { const t = sach(s).replace(/^(?:ở|vào|tại)\s+/i, ''); const k = (g || '').toLowerCase(); return hoa(k === 'trên' || k === 'dưới' || k === 'sau' || k === 'cạnh' || k === 'bên' ? k + ' ' + t : t.replace(/^trong\s+/i, '')); };
+  /* one sentence -> {loai:'cat', do:[...], cho} | {loai:'muon', do, ai, hen?} | {loai:'tra', do} | {loai:'tim', q} | null */
+  function doc(s, now) {
+    s = sach(s); if (!s) return null; let m; const q = x => x.replace(/^(?:tôi|mình|em|anh|vừa|đã|mới|hôm nay|hôm qua)\s+/i, '').replace(/^(?:tôi|mình|em|anh|vừa|đã|mới)\s+/i, '');
+    if (/\?$|(?:\s|^)(?:ở đâu|để đâu|đâu rồi|đâu nhỉ|chỗ nào)(?:\s|$|\?)/i.test(s) || /^(?:tìm|kiếm)\s/i.test(s)) return { loai: 'tim', q: sach(s.replace(/^(?:tìm|kiếm)\s+(?:giúp\s+|hộ\s+)?/i, '').replace(/\s*(?:đang\s+)?(?:để|cất|nằm|bỏ)?\s*(?:ở đâu|để đâu|đâu rồi|đâu nhỉ|đâu|chỗ nào).*$/i, '')) };
+    const t = q(s);
+    if ((m = t.match(/^cho\s+(.+?)\s+mượn\s+(.+)$/i))) return { loai: 'muon', ai: hoa(sach(m[1])), ...hen(m[2], now) };
+    if ((m = t.match(/^(.+?)\s+(?:đã\s+|đang\s+|vừa\s+)?mượn\s+(.+)$/i)) && !/^(?:tôi|mình)$/i.test(m[1])) return { loai: 'muon', ai: hoa(sach(m[1])), ...hen(m[2], now) };
+    if ((m = t.match(/^(.+?)\s+(?:đã\s+|vừa\s+)?trả\s+(?:lại\s+)?(?:tôi\s+|mình\s+)?(.+)$/i))) return { loai: 'tra', ai: hoa(sach(m[1])), do: tach(m[2]).map(hoa) };
+    if ((m = t.match(new RegExp('^(?:để|cất|bỏ|nhét|treo|đặt|giấu|xếp|gửi)\\s+(.+?)\\s+(' + GT + ')\\s+(.+)$', 'i')))) return { loai: 'cat', do: tach(m[1]).map(hoa), cho: choTen(m[2], m[3]) };
+    if ((m = t.match(new RegExp('^(.+?)\\s+(?:' + DONG + '\\s+)?(' + GT + ')\\s+(.+)$', 'i')))) return { loai: 'cat', do: tach(m[1].replace(new RegExp('\\s+' + DONG + '$', 'i'), '')).map(hoa), cho: choTen(m[2], m[3]) };
+    if ((m = t.match(/^([^:]{2,60}):\s*(.+)$/))) return { loai: 'cat', do: tach(m[2]).map(hoa), cho: choTen('', m[1]) };
+    return { loai: 'tim', q: t };
+  }
+  function hen(s, now) { const r = { do: [] }; const m = s.match(/^(.+?),?\s+(?:hẹn\s+(?:trả\s+)?|tới\s+|đến\s+|trả\s+(?:vào\s+)?)(?:ngày\s+)?(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{4}))?$/i); if (m) { const n = now || today(), y = m[4] ? +m[4] : new Date(n * 864e5).getUTCFullYear(), d = Date.UTC(y, +m[3] - 1, +m[2]) / 864e5; if (new Date(d * 864e5).getUTCDate() === +m[2]) r.hen = !m[4] && d < n ? Date.UTC(y + 1, +m[3] - 1, +m[2]) / 864e5 : d; r.do = tach(m[1]).map(hoa); } else r.do = tach(s).map(hoa); return r; }
+
+  /* ---------- finding ---------- */
+  function lev(a, b, max) { if (Math.abs(a.length - b.length) > max) return max + 1; let p = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const c = [i]; let lo = i; for (let j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (c[j] < lo) lo = c[j]; } if (lo > max) return max + 1; p = c; } return p[b.length]; }
+  const rong = q => { const b = ' ' + q + ' ', r = new Set([q]); for (const N of NGHIA) for (const w of N) if (b.includes(' ' + w + ' ') && (w.length > 2 || q === w)) { N.forEach(x => r.add(b.replace(' ' + w + ' ', ' ' + x + ' ').trim())); break; } return [...r]; };
+  function diem(q, t) { if (!q || !t) return 0; if (q === t) return 100; const T = t.split(' '), W = q.split(' ').filter(w => !DEM.has(w)); const Q = W.length ? W : q.split(' '); if ((' ' + t + ' ').includes(' ' + q + ' ')) return 90 - Math.min(20, T.length); let s = 0; for (const w of Q) { let b = 0; for (const x of T) { if (x === w) { b = 1; break; } if (w.length >= 2 && x.startsWith(w)) b = Math.max(b, .8); else if (w.length >= 4) { const d = lev(w, x, w.length > 6 ? 2 : 1); if (d <= (w.length > 6 ? 2 : 1)) b = Math.max(b, .7 - d * .1); } } s += b; } s /= Q.length; return s < .5 ? 0 : s * 78 - Math.min(8, Math.max(0, T.length - Q.length)); }
+  function tim(S, q, n) { const b = bare(q), g = b.split(' ').filter(w => !DEM.has(w)).join(' ') || b; if (!b) return []; const V = rong(g), C = new Map(S.cho.map(c => [c.id, bare(c.ten + ' ' + (c.phong || ''))])); return S.do.map(d => { const t = bare(d.ten); let s = Math.max(diem(b, t), diem(g, t)); V.forEach((v, i) => { if (i) s = Math.max(s, diem(v, t) * .96); }); if (d.ghi) s = Math.max(s, diem(g, bare(d.ghi)) * .8); if (d.muon) s = Math.max(s, diem(g, bare(d.muon.ai)) * .85); s = Math.max(s, diem(g, C.get(d.cho) || '') * .6); return { d, s }; }).filter(x => x.s > 30).sort((a, b) => b.s - a.s || b.d.luc - a.d.luc).slice(0, n || 12); }
+  const timCho = (S, ten) => { const b = bare(ten); let c = S.cho.find(x => bare(x.ten) === b); if (c) return c; c = S.cho.find(x => x.phong && bare(x.ten + ' ' + x.phong) === b); return c || null; };
+  /* the thing meant by a name when something happens to it: exact, else the only strong hit */
+  const dung = (S, ten, dk) => { const A = S.do.filter(dk || (() => true)), b = bare(ten); const e = A.find(d => bare(d.ten) === b); if (e) return e; const r = tim({ ...S, do: A }, ten, 2); return r.length && r[0].s >= 62 && (r.length < 2 || r[0].s - r[1].s > 8) ? r[0].d : null; };
+
+  /* ---------- changing: each returns what happened, and never loses a thing ---------- */
+  function themCho(S, ten, phong) { const c = timCho(S, ten); if (c) return c; const n = { id: uid('c'), ten: hoa(sach(ten)).slice(0, 60), ...(phong ? { phong: sach(phong).slice(0, 40) } : {}) }; S.cho.push(n); return n; }
+  function cat(S, DO, cho, now) { const c = typeof cho === 'object' ? cho : themCho(S, cho); const moi = [], doi = []; for (const t of DO) { const ten = hoa(sach(typeof t === 'object' ? t.ten : t)).slice(0, 80); if (!ten) continue; const cu = S.do.find(d => bare(d.ten) === bare(ten)); if (cu) { if (cu.cho !== c.id) { cu.cu = [{ cho: cu.cho, den: now }].concat(cu.cu || []).slice(0, 5); cu.cho = c.id; doi.push(cu); } cu.luc = now; delete cu.muon; if (t.sl > 1) cu.sl = t.sl; } else { const d = { id: uid(), ten, cho: c.id, luc: now, ...(t.ghi ? { ghi: sach(t.ghi).slice(0, 160) } : {}), ...(t.sl > 1 ? { sl: Math.min(9999, Math.round(t.sl)) } : {}) }; S.do.push(d); moi.push(d); } } return { cho: c, moi, doi }; }
+  function muon(S, r, now) { const co = [], la = []; for (const t of r.do) { let d = dung(S, t, x => !x.muon); if (!d) { const c = themCho(S, 'Chưa biết chỗ'); d = { id: uid(), ten: hoa(sach(t)).slice(0, 80), cho: c.id, luc: now }; S.do.push(d); la.push(d); } d.muon = { ai: r.ai, tu: now, ...(r.hen ? { hen: r.hen } : {}) }; co.push(d); } return { co, la }; }
+  function tra(S, r, now) { const co = [], khong = []; for (const t of r.do) { const d = dung(S, t, x => x.muon); if (d) { delete d.muon; d.luc = now; co.push(d); } else khong.push(t); } return { co, khong }; }
+  const phong = S => { const M = new Map(); for (const c of S.cho) { const k = c.phong || ''; M.has(k) || M.set(k, []); M.get(k).push(c); } return [...M].sort((a, b) => !a[0] - !b[0] || a[0].localeCompare(b[0], 'vi')); };
+  const dangMuon = (S, now) => S.do.filter(d => d.muon).map(d => ({ d, ngay: now - d.muon.tu, tre: d.muon.hen ? now - d.muon.hen : null })).sort((a, b) => (b.tre === null ? -999 : b.tre) - (a.tre === null ? -999 : a.tre) || b.ngay - a.ngay);
+  D.Kho = { bare, uid, sach, hoa, num, today, empty, doc, tim, timCho, dung, themCho, cat, muon, tra, phong, dangMuon, tach }; if (typeof module !== 'undefined') module.exports = D;
+})(typeof window !== 'undefined' ? window : globalThis);

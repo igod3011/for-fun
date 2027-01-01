@@ -1,0 +1,20 @@
+const test = require('node:test'), A = require('node:assert/strict'), K = require('../js/kho.js').Kho, N = K.num('2027-01-01');
+const d = s => K.doc(s, N), eq = (s, o) => A.deepEqual(d(s), o, s);
+test('reads how people really say it', () => {
+  eq('hộ chiếu ở ngăn kéo tủ giày', { loai: 'cat', do: ['Hộ chiếu'], cho: 'Ngăn kéo tủ giày' });
+  eq('Tôi vừa cất kéo và băng dính vào hộp bánh quy', { loai: 'cat', do: ['Kéo', 'Băng dính'], cho: 'Hộp bánh quy' });
+  eq('Ô để sau cửa chính.', { loai: 'cat', do: ['Ô'], cho: 'Sau cửa chính' });
+  eq('pin dự phòng đang để trong balo đen', { loai: 'cat', do: ['Pin dự phòng'], cho: 'Balo đen' });
+  eq('Ngăn bàn: bút, sạc, tai nghe', { loai: 'cat', do: ['Bút', 'Sạc', 'Tai nghe'], cho: 'Ngăn bàn' });
+  eq('áo mưa treo trên móc cửa', { loai: 'cat', do: ['Áo mưa'], cho: 'Trên móc cửa' });
+  eq('cho Nam mượn máy khoan', { loai: 'muon', ai: 'Nam', do: ['Máy khoan'] });
+  eq('chị Hà mượn lều hẹn trả 20/2', { loai: 'muon', ai: 'Chị Hà', hen: K.num('2027-02-20'), do: ['Lều'] });
+  eq('Nam trả máy khoan rồi'.replace(' rồi', ''), { loai: 'tra', ai: 'Nam', do: ['Máy khoan'] });
+  eq('hộ chiếu để đâu rồi nhỉ', { loai: 'tim', q: 'hộ chiếu' }); eq('kéo ở đâu?', { loai: 'tim', q: 'kéo' }); eq('tìm giúp tua vít', { loai: 'tim', q: 'tua vít' }); eq('tua vít', { loai: 'tim', q: 'tua vít' }); A.equal(d('   '), null);
+});
+const nha = () => { const S = K.empty(); K.cat(S, ['Hộ chiếu', 'Sổ tiết kiệm'], 'Két', N - 90); K.cat(S, ['Tô vít', 'Kìm', 'Băng dính'], 'Hộp đồ nghề', N - 30); K.cat(S, ['Cáp sạc iPhone', 'Sạc laptop', 'Pin AA'], 'Ngăn bàn', N - 2); return S; };
+const ten = (S, q) => (K.tim(S, q)[0] || { d: {} }).d.ten;
+test('finds without accents, with typos and by another name', () => { const S = nha(); A.equal(ten(S, 'ho chieu'), 'Hộ chiếu'); A.equal(ten(S, 'passport'), 'Hộ chiếu'); A.equal(ten(S, 'tua vít'), 'Tô vít'); A.equal(ten(S, 'băng keo'), 'Băng dính'); A.equal(ten(S, 'sạc lap'), 'Sạc laptop'); A.equal(ten(S, 'labtop'), 'Sạc laptop'); A.equal(ten(S, 'pin tiểu'), 'Pin AA'); A.equal(K.tim(S, 'máy bay').length, 0); A.equal(K.tim(S, 'hộp đồ nghề').length, 3); });
+test('moving keeps one thing and remembers where it was', () => { const S = nha(), n = S.do.length, r = K.cat(S, ['hộ chiếu'], 'Vali', N); A.equal(S.do.length, n); A.equal(r.doi.length, 1); A.equal(S.cho.find(c => c.id === r.doi[0].cu[0].cho).ten, 'Két'); A.equal(K.cat(S, ['Kìm'], 'hop do nghe', N).cho.ten, 'Hộp đồ nghề'); });
+test('lending and coming back', () => { const S = nha(); let r = K.muon(S, d('cho Nam mượn kìm hẹn trả 5/1'), N); A.equal(r.co[0].ten, 'Kìm'); A.equal(r.la.length, 0); K.muon(S, d('cho Hà mượn lều'), N - 10); A.equal(K.dangMuon(S, N + 9)[0].tre, 5); A.equal(K.tim(S, 'nam')[0].d.ten, 'Kìm'); r = K.tra(S, d('Nam trả kìm'), N + 9); A.equal(r.co.length, 1); A.equal(r.co[0].muon, undefined); A.deepEqual(K.tra(S, d('Nam trả kìm'), N + 9).khong, ['Kìm']); });
+test('a big house stays quick', () => { const S = K.empty(); for (let i = 0; i < 1500; i++) K.cat(S, ['Món đồ số ' + i + ' loại ' + i % 7], 'Chỗ ' + i % 90, N); const t = Date.now(); for (let i = 0; i < 10; i++) K.tim(S, 'mon do ' + i * 111); A.ok((Date.now() - t) / 10 < 60); });
