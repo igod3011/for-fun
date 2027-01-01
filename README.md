@@ -46,3 +46,7 @@ Chia tiền bữa nhậu trên một bàn vỉa hè 3D: gõ món hoặc đọc �
 ## Tổ trưởng phá án (`an/`)
 
 Mỗi ngày một vụ suy luận năm phút trong khu tập thể B7. Máy ra đề (`an/js/logic.js`) bảo đảm đúng một đáp án và giải được không cần đoán. Mở `an/index.html` qua một web server tĩnh. Kiểm tra: `cd an && node --test test/*.test.js`.
+
+## Lò ảnh bìa (`bia/`)
+
+Từ tiêu đề video ra ảnh bìa 3D kiểu phim: 41 đồ vật, 14 kiểu ẩn dụ, ánh sáng cộng dồn nhiều lượt, chữ luồn sau đồ vật, thử trên bảng tin, xuất JPG. Mở `bia/index.html` qua một web server tĩnh. Kiểm tra: `cd bia && node --test test/*.test.js`.
