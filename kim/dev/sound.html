@@ -1,0 +1,12 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kim chỉ đường – âm thanh</title>
+<style>body{font:16px/1.4 system-ui;background:#22304e;color:#f3ead8;margin:0;padding:16px;max-width:620px}button,input{font:inherit;color:#fff;background:#b3282d;border:0;border-radius:8px;padding:10px 13px;margin:3px}input[type=text]{width:94%;background:#16203a}input[type=range]{width:94%}pre{font-size:12px;white-space:pre-wrap}h3{margin:18px 0 6px;font-size:15px}</style>
+<h3>Tiếng kim chỉ</h3><div id="one"></div><h3>Nhạc cho chuyến đi</h3><input type="text" id="q" value="Hà Nội, Hồng Kông, Ma Cao"><div id="m"></div><input type="range" id="s" min="0" max="1" step="0.001" value="0"><div id="c" style="font-size:22px;height:1.6em"></div><pre id="st"></pre>
+<script src="../js/dat.js"></script><script src="../js/duong.js"></script><script src="../js/sound.js"></script><script>
+var S = Kim.Sound, $ = function (i) { return document.getElementById(i); }, film = null; S.debug = true;
+function b(p, t, f) { var e = document.createElement('button'); e.textContent = t; e.onclick = function () { S.unlock(); f(); }; $(p).appendChild(e); }
+S.names.forEach(function (n) { b('one', n, function () { S.play(n); }); });
+S.pieces.forEach(function (n, i) { b('m', n, function () { film = Kim.Duong.phim(Kim.Duong.doc($('q').value).diem, { ti: 9 / 16 }); S.nhac(film, { bai: i }).then(function (ok) { if (ok) S.start(0); }); }); });
+b('m', 'Dừng', function () { S.stop(); }); b('m', 'Tiếp', function () { S.start(); }); b('m', 'Tắt / bật tiếng', function () { S.setMuted(!S.isMuted()); }); $('s').oninput = function () { if (film) S.seek(this.value * film.tong); };
+(function f() { requestAnimationFrame(f); if (!film) return; var t = S.time(); if (document.activeElement !== $('s')) $('s').value = t / film.tong; var m = film.moc.filter(function (q) { return t >= q.t && t < q.t + 0.35; }).pop(); $('c').textContent = m ? (m.loai === 'cham' ? '● ' + film.diem[m.i].ten : m.loai === 'di' ? '➜ ' + m.di : '★ kết') : ''; })();
+setInterval(function () { $('st').textContent = JSON.stringify(S.stats(), null, 1); }, 250);
+</script></html>
