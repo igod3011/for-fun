@@ -128,30 +128,32 @@
     gl_Position=projectionMatrix*viewMatrix*vec4(p+n*w*s,aD.z,1.); gl_Position.xy+=uWeave*gl_Position.w; }`;
   const FS = `uniform sampler2D tA; uniform float uLight,uHouse,uTime; varying vec2 vP; varying vec2 vUv; varying vec4 vE,vF,vG,vC; varying vec3 vT1,vT2; varying float vK,vW;
   const vec3 INK=vec3(.075,.065,.055);
+  // edges may run downwards: the built-in smoothstep leaves that undefined
+  float stp(float a,float b,float x){ float d=b-a; float t=clamp((x-a)/(abs(d)<1e-6?1e-6:d),0.,1.); return t*t*(3.-2.*t); }
   float ell(vec2 p,vec2 r){ float a=length(p/r),b=length(p/(r*r)); return a*(a-1.)/max(b,1e-4); }
   float seg(vec2 p,vec2 a,vec2 b){ vec2 q=p-a,c=b-a; return length(q-c*clamp(dot(q,c)/dot(c,c),0.,1.)); }
   void ov(inout vec4 o,vec3 c,float a){ a=clamp(a,0.,1.); o=vec4(mix(o.rgb,c,a),o.a+(1.-o.a)*a); } // straight colour, later multiplied
   void pv(inout vec4 o,vec3 c,float a){ a=clamp(a,0.,1.); o=o*(1.-a)+vec4(c,1.)*a; }
   void main(){ vec4 o=vec4(0.); int k=int(vK+.5);
     if(k==0){ vec4 t=texture2D(tA,vUv,-.6); float g=max(0.,t.g-max(t.r,t.b)),b=max(0.,t.b-max(t.r,t.g)); o=vec4(t.r,t.g-g,t.b-b,t.a); o.rgb+=g*vT1+b*vT2; }
-    else if(k==1){ float d=(1.-abs(vP.x))*vW,aa=fwidth(d)+1e-5,lw=max(.034,aa*.8); o=vec4(INK,1.)*smoothstep(0.,aa*1.2,d); float f=smoothstep(lw-aa*.5,lw+aa*.5,d); o.rgb=mix(o.rgb,vT1*(1.-.22*smoothstep(-.1,1.,vP.x)),f*o.a); o.rgb+=f*.22*smoothstep(.34,.0,abs(vP.x+.42)); }
+    else if(k==1){ float d=(1.-abs(vP.x))*vW,aa=fwidth(d)+1e-5,lw=max(.034,aa*.8); o=vec4(INK,1.)*stp(0.,aa*1.2,d); float f=stp(lw-aa*.5,lw+aa*.5,d); o.rgb=mix(o.rgb,vT1*(1.-.22*stp(-.1,1.,vP.x)),f*o.a); o.rgb+=f*.22*stp(.34,.0,abs(vP.x+.42)); }
     else if(k==2){ vec2 p=vec2(vP.x*.5,vP.y-.5); float aa=fwidth(p.x)+1e-5,lw=max(.030,aa*.62); vec2 look=vC.xy; float lid=vC.z,hap=vC.w,pup=vF.x,brt=vF.y,brr=vF.z,es=vF.w,mo=vG.x,mc=vG.y,mw=vG.z,bl=vG.w,ks=vE.w; vec3 lidC=vT2*.86;
       vec2 r=vec2(.130,.176)*es; float ex=max(.136,r.x*1.03)*mix(1.,ks,.6),ey=.085; r*=ks;
-      for(int i=0;i<2;i++){ float s=i==0?-1.:1.; pv(o,vec3(.93,.36,.28),bl*.75*smoothstep(.085,.03,length((p-vec2(s*.285,-.085))*vec2(1.,1.3)))); }
-      for(int i=0;i<2;i++){ float s=i==0?-1.:1.; vec2 c=vec2(s*ex,ey),q=p-c; float d=ell(q,r),h=smoothstep(.55,.72,hap);
-        float in_=smoothstep(aa*.5,-aa*.5,d),ring=smoothstep(aa*.5,-aa*.5,abs(d)-lw*.62); vec4 e=vec4(0.); pv(e,vec3(1.,.985,.95),in_);
-        vec2 pc=look*r*vec2(.42,.36),pr=r*vec2(.56,.60)*pup,pq=q-pc; pr=min(pr,r*.80); float pd=ell(pq,pr); float an=atan(pq.y,pq.x),wd=abs(an-.85)-.40; float pl=length(pq),wedge=smoothstep(aa*.5,-aa*.5,wd*pl)*smoothstep(pr.x*.10-aa*.5,pr.x*.10+aa*.5,pl); pv(e,INK,smoothstep(aa*.5,-aa*.5,pd)*(1.-wedge)*in_);
-        float sp=smoothstep(1.04,1.16,pup); pv(e,vec3(1.),sp*in_*smoothstep(aa*.6,-aa*.6,length(pq+pr*vec2(.34,.40))-pr.x*.25));
-        float ly=r.y*(1.02-2.04*lid)-s*brt*q.x*.5*step(.02,lid),ld=q.y-ly-.25*q.x*q.x/r.x*(lid-.5); float lc=smoothstep(-aa*.5,aa*.5,ld); pv(e,lidC,lc*in_*step(.01,lid)); pv(e,INK,in_*smoothstep(aa*.5,-aa*.5,abs(ld)-lw*.6)*step(.03,lid));
-        float lo=-r.y+r.y*1.5*min(hap,.6)/.6*.5,bd=q.y-lo+q.x*q.x*2.2/r.x*.3; pv(e,lidC,smoothstep(aa*.5,-aa*.5,bd)*in_*step(.05,hap)); pv(e,INK,in_*smoothstep(aa*.5,-aa*.5,abs(bd)-lw*.5)*step(.05,hap));
+      for(int i=0;i<2;i++){ float s=i==0?-1.:1.; pv(o,vec3(.93,.36,.28),bl*.75*stp(.085,.03,length((p-vec2(s*.285,-.085))*vec2(1.,1.3)))); }
+      for(int i=0;i<2;i++){ float s=i==0?-1.:1.; vec2 c=vec2(s*ex,ey),q=p-c; float d=ell(q,r),h=stp(.55,.72,hap);
+        float in_=stp(aa*.5,-aa*.5,d),ring=stp(aa*.5,-aa*.5,abs(d)-lw*.62); vec4 e=vec4(0.); pv(e,vec3(1.,.985,.95),in_);
+        vec2 pc=look*r*vec2(.42,.36),pr=r*vec2(.56,.60)*pup,pq=q-pc; pr=min(pr,r*.80); float pd=ell(pq,pr); float an=atan(pq.y,pq.x),wd=abs(an-.85)-.40; float pl=length(pq),wedge=stp(aa*.5,-aa*.5,wd*pl)*stp(pr.x*.10-aa*.5,pr.x*.10+aa*.5,pl); pv(e,INK,stp(aa*.5,-aa*.5,pd)*(1.-wedge)*in_);
+        float sp=stp(1.04,1.16,pup); pv(e,vec3(1.),sp*in_*stp(aa*.6,-aa*.6,length(pq+pr*vec2(.34,.40))-pr.x*.25));
+        float ly=r.y*(1.02-2.04*lid)-s*brt*q.x*.5*step(.02,lid),ld=q.y-ly-.25*q.x*q.x/r.x*(lid-.5); float lc=stp(-aa*.5,aa*.5,ld); pv(e,lidC,lc*in_*step(.01,lid)); pv(e,INK,in_*stp(aa*.5,-aa*.5,abs(ld)-lw*.6)*step(.03,lid));
+        float lo=-r.y+r.y*1.5*min(hap,.6)/.6*.5,bd=q.y-lo+q.x*q.x*2.2/r.x*.3; pv(e,lidC,stp(aa*.5,-aa*.5,bd)*in_*step(.05,hap)); pv(e,INK,in_*stp(aa*.5,-aa*.5,abs(bd)-lw*.5)*step(.05,hap));
         pv(e,INK,ring); o=o*(1.-e.a*(1.-h))+e*(1.-h);
-        vec2 a=q-vec2(0.,-.035); float ar=abs(length(a*vec2(1.,.92))-r.x*.86); ar=max(ar-lw*.85,-a.y-.01); pv(o,INK,h*smoothstep(aa*.5,-aa*.5,ar));
-        vec2 bc=vec2(s*ex*1.08,ey+r.y+.030+brr); vec2 bv=vec2(.082,.082*brt*s); pv(o,INK,smoothstep(aa*.5,-aa*.5,seg(p,bc-bv,bc+bv)-max(.019,aa*.55))); }
-      float x=p.x/max(mw,.02),x2=x*x,ro=1.-smoothstep(-.005,.05,mc),my=-.185; float top=my+mc*x2,bot=top-mo*(1.-x2),st=2.*mc*x/max(mw,.02),sb=2.*(mc+mo)*x/max(mw,.02);
+        vec2 a=q-vec2(0.,-.035); float ar=abs(length(a*vec2(1.,.92))-r.x*.86); ar=max(ar-lw*.85,-a.y-.01); pv(o,INK,h*stp(aa*.5,-aa*.5,ar));
+        vec2 bc=vec2(s*ex*1.08,ey+r.y+.030+brr); vec2 bv=vec2(.082,.082*brt*s); pv(o,INK,stp(aa*.5,-aa*.5,seg(p,bc-bv,bc+bv)-max(.019,aa*.55))); }
+      float x=p.x/max(mw,.02),x2=x*x,ro=1.-stp(-.005,.05,mc),my=-.185; float top=my+mc*x2,bot=top-mo*(1.-x2),st=2.*mc*x/max(mw,.02),sb=2.*(mc+mo)*x/max(mw,.02);
       float cd=abs(x)<1.?abs(p.y-top)/sqrt(1.+st*st):length(vec2(abs(p.x)-mw,p.y-my-mc)); float dc=max((p.y-top)/sqrt(1.+st*st),(bot-p.y)/sqrt(1.+sb*sb)); vec2 oc=vec2(0.,my-mo*.12),or_=vec2(mw,mo*.62+.004); float sg=mo>.02?mix(dc,ell(p-oc,or_),ro):1.; bot=mix(bot,oc.y-or_.y,ro);
-      pv(o,INK,smoothstep(aa*.5,-aa*.5,min(sg-lw*.9,ro>.5&&mo>.05?1.:cd-lw*.75))); float mi=smoothstep(aa*.5,-aa*.5,sg); vec3 mcol=vec3(.24,.07,.06); mcol=mix(mcol,vec3(.93,.42,.34),smoothstep(aa,-aa,ell(p-vec2(0.,bot+.01),vec2(mw*.62,mo*.42+.001)))); mcol=mix(mcol,vec3(1.,.98,.93),(1.-ro)*smoothstep(-aa*.5,aa*.5,p.y-top+mo*.34*(1.-x2*.6))); pv(o,mcol,mi);
+      pv(o,INK,stp(aa*.5,-aa*.5,min(sg-lw*.9,ro>.5&&mo>.05?1.:cd-lw*.75))); float mi=stp(aa*.5,-aa*.5,sg); vec3 mcol=vec3(.24,.07,.06); mcol=mix(mcol,vec3(.93,.42,.34),stp(aa,-aa,ell(p-vec2(0.,bot+.01),vec2(mw*.62,mo*.42+.001)))); mcol=mix(mcol,vec3(1.,.98,.93),(1.-ro)*stp(-aa*.5,aa*.5,p.y-top+mo*.34*(1.-x2*.6))); pv(o,mcol,mi);
     }
-    else if(k==3){ float e=vG.x; vec3 c=mix(vT1,vT2,vP.y); o=vec4(c,1.); float d=(1.-vP.y)*vG.y,aa=fwidth(d); o.rgb=mix(o.rgb,INK,smoothstep(e+aa,e,d)); }
+    else if(k==3){ float e=vG.x; vec3 c=mix(vT1,vT2,vP.y); o=vec4(c,1.); float d=(1.-vP.y)*vG.y,aa=fwidth(d); o.rgb=mix(o.rgb,INK,stp(e+aa,e,d)); }
     else if(k==4){ vec2 q=vec2(vP.x,vP.y*2.-1.); float d=max(0.,1.-length(q)); o=vec4(vT1*d*d,0.); gl_FragColor=o*vE.z; return; }
     else { vec2 q=vec2(vP.x,vP.y); float d=(1.-abs(q.x))*(1.-q.y)*q.y*3.; o=vec4(vT1*clamp(d,0.,1.),0.)*vE.z; gl_FragColor=o; return; }
     float l=dot(o.rgb,vec3(.34,.50,.16)); vec3 gr=vec3(1.,.985,.955)*l*1.02; vec3 c=mix(o.a*(.5+(gr/max(o.a,1e-3)-.5)*.96),mix(vec3(l),o.rgb,1.12),vE.x); c*=vE.y*uLight; float mx=max(c.r,max(c.g,c.b)); if(mx>o.a) c*=o.a/mx; gl_FragColor=vec4(max(c,0.),o.a)*vE.z; }`;
@@ -265,7 +267,7 @@
       else { const dir = Math.sign(p.side * DOOR - p.x) || 1; dx = dir; p.y += (BACK.y - p.y) * min(1, dt * 9); p.z = BACK.z; p.x += dir * v; const D = doors[p.side < 0 ? 0 : 1]; if (abs(p.x - D.x) < .32) { p.st = 'mat'; D.w = .14; D.near = 0; return; } if (abs(p.x - D.x) < 2.2) D.near = .35; }
       const g = p.run * (p.fast ? 2.1 : 2.5), s = sin(g * PI); p.gait = g; G[KN] = 1; G[HY] = abs(s) * (p.fast ? .14 : .09); G[SQ] = 1.05 - .12 * abs(cos(g * PI)); G[HT] = -dx * .10 + s * .09; G[LEAN] = dx * (p.fast ? .20 : .11); G[HDY] = .02;
       if (p.fast && p.v < .6) { G[RX] = .40 + s * .08; G[LX] = -.40 + s * .08; G[RY] = .95; G[LY] = .95; G[RA] = s * .5; G[LA] = s * .5; p.gr = p.gl = 'g_xoe'; } else { G[RX] = .34; G[LX] = -.34; G[RY] = .18 + s * .16; G[LY] = .18 - s * .16; G[RA] = 1.2; G[LA] = -1.2; }
-      if (p.prop === 'be') { G[LX] = -.18; G[LY] = .05; G[RX] = .18; G[RY] = .05; } else if (p.prop === 'bao') { G[PR] = 0; }
+      if (p.prop === 'be') { G[LX] = -.18; G[LY] = .05; G[RX] = .18; G[RY] = .05; } else if (p.prop === 'bao') { G[PR] = 0; if (G[RY] > .5) p.prop = null; }
       if (p.leg === 0) for (const o of byRow[p.row]) if (o !== p && o.st === 'ngoi' && abs(o.x - p.x) < .55 && o.bump <= 0) { o.bump = .8; o.bs = p.side; o.W[HT] += p.side * 5; o.W[SQ] -= 3.2; if (o.c.hat && random() < .5) { o.hv = 1.8; o.hs = p.side * 3; } }
       if (p.leg === 1 && every(p, p.fast ? .30 : .42)) { const o = fx('khoi', p.x - p.side * .1, p.y - .5, p, .5, .8, 3); o.key = clamp(floor(p.ck), 0, 7); }
     }
@@ -331,7 +333,7 @@
         if (p.st === 've') { if (p.t > .5) p.st = 'ngoi'; } if (p.st === 'mat') continue;
         if (spotP) { const q = spotP; if (p === q) { p.G[HY] += .34; p.G[HDY] = max(p.G[HDY], .02); } else if (!p.box && !q.box && p.row < q.row && p.row >= q.row - 2 && abs(p.x - q.x) < (p.row === q.row - 1 ? 1.1 : .7)) { p.G[HY] -= .46; p.G[LKY] = .9; p.G[SQ] -= .08; } }
         if (p.bump > 0) { p.G[HT] += p.bs * .14; p.G[HDY] -= .05; p.G[LKX] = p.bs; }
-        const V = p.V, W = p.W, G = p.G, h = dt / 2; for (let s = 0; s < 2; s++) for (let i = 0; i < NV; i++) { const o = FQ[i]; W[i] += ((G[i] - V[i]) * o * o - 2 * DP[i] * o * W[i]) * h; V[i] += W[i] * h; }
+        const V = p.V, W = p.W, G = p.G, sn = max(2, Math.ceil(dt / .0125)), h = dt / sn; /* small steps: one slow frame must never throw a spring away */ for (let s = 0; s < sn; s++) for (let i = 0; i < NV; i++) { const o = FQ[i]; W[i] += ((G[i] - V[i]) * o * o - 2 * DP[i] * o * W[i]) * h; V[i] += W[i] * h; } for (let i = 0; i < NV; i++) if (!(abs(V[i] - G[i]) < 9)) { V[i] = G[i]; W[i] = 0; }
         // hair, hats: follow through
         const hv = (V[HT] * .6 + V[LEAN] * 1.4 + p.x * .8); p.hw += ((-(hv - (p.hl === undefined ? hv : p.hl)) / max(dt, .01) * .05 - p.hb) * 150 - p.hw * 7) * dt; p.hl = hv; p.hb = clamp(p.hb + p.hw * dt, -.3, .3);
         if (p.hv || p.hat > 0) { p.hv -= 15 * dt; p.hat += p.hv * dt; p.hr += (p.hs || 0) * dt; if (p.hat <= 0) { p.hat = 0; if (abs(p.hv) > 2) { p.hv = -p.hv * .28; p.hs *= -.4; p.W[HSQ] -= 2.5; p.W[SQ] -= 2; } else { p.hv = 0; p.hs = 0; } p.hr *= .3; } } else p.hr *= .8;
@@ -383,7 +385,7 @@
       THREE, scene, camera, renderer: ren, _: { get P() { return P; }, get n() { return n; }, art, S, doors, get fin() { return fin; }, get cam() { return cam; }, FXs, ACT, get bloom() { return bloom; }, project, V: { SQ, HY, STD, LID, MO, HAP } },
       seat(list, o) { const go = () => { clearFin(); for (const b of bubs) { b.p = null; b.e.style.opacity = 0; } for (const f of FXs) f.on = 0; spotP = null; place((list && list.length ? list : P.length ? P.map(p => ({ i: p.id, loai: p.loai })) : R.Crowd ? R.Crowd.AI.flatMap(a => Array(a.sl).fill(a.id)).map((loai, i) => ({ i, loai })) : []).slice(0, 100)); for (const p of P) { p.col = undefined; } animate(1e-4); if (!run) { build(); } else build(); }; if (o && o.iris) return hall.iris(false).then(() => { go(); return hall.iris(true); }); go(); return Promise.resolve(); },
       mood(xs, o) { const now = o && o.ms === 0; if (!xs) return; const out = [], inn = []; for (const p of P) { const x = xs[p.id]; if (x === undefined || x === null) continue; if (x < 0) { if (p.st !== 'di' && p.st !== 'mat') out.push(p.id); } else { p.X = clamp(x, 0, 1); if (p.st === 'di' || p.st === 'mat') inn.push(p.id); if (now) { p.m = p.X; p.col = undefined; } } } if (out.length) hall.leave(out, { ms: now ? 0 : undefined, fast: out.length > 8 }); if (inn.length) hall.back(inn, { ms: now ? 0 : undefined }); if (now && !run) { step(0); build(); } },
-      react(o) { if (!o) return 0; const k = o.kieu, w = { cuoi: p => p.m + p.v * .5, votay: p => p.m + p.v * .5, ngap: p => -p.m + p.v * .5, xi: p => -p.m + p.v * .5, vaiu: p => -p.m + p.v * .5 }[k] || (p => p.v), L = many(o.ai, w); if (!L.length || !ACT[k]) return 0; const c = L[floor(random() * L.length)], sp = { cuoi: .085, ngap: .26, giatminh: .018, votay: .05, xi: .07, vaiu: .06, nghieng: .03 }[k]; for (const p of L) start(p, k, hypot(p.x - c.x, (p.row - c.row) * 1.2) * sp + p.v2 * (k === 'giatminh' ? .05 : .16)); return L.length; },
+      react(o) { if (!o) return 0; const k = o.kieu, w = { cuoi: p => p.m + p.v * .5, votay: p => p.m + p.v * .5, ngap: p => -p.m + p.v * .5, xi: p => -p.m + p.v * .5, vaiu: p => -p.m + p.v * .5 }[k] || (p => p.v), L = many(o.ai, w); if (!L.length || !ACT[k]) return 0; const c = L[floor(random() * L.length)], sp = { cuoi: .085, ngap: .26, giatminh: .018, votay: .05, xi: .07, vaiu: .06, nghieng: .03 }[k]; for (const p of L) start(p, k, min(1.6, hypot(p.x - c.x, (p.row - c.row) * 1.2) * sp) + p.v2 * (k === 'giatminh' ? .05 : .16)); return L.length; },
       leave(a, o) { o = o || {}; const L = (a || []).map(get).filter(p => p && p.st !== 'di' && p.st !== 'mat'), f = o.fast === undefined ? L.length > 10 : o.fast; clearFin(); for (const p of L) { if (o.ms === 0) { p.st = 'mat'; p.t = 0; p.leg = 0; p.act = p.q = null; } else leaveOne(p, f, p.v2 * min(f ? .7 : 1.1, .12 * L.length)); } },
       back(a, o) { for (const id of a || P.map(p => p.id)) { const p = get(id); if (!p || p.st === 'ngoi' || p.st === 've') continue; const m = p.X; home(p); p.X = max(m, .05); p.leg = 0; if (!(o && o.ms === 0)) { p.st = 've'; p.t = 0; p.V[HY] = -.9; p.V[SQ] = 1.5; p.W[HY] = 7; } } },
       say, spot(id) { const p = id === null || id === undefined ? null : get(id); spotP = p || null; }, beam(v) { S.beamT = clamp(v, 0, 1); }, curtain(v, o) { S.curtainT = clamp(+v, 0, 1); if (o && o.ms === 0) S.curtain = S.curtainT; }, house(v) { S.houseT = clamp(v, 0, 1); }, focus,

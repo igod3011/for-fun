@@ -54,3 +54,7 @@ Từ tiêu đề video ra ảnh bìa 3D kiểu phim: 41 đồ vật, 14 kiểu �
 ## Bảy giờ ăn cơm (`com/`)
 
 Ghép bữa tối từ đồ sẵn có, xếp các bước của mọi món cho một người nấu sao cho nóng cùng lúc, rồi dẫn từng việc trong căn bếp bằng nỉ. Bộ xếp việc: `com/js/plan.js`; công thức: `com/data/mon.json` (dựng lại bằng `node dev/build-mon.js`). Mở `com/index.html` qua một web server tĩnh. Kiểm tra: `cd com && node --test test/*.test.js`.
+
+## Rạp thử (`rap/`)
+
+Một trăm khán giả hoạt hình nghe kịch bản của bạn: câu hay thì lên màu, câu chán thì bỏ về. Mô hình khán giả nằm trong `rap/js/crowd.js`, dựng theo quy tắc biên tập chứ không phải số liệu người xem thật. Mở `rap/index.html` qua một web server tĩnh. Kiểm tra: `cd rap && node --test test/*.test.js`.
