@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Phim trường bỏ túi</title>
+<meta name="claude:search" content="Dán kịch bản, chia thành cảnh quay, dựng mô hình 3D từng cảnh: đặt người, bàn, điện thoại, chọn ống kính và góc máy, thấy trước khung hình dọc 9:16 hoặc ngang 16:9. Ra bảng phân cảnh dạng ảnh và thứ tự quay ít dời máy nhất. Storyboard, shot list, previs, TikTok, Reels, Shorts, YouTube.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-label="Mô hình phim trường, kéo người, đồ hoặc máy quay để dời chỗ"></canvas>
+<header><button id="ve" class="tron" aria-label="Về danh sách phim" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Phim trường bỏ túi</h1><button id="mat" class="tron" aria-label="Nhìn qua máy quay" aria-pressed="false" hidden><svg viewBox="0 0 24 24"><path d="M3 8h11v9H3zM14 11l6-3v9l-6-3"/></svg></button></header>
+<section id="to"><button id="keo" aria-label="Kéo tấm này lên hoặc xuống"><i></i></button><div id="nd" tabindex="-1"></div></section>
+<dialog id="hop"><div id="hopnd"></div></dialog>
+<div id="toast" role="status" hidden><span></span><button type="button">Hoàn tác</button></div>
+<div id="boot"><b>Phim trường bỏ túi</b><p>Đang cắt giấy, dán tường</p><i><u id="bar"></u></i></div>
+<script src="js/boot.js"></script>
+</body>
+</html>
