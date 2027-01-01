@@ -78,3 +78,7 @@ Gõ lộ trình, cây kim thêu đường đi trên bản đồ vải, lưu thà
 ## Lô tô đêm nay (`loto/`)
 
 Gánh lô tô hội chợ cho cả nhà dịp Tết: quay số trong lồng cầu, mỗi số có một câu hò lục bát tự viết, in vé A4 hoặc gửi ảnh vé, hô "Kinh!" thì nhập số vé để dò. 200 vé cố định nên in một lần dùng mãi. Trò chơi vui, không ăn tiền. Vé và cách quay ở `loto/js/loto.js`, câu hò ở `loto/js/ho.js`. Mở `loto/index.html` qua một web server tĩnh. Kiểm tra: `cd loto && node --test test/*.test.js`.
+
+## Ly cuối (`ly/`)
+
+Quán cà phê pixel cho biết hôm nay nên uống ly cuối lúc mấy giờ: chạm một cái mỗi lần uống, xem ước lượng caffeine còn trong người, sáng hôm sau chấm giấc ngủ để trang tự chỉnh. Mô hình đơn giản (hấp thu nhanh, giảm một nửa sau khoảng 5 giờ) ở `ly/js/cafe.js`; chỉ là ước lượng, không phải lời khuyên y tế. Mở `ly/index.html` qua một web server tĩnh. Kiểm tra: `cd ly && node --test test/*.test.js`.
