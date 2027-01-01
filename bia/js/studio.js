@@ -285,7 +285,7 @@
     const s = sp.phia === 'trai' ? -1 : 1, seed = sp.seed, r = B.rng(sp.kieu + seed), vat = new T.Group(), phong = new T.Group(), A = lay(sp.do1, lod, seed, sp.tuy1), sA = size(A), yaw = A.yaw + sp.goc.yaw;
     const C = { vat, phong, s, khung: [.4, .1, .96, .9], fov: 24, pitch: 9, tam: V(0, 1, 0), tuong: 7, R: 3.2, hero: null, to: 1 };
     const dat = (g, x, y, z, k, ry) => { const o = new T.Group(); o.add(g); o.position.set(x || 0, y || 0, z || 0); o.scale.setScalar(k || 1); o.rotation.y = ry || 0; return o; };
-    const nguoi = (pose, x, z, h, ry) => { const m = lay('nguoi', lod, seed, { pose }), g = dat(dung(m), x, 0, z, h / size(m).y, ry); vat.add(g); return g; };
+    const nguoi = (pose, x, z, h, ry) => { const m = lay('nguoi', lod, seed, { pose }), g = dat(dung(m), x, 0, z, h / (m.co ? 1.98 : size(m).y), ry); vat.add(g); return g; };
     const hero = (k, y, fn) => { const g = dat(dung(A, fn), 0, y || 0, 0, k || 1, yaw); vat.add(g); C.hero = g; C.tam = V(0, (y || 0) + sA.y * (k || 1) * .5, 0); return g; };
     switch (sp.trong ? 'trong' : sp.kieu) {
       case 'trong': hero(1, 0); C.khung = [.1, .07, .9, .93]; C.pitch = 12; C.den = d => { d.key = { az: -40, el: 52, E: 2.6, a: 1.7, c: col('#fff6ea'), go: 60 }; d.ven = { az: 130, el: 40, E: 2.5, a: .8, c: col('#ffffff') }; d.troi = [col('#eaf1ff'), .42]; d.nen = .5; d.suong = 0; d.may = d.doi = 0; }; break;
@@ -295,7 +295,7 @@
       }
       case 'rocket': {
         const g = hero(1.15, 1.02, min(2)); const q = new T.Group(); vat.remove(g); q.add(g); g.position.set(0, 0, 0); g.children[0].position.y = -sA.y / 2; q.position.set(s * .25, 1.15 + sA.y * .5, 0); q.rotation.set(.32, 0, s * .38); vat.add(q); C.hero = q; C.tam = q.position.clone(); C.nguoi = nguoi('che', -s * .12, .5, .3, s * .5); C.khung = [.33, .015, .95, .94]; C.fov = 34; C.pitch = 3; C.tuong = 9; C.fit = [q, C.nguoi]; C.hien = 1; C.sau = .3; C.caoMin = .16;
-        const y0 = q.position.y; C.tick = u => { q.position.y = y0 + Math.pow(u, 3) * .07; }; C.roi = 1; C.den = d => { d.suong *= 1.4; if (Math.cos(d.key.az * PI / 180) > 0) { d.key.el = Math.max(d.key.el, 62); d.key.a *= .6; } else { d.key.el = 64; d.key.go = 30; } }; break;
+        const y0 = q.position.y; C.tick = u => { q.position.y = y0 + Math.pow(u, 3) * .04; }; C.roi = 1; C.den = d => { d.suong *= 1.4; if (Math.cos(d.key.az * PI / 180) > 0) { d.key.el = Math.max(d.key.el, 62); d.key.a *= .6; } else { d.key.el = 64; d.key.go = 30; } }; break;
       }
       case 'bongla': {
         const Z = lay(sp.do2, lod, seed, sp.tuy2), sZ = size(Z), k = .92, lx = luoi(Z.parts, 'z', 40), lz = luoi(Z.parts, 'x', 40), ly = luoi(Z.parts, 'y', 40), ar = l => l.area * l.r * l.r, nam = !/^(oto|tau|giay|ngoinha|domino|tien|vang|bay|maytinh|quacau|burger|tachcafe)$/.test(sp.do2) && ar(ly) > Math.max(ar(lx), ar(lz)) * 1.22, ngang = !nam && ar(lz) > ar(lx) * 1.18, cao = nam ? sZ.z : sZ.y; hero(k, 0); C.hero.traverse(o => { if (o.isMesh) o.userData.vai = 'that'; });
@@ -316,10 +316,10 @@
         const k = clamp(2 / Math.max(sA.y, 1.2), 1, 1.35), sub = sA.y * k * (sA.y > 1.2 ? .4 : .3), g = hero(k, -sub, m => boc(m, 'chim', sh => { sh.vertexShader = 'varying float vWy;\n' + sh.vertexShader.replace('#include <fog_vertex>', 'vWy = ( modelMatrix * vec4( transformed, 1.0 ) ).y;\n#include <fog_vertex>'); sh.fragmentShader = 'varying float vWy;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight *= exp( min( 0., vWy ) * 7. );\n#include <opaque_fragment>'); })); const q = new T.Group(); vat.remove(g); q.add(g); q.rotation.set(-.1, 0, -s * (sA.y > sA.x * 1.6 ? .3 : .19)); vat.add(q); C.hero = q; C.tam = V(0, (sA.y * k - sub) / 2, 0); C.nuoc = { r: Math.max(sA.x, sA.z) * k * .42 }; C.khung = [.4, .1, .95, .66]; C.pitch = 7.5; C.tuong = 12; C.catY = 1; C.den = d => { d.nen *= 1.25; d.suong *= 1.3; }; C.fov = 26; break;
       }
       case 'matna': {
-        const L = lay(sp.do1, 1, seed, sp.tuy1), sL = size(L), b = Math.max(sL.x, sL.z) * 1.22, bx = Math.max(.85, Math.min(b, sL.x * 1.3 + .25)), bz = Math.max(.8, Math.min(b, sL.z * 1.35 + .3)), nx = 15, nz = 11, pos = []; const xam = MAT('manocanh', { color: '#6d7076', color2: '#4a4d52', rough: .7 }); hero(1.03, 0);
-        for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const x = (i - 7) * bx + (j % 2 ? bx / 2 : 0), z = (1 - j) * bz; if (j === 1 && i === 7) continue; if (j === 1) { pos.push([(i - 7) * bx, z]); continue; } pos.push([x - bx / 2, z]); }
+        const L = lay(sp.do1, 1, seed, sp.tuy1), sL = size(L), b = Math.max(sL.x, sL.z) * 1.22, bx = Math.max(.85, Math.min(b, sL.x * 1.3 + .25)), bz = Math.max(.8, Math.min(b, sL.z * 1.35 + .3)), nx = 15, nz = 11, pos = []; const xam = MAT('manocanh', { color: '#56595f', color2: '#3b3e43', rough: .7 }); hero(1.03, 0);
+        for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const x = (i - 7) * bx + (j % 2 ? bx / 2 : 0), z = (j ? 1 - j : 1.4) * bz; if (j === 1 && i === 7) continue; if (j === 1) { pos.push([(i - 7) * bx, z]); continue; } pos.push([x - bx / 2, z]); }
         L.parts.forEach(p => { const im = new T.InstancedMesh(p.geo, xam, pos.length), rr = B.rng('g' + seed); pos.forEach((q, i) => im.setMatrixAt(i, new T.Matrix4().makeRotationY(yaw + (rr() - .5) * .07).setPosition(q[0], 0, q[1]))); im.castShadow = im.receiveShadow = true; im.frustumCulled = false; im.userData.dan = 1; phong.add(im); });
-        C.khung = [.47, .2, .83, .7]; C.pitch = clamp(20 + 8 * (sL.y / 2), 20, 30); C.fov = 27; C.tuong = 13; C.R = 5.5; C.soluong = pos.length; C.phu = { p: V(.25 * s, 3.6, .9), nham: V(0, sA.y * .45, 0), E: 11, c: tron('#fff0d8', sp.sang.mau, .35), go: 13, a: .18 }; C.glow = 1;
+        C.khung = [.55, .27, .87, .66]; C.pitch = clamp(20 + 8 * (sL.y / 2), 20, 30); C.fov = 27; C.tuong = 13; C.R = 5.5; C.soluong = pos.length; C.phu = { p: V(.25 * s, 3.6, .9), nham: V(0, sA.y * .45, 0), E: 15, c: tron('#fff0d8', sp.sang.mau, .35), go: 13, a: .18 }; C.glow = 1;
         C.den = d => { d.key.E *= .3; d.ven.E *= .42; d.ven2.E *= .5; d.key.go = 40; d.ven.go = 40; d.nen *= .6; }; break;
       }
       case 'bay': {
@@ -547,7 +547,7 @@
         }; const q = hoi.then(run, run); hoi = q.catch(() => 0); return q;
       },
       thumb(s, w, h, o) {
-        const sp = chuan(s), run = async () => { if (chet) throw Huy(); await nghi(); if (o && o.signal && o.signal.aborted) throw Huy(); const k = (w || 336) + 'x' + (h || 189); w = w || 336; h = h || 189; if (!tp || tp.k !== k) { tp && (tp.huy(), tp.out.dispose()); tp = phim(w, h); tp.k = k; tp.out = new T.WebGLRenderTarget(w, h, { depthBuffer: false }); } tp.n = 0; const N = o && o.samples || 14, J = viec(sp, o && o.lod != null ? o.lod : 1, w, h, N, { p: tp }); for (let i = 0; i < N; i++) { mau1(J, i); if (i % 5 === 4) await nghi(); } rua(J, tp.out); hopThu = J; const c = raCanvas(tp.out, w, h); R.setRenderTarget(null); return c; }; const q = hoi.then(run, run); hoi = q.catch(() => 0); return q;
+        const sp = chuan(s), run = async () => { if (chet) throw Huy(); await nghi(); if (o && o.signal && o.signal.aborted) throw Huy(); const k = (w || 336) + 'x' + (h || 189); w = w || 336; h = h || 189; if (!tp || tp.k !== k) { tp && (tp.huy(), tp.out.dispose()); tp = phim(w, h); tp.k = k; tp.out = new T.WebGLRenderTarget(w, h, { depthBuffer: false }); } tp.n = 0; const N = o && o.samples || 14, J = viec(sp, o && o.lod != null ? o.lod : /^(nao|giay|robot|oto)$/.test(sp.do1) ? 0 : 1, w, h, N, { p: tp }); for (let i = 0; i < N; i++) { mau1(J, i); if (i % 5 === 4) await nghi(); } rua(J, tp.out); hopThu = J; const c = raCanvas(tp.out, w, h); R.setRenderTarget(null); return c; }; const q = hoi.then(run, run); hoi = q.catch(() => 0); return q;
       },
       drag(dx, dy) { const g = spec.goc; return st.set({ goc: { yaw: g.yaw + dx * 4.2, pitch: clamp(g.pitch + dy * 1.4, -.5, 1.1) } }); },
       pinch(k) { return st.set({ goc: { zoom: clamp(spec.goc.zoom * k, .5, 3) } }); },
