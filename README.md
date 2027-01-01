@@ -74,3 +74,7 @@ Tủ trăm ngăn sơn mài nhớ giùm đồ trong nhà: gõ "hộ chiếu ở n
 ## Kim chỉ đường (`kim/`)
 
 Gõ lộ trình, cây kim thêu đường đi trên bản đồ vải, lưu thành video dọc hoặc ngang kèm nhạc tự soạn để mở đầu vlog. Lộ trình và nhịp phim ở `kim/js/duong.js`, đóng gói video ngay trên máy ở `kim/js/phim.js`, dữ liệu dựng bằng `kim/dev/build-data.js` (bờ biển Natural Earth; địa danh GeoNames, CC BY 4.0). Mở `kim/index.html` qua một web server tĩnh. Kiểm tra: `cd kim && node --test test/*.test.js`.
+
+## Lô tô đêm nay (`loto/`)
+
+Gánh lô tô hội chợ cho cả nhà dịp Tết: quay số trong lồng cầu, mỗi số có một câu hò lục bát tự viết, in vé A4 hoặc gửi ảnh vé, hô "Kinh!" thì nhập số vé để dò. 200 vé cố định nên in một lần dùng mãi. Trò chơi vui, không ăn tiền. Vé và cách quay ở `loto/js/loto.js`, câu hò ở `loto/js/ho.js`. Mở `loto/index.html` qua một web server tĩnh. Kiểm tra: `cd loto && node --test test/*.test.js`.
