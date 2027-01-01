@@ -58,3 +58,7 @@ Ghép bữa tối từ đồ sẵn có, xếp các bước của mọi món cho 
 ## Rạp thử (`rap/`)
 
 Một trăm khán giả hoạt hình nghe kịch bản của bạn: câu hay thì lên màu, câu chán thì bỏ về. Mô hình khán giả nằm trong `rap/js/crowd.js`, dựng theo quy tắc biên tập chứ không phải số liệu người xem thật. Mở `rap/index.html` qua một web server tĩnh. Kiểm tra: `cd rap && node --test test/*.test.js`.
+
+## Tiền như nước (`nuoc/`)
+
+Dòng tiền cá nhân thành một cỗ máy nước: lương đổ vào bể, hoá đơn là các vòi, mục tiêu là những bình đang đầy. Tua 18 tháng, thử "nếu mất lương thì sao", mỗi tuần sửa một con số. Phần tính nằm trong `nuoc/js/flow.js`, chạy từng ngày một; đây là dự tính từ số người dùng nhập, không phải lời khuyên tài chính. Mở `nuoc/index.html` qua một web server tĩnh. Kiểm tra: `cd nuoc && node --test test/*.test.js`.
