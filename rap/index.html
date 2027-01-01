@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Rạp thử</title>
+<meta name="claude:search" content="Dán kịch bản video, bài thuyết trình hay bài đăng vào, một trăm khán giả hoạt hình đen trắng ngồi nghe: câu hay thì họ lên màu, câu chán thì họ ngáp rồi bỏ về. Thấy đúng câu làm mất người xem, lý do và cách sửa, so bản mới với bản cũ. Script retention simulator, hook checker, audience test for video scripts and pitches.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-label="Rạp chiếu với một trăm khán giả"></canvas>
+<header><button class="tron" id="ve" aria-label="Quay lại" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="ten">Rạp thử</h1><button class="tron" id="btieng" aria-label="Âm thanh" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h4l5 4v-13l-5 4zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg></button></header>
+<p id="dem" hidden><b>100</b><span>người còn ngồi</span></p>
+<section id="to"><button id="keo" aria-label="Kéo tấm này lên hoặc xuống"><i></i></button><div id="nd" tabindex="-1"></div><div id="chan"></div></section>
+<dialog id="hop"><div id="hopnd"></div></dialog>
+<div id="toast" role="status" hidden><span></span><button type="button">Hoàn tác</button></div>
+<div id="boot"><b>Rạp thử</b><p>Đang lắp phim</p><i><u id="bar"></u></i></div>
+<script src="js/boot.js"></script>
+</body>
+</html>
