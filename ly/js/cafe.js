@@ -8,6 +8,8 @@
   function mot(mg, h, nua) { if (h <= 0) return 0; const ke = Math.LN2 / nua; return mg * KA / (KA - ke) * (Math.exp(-ke * h) - Math.exp(-KA * h)); }
   /* what is in the cup but not yet felt counts too when we ask about tonight */
   const con = (S, t) => S.ly.reduce((a, l) => a + (t - l.t < 72 ? mot(l.mg, t - l.t, S.nua) : 0), 0);
+  /* shown in the glass: everything drunk and not yet cleared, absorbed or not */
+  const ly = (S, t) => S.ly.reduce((a, l) => a + (t >= l.t - 1e-4 && t - l.t < 72 ? l.mg * Math.exp(-Math.LN2 / S.nua * Math.max(0, t - l.t)) : 0), 0);
   const tz = t => -new Date(t * 3.6e6).getTimezoneOffset() / 60, gio = t => ((t + tz(t)) % 24 + 24) % 24, ngay = t => Math.floor((t + tz(t) - 4) / 24);
   /* the coming bedtime; after it, until four in the morning, tonight is still tonight */
   function toiNgu(S, t) { const d = ngay(t) * 24 + 4 - tz(t), b = S.ngu < 4 ? S.ngu + 24 : S.ngu; return d + b - 4; }
@@ -19,7 +21,7 @@
   /* morning answer: 1 fell asleep easily, 2 took a while, 3 lay awake. Moves the threshold slowly towards what this body tolerates. */
   function cham(S, d, diem, t) { const b = (d * 24 + 4 - tz(t)) + (S.ngu < 4 ? S.ngu + 24 : S.ngu) - 4, c = con(S, b), D = S.dem.filter(x => x.d !== d).concat([{ d, diem, mg: Math.round(c) }]).sort((x, y) => x.d - y.d).slice(-120); let n = 45; for (const x of D) { if (x.diem === 1 && x.mg > n * .85) n += clamp((x.mg - n * .85) * .25, 1, 8); else if (x.diem === 3 && x.mg > 12 && x.mg < n * 1.6) n += clamp((x.mg * .75 - n) * .3, -8, -1); else if (x.diem === 2 && x.mg > 12 && x.mg < n) n += clamp((x.mg - n) * .15, -4, 0); n = clamp(n, 15, 110); } return { ...S, dem: D, nguong: Math.round(n) }; }
   const chua = (S, t) => { const d = ngay(t) - 1; return S.ly.some(l => ngay(l.t) === d) && !S.dem.some(x => x.d === d) ? d : null; };
-  const duong = (S, t0, t1, n) => Array.from({ length: n + 1 }, (_, i) => { const t = t0 + (t1 - t0) * i / n; return { t, mg: con(S, t) }; });
+  const duong = (S, t0, t1, n) => Array.from({ length: n + 1 }, (_, i) => { const t = t0 + (t1 - t0) * i / n; return { t, mg: ly(S, t) }; });
   const chu = t => { const g = gio(t), p = Math.round(g * 60) % 1440; return Math.floor(p / 60) + ':' + String(p % 60).padStart(2, '0'); };
-  L.Cafe = { DO, moi, mot, con, han, dudiu, toiNgu, homnay, tong, cham, chua, duong, gio, ngay, chu, clamp }; if (typeof module !== 'undefined') module.exports = L;
+  L.Cafe = { DO, moi, mot, con, ly, han, dudiu, toiNgu, homnay, tong, cham, chua, duong, gio, ngay, chu, clamp }; if (typeof module !== 'undefined') module.exports = L;
 })(typeof window !== 'undefined' ? window : globalThis);
