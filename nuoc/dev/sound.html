@@ -1,0 +1,12 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tiền như nước – âm thanh</title>
+<style>body{font:16px/1.4 system-ui;background:#e9f6f6;color:#12306e;margin:0;padding:16px;max-width:560px}button{font:inherit;color:#fff;background:#1d4fd8;border:0;border-radius:10px;padding:10px 13px;margin:3px}label{display:flex;gap:10px;align-items:center;margin:8px 0}label b{width:120px;font-weight:500}input[type=range]{flex:1}pre{font-size:12px;white-space:pre-wrap}h3{margin:18px 0 6px;font-size:15px}</style>
+<h3>Tiếng động</h3><div id="one"></div><h3>Kéo để vặn van (keo)</h3><input id="keo" type="range" min="0" max="60" style="width:100%"><h3>Dòng nước</h3><div id="sl"></div><div id="ctl"></div><pre id="st"></pre>
+<script src="../js/sound.js"></script><script>
+var S = Nuoc.Sound, $ = function (i) { return document.getElementById(i); }, M = false, F = { vao: 0, ra: 0, muc: 0, can: 0 }; S.debug = true;
+function b(p, t, f) { var e = document.createElement('button'); e.textContent = t; e.onclick = function () { S.unlock(); f(); }; $(p).appendChild(e); }
+S.names.forEach(function (n) { b('one', n, function () { S.play(n); }); });
+$('keo').oninput = function () { S.unlock(); S.play('keo'); };
+[['vao', 'Nước vào'], ['ra', 'Vòi chảy'], ['muc', 'Bình đang đầy'], ['can', 'Cạn']].forEach(function (q) { var l = document.createElement('label'); l.innerHTML = '<b>' + q[1] + '</b><input type="range" min="0" max="1" step=".01" value="0">'; l.lastChild.oninput = function () { F[q[0]] = +this.value; S.unlock(); S.flow(F); }; $('sl').appendChild(l); });
+b('ctl', 'Hồ lặng', function () { S.flow(F); }); b('ctl', 'Ngắt nước', function () { S.flow(null); }); b('ctl', 'Nhạc', function () { S.music(M = !M); }); b('ctl', 'Tắt / bật tiếng', function () { S.setMuted(!S.isMuted()); }); b('ctl', 'duck 3 s', function () { S.duck(3000); });
+setInterval(function () { $('st').textContent = JSON.stringify(S.stats(), null, 1); }, 250);
+</script></html>
